@@ -2101,16 +2101,16 @@
   
 
 
-<h1 id="workflow-profiles">Workflow Profiles<a class="headerlink" href="#workflow-profiles" title="Permanent link">&para;</a></h1>
+<h1 id="workflow-profiles"><abbr title="/aidlc の呼び出しから stage の完了まで、AI-DLC ライフサイクルを端から端まで 1 回実行すること。">Workflow</abbr> Profiles</h1>
 <p>AI-DLC は、すべてのタスクに同じライフサイクルを強いることはありません。一般的な種類の
 作業向けに <strong>workflow profile</strong> の組を同梱しています。完全な機能開発、素早いバグ修正、
 インフラの変更、軽量な Express の実行などです。</p>
 <p>engine は workflow profile を <strong>scope</strong> と呼びます。2 つの用語は、同じ選択を異なる視点から
 表したものです。</p>
 <ul>
-<li><strong>Workflow profile</strong> はユーザーから見た体験です。どんな種類の作業をしていて、どれだけの
+<li><strong><abbr title="User Guide における scope の呼び名。">Workflow profile</abbr></strong> はユーザーから見た体験です。どんな種類の作業をしていて、どれだけの
   ceremony が必要かを表します。</li>
-<li><strong>Scope</strong> は <code>aidlc-state.md</code> に保存される engine の設定です。その workflow で使う
+<li><strong><abbr title="どの stage をどの depth で実行するかを決める、11 の名前付き構成（enterprise、feature、mvp、poc、bugfix、refactor、infra、security-patch、classic、workshop、express）の 1 つ。">Scope</abbr></strong> は <code>aidlc-state.md</code> に保存される engine の設定です。その workflow で使う
   正確な stage の経路、depth、test strategy、レビューの上限、ceremony のスイッチです。</li>
 </ul>
 <p><code>/aidlc &lt;profile&gt;</code> で profile を明示的に選ぶか、作業を説明して AI-DLC に提案させます。
@@ -2118,15 +2118,15 @@
 提案します。何かが始まる前に、あなたが経路を確認します。名前を明示した profile は、
 指定どおりに使われます。後に作るものを続ければ開始して stage と gate の数を表示し、
 名前だけなら、まず作業の目的を尋ねます。</p>
-<h2 id="_1">早見表<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<h2 id="_1">早見表</h2>
 <table>
 <thead>
 <tr>
-<th>Workflow profile</th>
+<th><abbr title="User Guide における scope の呼び名。">Workflow profile</abbr></th>
 <th>向いている作業</th>
-<th>Stage 数</th>
-<th>Depth</th>
-<th>Test strategy</th>
+<th><abbr title="ライフサイクルの 33 の個別のステップの 1 つ。">Stage</abbr> 数</th>
+<th><abbr title="各 stage がどれだけ詳しく出力するかを制御する 3 つの詳細度（Minimal、Standard、Comprehensive）の 1 つ。">Depth</abbr></th>
+<th><abbr title="生成するテストの数と含めるテストの種類を制御する、3 つのテスト量のレベル（Minimal、Standard、Comprehensive）の 1 つ。">Test strategy</abbr></th>
 <th>開始コマンド</th>
 </tr>
 </thead>
@@ -2225,8 +2225,8 @@
 セットアップ stage より後の stage を数えたもので、plan の提案が示す数です。条件付きと
 された stage は、条件が当てはまらなければ自ら省略することがあります。例えば
 greenfield プロジェクトの Reverse Engineering です。stage と profile の正確な対応表は、
-<a href="../05-scopes-and-depth/#stage-by-scope-matrix">Scopes、Depth、Test Strategy</a> を参照してください。</p>
-<h2 id="classic"><code>classic</code><a class="headerlink" href="#classic" title="Permanent link">&para;</a></h2>
+<a href="../05-scopes-and-depth/#stage-by-scope-matrix">Scopes、<abbr title="各 stage がどれだけ詳しく出力するかを制御する 3 つの詳細度（Minimal、Standard、Comprehensive）の 1 つ。">Depth</abbr>、Test Strategy</a> を参照してください。</p>
+<h2 id="classic"><code>classic</code></h2>
 <p><strong>Classic を選ぶ場面:</strong> v1 風の ceremony がほしいとき。Inception は stage ごとに人の承認を
 1 回行い、Construction は Unit ごとに構築します。そこでは各 Unit のコードの plan を承認し、
 <strong>Review each checkpoint</strong> を選んだ場合はそのチェックポイントも承認します（Unit の
@@ -2239,7 +2239,7 @@ engine の暗黙のデフォルトです。会話からのコールドスター�
 成果物とテストを使います。walking skeleton の ceremony と summary confirmation はオフです。
 sensor は実行され、learnings の儀式も行われます。レビューは参考扱いです
 （stage ごとに 1 回、指摘は承認ゲートで提示）。swarm が構築する Unit のレビューは
-stage 自身の区分を保ちます。Guard Policy のデフォルトは off です。plan の再承認、
+stage 自身の区分を保ちます。<abbr title="1 件の作業で guard がどこまで退くかを決める intent ごとの設定（strict、relaxed、off）。">Guard Policy</abbr> のデフォルトは off です。plan の再承認、
 レビューの凍結、state の遷移、reviewer の読み取り範囲は、指示されていない作業では
 適用を控え、そのたびに <code>GUARD_STOOD_ASIDE</code> の行を記録します。Plan Approval は引き続き
 engine が尋ねます。人のターンの権限と監査は有効なままです。</p>
@@ -2251,7 +2251,7 @@ engine が尋ねます。人のターンの権限と監査は有効なままで�
 は、intent がオンでも、それぞれの ceremony を強制的にオフにします。</p>
 <p>問題そのものがまだ不明確で、市場調査、実現可能性分析、明示的な scope の発見が役立つ
 場合は、Classic を選ばないでください。代わりに Feature か Enterprise を選びます。</p>
-<h2 id="express"><code>express</code><a class="headerlink" href="#express" title="Permanent link">&para;</a></h2>
+<h2 id="express"><code>express</code></h2>
 <p><strong>Express を選ぶ場面:</strong> 要件がすでに理解されていて、要件、実装、テスト、任意のデプロイの
 末尾を通る、対応する中で最短の経路がほしいとき。</p>
 <p>Express は Ideation、設計パス、Unit への分解、Delivery Planning、CI Pipeline を
@@ -2262,7 +2262,7 @@ intent ごとに <a href="../12-cli-commands/#aidlc-sensors-learnings-summary-co
 <a href="../12-cli-commands/#aidlc-sensors-learnings-summary-confirmation-ceremony-controls"><code>/aidlc --learnings on|off</code></a>、
 <a href="../12-cli-commands/#aidlc-sensors-learnings-summary-confirmation-ceremony-controls"><code>/aidlc --summary-confirmation on|off</code></a>
 で上書きします。</p>
-<p>Express の <a href="../13-customization/#guard-policy">Guard Policy</a> のデフォルトは off です。plan の
+<p>Express の <a href="../13-customization/#guard-policy"><abbr title="1 件の作業で guard がどこまで退くかを決める intent ごとの設定（strict、relaxed、off）。">Guard Policy</abbr></a> のデフォルトは off です。plan の
 承認、レビューの凍結、state の遷移、reviewer の読み取り範囲は、指示されていない作業では
 適用を控え、そのたびに <code>GUARD_STOOD_ASIDE</code> の行を記録します。人の関与の確認はオンの
 ままです。1 つの intent で引き上げるには <code>/aidlc --guard-policy strict</code> か <code>relaxed</code> を
@@ -2270,30 +2270,30 @@ intent ごとに <a href="../12-cli-commands/#aidlc-sensors-learnings-summary-co
 <p>曖昧な作業、チームをまたぐ作業、規制対象の作業、アーキテクチャの比重が大きい作業には
 Express を選ばないでください。その速さは、そうした判断の場を意図的に取り除くことで
 得ています。</p>
-<h2 id="feature"><code>feature</code><a class="headerlink" href="#feature" title="Permanent link">&para;</a></h2>
+<h2 id="feature"><code>feature</code></h2>
 <p><strong>Feature を選ぶ場面:</strong> 本番機能を構築していて、実用的な depth で完全なライフサイクルが
 ほしいとき。</p>
 <p>Feature は、intent の発見から設計、実装、デプロイ、フィードバックまで、セットアップ後の
 30 の stage すべてを Standard の depth で実行します。Enterprise のような重いドキュメントの
 最低ラインなしで、未知の要素を表に出す機会を最も広く workflow に与えます。</p>
-<h2 id="enterprise"><code>enterprise</code><a class="headerlink" href="#enterprise" title="Permanent link">&para;</a></h2>
+<h2 id="enterprise"><code>enterprise</code></h2>
 <p><strong>Enterprise を選ぶ場面:</strong> 作業が規制対象、高リスク、監査に敏感、または正式な
 コンプライアンスと運用の証拠を必要とするとき。</p>
 <p>Enterprise は、セットアップ後の 30 の stage すべてを Comprehensive の depth で実行します。
 市場、コンプライアンス、セキュリティ、設計、可観測性、インシデント対応、性能の作業を
 残すのは、文書化されない判断のコストが、追加の ceremony のコストより高いからです。</p>
-<h2 id="mvp"><code>mvp</code><a class="headerlink" href="#mvp" title="Permanent link">&para;</a></h2>
+<h2 id="mvp"><code>mvp</code></h2>
 <p><strong>MVP を選ぶ場面:</strong> アイデアが可能かを試すだけでなく、実際の最初の製品インクリメントを
 出荷するとき。</p>
 <p>MVP は、Inception と Construction の設計と構築の経路全体を Standard の depth で保ちます。
 Ideation の一部の ceremony を削り、Operation phase を省略します。製品に本番運用と完全な
 フィードバックのライフサイクルが必要になったら、Feature か Enterprise に移ってください。</p>
-<h2 id="poc"><code>poc</code><a class="headerlink" href="#poc" title="Permanent link">&para;</a></h2>
+<h2 id="poc"><code>poc</code></h2>
 <p><strong>Proof of Concept を選ぶ場面:</strong> 主な問いが、ある方法がうまくいくかどうかであるとき。</p>
 <p>PoC は Minimal の depth で 5 つの stage を使います。製品、設計、運用の ceremony の大半を
 省きながら、要件、コード、テストに素早く到達します。PoC は後の判断のための証拠であり、
 本番投入の準備ができた profile ではありません。</p>
-<h2 id="bugfix"><code>bugfix</code><a class="headerlink" href="#bugfix" title="Permanent link">&para;</a></h2>
+<h2 id="bugfix"><code>bugfix</code></h2>
 <p><strong>Bugfix を選ぶ場面:</strong> 不具合がわかっていて、望む成果が検証付きの絞った修正であるとき。</p>
 <p>Bugfix は Minimal の depth で 6 つの stage を使います。workspace の理解、要件、
 Code Generation、Build and Test、デプロイの経路を保ち、発見、広範な設計、無関係な
@@ -2301,12 +2301,12 @@ Operation の作業を省きます。</p>
 <p>Bugfix は learnings と summary confirmation もオフにするため、どの stage も日誌を付けたり、
 訂正の後に「Keep that for next time?」（次回のために残しますか）と尋ねたりしません。
 sensor、stage の承認、plan の承認はオンのままです。</p>
-<h2 id="refactor"><code>refactor</code><a class="headerlink" href="#refactor" title="Permanent link">&para;</a></h2>
+<h2 id="refactor"><code>refactor</code></h2>
 <p><strong>Refactor を選ぶ場面:</strong> 挙動を安定させたまま、内部構造、保守性、技術的負債を改善するとき。</p>
 <p>Refactor は Minimal の depth で 7 つの stage を使います。既存コードの理解、内部の変更の
 定義、実装、挙動が退行していないことの証明、検証済みの結果をデプロイまで運ぶことを
 重視します。作業がユーザーに見える挙動を変える場合は、代わりに Feature を使ってください。</p>
-<h2 id="infra"><code>infra</code><a class="headerlink" href="#infra" title="Permanent link">&para;</a></h2>
+<h2 id="infra"><code>infra</code></h2>
 <p><strong>Infrastructure を選ぶ場面:</strong> 成果が環境、IaC の変更、デプロイ基盤、プラットフォーム機能、
 コスト最適化であるとき。</p>
 <p>Infrastructure は Standard の depth で 12 の stage を使います。ユーザー向け製品の
@@ -2314,14 +2314,14 @@ ceremony を取り除き、要件、NFR、インフラ設計、CI/CD、デプロ
 Code Generation は Plan Approval のもとで IaC を書き、Build and Test がその検査
 （例えば <code>terraform validate</code> や <code>cdk synth</code>）を実行してから、Environment Provisioning が
 適用します。</p>
-<h2 id="security-patch"><code>security-patch</code><a class="headerlink" href="#security-patch" title="Permanent link">&para;</a></h2>
+<h2 id="security-patch"><code>security-patch</code></h2>
 <p><strong>Security Patch を選ぶ場面:</strong> 既知の CVE、脆弱性、狭い範囲のセキュリティ不具合に
 対応するとき。</p>
 <p>Security Patch は Minimal の depth で 7 つの stage を使います。セキュリティに関係する
 要件、検証、実装、デプロイの経路を保ち、無関係な製品の ceremony を避けます。絞った
 パッチではなく、より広いセキュリティやコンプライアンスのプログラムには Enterprise を
 使ってください。</p>
-<h2 id="workshop"><code>workshop</code><a class="headerlink" href="#workshop" title="Permanent link">&para;</a></h2>
+<h2 id="workshop"><code>workshop</code></h2>
 <p><strong>Workshop を選ぶ場面:</strong> ファシリテーターが研修ラボや協調型のグループセッションを
 進行するとき。</p>
 <p>Workshop は、ファシリテーターが演習を用意するため Ideation を飛ばし、Inception から
@@ -2329,19 +2329,19 @@ Operation までのライフサイクルを Standard の depth で実行しま�
 滞らせないよう、意図的に Minimal の test strategy を使い、通常のレビューは参考扱いの
 1 回に制限します。複数の参加者での運営手順は
 <a href="../workshop-mode/">Workshop Mode</a> にあります。</p>
-<h2 id="ai-dlc">AI-DLC に選ばせる、または構成させる<a class="headerlink" href="#ai-dlc" title="Permanent link">&para;</a></h2>
+<h2 id="ai-dlc">AI-DLC に選ばせる、または構成させる</h2>
 <p>profile を暗記する必要はありません。作業を説明してください。</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>/aidlc Fix the login timeout bug
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>/aidlc Build a regulated payment approval service
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>/aidlc Create a lightweight prototype for the new search flow
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code>/aidlc Fix the login timeout bug
+/aidlc Build a regulated payment approval service
+/aidlc Create a lightweight prototype for the new search flow
+</code></pre></div>
 <p>説明に合う用意済みの profile があれば、アシスタントがそれを提案し、確認のために stage と
 gate の数を示します。詳しい作業や曖昧な作業には adaptive composer の利用が提案されます。
 composer は調整した stage の経路を提案し、作成する前に承認を待ちます。</p>
 <p>次のコマンドでその経路を強制できます。</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>/aidlc compose "harden the deployment pipeline and add observability"
-</span></code></pre></div>
-<h2 id="construction">Construction の承認と実行<a class="headerlink" href="#construction" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>/aidlc compose "harden the deployment pipeline and add observability"
+</code></pre></div>
+<h2 id="construction">Construction の承認と実行</h2>
 <p>ソースを生成する新しい単独の Unit workflow は、デフォルトで一度に 1 つの Unit を直列に
 構築し、検証付きの完了チェックポイントを設けます。これには Unit への分解と、ソースを
 生成する Unit ごとの stage が含まれている必要があります。設計だけの作業と、Express の
@@ -2350,7 +2350,7 @@ Unit の gate は、別の方針を保ちます。既存の workflow と明示�
 新しいデフォルトで変換されません。</p>
 <p>skeleton-on では、最初の Unit が、動作する最小の統合スライスとして計画されます。
 該当する設計作業と Code Generation が終わり、実際の統合検査が実行され、後続の Unit が
-始まる前にあなたが skeleton を承認します（チームが Guard Policy を strict に固定して
+始まる前にあなたが skeleton を承認します（チームが <abbr title="1 件の作業で guard がどこまで退くかを決める intent ごとの設定（strict、relaxed、off）。">Guard Policy</abbr> を strict に固定して
 いない限り、最後まで実行されて合格しなかった検査があっても承認できます）。最初の
 設計ドキュメントは、動作する skeleton ではありません。skeleton-off は Construction の
 開始時に <strong>Continue automatically</strong> / <strong>Review each checkpoint</strong> を提示し、skeleton-on は
@@ -2366,11 +2366,11 @@ stage-major の順序と swarm 実行を明示的に選びます。ガイド付�
 引き続き停止します。新しいチェックポイントや実行のフィールドがない既存の workflow は、
 記録された反復の方式と従来の動作を保ちます。
 <a href="../12-cli-commands/#construction-order-and-execution">Construction のコマンド</a>を参照してください。</p>
-<h2 id="_2">関連する制御<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h2 id="_2">関連する制御</h2>
 <p>workflow profile は経路とデフォルトを選びます。次の項目は個別に調整できます。</p>
 <ul>
-<li><strong>Depth</strong>: <code>--depth minimal|standard|comprehensive</code>。</li>
-<li><strong>Test strategy</strong>: <code>--test-strategy minimal|standard|comprehensive</code>。</li>
+<li><strong><abbr title="各 stage がどれだけ詳しく出力するかを制御する 3 つの詳細度（Minimal、Standard、Comprehensive）の 1 つ。">Depth</abbr></strong>: <code>--depth minimal|standard|comprehensive</code>。</li>
+<li><strong><abbr title="生成するテストの数と含めるテストの種類を制御する、3 つのテスト量のレベル（Minimal、Standard、Comprehensive）の 1 つ。">Test strategy</abbr></strong>: <code>--test-strategy minimal|standard|comprehensive</code>。</li>
 <li><strong>レビューの上限</strong>: <code>--review adversarial|advisory|none</code>。実効の区分は、stage 自身が
   宣言した区分を、設定されていればこの実行ごとの上限で、そうでなければ profile の上限で
   引き下げたものです。どちらの上限も、stage の宣言を超えて引き上げることはできず、
@@ -2379,7 +2379,7 @@ stage-major の順序と swarm 実行を明示的に選びます。ガイド付�
 </ul>
 <p>これらの上書きは、ある profile を別の profile に変えるものではなく、選んだ profile を
 調整するものです。規範となる経路の対応表と上書きの意味は、
-<a href="../05-scopes-and-depth/">Scopes、Depth、Test Strategy</a> を参照してください。</p>
+<a href="../05-scopes-and-depth/">Scopes、<abbr title="各 stage がどれだけ詳しく出力するかを制御する 3 つの詳細度（Minimal、Standard、Comprehensive）の 1 つ。">Depth</abbr>、Test Strategy</a> を参照してください。</p>
 
 
 

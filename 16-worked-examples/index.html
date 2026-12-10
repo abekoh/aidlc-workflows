@@ -2235,21 +2235,21 @@
   
 
 
-<h1 id="_1">実例<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
+<h1 id="_1">実例</h1>
 <p>AI-DLC の動きを示す 2 つの完全なウォークスルーです。1 つはバグ修正、もう 1 つは機能追加です。それぞれで、コマンドの呼び出し、stage の進行、承認ゲート、成果物の出力を示します。</p>
 <blockquote>
 <p><strong>harness に関する注記。</strong> 以下のやり取りは <strong>Claude Code</strong> で記録したもののため、
 Claude Code の画面表現（<code>/aidlc</code> や、<code>Task</code> 呼び出しで dispatch される subagent の stage）が現れます。
 stage の流れ、gate、成果物はどの harness でも同じで、dispatch の仕組みだけが
-異なります（Kiro は <code>subagent</code> ツール、Codex は <code>spawn_agent</code> の subagent を使います）。
+異なります（<abbr title="Kiro の harness。">Kiro</abbr> は <code>subagent</code> ツール、<abbr title="OpenAI Codex CLI の harness。">Codex</abbr> は <code>spawn_agent</code> の subagent を使います）。
 <a href="../harnesses/">Running on other harnesses</a> を参照してください。</p>
 </blockquote>
 <hr />
-<h2 id="_2">バグ修正のウォークスルー<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h2 id="_2">バグ修正のウォークスルー</h2>
 <p>この例では、ユーザープロフィール API のヌルポインタ例外を修正します。<strong>bugfix</strong> scope は、Minimal の depth で 9 つの stage（Initialization 3 つ + ドメイン 6 つ）を実行します。</p>
-<h3 id="_3">呼び出し<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>/aidlc bugfix
-</span></code></pre></div>
+<h3 id="_3">呼び出し</h3>
+<div class="highlight"><pre><span></span><code>/aidlc bugfix
+</code></pre></div>
 <p>conductor が、何を修正したいかを尋ねます。</p>
 <blockquote>
 <p><strong>What would you like to build?</strong>（何を作りますか）</p>
@@ -2259,28 +2259,28 @@ stage の流れ、gate、成果物はどの harness でも同じで、dispatch �
 <p>The user profile API returns HTTP 500 when the <code>display_name</code> field is null. The <code>GET /api/v1/users/:id/profile</code> endpoint crashes with a NullPointerException in <code>ProfileSerializer.serialize()</code>. This affects about 12% of user profiles created before display_name was made mandatory.</p>
 <p>（意味: ユーザープロフィール API は、<code>display_name</code> フィールドが null のとき HTTP 500 を返します。<code>GET /api/v1/users/:id/profile</code> エンドポイントは <code>ProfileSerializer.serialize()</code> の NullPointerException でクラッシュします。display_name が必須になる前に作られたユーザープロフィールの約 12% が影響を受けています。）</p>
 </blockquote>
-<h3 id="stage">実行される stage<a class="headerlink" href="#stage" title="Permanent link">&para;</a></h3>
+<h3 id="stage">実行される stage</h3>
 <table>
 <thead>
 <tr>
 <th>#</th>
-<th>Stage</th>
-<th>Phase</th>
-<th>Lead Agent</th>
+<th><abbr title="ライフサイクルの 33 の個別のステップの 1 つ。">Stage</abbr></th>
+<th><abbr title="ライフサイクルの 5 つの大きな区分の 1 つ: Initialization (0)、Ideation (1)、Inception (2)、Construction (3)、Operation (4)。">Phase</abbr></th>
+<th>Lead <abbr title="同梱される 14 の persona の 1 つ。">Agent</abbr></th>
 <th>Mode</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>0.1</td>
-<td>Workspace Scaffold</td>
+<td><abbr title="aidlc config がインストールする先のフォルダー（実行した場所、または --project-dir で指定した場所）。">Workspace</abbr> Scaffold</td>
 <td>Initialization</td>
 <td>orchestrator</td>
 <td>inline (auto-proceed)</td>
 </tr>
 <tr>
 <td>0.2</td>
-<td>Workspace Detection</td>
+<td><abbr title="aidlc config がインストールする先のフォルダー（実行した場所、または --project-dir で指定した場所）。">Workspace</abbr> Detection</td>
 <td>Initialization</td>
 <td>orchestrator</td>
 <td>inline (auto-proceed)</td>
@@ -2336,17 +2336,17 @@ stage の流れ、gate、成果物はどの harness でも同じで、dispatch �
 </tr>
 </tbody>
 </table>
-<h3 id="initializationstage-01-03">Initialization（stage 0.1-0.3）— 自動で進行<a class="headerlink" href="#initializationstage-01-03" title="Permanent link">&para;</a></h3>
+<h3 id="initializationstage-01-03">Initialization（stage 0.1-0.3）— 自動で進行</h3>
 <p>3 つの Initialization stage は、ユーザーの操作なしで、1 回の決定的なツール呼び出し（<code>aidlc-utility intent-create</code>）として 1 秒を大きく下回る時間で実行されます。</p>
 <ul>
-<li><strong>0.1 Workspace Scaffold</strong> - 最初の intent を自動作成し、その record dir を <code>aidlc/spaces/&lt;space&gt;/intents/&lt;YYMMDD&gt;-&lt;label&gt;/</code>（以下では <code>&lt;record&gt;/</code> と表記）に作ります。<code>&lt;YYMMDD&gt;</code> は record が時系列に並ぶようにする短い UTC 日付の接頭辞で、<code>&lt;label&gt;</code> は依頼の要点を conductor が短い kebab-case で表したものです。正式な id は <code>intents.json</code> のレジストリ行が持つ UUIDv7 です</li>
-<li><strong>0.2 Workspace Detection</strong> — ルールベースのスキャンが、Java 17、Spring Boot 3.2、Maven、brownfield プロジェクトであることを特定します</li>
+<li><strong>0.1 <abbr title="aidlc config がインストールする先のフォルダー（実行した場所、または --project-dir で指定した場所）。">Workspace</abbr> Scaffold</strong> - 最初の intent を自動作成し、その record dir を <code>aidlc/spaces/&lt;space&gt;/intents/&lt;YYMMDD&gt;-&lt;label&gt;/</code>（以下では <code>&lt;record&gt;/</code> と表記）に作ります。<code>&lt;YYMMDD&gt;</code> は record が時系列に並ぶようにする短い UTC 日付の接頭辞で、<code>&lt;label&gt;</code> は依頼の要点を conductor が短い kebab-case で表したものです。正式な id は <code>intents.json</code> のレジストリ行が持つ UUIDv7 です</li>
+<li><strong>0.2 <abbr title="aidlc config がインストールする先のフォルダー（実行した場所、または --project-dir で指定した場所）。">Workspace</abbr> Detection</strong> — ルールベースのスキャンが、Java 17、Spring Boot 3.2、Maven、brownfield プロジェクトであることを特定します</li>
 <li><strong>0.3 State Init</strong> — scope <code>bugfix</code>、depth <code>Minimal</code>、実行対象に指定したドメイン stage で <code>aidlc-state.md</code> を初期化します</li>
 </ul>
 <blockquote>
 <p>Setting up the bugfix workflow for this: 6 stages, 6 approval gates.（この依頼向けに bugfix の workflow を準備します: 6 stage、承認ゲート 6 つ）</p>
 </blockquote>
-<h3 id="stage-21-reverse-engineering">Stage 2.1 — Reverse Engineering<a class="headerlink" href="#stage-21-reverse-engineering" title="Permanent link">&para;</a></h3>
+<h3 id="stage-21-reverse-engineering"><abbr title="ライフサイクルの 33 の個別のステップの 1 つ。">Stage</abbr> 2.1 — Reverse Engineering</h3>
 <p>2 段の pipeline がコードベースをスキャンします。まず aidlc-developer-agent がコードをスキャンし、次に aidlc-architect-agent が統合して成果物を書きます。このリポジトリの永続的な成果物 9 点を <code>aidlc/spaces/default/codekb/user-service/</code> に作ります。</p>
 <table>
 <thead>
@@ -2395,33 +2395,33 @@ stage の流れ、gate、成果物はどの harness でも同じで、dispatch �
 </tbody>
 </table>
 <p><strong>承認ゲート:</strong></p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Reverse Engineering complete. How would you like to proceed?
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>- Approve        -&gt; Continue to Requirements Analysis
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>- Request Changes -&gt; Provide revision feedback
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code>Reverse Engineering complete. How would you like to proceed?
+- Approve        -&gt; Continue to Requirements Analysis
+- Request Changes -&gt; Provide revision feedback
+</code></pre></div>
 <p>あなたは <strong>Approve</strong> を選びます。</p>
-<h3 id="stage-23-requirements-analysis">Stage 2.3 — Requirements Analysis<a class="headerlink" href="#stage-23-requirements-analysis" title="Permanent link">&para;</a></h3>
+<h3 id="stage-23-requirements-analysis"><abbr title="ライフサイクルの 33 の個別のステップの 1 つ。">Stage</abbr> 2.3 — Requirements Analysis</h3>
 <p>aidlc-product-agent の persona が読み込まれ、確認のための質問を <code>&lt;record&gt;/inception/requirements-analysis/requirements-analysis-questions.md</code> に作ります。</p>
-<div class="language-markdown highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="gu">## Q1. [Product owner] Bug Severity Classification</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>How severe is this bug for your users?
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>A. Critical — causes data loss or security exposure
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>B. High — blocks a core workflow for affected users
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>C. Medium — degraded experience but workaround exists
-</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>D. Low — cosmetic or minor inconvenience
-</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>X. Other (please specify)
-</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>
-</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>[Answer]:
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="gu">## Q1. [Product owner] Bug Severity Classification</span>
+How severe is this bug for your users?
+A. Critical — causes data loss or security exposure
+B. High — blocks a core workflow for affected users
+C. Medium — degraded experience but workaround exists
+D. Low — cosmetic or minor inconvenience
+X. Other (please specify)
+
+[Answer]:
+</code></pre></div>
 <p>conductor が回答方法を提示します。</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>How would you like to answer these questions?
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>- Guide me        -&gt; Walk through each question interactively
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>- I'll edit the file -&gt; Fill in answers directly
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>- Chat            -&gt; Discuss freely
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code>How would you like to answer these questions?
+- Guide me        -&gt; Walk through each question interactively
+- I'll edit the file -&gt; Fill in answers directly
+- Chat            -&gt; Discuss freely
+</code></pre></div>
 <p>あなたは <strong>Guide me</strong> を選び、次のように回答します: Q1 = High、Q2 = Username をフォールバックにする、Q3 = null を適切に処理する（マイグレーションなし）。</p>
 <p>conductor は、機能要件 3 件（null の処理、serializer の修正、フォールバックのロジック）と非機能要件 1 件（応答時間の劣化がないこと）を含む <code>requirements.md</code> を生成します。</p>
 <p><strong>承認ゲート:</strong> あなたは <strong>Approve</strong> を選びます。</p>
-<h3 id="stage-35-code-generation">Stage 3.5 — Code Generation<a class="headerlink" href="#stage-35-code-generation" title="Permanent link">&para;</a></h3>
+<h3 id="stage-35-code-generation"><abbr title="ライフサイクルの 33 の個別のステップの 1 つ。">Stage</abbr> 3.5 — Code Generation</h3>
 <p>conductor はコード生成の plan を作り、aidlc-developer-agent の subagent に委任します。</p>
 <p><strong>Plan:</strong>
 1. <code>ProfileSerializer.serialize()</code> を修正し、null の <code>display_name</code> を処理する
@@ -2436,43 +2436,43 @@ stage の流れ、gate、成果物はどの harness でも同じで、dispatch �
 <li><strong>作成</strong>: <code>ProfileControllerIntegrationTest.java</code>（結合テスト 2 件）</li>
 </ul>
 <p><strong>承認ゲート:</strong> あなたは <strong>Approve</strong> を選びます。</p>
-<h3 id="stage-36-build-and-test">Stage 3.6 — Build and Test<a class="headerlink" href="#stage-36-build-and-test" title="Permanent link">&para;</a></h3>
+<h3 id="stage-36-build-and-test"><abbr title="ライフサイクルの 33 の個別のステップの 1 つ。">Stage</abbr> 3.6 — Build and Test</h3>
 <p>aidlc-quality-agent がビルドとテストを実行します。</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>mvn clean compile        # BUILD SUCCESS
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>mvn test                 # 89 tests, 0 failures
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>mvn verify               # Integration tests pass
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code>mvn clean compile        # BUILD SUCCESS
+mvn test                 # 89 tests, 0 failures
+mvn verify               # Integration tests pass
+</code></pre></div>
 <p>結果は <code>&lt;record&gt;/construction/build-and-test/test-results.md</code> に記録されます: テスト 89 件が成功、失敗 0 件、カバレッジは 62% から 64% に上昇。</p>
 <p><strong>承認ゲート:</strong> あなたは <strong>Approve</strong> を選びます。</p>
-<h3 id="stage-41-43">Stage 4.1 と 4.3 — デプロイ<a class="headerlink" href="#stage-41-43" title="Permanent link">&para;</a></h3>
+<h3 id="stage-41-43"><abbr title="ライフサイクルの 33 の個別のステップの 1 つ。">Stage</abbr> 4.1 と 4.3 — デプロイ</h3>
 <p>Deployment Pipeline は既存の配信設定を調べ、デプロイ戦略、CD 設定、
 ロールバック手順書を記録します。このバグ修正は既存の対象環境を使うため、
 Environment Provisioning はスキップされたままです。</p>
 <p>承認後、Deployment Execution はテスト済みの成果物をその pipeline でデプロイし、
 スモークテストとヘルスチェックを実行して、デプロイログを記録します。
 最後の gate を承認すると、workflow が完了します。</p>
-<h3 id="_4">完了後の状態<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>aidlc/spaces/default/
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>  codekb/
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    user-service/             # 9 space-level RE artifacts
-</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>  intents/260624-null-display-fix/
-</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>    aidlc-state.md            # All 9 stages marked [x]
-</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>    audit/                    # Full decision trail (per-clone shards)
-</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>    inception/
-</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>      requirements-analysis/ # requirements.md + questions
-</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>    construction/
-</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>      code-generation/       # plan + summary
-</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>      build-and-test/        # instructions + test results
-</span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>    operation/
-</span><span id="__span-5-13"><a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a>      deployment-pipeline/   # CD config + strategy + rollback runbook
-</span><span id="__span-5-14"><a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a>      deployment-execution/  # deployment log + smoke tests + health checks
-</span></code></pre></div>
+<h3 id="_4">完了後の状態</h3>
+<div class="highlight"><pre><span></span><code>aidlc/spaces/default/
+  codekb/
+    user-service/             # 9 space-level RE artifacts
+  intents/260624-null-display-fix/
+    aidlc-state.md            # All 9 stages marked [x]
+    audit/                    # Full decision trail (per-clone shards)
+    inception/
+      requirements-analysis/ # requirements.md + questions
+    construction/
+      code-generation/       # plan + summary
+      build-and-test/        # instructions + test results
+    operation/
+      deployment-pipeline/   # CD config + strategy + rollback runbook
+      deployment-execution/  # deployment log + smoke tests + health checks
+</code></pre></div>
 <p>ワークスペースルートのアプリケーションコード:
 - <code>ProfileSerializer.java</code>（変更）
 - <code>ProfileService.java</code>（変更）
 - <code>ProfileSerializerTest.java</code>（作成）
 - <code>ProfileControllerIntegrationTest.java</code>（作成）</p>
-<h3 id="_5">主な観察点<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<h3 id="_5">主な観察点</h3>
 <ol>
 <li><strong>すべてのドメイン stage に承認ゲート</strong> — 各判断はあなたが握る</li>
 <li><strong>Minimal depth</strong> — 簡潔で的を絞った成果物。修正内容を定めるのに必要な質問だけ</li>
@@ -2481,76 +2481,76 @@ Environment Provisioning はスキップされたままです。</p>
 <li><strong>セッションの再開</strong> — どの時点で中断しても、<code>/aidlc</code> が進行中の状態を検出する</li>
 </ol>
 <hr />
-<h2 id="_6">機能追加のウォークスルー<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<h2 id="_6">機能追加のウォークスルー</h2>
 <p>この例では、タスク管理アプリケーション向けの通知サービスを構築します。<strong>feature</strong> scope は、Standard の depth で 33 の stage すべてを実行します。このウォークスルーでは、全 phase の主な stage を取り上げます。collaborators を有効にして実行しているため（<code>/aidlc --collaborators on</code>）、下の Inception の ensemble には全メンバーが現れます。feature scope は出荷時点で collaborators が無効で、その場合これらの stage は lead agent だけで実行されます。</p>
-<h3 id="_7">呼び出し<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>/aidlc feature
-</span></code></pre></div>
+<h3 id="_7">呼び出し</h3>
+<div class="highlight"><pre><span></span><code>/aidlc feature
+</code></pre></div>
 <blockquote>
 <p><strong>What would you like to build?</strong>（何を作りますか）</p>
 <p>A notification service for our task management app. Users should receive in-app notifications and optional email digests when tasks are assigned, due dates approach, or comments are posted. Support notification preferences per user.</p>
 <p>（意味: タスク管理アプリ向けの通知サービスです。タスクが割り当てられたとき、期日が近づいたとき、コメントが投稿されたときに、ユーザーはアプリ内通知と、任意でメールダイジェストを受け取ります。ユーザーごとの通知設定に対応してください。）</p>
 </blockquote>
-<h3 id="initializationstage-01-03_1">Initialization（stage 0.1-0.3）— 自動で進行<a class="headerlink" href="#initializationstage-01-03_1" title="Permanent link">&para;</a></h3>
-<p>3 つの Initialization stage は、<code>aidlc-utility intent-create</code> の中で自動実行されます。Workspace Detection は次を特定します: TypeScript、Node.js 20、Express、PostgreSQL、既存のタスクサービスとユーザーサービスを持つ brownfield プロジェクト。</p>
+<h3 id="initializationstage-01-03_1">Initialization（stage 0.1-0.3）— 自動で進行</h3>
+<p>3 つの Initialization stage は、<code>aidlc-utility intent-create</code> の中で自動実行されます。<abbr title="aidlc config がインストールする先のフォルダー（実行した場所、または --project-dir で指定した場所）。">Workspace</abbr> Detection は次を特定します: TypeScript、Node.js 20、Express、PostgreSQL、既存のタスクサービスとユーザーサービスを持つ brownfield プロジェクト。</p>
 <blockquote>
 <p>Setting up the feature workflow for this: 30 stages, 30 approval gates, 5 stages repeat per unit of work in Construction.（この依頼向けに feature の workflow を準備します: 30 stage、承認ゲート 30、Construction では 5 stage が unit of work ごとに繰り返されます）</p>
 </blockquote>
-<h3 id="ideation-phasestage-11-17">Ideation Phase（stage 1.1-1.7）<a class="headerlink" href="#ideation-phasestage-11-17" title="Permanent link">&para;</a></h3>
-<p><strong>Stage 1.1 — Intent Capture</strong>（aidlc-product-agent）</p>
+<h3 id="ideation-phasestage-11-17">Ideation <abbr title="ライフサイクルの 5 つの大きな区分の 1 つ: Initialization (0)、Ideation (1)、Inception (2)、Construction (3)、Operation (4)。">Phase</abbr>（stage 1.1-1.7）</h3>
+<p><strong><abbr title="ライフサイクルの 33 の個別のステップの 1 つ。">Stage</abbr> 1.1 — <abbr title="space の intents.json レジストリの 1 行（{uuid, slug, dirName, scope, repos, status}）として追跡される作業単位。">Intent</abbr> Capture</strong>（aidlc-product-agent）</p>
 <p>aidlc-product-agent は、まず利用してよい情報源の全体を
 <code>intent-capture-questions.md</code> に記録し、次に課題、対象ユーザー、
 ステークホルダー、意思決定の権限、コミュニケーションの必要性、scope について尋ねます。</p>
-<div class="language-markdown highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="gu">## Sources</span>
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>
-</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="k">-</span><span class="w"> </span>[desc] Initial description: "A notification service for our task management app..."
-</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="k">-</span><span class="w"> </span>[scope] Workflow-selected scope: <span class="sb">`feature`</span>.
-</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>
-</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="gu">## Q1. [Product owner] Which notification channels are in scope?</span>
-</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>A. In-app only
-</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>B. In-app + email
-</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>C. In-app + email + push
-</span><span id="__span-7-10"><a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>D. In-app + email + push + SMS
-</span><span id="__span-7-11"><a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a>X. Other
-</span><span id="__span-7-12"><a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a>
-</span><span id="__span-7-13"><a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a>[<span class="nl">Answer</span>]: <span class="na">B. In-app + email</span>
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="gu">## Sources</span>
+
+<span class="k">-</span><span class="w"> </span>[desc] Initial description: "A notification service for our task management app..."
+<span class="k">-</span><span class="w"> </span>[scope] Workflow-selected scope: <span class="sb">`feature`</span>.
+
+<span class="gu">## Q1. [Product owner] Which notification channels are in scope?</span>
+A. In-app only
+B. In-app + email
+C. In-app + email + push
+D. In-app + email + push + SMS
+X. Other
+
+[<span class="nl">Answer</span>]: <span class="na">B. In-app + email</span>
+</code></pre></div>
 <p>できあがる成果物では、各主張がその登録簿か確認済みの回答に
 結び付けられます。</p>
-<div class="language-markdown highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="gu">## Target Customer</span>
-</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>
-</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>Task-management users receiving assignment, due-date, or comment events. [desc]
-</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>
-</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="gu">## Notification Channels</span>
-</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>
-</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>In-app notifications and optional email digests are in scope. [Q1]
-</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>
-</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="gu">## Assumptions &amp; Open Questions</span>
-</span><span id="__span-8-10"><a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>
-</span><span id="__span-8-11"><a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a>None.
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="gu">## Target Customer</span>
+
+Task-management users receiving assignment, due-date, or comment events. [desc]
+
+<span class="gu">## Notification Channels</span>
+
+In-app notifications and optional email digests are in scope. [Q1]
+
+<span class="gu">## Assumptions &amp; Open Questions</span>
+
+None.
+</code></pre></div>
 <p>ステークホルダーマップは、同じタグを <code>Source</code> 列で使います。裏付けのない
 内容は追加の質問になるか、<code>## Assumptions &amp; Open
 Questions</code> の下に残ります。残した前提にはあなたの明示的な承諾が必要で、
 前提というラベルが付いたままになります。その後、aidlc-product-lead-agent が
 通常の承認ゲートの前に、情報源に基づいているかをレビューします。</p>
-<p><strong>Stage 1.4 — Scope Definition</strong>（aidlc-product-agent）</p>
+<p><strong><abbr title="ライフサイクルの 33 の個別のステップの 1 つ。">Stage</abbr> 1.4 — <abbr title="どの stage をどの depth で実行するかを決める、11 の名前付き構成（enterprise、feature、mvp、poc、bugfix、refactor、infra、security-patch、classic、workshop、express）の 1 つ。">Scope</abbr> Definition</strong>（aidlc-product-agent）</p>
 <p>scope の境界を定めます: 対象内（3 種類のトリガー、ユーザー設定、メールダイジェスト）、対象外（プッシュ通知、SMS、リアルタイムの WebSocket）。<code>scope-document.md</code> と、優先順位を付けた項目を持つ <code>intent-backlog.md</code> を作ります。</p>
-<p><strong>Stage 1.7 — Approval &amp; Handoff</strong>（aidlc-delivery-agent）</p>
+<p><strong><abbr title="ライフサイクルの 33 の個別のステップの 1 つ。">Stage</abbr> 1.7 — Approval &amp; Handoff</strong>（aidlc-delivery-agent）</p>
 <p>Ideation の全出力を集約した initiative brief をまとめます。phase 境界の検証で、intent から scope へのトレーサビリティを確認します。</p>
 <blockquote>
 <p>Progress: 7 of 30 stages done. Next: Reverse Engineering.（進捗: 30 中 7 stage 完了。次: Reverse Engineering）</p>
 </blockquote>
-<h3 id="inception-phasestage-21-29">Inception Phase（stage 2.1-2.9）<a class="headerlink" href="#inception-phasestage-21-29" title="Permanent link">&para;</a></h3>
-<p><strong>Stage 2.1 — Reverse Engineering</strong>（pipeline）</p>
+<h3 id="inception-phasestage-21-29">Inception <abbr title="ライフサイクルの 5 つの大きな区分の 1 つ: Initialization (0)、Ideation (1)、Inception (2)、Construction (3)、Operation (4)。">Phase</abbr>（stage 2.1-2.9）</h3>
+<p><strong><abbr title="ライフサイクルの 33 の個別のステップの 1 つ。">Stage</abbr> 2.1 — Reverse Engineering</strong>（pipeline）</p>
 <p>既存のコードベースを 2 段でスキャンします。9 つの成果物をリポジトリの space レベルのストア <code>aidlc/spaces/&lt;active-space&gt;/codekb/&lt;repo&gt;/</code> に書き込み、通知サービスが連携しなければならない既存のサービス構成、データベーススキーマ、API のパターンを特定します。</p>
-<p><strong>Stage 2.2 — Practices Discovery</strong>（aidlc-pipeline-deploy-agent）</p>
+<p><strong><abbr title="ライフサイクルの 33 の個別のステップの 1 つ。">Stage</abbr> 2.2 — Practices Discovery</strong>（aidlc-pipeline-deploy-agent）</p>
 <p>これは subagent によるハブアンドスポーク型の stage です。aidlc-pipeline-deploy-agent が Reverse Engineering の証拠から草案を作り、次に aidlc-quality-agent、aidlc-developer-agent、aidlc-devsecops-agent が、互いの寄稿を見ないまま、その草案を並行して点検します。人へのインタビューで証拠の欠落と方針の判断を解消し、その後 lead が 3 つの寄稿すべてを <code>team-practices.md</code>、<code>discovered-rules.md</code>、<code>evidence.md</code> に統合します。gate は <strong>Approve</strong> / <strong>Request Changes</strong> を提示します。Approve の後、<code>practices-promote</code> が <code>aidlc/spaces/&lt;active-space&gt;/memory/team.md</code> と <code>project.md</code> を書き込み、続いて、確定のタイムスタンプとそれに対応する <code>PRACTICES_AFFIRMED</code> の受領記録をアトミックに記録します。それが済んで初めて、conductor は stage を承認済みと報告します。昇格がない、古い、または失敗した場合、gate は開いたままで、stage は未完了です。</p>
-<p><strong>Stage 2.3 — Requirements Analysis</strong>（aidlc-product-agent）</p>
+<p><strong><abbr title="ライフサイクルの 33 の個別のステップの 1 つ。">Stage</abbr> 2.3 — Requirements Analysis</strong>（aidlc-product-agent）</p>
 <p>機能要件 12 件（通知トリガー、設定の CRUD、メールの描画、ダイジェストのスケジューリング）と非機能要件 5 件（配信遅延 &lt; 5s、メールの再試行、設定の保存）を作ります。質問はエッジケースを掘り下げます: メール配信が失敗したらどうするか。ダイジェストはどの頻度で実行すべきか。</p>
-<p><strong>Stage 2.4 — User Stories</strong>（mob）</p>
+<p><strong><abbr title="ライフサイクルの 33 の個別のステップの 1 つ。">Stage</abbr> 2.4 — User Stories</strong>（mob）</p>
 <p>まず aidlc-product-agent がペルソナとストーリーの草案を作ります。次に aidlc-design-agent、aidlc-developer-agent、aidlc-quality-agent が、互いを見ない協力者としてその草案を点検し、それぞれ身元を示した寄稿ファイルを書きます。lead の aidlc-product-agent が 3 つの寄稿すべてを <code>personas.md</code> と <code>stories.md</code> に統合してから、<strong>Approve</strong> / <strong>Request Changes</strong> の gate を提示します。</p>
-<p><strong>Stage 2.6 — Domain Design</strong>（aidlc-architect-agent）</p>
+<p><strong><abbr title="ライフサイクルの 33 の個別のステップの 1 つ。">Stage</abbr> 2.6 — Domain Design</strong>（aidlc-architect-agent）</p>
 <p>aidlc-architect-agent が通知サービスのアーキテクチャを設計します。</p>
 <ul>
 <li><strong>コンポーネント</strong>: NotificationService、PreferenceService、EmailRenderer、DigestScheduler。それぞれに振る舞い、依存先と依存元、所有するエンティティがある</li>
@@ -2558,7 +2558,7 @@ Questions</code> の下に残ります。残した前提にはあなたの明示
 <li><strong>根拠</strong>: （ポーリングではなく）イベント駆動のトリガーパターン、（直接送信ではなく）メールキューに SQS を使うことを、Rationale セクションに記録する</li>
 </ul>
 <p>統合した <code>components.md</code>（フェンスで囲んだ <code>yaml</code> のカタログ + mermaid 図、概要・所有・根拠の表）と <code>decisions.md</code>（ADR ログ）を作ります。</p>
-<p><strong>Stage 2.7 — Units Generation</strong>（aidlc-architect-agent）</p>
+<p><strong><abbr title="ライフサイクルの 33 の個別のステップの 1 つ。">Stage</abbr> 2.7 — Units Generation</strong>（aidlc-architect-agent）</p>
 <p>3 つの unit of work に分解します。</p>
 <ol>
 <li><strong>notification-core</strong> — イベントハンドラ、通知の保存、アプリ内配信</li>
@@ -2566,10 +2566,10 @@ Questions</code> の下に残ります。残した前提にはあなたの明示
 <li><strong>notification-email</strong> — メールの描画、SQS 連携、ダイジェストのスケジューラ</li>
 </ol>
 <p><code>unit-of-work.md</code> と <code>unit-of-work-dependency.md</code> を作ります: 最初に notification-core、次に notification-preferences、その次が notification-email です。notification-email の設定の参照は preferences の API に依存します。</p>
-<p><strong>Stage 2.8 — Contract Design</strong>（aidlc-architect-agent）</p>
+<p><strong><abbr title="ライフサイクルの 33 の個別のステップの 1 つ。">Stage</abbr> 2.8 — Contract Design</strong>（aidlc-architect-agent）</p>
 <p>システムが連携し合う 3 つの Unit に分かれるため、Contract Design は Unit 間の境界を正式に定めます: notification-core が呼び出し元に公開する内部イベントの契約と、notification-email が notification-preferences から利用する設定参照の契約です。<code>contract-summary.md</code>（境界ごとに 1 行で、それぞれにインラインの仕様ブロックがある）を作ります。</p>
-<p><strong>Stage 2.9 — Delivery Planning</strong>（aidlc-delivery-agent）</p>
-<p>Delivery Planning は、notification-core を最初の統合スライスと特定します: イベントが、通知データの保存とアプリ内配信まで届かなければなりません。後続の配信グループには preferences と email が含まれ、実際の順序はそれらの依存関係に従います。Bolt ごとの DoD は <code>bolt-plan.md</code> に、根拠は <code>risk-and-sequencing-rationale.md</code> に、SES/SQS の依存は <code>external-dependency-map.md</code> に記録されます。engine は 2.7 の DAG と、記録された反復順の選択に従います。phase 境界の検証で、要件からアーキテクチャへの整合を確認します。</p>
+<p><strong><abbr title="ライフサイクルの 33 の個別のステップの 1 つ。">Stage</abbr> 2.9 — Delivery Planning</strong>（aidlc-delivery-agent）</p>
+<p>Delivery Planning は、notification-core を最初の統合スライスと特定します: イベントが、通知データの保存とアプリ内配信まで届かなければなりません。後続の配信グループには preferences と email が含まれ、実際の順序はそれらの依存関係に従います。<abbr title="依存関係でつながった 1 つ以上の Unit にまたがる、計画された Construction の提供単位。">Bolt</abbr> ごとの DoD は <code>bolt-plan.md</code> に、根拠は <code>risk-and-sequencing-rationale.md</code> に、SES/SQS の依存は <code>external-dependency-map.md</code> に記録されます。engine は 2.7 の DAG と、記録された反復順の選択に従います。phase 境界の検証で、要件からアーキテクチャへの整合を確認します。</p>
 <p>この例のプロジェクトチェックは <code>bun run verify:notifications</code> です。イベントを
 投入し、保存とアプリ内配信を検証します。conductor は提案するコマンドを
 ファイル書き込みツールで <code>&lt;record&gt;/verification-command.txt</code> に書き、
@@ -2587,9 +2587,9 @@ Questions</code> の下に残ります。残した前提にはあなたの明示
 <blockquote>
 <p>Progress: 16 of 30 stages done. Next: Functional Design.（進捗: 30 中 16 stage 完了。次: Functional Design）</p>
 </blockquote>
-<h3 id="construction-phasestage-31-37">Construction Phase（stage 3.1-3.7）<a class="headerlink" href="#construction-phasestage-31-37" title="Permanent link">&para;</a></h3>
+<h3 id="construction-phasestage-31-37">Construction <abbr title="ライフサイクルの 5 つの大きな区分の 1 つ: Initialization (0)、Ideation (1)、Inception (2)、Construction (3)、Operation (4)。">Phase</abbr>（stage 3.1-3.7）</h3>
 <p>ソースを生成するこの新規の単独 workflow は、<strong>unit-major で直列の
-checkpoint がデフォルト</strong> の条件に当てはまります。2.9 の Bolt plan は計画の内容として残り、
+checkpoint がデフォルト</strong> の条件に当てはまります。2.9 の <abbr title="依存関係でつながった 1 つ以上の Unit にまたがる、計画された Construction の提供単位。">Bolt</abbr> plan は計画の内容として残り、
 engine は <code>unit-of-work-dependency.md</code> の Unit を順にたどります。</p>
 <p><strong>最初の Unit: notification-core — 動作する統合スライス</strong></p>
 <p>conductor は、後続の Unit を始める前に、notification-core を該当する設計 stage と
@@ -2601,8 +2601,8 @@ NFR とインフラの作業は、該当する範囲で最初のスライスを�
 この例では、ソースファイル 3 つとテストファイル 4 つです。</p>
 <p>必要なレビューと完了の受領記録がそろった後、conductor は記録されたコマンドを
 検証を通して実行します。</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>aidlc<span class="w"> </span>engine<span class="w"> </span>bolt<span class="w"> </span>checkpoint<span class="w"> </span>--action<span class="w"> </span>verify<span class="w"> </span>--unit<span class="w"> </span><span class="s2">"notification-core"</span><span class="w"> </span>--kind<span class="w"> </span>skeleton
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code>aidlc<span class="w"> </span>engine<span class="w"> </span>bolt<span class="w"> </span>checkpoint<span class="w"> </span>--action<span class="w"> </span>verify<span class="w"> </span>--unit<span class="w"> </span><span class="s2">"notification-core"</span><span class="w"> </span>--kind<span class="w"> </span>skeleton
+</code></pre></div>
 <p>時間のかかるプロジェクトチェックでは、<code>--action verify</code> に <code>--timeout-ms 3600000</code>
 （1 時間）を追加します。デフォルトは 30 分で、値は 2,147,483,647 ミリ秒以下の
 正の整数でなければなりません。タイムアウトすると、所有するプロセス
@@ -2610,8 +2610,8 @@ NFR とインフラの作業は、該当する範囲で最初のスライスを�
 後始末が不完全であることを報告します。<a href="../../../docs/reference/12-state-machine/#construction-checkpoint-verification-timeout">timeout contract</a> を参照してください。</p>
 <p><code>verify</code> が <code>verified: true</code> を報告し、現在の checkpoint が <code>ready: true</code> に
 なって初めて、conductor はセッションに紐づいた承認の質問を開きます。</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>aidlc<span class="w"> </span>engine<span class="w"> </span>bolt<span class="w"> </span>checkpoint<span class="w"> </span>--action<span class="w"> </span>ask<span class="w"> </span>--unit<span class="w"> </span><span class="s2">"notification-core"</span><span class="w"> </span>--kind<span class="w"> </span>skeleton
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code>aidlc<span class="w"> </span>engine<span class="w"> </span>bolt<span class="w"> </span>checkpoint<span class="w"> </span>--action<span class="w"> </span>ask<span class="w"> </span>--unit<span class="w"> </span><span class="s2">"notification-core"</span><span class="w"> </span>--kind<span class="w"> </span>skeleton
+</code></pre></div>
 <p>"Verified with <code>bun run verify:notifications</code> (exit 0). Approve this
 completed notification-core?"（<code>bun run verify:notifications</code> で検証済み（終了コード 0）。完了した notification-core を承認しますか）を <strong>Approve</strong> / <strong>Request Changes</strong> とともに提示して待ちます。
 コードスパンには、要約ではなく記録されたコマンド全体が表示されます。あなたは
@@ -2621,8 +2621,8 @@ completed notification-core?"（<code>bun run verify:notifications</code> で検
 無関係な返答、agent 自身の言葉、別の質問への返答では
 許可されません。conductor は、あなたが回答したチャットで実際の選択を記録し、
 あなたが選んでいない <code>--user-input</code> を渡すことはありません。</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>aidlc<span class="w"> </span>engine<span class="w"> </span>bolt<span class="w"> </span>checkpoint<span class="w"> </span>--action<span class="w"> </span>approve<span class="w"> </span>--unit<span class="w"> </span><span class="s2">"notification-core"</span><span class="w"> </span>--kind<span class="w"> </span>skeleton<span class="w"> </span>--user-input<span class="w"> </span><span class="s1">'Approve'</span>
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code>aidlc<span class="w"> </span>engine<span class="w"> </span>bolt<span class="w"> </span>checkpoint<span class="w"> </span>--action<span class="w"> </span>approve<span class="w"> </span>--unit<span class="w"> </span><span class="s2">"notification-core"</span><span class="w"> </span>--kind<span class="w"> </span>skeleton<span class="w"> </span>--user-input<span class="w"> </span><span class="s1">'Approve'</span>
+</code></pre></div>
 <p>先の Functional Design のレビューだけでは、統合が動くことは立証できず、
 その回答でこの checkpoint を承認することもできません。
 <code>verify</code> を再実行すると、この intent の未回答の checkpoint の質問と取得済みの返答は、
@@ -2631,10 +2631,10 @@ conductor は再検証して <code>verified: true</code> の後にもう一度�
 batch では <code>finalize</code> にも同じルールが適用されます: 検証し直してソースを取り込んだ後、
 <code>ready: true</code> を確認してから改めて尋ねます。</p>
 <p>自律性の選択がまだ記録されていない場合、workflow は次を提示します。</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>How should I continue building the remaining work?
-</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>  ▸ Continue automatically
-</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>  ▸ Review each checkpoint
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code>How should I continue building the remaining work?
+  ▸ Continue automatically
+  ▸ Review each checkpoint
+</code></pre></div>
 <p>あなたは <strong>Continue automatically</strong> を選びます。conductor は <code>autonomous</code> を記録して
 直列に続行します。この承認方法の選択は、swarm 実行を有効にするものではありません。</p>
 <p><strong>残りの Unit: notification-preferences、次に notification-email</strong></p>
@@ -2655,19 +2655,19 @@ stage 本体やレビュアーの作業を繰り返すことはありません�
 すでに完了した preferences の Unit は完了のままです。修正の plan の承認が必要な場合、
 それは引き続き人の判断です。自動完了の許可が、失敗したチェックの検証として
 扱われることはありません。</p>
-<p><strong>Stage 3.6 — Build and Test</strong>（aidlc-quality-agent、全 Unit の後に 1 回実行）</p>
+<p><strong><abbr title="ライフサイクルの 33 の個別のステップの 1 つ。">Stage</abbr> 3.6 — Build and Test</strong>（aidlc-quality-agent、全 Unit の後に 1 回実行）</p>
 <p>ビルド手順を生成し、3 つの Unit 全体のテストスイートを実行します: テスト 47 件が成功、失敗 0 件、カバレッジ 78%。</p>
-<p><strong>Stage 3.7 — CI Pipeline</strong>（aidlc-pipeline-deploy-agent）</p>
+<p><strong><abbr title="ライフサイクルの 33 の個別のステップの 1 つ。">Stage</abbr> 3.7 — CI Pipeline</strong>（aidlc-pipeline-deploy-agent）</p>
 <p>lint、ビルド、テスト、セキュリティスキャンの各ステージを持つ CI パイプラインを設定します。品質ゲート: カバレッジ 75% 以上、重大な脆弱性なし。</p>
 <blockquote>
 <p>Progress: 23 of 30 stages done. Next: Deployment Pipeline.（進捗: 30 中 23 stage 完了。次: Deployment Pipeline）</p>
 </blockquote>
-<h3 id="operation-phasestage-41-47">Operation Phase（stage 4.1-4.7）<a class="headerlink" href="#operation-phasestage-41-47" title="Permanent link">&para;</a></h3>
-<p><strong>Stage 4.1 — Deployment Pipeline</strong> — ヘルスチェックのゲートを備えた blue-green デプロイ戦略</p>
-<p><strong>Stage 4.2 — Environment Provisioning</strong> — SQS キュー、SES の設定、通知保存用の DynamoDB テーブル</p>
-<p><strong>Stage 4.4 — Observability Setup</strong> — 通知の配信遅延、メールの送信レート、デッドレターキューの滞留数の CloudWatch ダッシュボード。配信失敗のアラーム。</p>
-<p><strong>Stage 4.7 — Feedback &amp; Optimization</strong> — SLO の目標（アプリ内配信 99.9%、30 秒以内のメール配信 99%）、コスト分析、フィードバックループの文書。</p>
-<h3 id="bugfix">bugfix との主な違い<a class="headerlink" href="#bugfix" title="Permanent link">&para;</a></h3>
+<h3 id="operation-phasestage-41-47">Operation <abbr title="ライフサイクルの 5 つの大きな区分の 1 つ: Initialization (0)、Ideation (1)、Inception (2)、Construction (3)、Operation (4)。">Phase</abbr>（stage 4.1-4.7）</h3>
+<p><strong><abbr title="ライフサイクルの 33 の個別のステップの 1 つ。">Stage</abbr> 4.1 — Deployment Pipeline</strong> — ヘルスチェックのゲートを備えた blue-green デプロイ戦略</p>
+<p><strong><abbr title="ライフサイクルの 33 の個別のステップの 1 つ。">Stage</abbr> 4.2 — Environment Provisioning</strong> — SQS キュー、SES の設定、通知保存用の DynamoDB テーブル</p>
+<p><strong><abbr title="ライフサイクルの 33 の個別のステップの 1 つ。">Stage</abbr> 4.4 — Observability Setup</strong> — 通知の配信遅延、メールの送信レート、デッドレターキューの滞留数の CloudWatch ダッシュボード。配信失敗のアラーム。</p>
+<p><strong><abbr title="ライフサイクルの 33 の個別のステップの 1 つ。">Stage</abbr> 4.7 — Feedback &amp; Optimization</strong> — SLO の目標（アプリ内配信 99.9%、30 秒以内のメール配信 99%）、コスト分析、フィードバックループの文書。</p>
+<h3 id="bugfix">bugfix との主な違い</h3>
 <table>
 <thead>
 <tr>
@@ -2683,17 +2683,17 @@ stage 本体やレビュアーの作業を繰り返すことはありません�
 <td>33</td>
 </tr>
 <tr>
-<td>Depth</td>
+<td><abbr title="各 stage がどれだけ詳しく出力するかを制御する 3 つの詳細度（Minimal、Standard、Comprehensive）の 1 つ。">Depth</abbr></td>
 <td>Minimal</td>
 <td>Standard</td>
 </tr>
 <tr>
-<td>Phase</td>
+<td><abbr title="ライフサイクルの 5 つの大きな区分の 1 つ: Initialization (0)、Ideation (1)、Inception (2)、Construction (3)、Operation (4)。">Phase</abbr></td>
 <td>Initialization + Inception + Construction + Operation</td>
 <td>5 つすべて</td>
 </tr>
 <tr>
-<td>Unit of work</td>
+<td><abbr title="「何を」にあたるもの。">Unit of work</abbr></td>
 <td>Unit の DAG なし。stage レベルの作業</td>
 <td>3</td>
 </tr>
@@ -2715,10 +2715,10 @@ stage 本体やレビュアーの作業を繰り返すことはありません�
 </tbody>
 </table>
 <hr />
-<h2 id="_8">次のステップ<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
+<h2 id="_8">次のステップ</h2>
 <ul>
-<li><a href="../05-scopes-and-depth/">Scopes, Depth, and Test Strategy</a> — scope がどの stage を実行するかを決める仕組み</li>
-<li><a href="../04-phases-and-stages/">How a Stage Runs</a> — stage protocol の詳細</li>
+<li><a href="../05-scopes-and-depth/">Scopes, <abbr title="各 stage がどれだけ詳しく出力するかを制御する 3 つの詳細度（Minimal、Standard、Comprehensive）の 1 つ。">Depth</abbr>, and Test Strategy</a> — scope がどの stage を実行するかを決める仕組み</li>
+<li><a href="../04-phases-and-stages/">How a <abbr title="ライフサイクルの 33 の個別のステップの 1 つ。">Stage</abbr> Runs</a> — stage protocol の詳細</li>
 <li><a href="../06-agents/">Agents</a> — agent の persona と責務</li>
 <li><a href="../14-artifacts-reference/">Artifacts Reference</a> — 成果物の完全なディレクトリツリー</li>
 </ul>

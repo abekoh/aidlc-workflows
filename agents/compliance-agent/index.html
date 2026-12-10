@@ -1883,20 +1883,20 @@
   
 
 
-<h1 id="compliance-agent">Compliance Agent<a class="headerlink" href="#compliance-agent" title="Permanent link">&para;</a></h1>
+<h1 id="compliance-agent">Compliance <abbr title="同梱される 14 の persona の 1 つ。">Agent</abbr></h1>
 <blockquote>
-<p><strong>Agent 詳細解説</strong> · <a href="../../00-introduction/">User Guide</a> › <a href="../../06-agents/">Agents</a> › <a href="../">詳細解説</a> · 技術リファレンス: <a href="../../../../docs/reference/agents/compliance-agent/">compliance-agent</a></p>
+<p><strong><abbr title="同梱される 14 の persona の 1 つ。">Agent</abbr> 詳細解説</strong> · <a href="../../00-introduction/">User Guide</a> › <a href="../../06-agents/">Agents</a> › <a href="../">詳細解説</a> · 技術リファレンス: <a href="../../../../docs/reference/agents/compliance-agent/">compliance-agent</a></p>
 </blockquote>
 <p>aidlc-compliance-agent は、あなたの GRC（Governance, Risk, and Compliance）アナリストです。ライフサイクルのすべての stage で、該当する規制上の義務と組織のコンプライアンスポリシーが考慮されるようにします。早い段階で規制要件を洗い出して技術的な統制に対応付け、コンプライアンスリスクの RAID log を維持し、設計が監査の期待を満たすことを検証します。</p>
 <p>aidlc-compliance-agent は支援役専任で、主担当の stage はありません。代わりに、Ideation、Construction、Operation にまたがる4つの stage にコンプライアンスの専門知識を提供します。</p>
-<h2 id="stage">主担当の Stage<a class="headerlink" href="#stage" title="Permanent link">&para;</a></h2>
+<h2 id="stage">主担当の <abbr title="ライフサイクルの 33 の個別のステップの 1 つ。">Stage</abbr></h2>
 <p>aidlc-compliance-agent が主担当する stage はありません。</p>
-<h2 id="stage_1">支援する Stage<a class="headerlink" href="#stage_1" title="Permanent link">&para;</a></h2>
+<h2 id="stage_1">支援する <abbr title="ライフサイクルの 33 の個別のステップの 1 つ。">Stage</abbr></h2>
 <table>
 <thead>
 <tr>
-<th>Stage</th>
-<th>Phase</th>
+<th><abbr title="ライフサイクルの 33 の個別のステップの 1 つ。">Stage</abbr></th>
+<th><abbr title="ライフサイクルの 5 つの大きな区分の 1 つ: Initialization (0)、Ideation (1)、Inception (2)、Construction (3)、Operation (4)。">Phase</abbr></th>
 <th>貢献内容</th>
 </tr>
 </thead>
@@ -1923,11 +1923,11 @@
 </tr>
 </tbody>
 </table>
-<h2 id="_1">何が起こるか<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<h2 id="_1">何が起こるか</h2>
 <p>aidlc-compliance-agent が（主担当と並ぶ支援 agent として）稼働するときは、規制フレームワーク、データ分類、統制の対応付けに集中します。該当する規制（GDPR、HIPAA、PCI-DSS、SOC 2）、データの機密度、既存のコンプライアンスポリシーを質問します。コンプライアンス統制マトリクスを作成し、是正が必要なギャップを指摘します。</p>
-<h2 id="_2">協働の仕方<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h2 id="_2">協働の仕方</h2>
 <p>aidlc-compliance-agent は、aidlc-architect-agent からシステム設計とデータフローの情報を、aidlc-devsecops-agent からセキュリティ統制の詳細を受け取ります。設計に反映させるためのコンプライアンス要件と制約を aidlc-architect-agent に返し、実装のためのセキュリティ統制の仕様を aidlc-devsecops-agent に提供します。</p>
-<h2 id="_3">主な原則<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<h2 id="_3">主な原則</h2>
 <ul>
 <li>コンプライアンスは後付けではなく制約である。リリース時に見つかるギャップはプロジェクトの失敗である</li>
 <li>データ分類がすべての統制の判断を左右する</li>

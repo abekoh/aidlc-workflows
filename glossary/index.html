@@ -1721,7 +1721,7 @@
   
 
 
-<h1 id="_1">用語集<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
+<h1 id="_1">用語集</h1>
 <p>AI-DLC の用語の正式な定義です。User Guide と Developer Reference のすべての文書は、これらの用語を一貫して使います。</p>
 <hr />
 <table>
@@ -1733,340 +1733,340 @@
 </thead>
 <tbody>
 <tr>
-<td><strong>Agent</strong></td>
+<td><strong><abbr title="同梱される 14 の persona の 1 つ。">Agent</abbr></strong></td>
 <td>同梱される 14 の persona の 1 つ。11 のドメイン専門家、2 つのレビュー専用 agent、adaptive-workflows の composer からなる。conductor は、それぞれを専門の stage、レビュー、構成の役割に応じて起動する。</td>
 </tr>
 <tr>
-<td><strong>Approval gate</strong></td>
-<td>完了した作業（stage、検証済みの Unit、完了した swarm batch）に対する判断。人が必要な gate は、あなたの実際の回答を待つ。チェックポイントを有効にした workflow では、記録された許可に基づいて通常の完了を自動承認することがある。Plan Approval、有効にしたサマリー確認、verification command の選択、skeleton の承認は、引き続き人の判断である。サマリー確認は <code>directive.ceremony.summary_confirmation === "on"</code> の場合にだけ適用される。Initialization と完了だけの記録処理は、人への承認の質問を追加しない。</td>
+<td><strong><abbr title="完了した作業（stage、検証済みの Unit、完了した swarm batch）に対する判断。">Approval gate</abbr></strong></td>
+<td>完了した作業（stage、検証済みの Unit、完了した swarm batch）に対する判断。人の対応が必須の gate は、あなたの実際の回答を待つ。チェックポイントを有効にした workflow では、記録された許可に基づいて通常の完了を自動承認することがある。Plan Approval、有効にしたsummary confirmation、verification command の選択、skeleton の承認は、引き続き人の判断である。summary confirmationは <code>directive.ceremony.summary_confirmation === "on"</code> の場合にだけ適用される。Initialization と完了だけの記録処理は、人への承認の質問を追加しない。</td>
 </tr>
 <tr>
-<td><strong>Autonomy mode</strong></td>
-<td><code>Construction Autonomy Mode</code> として保存される明示的な承認の希望。<code>unset</code>、<code>gated</code>、<code>autonomous</code> のいずれか。対象となるチェックポイントの workflow では、“Continue automatically” は <code>autonomous</code> を、“Review each checkpoint” は <code>gated</code> を記録する。これは実行順序や swarm の選択とは独立に、通常の完了の質問を制御する。Plan Approval、有効にしたサマリー確認、verification command の選択、skeleton の承認、失敗には、引き続き人が必要である。既存の workflow は従来の gate の方針を維持する。</td>
+<td><strong><abbr title="Construction Autonomy Mode として保存される明示的な承認の希望。">Autonomy mode</abbr></strong></td>
+<td><code>Construction Autonomy Mode</code> として保存される明示的な承認の希望。<code>unset</code>、<code>gated</code>、<code>autonomous</code> のいずれか。対象となるチェックポイントの workflow では、“Continue automatically” は <code>autonomous</code> を、“Review each checkpoint” は <code>gated</code> を記録する。これは実行順序や swarm の選択とは独立に、通常の完了の質問を制御する。Plan Approval、有効にしたsummary confirmation、verification command の選択、skeleton の承認、失敗には、引き続き人が必要である。既存の workflow は従来の gate の方針を維持する。</td>
 </tr>
 <tr>
-<td><strong>Bolt</strong></td>
+<td><strong><abbr title="依存関係でつながった 1 つ以上の Unit にまたがる、計画された Construction の提供単位。">Bolt</abbr></strong></td>
 <td>依存関係でつながった 1 つ以上の Unit にまたがる、計画された Construction の提供単位。Unit、その worktree、swarm batch とは別のもの。Delivery Planning は、グループ分け、Definition of Done、confidence hypothesis、担当を記録する。実行時の順序は Unit の DAG と記録された反復の選択に従い、<code>bolt-plan.md</code> はそれらに取って代わらない。Build and Test と CI Pipeline は、完了した Unit の作業全体に対して 1 回実行される。</td>
 </tr>
 <tr>
-<td><strong>Board</strong></td>
+<td><strong><abbr title="チームでビルドする作業について、lead のプロジェクトに表示される Unit ごとの 1 行。">Board</abbr></strong></td>
 <td>チームでビルドする作業について、lead のプロジェクトに表示される Unit ごとの 1 行。どの space でビルドされ、誰が引き受けたか、そしてビルド中か、push 済みでどこまで merge されたか（"checkout-api merged, billing not merged yet (1 of 2 merged)"）、完了か、別の Unit を待っているかを示す。<a href="../workshop-mode/#push-your-unit-and-merge-it-your-way">Multi-Team Construction</a>を参照。</td>
 </tr>
 <tr>
-<td><strong>Artifact</strong></td>
+<td><strong><abbr title="stage が生成し、intent の record dir（aidlc/spaces/&lt;space&gt;/intents/&lt;YYMMDD&gt;-&lt;label&gt;/）に保存するファイル。">Artifact</abbr></strong></td>
 <td>stage が生成し、intent の record dir（<code>aidlc/spaces/&lt;space&gt;/intents/&lt;YYMMDD&gt;-&lt;label&gt;/</code>）に保存するファイル。多くは <code>requirements.md</code>、<code>code-summary.md</code>、<code>initiative-brief.md</code> などの Markdown 文書で、<code>traceability.json</code> のような JSON もいくつかある。</td>
 </tr>
 <tr>
-<td><strong>Audit trail</strong></td>
+<td><strong><abbr title="intent の record dir の audit/ にある追記専用のイベントログ。">Audit trail</abbr></strong></td>
 <td>intent の record dir の <code>audit/</code> にある追記専用のイベントログ。clone ごとの shard（<code>&lt;host&gt;-&lt;clone&gt;.md</code>）として書かれ、読み手は glob して timestamp 順にマージする。145 種類のイベントを ISO timestamp 付きで記録し、intent から本番環境まで完全に追跡できる。</td>
 </tr>
 <tr>
-<td><strong>Claim</strong></td>
-<td>Unit のコードの送り先となる repository にある、その Unit の記録。共有の計画では <code>refs/aidlc/claims/&lt;intent-id8&gt;/&lt;unit&gt;</code> という名前になる（チームがそれぞれの方法で Unit を引き受けるようになる前に、workspace 自身の repo で始めた作業では branch <code>claim/&lt;intent-id8&gt;/&lt;unit&gt;</code>）。ビルドがある space、誰が引き受けたか、そして作業の進行に応じて、結果、merge の判定、amendment、lead からのメモを記録する。変更はすべて compare-and-swap の commit なので、最初に引き受けた人が勝ち、2 人が同じ Unit を引き受けることはない。</td>
+<td><strong><abbr title="共有の計画が指定する、Unit のコードの送り先の repo にある、その Unit の記録。">Claim</abbr></strong></td>
+<td>共有の計画が指定する、Unit のコードの送り先の repo にある、その Unit の記録。ref は <code>refs/aidlc/claims/&lt;intent-id8&gt;/&lt;unit&gt;</code>（チームがそれぞれの方法で Unit を引き受けるようになる前に、workspace 自身の repo で始めた作業では branch <code>claim/&lt;intent-id8&gt;/&lt;unit&gt;</code>）。ビルドがある space、誰が引き受けたか、そして作業の進行に応じて、結果、merge の判定、amendment、lead からのメモを記録する。変更はすべて compare-and-swap の commit なので、最初に引き受けた人が勝ち、2 人が同じ Unit を引き受けることはない。</td>
 </tr>
 <tr>
-<td><strong>CLI tool</strong></td>
-<td>この実装が実行する外部のコマンドラインユーティリティ。native インストールには何も必要ない（<strong>Native channel</strong> を参照）。copy channel には <code>bun</code> が必要。Claude Code tool と混同しないこと。</td>
+<td><strong><abbr title="この実装が実行する外部のコマンドラインユーティリティ。">CLI tool</abbr></strong></td>
+<td>この実装が実行する外部のコマンドラインユーティリティ。native インストールには何も必要ない（<strong><abbr title="推奨されるユーザーごとのインストール経路。">Native channel</abbr></strong> を参照）。copy channel には <code>bun</code> が必要。<abbr title="Read、Write、Edit、Bash、Glob、Grep、Task、AskUserQuestion などの Claude Code の組み込み機能。">Claude Code tool</abbr> と混同しないこと。</td>
 </tr>
 <tr>
-<td><strong>Claude Code tool</strong></td>
+<td><strong><abbr title="Read、Write、Edit、Bash、Glob、Grep、Task、AskUserQuestion などの Claude Code の組み込み機能。">Claude Code tool</abbr></strong></td>
 <td>Read、Write、Edit、Bash、Glob、Grep、Task、AskUserQuestion などの Claude Code の組み込み機能。agent はデフォルトでセッションの全ツールを引き継ぐ。任意の <code>tools:</code> 許可リストで絞り込める。同梱される制限は <code>disallowedTools: Task</code> だけである。</td>
 </tr>
 <tr>
-<td><strong>Codex</strong></td>
-<td>OpenAI Codex CLI の harness。現在の AI-DLC の harness 配布物の 1 つ。ソースからのビルドでは、<code>core/</code> + <code>harness/codex/</code> から git 管理外のローカル projection を <code>dist/codex/</code> に生成する。リリースでは <code>runtime/codex/</code> に含まれる。<code>$aidlc</code> で呼び出す。<a href="../harnesses/codex-cli/">Codex CLI での AI-DLC</a>を参照。</td>
+<td><strong><abbr title="OpenAI Codex CLI の harness。">Codex</abbr></strong></td>
+<td>OpenAI <abbr title="OpenAI Codex CLI の harness。">Codex</abbr> CLI の harness。現在の AI-DLC の harness 配布物の 1 つ。ソースからのビルドでは、<code>core/</code> + <code>harness/codex/</code> から git 管理外のローカル projection を <code>dist/codex/</code> に生成する。リリースでは <code>runtime/codex/</code> に含まれる。<code>$aidlc</code> で呼び出す。<a href="../harnesses/codex-cli/"><abbr title="OpenAI Codex CLI の harness。">Codex</abbr> CLI での AI-DLC</a>を参照。</td>
 </tr>
 <tr>
-<td><strong>Command</strong></td>
-<td>ユーザー向けの AI-DLC の呼び出し。harness のチャットコマンドは workflow に <code>/aidlc</code>（Codex では <code>$aidlc</code>）を使う。native の <code>aidlc</code> コマンドは、プロジェクト、診断、plugin、マシンのライフサイクルの経路を提供する。</td>
+<td><strong><abbr title="ユーザー向けの AI-DLC の呼び出し。">Command</abbr></strong></td>
+<td>ユーザー向けの AI-DLC の呼び出し。harness のチャットコマンドは workflow に <code>/aidlc</code>（<abbr title="OpenAI Codex CLI の harness。">Codex</abbr> では <code>$aidlc</code>）を使う。native の <code>aidlc</code> コマンドは、プロジェクト、診断、plugin、マシンのライフサイクルの経路を提供する。</td>
 </tr>
 <tr>
-<td><strong>Compaction</strong></td>
-<td>コンテキストウィンドウがいっぱいになったときに、以前の会話コンテキストを要約する Claude Code の自動処理。この実装は <code>aidlc-state.md</code> と監査証跡により、compaction をまたいで状態を保つ。</td>
+<td><strong><abbr title="コンテキストウィンドウがいっぱいになったときに、以前の会話コンテキストを要約する Claude Code の自動処理。">Compaction</abbr></strong></td>
+<td>コンテキストウィンドウがいっぱいになったときに、以前の会話コンテキストを要約する Claude Code の自動処理。この実装は <code>aidlc-state.md</code> とaudit trailにより、compaction をまたいで状態を保つ。</td>
 </tr>
 <tr>
-<td><strong>Conductor</strong></td>
-<td><code>/aidlc</code> セッションそのもの（<code>SKILL.md</code>）。薄い forwarding loop を実行する。<strong>Engine</strong> に次の手を尋ね、それを実行し（stage の実行、あなたへの質問、swarm の展開）、結果を報告し、これを繰り返す。実行の品質に責任を持ち、経路の決定は持たない。<a href="../../../docs/reference/17-skill-system/">Engine と Skill System</a>を参照。</td>
+<td><strong><abbr title="/aidlc セッションそのもの（SKILL.md）。">Conductor</abbr></strong></td>
+<td><code>/aidlc</code> セッションそのもの（<code>SKILL.md</code>）。薄い forwarding loop を実行する。<strong><abbr title="決定論的なオーケストレーションのツール（aidlc-orchestrate.ts。">Engine</abbr></strong> に次の手を尋ね、それを実行し（stage の実行、あなたへの質問、swarm の展開）、結果を報告し、これを繰り返す。実行の品質に責任を持ち、経路の決定は持たない。<a href="../../../docs/reference/17-skill-system/"><abbr title="決定論的なオーケストレーションのツール（aidlc-orchestrate.ts。">Engine</abbr> と <abbr title="harness がコマンドとして提供する、YAML frontmatter 付きの Markdown ファイル。">Skill</abbr> System</a>を参照。</td>
 </tr>
 <tr>
-<td><strong>Construction Verification Command</strong></td>
-<td>すべての Unit/batch のチェックポイントで再利用される、intent 単位のプロジェクトのチェック。tool が所有する <code>VERIFICATION_COMMAND_RECORDED</code> receipt が、人の <strong>Approve</strong>（agent が読み取った本人の返信。正確な言葉が保持される。質問されたチャット、またはその質問が最新である間は新しいチャットでの返信）を、前後の空白を除いた正規の 1 行コマンドの SHA-256 に結び付け、その後で型付きの状態 setter がそれを記録する。無関係な返信、<strong>Request Changes</strong>、別の質問への返信は receipt を承認しない。状態フィールドだけでは実行は承認されない。Delivery Planning が提案するか、greenfield で後回しにした場合は最初のチェックポイントが尋ねる（Kiro IDE と Kiro CLI v3 では、並行する batch の計画が承認された後、batch の最初の <code>prepare</code> の前に尋ねる）。以後の変更には、毎回新しい人の receipt が必要である。proof が保持するのは digest と表示ラベルで、コマンドの生テキストではない。</td>
+<td><strong><abbr title="すべての Unit/batch のチェックポイントで再利用される、intent 単位のプロジェクトのチェック。">Construction Verification Command</abbr></strong></td>
+<td>すべての Unit/batch のチェックポイントで再利用される、intent 単位のプロジェクトのチェック。ツールが所有する <code>VERIFICATION_COMMAND_RECORDED</code> receipt が、人の <strong>Approve</strong>（agent が読み取った本人の返信。正確な言葉が保持される。質問されたチャット、またはその質問が最新である間は新しいチャットでの返信）を、前後の空白を除いた正規の 1 行コマンドの SHA-256 に結び付け、その後で型付きの状態 setter がそれを記録する。無関係な返信、<strong>Request Changes</strong>、別の質問への返信は receipt を承認しない。状態フィールドだけでは実行は承認されない。Delivery Planning が提案するか、greenfield で後回しにした場合は最初のチェックポイントが尋ねる（<abbr title="Kiro の harness。">Kiro</abbr> IDE と <abbr title="Kiro の harness。">Kiro</abbr> CLI v3 では、並行する batch の計画が承認された後、batch の最初の <code>prepare</code> の前に尋ねる）。以後の変更には、毎回新しい人の receipt が必要である。proof が保持するのは digest と表示ラベルで、コマンドの生テキストではない。</td>
 </tr>
 <tr>
-<td><strong>Control loop</strong></td>
-<td>stage を導いて検証する、<strong>Rules</strong>（作業の前に適用される恒常的な決定）と <strong>Sensors</strong>（出力に対して発火する決定論的なチェック）の feedforward/feedback の組み合わせ。（CLI 配布物という意味の <strong>Harness</strong> とは別のもの。かつては両方とも "harness" と呼ばれていた。）</td>
+<td><strong><abbr title="stage を導いて検証する、Rule（作業の前に適用される恒常的な決定）と Sensor（出力に対して発火する決定論的なチェック）の feedforward/feedback の組み合わせ。">Control loop</abbr></strong></td>
+<td>stage を導いて検証する、<strong><abbr title="workspace ルートの active space の memory layer（aidlc/spaces/&lt;active-space&gt;/memory/）に一度だけ書き、各 harness の native な取り込み（Claude の @ import stub、K…">Rule</abbr></strong>（作業の前に適用される恒常的な決定）と <strong><abbr title=".claude/sensors/ の manifest で定義される決定論的な検証チェック（例: aidlc-linter.md、aidlc-type-check.md）。">Sensor</abbr></strong>（出力に対して発火する決定論的なチェック）の feedforward/feedback の組み合わせ。（CLI 配布物という意味の <strong><abbr title="AI-DLC core の CLI 配布物。">Harness</abbr></strong> とは別のもの。かつては両方とも "harness" と呼ばれていた。）</td>
 </tr>
 <tr>
-<td><strong>Copy channel</strong></td>
-<td>バージョン付きリリースの、Bun 形式の <code>aidlc-copy-runtime-X.Y.Z.tar.gz</code> から、完全な <code>runtime/&lt;harness&gt;/</code> ルートをコピーする手動のプロジェクトインストール（Kiro では Running AI-DLC on Kiro の手順: <a href="../harnesses/kiro/#versioned-manual-copy-alternative">Kiro 向けは <code>runtime/kiro-ide/</code></a>、<a href="../harnesses/kiro/#kiro-cli-v2-versioned-manual-copy-alternative">Kiro CLI (V2) 向けは <code>runtime/kiro/</code></a>）。Bun が必要で、native の <code>aidlc</code> 実行ファイルは必要ない。</td>
+<td><strong><abbr title="バージョン付きリリースの、Bun 形式の aidlc-copy-runtime-X.Y.Z.tar.gz から、完全な runtime/&lt;harness&gt;/ ルートをコピーする手動のプロジェクトインストール（Kiro では Running AI-DLC on Kiro の…">Copy channel</abbr></strong></td>
+<td>バージョン付きリリースの、Bun 形式の <code>aidlc-copy-runtime-X.Y.Z.tar.gz</code> から、完全な <code>runtime/&lt;harness&gt;/</code> ルートをコピーする手動のプロジェクトインストール（<abbr title="Kiro の harness。">Kiro</abbr> では Running AI-DLC on <abbr title="Kiro の harness。">Kiro</abbr> の手順: <a href="../harnesses/kiro/#versioned-manual-copy-alternative"><abbr title="Kiro の harness。">Kiro</abbr> 向けは <code>runtime/kiro-ide/</code></a>、<a href="../harnesses/kiro/#kiro-cli-v2-versioned-manual-copy-alternative"><abbr title="Kiro の harness。">Kiro</abbr> CLI (V2) 向けは <code>runtime/kiro/</code></a>）。Bun が必要で、native の <code>aidlc</code> 実行ファイルは必要ない。</td>
 </tr>
 <tr>
-<td><strong>Core</strong></td>
-<td><code>core/</code> にある、手書きで harness 非依存の信頼できる唯一の情報源。engine、stages、agents、rules、scopes、sensors、knowledge、hooks、session skills を含む。すべての harness 配布物はここから生成される。編集はここで行い、<code>dist/</code> では決して行わない。</td>
+<td><strong><abbr title="core/ にある、手書きで harness 非依存の信頼できる唯一の情報源。">Core</abbr></strong></td>
+<td><code>core/</code> にある、手書きで harness 非依存の信頼できる唯一の情報源。engine、stage、agent、<abbr title="workspace ルートの active space の memory layer（aidlc/spaces/&lt;active-space&gt;/memory/）に一度だけ書き、各 harness の native な取り込み（Claude の @ import stub、K…">Rule</abbr>、scope、<abbr title=".claude/sensors/ の manifest で定義される決定論的な検証チェック（例: aidlc-linter.md、aidlc-type-check.md）。">Sensor</abbr>、knowledge、hook、session skill を含む。すべての harness 配布物はここから生成される。編集はここで行い、<code>dist/</code> では決して行わない。</td>
 </tr>
 <tr>
-<td><strong>Cursor</strong></td>
-<td>Cursor の harness（cursor.com）。現在の AI-DLC の harness 配布物の 1 つ。ソースからのビルドでは、<code>core/</code> + <code>harness/cursor/</code> から git 管理外のローカル projection を <code>dist/cursor/</code> に生成する。リリースでは <code>runtime/cursor/</code> に含まれる。1 つのツリーが Cursor IDE と Cursor CLI（<code>agent</code>）の両方に対応する。14 の persona は <code>.cursor/agents/</code> の native subagent で、orchestrator、runner、utility のショートカットは <code>.cursor/skills/</code> の native skill である。Cursor は <code>@</code> の import を展開しないため、<code>.cursor/rules/aidlc.mdc</code> が恒常的な method layer を指し、4 つの <code>aidlc-phase-*.mdc</code> rule が phase layer を指す。<code>/aidlc</code> で呼び出し、<code>/aidlc-status</code>、<code>/aidlc-jump</code>、<code>/aidlc-scope</code> のショートカットがある。<a href="../harnesses/cursor/">Cursor での AI-DLC</a>を参照。</td>
+<td><strong><abbr title="Cursor の harness（cursor.com）。">Cursor</abbr></strong></td>
+<td><abbr title="Cursor の harness（cursor.com）。">Cursor</abbr> の harness（cursor.com）。現在の AI-DLC の harness 配布物の 1 つ。ソースからのビルドでは、<code>core/</code> + <code>harness/cursor/</code> から git 管理外のローカル projection を <code>dist/cursor/</code> に生成する。リリースでは <code>runtime/cursor/</code> に含まれる。1 つのツリーが <abbr title="Cursor の harness（cursor.com）。">Cursor</abbr> IDE と <abbr title="Cursor の harness（cursor.com）。">Cursor</abbr> CLI（<code>agent</code>）の両方に対応する。14 の persona は <code>.cursor/agents/</code> の native subagent で、orchestrator、runner、utility のショートカットは <code>.cursor/skills/</code> の native skill である。<abbr title="Cursor の harness（cursor.com）。">Cursor</abbr> は <code>@</code> の import を展開しないため、<code>.cursor/rules/aidlc.mdc</code> が恒常的な method layer を指し、4 つの <code>aidlc-phase-*.mdc</code> rule が phase layer を指す。<code>/aidlc</code> で呼び出し、<code>/aidlc-status</code>、<code>/aidlc-jump</code>、<code>/aidlc-scope</code> のショートカットがある。<a href="../harnesses/cursor/"><abbr title="Cursor の harness（cursor.com）。">Cursor</abbr> での AI-DLC</a>を参照。</td>
 </tr>
 <tr>
-<td><strong>Depth</strong></td>
-<td>各 stage がどれだけ詳しく出力するかを制御する 3 つの詳細度（Minimal、Standard、Comprehensive）の 1 つ。scope にはデフォルトの depth があり、どの承認ゲートでも上書きできる。<a href="../05-scopes-and-depth/">scope、depth、test strategy</a>を参照。</td>
+<td><strong><abbr title="各 stage がどれだけ詳しく出力するかを制御する 3 つの詳細度（Minimal、Standard、Comprehensive）の 1 つ。">Depth</abbr></strong></td>
+<td>各 stage がどれだけ詳しく出力するかを制御する 3 つの詳細度（Minimal、Standard、Comprehensive）の 1 つ。scope にはデフォルトの depth があり、どの approval gate でも上書きできる。<a href="../05-scopes-and-depth/">scope、depth、test strategy</a>を参照。</td>
 </tr>
 <tr>
-<td><strong>Directive</strong></td>
-<td><strong>Engine</strong> が <code>next</code> のたびに出力する型付きの指示（例: <code>run-stage</code>、<code>ask</code>、<code>print</code>、<code>done</code>、<code>invoke-swarm</code>）。<strong>Conductor</strong> に次に何をすべきかを正確に伝える。<a href="../../../docs/reference/17-skill-system/">Engine と Skill System</a>を参照。</td>
+<td><strong><abbr title="Engine が next のたびに出力する型付きの指示（例: run-stage、ask、print、done、invoke-swarm）。">Directive</abbr></strong></td>
+<td><strong><abbr title="決定論的なオーケストレーションのツール（aidlc-orchestrate.ts。">Engine</abbr></strong> が <code>next</code> のたびに出力する型付きの指示（例: <code>run-stage</code>、<code>ask</code>、<code>print</code>、<code>done</code>、<code>invoke-swarm</code>）。<strong><abbr title="/aidlc セッションそのもの（SKILL.md）。">Conductor</abbr></strong> に次に何をすべきかを正確に伝える。<a href="../../../docs/reference/17-skill-system/"><abbr title="決定論的なオーケストレーションのツール（aidlc-orchestrate.ts。">Engine</abbr> と <abbr title="harness がコマンドとして提供する、YAML frontmatter 付きの Markdown ファイル。">Skill</abbr> System</a>を参照。</td>
 </tr>
 <tr>
-<td><strong>Distribution</strong></td>
-<td><strong>Packager</strong> が <strong>Core</strong> から生成する、1 つの harness 向けの projection。ソースからのビルドでは、git 管理外のローカルの <code>dist/claude/</code>、<code>dist/codex/</code>、<code>dist/copilot/</code>、<code>dist/cursor/</code>、<code>dist/kiro/</code>、<code>dist/kiro-ide/</code>、<code>dist/opencode/</code> ツリーと、native 向けの対応する <code>dist-release/&lt;harness&gt;/</code> を作成する。リリースでは、<code>dist/</code> の projection を手動コピー用の帯域外の <code>aidlc-copy-runtime-X.Y.Z.tar.gz</code> に、<code>dist-release/</code> の projection を native インストール用の manifest に掲載された <code>aidlc-runtime-X.Y.Z.tar.gz</code> に含める。メンテナーは生成物を手で編集しない。</td>
+<td><strong><abbr title="Packager が Core から生成する、1 つの harness 向けの projection。">Distribution</abbr></strong></td>
+<td><strong><abbr title="scripts/package.ts。">Packager</abbr></strong> が <strong><abbr title="core/ にある、手書きで harness 非依存の信頼できる唯一の情報源。">Core</abbr></strong> から生成する、1 つの harness 向けの projection。ソースからのビルドでは、git 管理外のローカルの <code>dist/claude/</code>、<code>dist/codex/</code>、<code>dist/copilot/</code>、<code>dist/cursor/</code>、<code>dist/kiro/</code>、<code>dist/kiro-ide/</code>、<code>dist/opencode/</code> ツリーと、native 向けの対応する <code>dist-release/&lt;harness&gt;/</code> を作成する。リリースでは、<code>dist/</code> の projection を手動コピー用の（manifest に掲載されない out-of-band の）<code>aidlc-copy-runtime-X.Y.Z.tar.gz</code> に、<code>dist-release/</code> の projection を native インストール用の manifest に掲載された <code>aidlc-runtime-X.Y.Z.tar.gz</code> に含める。メンテナーは生成物を手で編集しない。</td>
 </tr>
 <tr>
-<td><strong>Engine</strong></td>
-<td>決定論的なオーケストレーションの tool（<code>aidlc-orchestrate.ts</code>。subcommand は <code>next</code>、<code>continue</code>、<code>report</code>、<code>park</code>、<code>team-board</code>、<code>wait</code> のちょうど 6 つ。<code>continue</code> は内部の steering の伝送、<code>team-board</code> は読み取り専用の Team Construction の照会、<code>wait</code> は dispatch した作業を上限付きで待つ読み取り専用の待機）。stage 間の経路決定（scope の解決、stage の順序、ジャンプ、再開、gate の状態）をすべて担い、<strong>Conductor</strong> が実行する型付きの <strong>Directive</strong> を出力する。<a href="../../../docs/reference/17-skill-system/">Engine と Skill System</a>を参照。</td>
+<td><strong><abbr title="決定論的なオーケストレーションのツール（aidlc-orchestrate.ts。">Engine</abbr></strong></td>
+<td>決定論的なオーケストレーションのツール（<code>aidlc-orchestrate.ts</code>。subcommand は <code>next</code>、<code>continue</code>、<code>report</code>、<code>park</code>、<code>team-board</code>、<code>wait</code> のちょうど 6 つ。<code>continue</code> は内部の steering の伝送、<code>team-board</code> は読み取り専用の Team Construction の照会、<code>wait</code> は dispatch した作業を上限付きで待つ読み取り専用の待機）。stage 間の経路決定（scope の解決、stage の順序、ジャンプ、再開、gate の状態）をすべて担い、<strong><abbr title="/aidlc セッションそのもの（SKILL.md）。">Conductor</abbr></strong> が実行する型付きの <strong><abbr title="Engine が next のたびに出力する型付きの指示（例: run-stage、ask、print、done、invoke-swarm）。">Directive</abbr></strong> を出力する。<a href="../../../docs/reference/17-skill-system/"><abbr title="決定論的なオーケストレーションのツール（aidlc-orchestrate.ts。">Engine</abbr> と <abbr title="harness がコマンドとして提供する、YAML frontmatter 付きの Markdown ファイル。">Skill</abbr> System</a>を参照。</td>
 </tr>
 <tr>
-<td><strong>External tool</strong></td>
-<td>stage が使用するサードパーティのツールやサービス（例: AWS CLI、Maven、npm）。Claude Code tool とは区別される。</td>
+<td><strong><abbr title="stage が使用するサードパーティのツールやサービス（例: AWS CLI、Maven、npm）。">External tool</abbr></strong></td>
+<td>stage が使用するサードパーティのツールやサービス（例: AWS CLI、Maven、npm）。<abbr title="Read、Write、Edit、Bash、Glob、Grep、Task、AskUserQuestion などの Claude Code の組み込み機能。">Claude Code tool</abbr> とは区別される。</td>
 </tr>
 <tr>
-<td><strong>Fence</strong></td>
-<td>実行中の workflow のどのステップも求めていない操作を拒否する guard。5 つある: plan approval、review freeze、state transition、reviewer read scope、human presence。最初の 4 つは、<code>/aidlc config set guard.&lt;fence&gt; off\|on</code> で 1 件の作業について切り替えられる。<code>on</code> は policy で下げられた fence を引き上げられる。reviewer-scope のスイッチが影響するのは dispatch された reviewer の読み取り・検索の境界で、claim 済みの team checkout は別の Unit の <code>construction/</code> サブツリーに書き込めないという必須の rule には影響しない。agent は、<code>--intent</code>/<code>--space</code> またはチャットの workflow 選択を使い、人が入力した引き下げスイッチに対して setter を実行する。setter は状態と監査の行を書き、何が変わったかを伝える。指定された intent が存在しない場合は拒否される。状態ファイルがない場合、行に入力した設定（Guard Policy、plan approval、fence のスイッチ、その他の intent の設定）は、このチャットが次に開始する作業のために保持される。人が自分の言葉で依頼したとき、または guard の <code>lower-fence</code> の選択肢を選んだときは、agent が代わりに setter を実行する。CLI の setter は、最後の判断以降に人のターンが記録されている場合に引き下げる。すでに off の fence や、source が <code>you</code> の同一の policy の語には key が不要である。そのターンがない場合は、人が自分の端末で入力したコマンドはその人自身の行為として引き下げ、それ以外では <code>fenceKeyBypassed</code> だけが fixture/harness 起動時の presence bypass を通じた CLI での引き下げを許可する。memory に保持された strict は最優先で拒否し、以前の <code>Guards Off</code> エントリーを上書きする。無人の実行ではプロンプト時の適用が抑止され、CLI での引き下げは拒否される。hook は Windows でも動くので、プロンプトを転送するすべての harness が入力式のスイッチに対応する。モデルのツールは hook を呼び出せず、<code>aidlc/.aidlc-engine/sessions/</code> や <code>.aidlc-plan-approval/</code> ディレクトリにも書き込めない。これは <a href="../../../docs/reference/06-hooks-and-tools/#pretooluse-aidlc-state-transition-guardts">state-transition guard</a> が強制する。Codex では <code>/aidlc</code> の代わりに <code>$aidlc</code> を使う。human presence には作業ごとのスイッチがなく、<code>AIDLC_SKIP_HUMAN_PRESENCE_GUARD=1</code> でのみ下げられる。退いた fence は、監査台帳があれば <code>GUARD_STOOD_ASIDE</code> の監査行を記録する。通知の届き方は harness に依存する。<strong>Guard Policy</strong> を参照。</td>
+<td><strong><abbr title="実行中の workflow のどのステップも求めていない操作を拒否する guard。">Fence</abbr></strong></td>
+<td>実行中の workflow のどのステップも求めていない操作を拒否する guard。5 つある: plan approval、review freeze、state transition、reviewer read scope、human presence。最初の 4 つは、<code>/aidlc config set guard.&lt;fence&gt; off\|on</code> で 1 件の作業について切り替えられる。<code>on</code> は policy で下げられた fence を引き上げられる。reviewer-scope のスイッチが影響するのは dispatch された reviewer の読み取り・検索の境界で、claim 済みの team checkout は別の Unit の <code>construction/</code> サブツリーに書き込めないという必須の rule には影響しない。agent は、<code>--intent</code>/<code>--space</code> またはチャットの workflow 選択を使い、人が入力した引き下げスイッチに対して setter を実行する。setter は状態と監査行を書き、何が変わったかを伝える。指定された intent が存在しない場合は拒否される。状態ファイルがない場合、行に入力した設定（<abbr title="1 件の作業で guard がどこまで退くかを決める intent ごとの設定（strict、relaxed、off）。">Guard Policy</abbr>、plan approval、fence のスイッチ、その他の intent の設定）は、このチャットが次に開始する作業のために保持される。人が自分の言葉で依頼したとき、または guard の <code>lower-fence</code> の選択肢を選んだときは、agent が代わりに setter を実行する。CLI の setter は、最後の判断以降に人のターンが記録されている場合に引き下げる。すでに off の fence や、source が <code>you</code> の同一の policy の語には key が不要である。そのターンがない場合は、人が自分の端末で入力したコマンドはその人自身の行為として引き下げ、それ以外では <code>fenceKeyBypassed</code> だけが fixture/harness 起動時の presence bypass を通じた CLI での引き下げを許可する。memory に保持された strict は最優先で拒否し、以前の <code>Guards Off</code> エントリーを上書きする。無人の実行ではプロンプト時の適用が抑止され、CLI での引き下げは拒否される。hook は Windows でも動くので、プロンプトを転送するすべての harness が入力式のスイッチに対応する。モデルのツールは hook を呼び出せず、<code>aidlc/.aidlc-engine/sessions/</code> や <code>.aidlc-plan-approval/</code> ディレクトリにも書き込めない。これは <a href="../../../docs/reference/06-hooks-and-tools/#pretooluse-aidlc-state-transition-guardts">state-transition guard</a> が強制する。<abbr title="OpenAI Codex CLI の harness。">Codex</abbr> では <code>/aidlc</code> の代わりに <code>$aidlc</code> を使う。human presence には作業ごとのスイッチがなく、<code>AIDLC_SKIP_HUMAN_PRESENCE_GUARD=1</code> でのみ下げられる。退いた fence は、監査台帳があれば <code>GUARD_STOOD_ASIDE</code> の監査行を記録する。通知の届き方は harness に依存する。<strong><abbr title="1 件の作業で guard がどこまで退くかを決める intent ごとの設定（strict、relaxed、off）。">Guard Policy</abbr></strong> を参照。</td>
 </tr>
 <tr>
-<td><strong>Guard Policy</strong></td>
-<td>1 件の作業で guard がどこまで退くかを決める intent ごとの設定（<code>strict</code>、<code>relaxed</code>、<code>off</code>）。入力が変わったら承認をやり直すか、どの fence が有効かを決める。scope のデフォルト（scope ファイルが宣言していなければ off）、次に intent 自身の状態の行の順で解決され、<code>Mode: strict</code> を宣言する memory layer があれば両方に優先する。memory layer の <code>Mode: relaxed</code> や <code>Mode: off</code> は、scope に由来する値を置き換える。状態に <code>Guard Policy</code> と廃止された <code>Change Control</code> の両方が異なる語で含まれる場合は、次の <code>next</code> が、記録上最後に設定されたと分かるほう（分からなければ本人のもの、scope のもの、またはより厳しいもの）を唯一の行として残すまで、source <code>conflicting state lines</code> として strict が適用される。両方が一致する場合は <code>Guard Policy</code> が使われ、次の policy の書き込みで廃止された行が削除される。agent は <code>/aidlc --guard-policy relaxed\|off</code>、または同じ内容の平易な言葉での依頼に対して setter を実行する。strict は conductor が直接設定できる。チャットからの明示的な <code>intent create --guard-policy relaxed\|off</code> は、scope のデフォルトより低い場合は拒否される。作業を作成した後、人が低い値を依頼したときに agent が setter を実行する。scope のデフォルトは尋ねずに適用される。compose での作成は、計画が基づく標準の scope（一致した計画の scope、または custom 計画のベース）から Guard Policy を読み、scope ファイルは書かない。conductor は <code>strict</code> か <code>relaxed</code> の場合は <code>--guard-policy</code> を渡し（低い scope のデフォルトを引き上げる）、<code>off</code> の場合は渡さない。一致した提案の Guard Policy を下げると、選んだ値を持つ標準の scope に基づく custom 計画に変換される。引き上げた場合、計画は一致のままになる。どちらの場合も、intent の作成時に適用され、後で setter を実行する必要はない。composer は進行中の intent の値を変えず、代わりに対応している policy の変更経路を示す。以前は Change Control と呼ばれていた。古い綴りは 1 リリースの間だけ読み取られる。<strong>Fence</strong> を参照。</td>
+<td><strong><abbr title="1 件の作業で guard がどこまで退くかを決める intent ごとの設定（strict、relaxed、off）。">Guard Policy</abbr></strong></td>
+<td>1 件の作業で guard がどこまで退くかを決める intent ごとの設定（<code>strict</code>、<code>relaxed</code>、<code>off</code>）。入力が変わったら承認をやり直すか、どの fence が有効かを決める。scope のデフォルト（scope ファイルが宣言していなければ off）、次に intent 自身の状態の行の順で解決され、<code>Mode: strict</code> を宣言する memory layer があれば両方に優先する。memory layer の <code>Mode: relaxed</code> や <code>Mode: off</code> は、scope に由来する値を置き換える。状態に <code>Guard Policy</code> と廃止された <code>Change Control</code> の両方が異なる語で含まれる場合は、次の <code>next</code> が、記録上最後に設定されたと分かるほう（分からなければ本人のもの、scope のもの、またはより厳しいもの）を唯一の行として残すまで、source <code>conflicting state lines</code> として strict が適用される。両方が一致する場合は <code>Guard Policy</code> が使われ、次の policy の書き込みで廃止された行が削除される。agent は <code>/aidlc --guard-policy relaxed\|off</code>、または同じ内容の平易な言葉での依頼に対して setter を実行する。strict は conductor が直接設定できる。チャットからの明示的な <code>intent create --guard-policy relaxed\|off</code> は、scope のデフォルトより低い場合は拒否される。作業を作成した後、人が低い値を依頼したときに agent が setter を実行する。scope のデフォルトは尋ねずに適用される。compose での作成は、計画が基づく標準の scope（一致した計画の scope、または custom 計画のベース）から <abbr title="1 件の作業で guard がどこまで退くかを決める intent ごとの設定（strict、relaxed、off）。">Guard Policy</abbr> を読み、scope ファイルは書かない。conductor は <code>strict</code> か <code>relaxed</code> の場合は <code>--guard-policy</code> を渡し（低い scope のデフォルトを引き上げる）、<code>off</code> の場合は渡さない。一致した提案の <abbr title="1 件の作業で guard がどこまで退くかを決める intent ごとの設定（strict、relaxed、off）。">Guard Policy</abbr> を下げると、選んだ値を持つ標準の scope に基づく custom 計画に変換される。引き上げた場合、計画は一致のままになる。どちらの場合も、intent の作成時に適用され、後で setter を実行する必要はない。composer は進行中の intent の値を変えず、代わりに対応している policy の変更経路を示す。以前は Change Control と呼ばれていた。古い綴りは 1 リリースの間だけ読み取られる。<strong><abbr title="実行中の workflow のどのステップも求めていない操作を拒否する guard。">Fence</abbr></strong> を参照。</td>
 </tr>
 <tr>
-<td><strong>Guardrail</strong></td>
-<td>Rule ファイル内の本文セクション（<code>## Forbidden</code>、<code>## Mandated</code>、phase rule の guardrail 見出し）で、行動を規定する制約を表すもの。入れ物は Rule で、「guardrail」はその中の規定的な内容を指す。<strong>Rule</strong> を参照。</td>
+<td><strong><abbr title="Rule ファイル内の本文セクション（## Forbidden、## Mandated、phase Rule の guardrail 見出し）で、行動を規定する制約を表すもの。">Guardrail</abbr></strong></td>
+<td><abbr title="workspace ルートの active space の memory layer（aidlc/spaces/&lt;active-space&gt;/memory/）に一度だけ書き、各 harness の native な取り込み（Claude の @ import stub、K…">Rule</abbr> ファイル内の本文セクション（<code>## Forbidden</code>、<code>## Mandated</code>、phase <abbr title="workspace ルートの active space の memory layer（aidlc/spaces/&lt;active-space&gt;/memory/）に一度だけ書き、各 harness の native な取り込み（Claude の @ import stub、K…">Rule</abbr> の guardrail 見出し）で、行動を規定する制約を表すもの。入れ物は <abbr title="workspace ルートの active space の memory layer（aidlc/spaces/&lt;active-space&gt;/memory/）に一度だけ書き、各 harness の native な取り込み（Claude の @ import stub、K…">Rule</abbr> で、「guardrail」はその中の規定的な内容を指す。<strong><abbr title="workspace ルートの active space の memory layer（aidlc/spaces/&lt;active-space&gt;/memory/）に一度だけ書き、各 harness の native な取り込み（Claude の @ import stub、K…">Rule</abbr></strong> を参照。</td>
 </tr>
 <tr>
-<td><strong>Harness</strong></td>
-<td>AI-DLC core の CLI 配布物。harness 非依存の <strong>Core</strong> が展開される、有能なコマンドライン agent の 1 つ。集合は開かれていて増やせる（現在: Claude Code、Kiro CLI、Kiro IDE、Codex CLI、Cursor、opencode、GitHub Copilot）。<em>注: この repo では "harness" に文脈によって 4 つの意味がある。</em>(1) <strong>この正式な CLI 配布物の意味</strong>。(2) rule+sensor の <strong>control loop</strong>（古い用法で、現在は改名済み。<strong>Control loop</strong> を参照）。(3) <code>harness/&lt;name&gt;/</code> のソース面のディレクトリ。(4) <code>tests/harness/</code> のテストヘルパーのディレクトリ。ユーザー向け文書で「harness」と呼ぶのは意味 1 だけである。</td>
+<td><strong><abbr title="AI-DLC core の CLI 配布物。">Harness</abbr></strong></td>
+<td>AI-DLC core の CLI 配布物。harness 非依存の <strong><abbr title="core/ にある、手書きで harness 非依存の信頼できる唯一の情報源。">Core</abbr></strong> が展開される、有能なコマンドライン agent の 1 つ。集合は開かれていて増やせる（現在: Claude Code、<abbr title="Kiro の harness。">Kiro</abbr> CLI、<abbr title="Kiro の harness。">Kiro</abbr> IDE、<abbr title="OpenAI Codex CLI の harness。">Codex</abbr> CLI、<abbr title="Cursor の harness（cursor.com）。">Cursor</abbr>、<abbr title="opencode の harness（opencode.ai）。">opencode</abbr>、<abbr title="GitHub Copilot の harness。">GitHub Copilot</abbr>）。<em>注: この repo では "harness" に文脈によって 4 つの意味がある。</em>(1) <strong>この正式な CLI 配布物の意味</strong>。(2) <abbr title="workspace ルートの active space の memory layer（aidlc/spaces/&lt;active-space&gt;/memory/）に一度だけ書き、各 harness の native な取り込み（Claude の @ import stub、K…">Rule</abbr>+<abbr title=".claude/sensors/ の manifest で定義される決定論的な検証チェック（例: aidlc-linter.md、aidlc-type-check.md）。">Sensor</abbr> の <strong>control loop</strong>（古い用法で、現在は改名済み。<strong><abbr title="stage を導いて検証する、Rule（作業の前に適用される恒常的な決定）と Sensor（出力に対して発火する決定論的なチェック）の feedforward/feedback の組み合わせ。">Control loop</abbr></strong> を参照）。(3) <code>harness/&lt;name&gt;/</code> のソース面のディレクトリ。(4) <code>tests/harness/</code> のテストヘルパーのディレクトリ。ユーザー向け文書で「harness」と呼ぶのは意味 1 だけである。</td>
 </tr>
 <tr>
-<td><strong>Hook</strong></td>
-<td>Claude Code がイベントに応じて自動的に実行する TypeScript スクリプト。この実装は 17 の hook を使い、すべて <code>settings.json</code> にプロジェクト全体で登録されている。workflow の背骨（監査ログ、sensor の dispatch、runtime-graph のコンパイル、statusline の同期、token-usage の集約、compaction 時の状態検証、subagent の追跡、ターン終了時の loop の強制）に加え、セッションのライフサイクル、human-turn の発行、dispatch の rule の正確な配信、state-transition、reviewer-scope、review-freeze、plan-approval の各 guard、statusline コマンドがある。workflow 固有の処理は自身で実行可否を判定する。session-start はプロセスの系譜を記録し、agent が実行する setter は、入力された引き下げスイッチを選択中の作業に適用するか、チャットが次に開始する作業のために保持する。</td>
+<td><strong><abbr title="Claude Code がイベントに応じて自動的に実行する TypeScript スクリプト。">Hook</abbr></strong></td>
+<td>Claude Code がイベントに応じて自動的に実行する TypeScript スクリプト。この実装は 17 の hook を使い、すべて <code>settings.json</code> にプロジェクト全体で登録されている。workflow の背骨（監査ログ、<abbr title=".claude/sensors/ の manifest で定義される決定論的な検証チェック（例: aidlc-linter.md、aidlc-type-check.md）。">Sensor</abbr> の dispatch、runtime-graph のコンパイル、statusline の同期、token-usage の集約、compaction 時の状態検証、subagent の追跡、ターン終了時の loop の強制）に加え、セッションのライフサイクル、human-turn の発行、dispatch の <abbr title="workspace ルートの active space の memory layer（aidlc/spaces/&lt;active-space&gt;/memory/）に一度だけ書き、各 harness の native な取り込み（Claude の @ import stub、K…">Rule</abbr> の正確な配信、state-transition、reviewer-scope、review-freeze、plan-approval の各 guard、statusline コマンドがある。workflow 固有の処理は自身で実行可否を判定する。session-start はプロセスの系譜を記録し、agent が実行する setter は、入力された引き下げスイッチを選択中の作業に適用するか、チャットが次に開始する作業のために保持する。</td>
 </tr>
 <tr>
-<td><strong>Inline execution</strong></td>
+<td><strong><abbr title="デフォルトの実行モード。">Inline execution</abbr></strong></td>
 <td>デフォルトの実行モード。orchestrator が agent の persona を読み込み、会話内で直接 stage を実行する。ユーザーとのリアルタイムのやり取りに対応する。</td>
 </tr>
 <tr>
-<td><strong>Intent</strong></td>
-<td>space の <code>intents.json</code> レジストリの 1 行（<code>{uuid, slug, dirName, scope, repos, status}</code>）として追跡される作業単位。<code>aidlc/spaces/&lt;space&gt;/intents/&lt;YYMMDD&gt;-&lt;label&gt;/</code> に独自の [Record dir] を持つ。<code>&lt;YYMMDD&gt;</code> は簡潔な UTC の日付の接頭辞（例: <code>260624</code> = 2026-06-24）で record が時系列に並ぶようになり、<code>&lt;label&gt;</code> は依頼の要点を表す短い kebab-case である。同じ日に同じ label が衝突した場合は、数値の連番（<code>-2</code>、<code>-3</code>、...）で解決する。正式で衝突しない id は、ディレクトリの接尾辞ではなく、レジストリの行に保存される時系列順の UUIDv7 である。engine は最初の <code>/aidlc</code> で最初の intent を自動作成する。明示的な selector やセッションごとの binding は、共有の <code>active-intent</code> cursor より先に intent を選択する。<strong>Space</strong>、<strong>Record dir</strong> を参照。</td>
+<td><strong><abbr title="space の intents.json レジストリの 1 行（{uuid, slug, dirName, scope, repos, status}）として追跡される作業単位。">Intent</abbr></strong></td>
+<td>space の <code>intents.json</code> レジストリの 1 行（<code>{uuid, slug, dirName, scope, repos, status}</code>）として追跡される作業単位。<code>aidlc/spaces/&lt;space&gt;/intents/&lt;YYMMDD&gt;-&lt;label&gt;/</code> に独自の [<abbr title="1 つの intent の artifact、stage ごとの memory.md 日誌、aidlc-state.md、audit/ の shard を保持する intent ごとのディレクトリ: aidlc/spaces/&lt;space&gt;/intents/&lt;YYM…">Record dir</abbr>] を持つ。<code>&lt;YYMMDD&gt;</code> は簡潔な UTC の日付の接頭辞（例: <code>260624</code> = 2026-06-24）で record が時系列に並ぶようになり、<code>&lt;label&gt;</code> は依頼の要点を表す短い kebab-case である。同じ日に同じ label が衝突した場合は、数値の連番（<code>-2</code>、<code>-3</code>、...）で解決する。正式で衝突しない id は、ディレクトリの接尾辞ではなく、レジストリの行に保存される時系列順の UUIDv7 である。engine は最初の <code>/aidlc</code> で最初の intent を自動作成する。明示的な selector やセッションごとの binding は、共有の <code>active-intent</code> cursor より先に intent を選択する。<strong><abbr title="aidlc/spaces/&lt;space&gt;/ にある workspace 内のチームごとの領域。">Space</abbr></strong>、<strong><abbr title="1 つの intent の artifact、stage ごとの memory.md 日誌、aidlc-state.md、audit/ の shard を保持する intent ごとのディレクトリ: aidlc/spaces/&lt;space&gt;/intents/&lt;YYM…">Record dir</abbr></strong> を参照。</td>
 </tr>
 <tr>
-<td><strong>Kiro</strong></td>
-<td>Kiro の harness。現在の AI-DLC の harness 配布物の 1 つ。ソースからのビルドでは、git 管理外のローカル projection を <code>dist/kiro/</code>（Kiro CLI (V2)。<code>aidlc config --harness kiro-v2</code> でセットアップ）と <code>dist/kiro-ide/</code>（Kiro。Kiro IDE と Kiro CLI v3 向け。<code>aidlc config --harness kiro</code> でセットアップ）に生成する。リリースでは <code>runtime/</code> に含まれる。AIDLC の method は、CLI の agent resource、または IDE の常時読み込みの steering のライブ参照を通じて <code>aidlc/spaces/&lt;active-space&gt;/memory/</code> から読み込まれる。<code>/aidlc</code> で呼び出す。<a href="../harnesses/kiro/">Kiro で AI-DLC を動かす</a>と、その <a href="../harnesses/kiro/#kiro-cli-v2">Kiro CLI (V2)</a> の節を参照。</td>
+<td><strong><abbr title="Kiro の harness。">Kiro</abbr></strong></td>
+<td><abbr title="Kiro の harness。">Kiro</abbr> の harness。現在の AI-DLC の harness 配布物の 1 つ。ソースからのビルドでは、git 管理外のローカル projection を <code>dist/kiro/</code>（<abbr title="Kiro の harness。">Kiro</abbr> CLI (V2)。<code>aidlc config --harness kiro-v2</code> でセットアップ）と <code>dist/kiro-ide/</code>（<abbr title="Kiro の harness。">Kiro</abbr>。<abbr title="Kiro の harness。">Kiro</abbr> IDE と <abbr title="Kiro の harness。">Kiro</abbr> CLI v3 向け。<code>aidlc config --harness kiro</code> でセットアップ）に生成する。リリースでは <code>runtime/</code> に含まれる。AIDLC の method は、CLI の agent resource、または IDE の常時読み込みの steering のライブ参照を通じて <code>aidlc/spaces/&lt;active-space&gt;/memory/</code> から読み込まれる。<code>/aidlc</code> で呼び出す。<a href="../harnesses/kiro/"><abbr title="Kiro の harness。">Kiro</abbr> で AI-DLC を実行する</a>と、その <a href="../harnesses/kiro/#kiro-cli-v2"><abbr title="Kiro の harness。">Kiro</abbr> CLI (V2)</a> の節を参照。</td>
 </tr>
 <tr>
-<td><strong>Knowledge</strong></td>
+<td><strong><abbr title="stage の開始時に agent が読み込む参考資料。">Knowledge</abbr></strong></td>
 <td>stage の開始時に agent が読み込む参考資料。2 層ある: methodology knowledge（framework に同梱され <code>.claude/knowledge/</code> にある）と team knowledge（ユーザーが管理する space レベルのドメイン知識で <code>aidlc/spaces/&lt;space&gt;/knowledge/</code> にある。形式は自由で、bootstrap 時は空、space 内のすべての intent で共有される）。</td>
 </tr>
 <tr>
-<td><strong>Ladder prompt</strong></td>
+<td><strong><abbr title="“Continue automatically” / “Review each checkpoint” の明示的な選択。">Ladder prompt</abbr></strong></td>
 <td>“Continue automatically” / “Review each checkpoint” の明示的な選択。対象となるチェックポイントの workflow では、skeleton が off なら Construction の開始時に、skeleton が on なら実際の skeleton チェックポイントの後に、選択が記録されていない場合にだけ提示される。随時の許可・取り消しの依頼は引き続き可能である。従来の最初の stage の ladder は、統合された skeleton がビルドされたことの証明にはならない。</td>
 </tr>
 <tr>
-<td><strong>Lead's project</strong></td>
+<td><strong><abbr title="チームでビルドする作業で、Inception を実行した作業と、それが動いている checkout（engine 自身のフィールドとフラグでは home と呼ぶ: Home Location、--home）。">Lead's project</abbr></strong></td>
 <td>チームでビルドする作業で、Inception を実行した作業と、それが動いている checkout（engine 自身のフィールドとフラグでは home と呼ぶ: <code>Home Location</code>、<code>--home</code>）。コードが独自の repo にある作業でチームを選ぶと、<code>Home Location</code>（workspace の <code>origin</code>、または <code>local</code>）が記録される。workspace 自身の repo での作業は何も記録せず、claim と land の流れを維持する。lead のプロジェクトは Unit を配り、各 Unit の merge を確認し、すべての Unit がそろったら Build and Test を 1 回実行する。</td>
 </tr>
 <tr>
-<td><strong>Learning loop</strong></td>
-<td>stage 内の修正を、永続的な practice と Sensor に変える仕組み。learnings が on で、次回も通用する形であなたが agent を修正した場合、agent は続く人の承認ゲートの前に、そうした修正ごとに 1 回、<code>You asked me to &lt;your change&gt;. Keep that for next time?</code> と尋ね、<strong>Yes, for this project</strong>、<strong>Yes, for the team</strong>、<strong>No</strong> を提示する。修正がなければ何も尋ねず、残すようはっきり依頼したメモは、確認の質問なしで残される。残すことにした修正は、<code>aidlc/spaces/&lt;active-space&gt;/memory/project.md</code> または <code>team.md</code> に、agent が選んだ見出しの下に practice として書かれ、現在の workflow の次の該当 stage から適用される。残すことにしたチェックは新しい Sensor のひな形を作り、次の stage-graph のコンパイルで結び付けられる。stage の <code>memory.md</code> の日誌が、残すものとして提示されることはない。<a href="../09-rules-and-the-learning-loop/">rule と learning loop</a>を参照。</td>
+<td><strong><abbr title="stage 内の修正を、永続的な practice と Sensor に変える仕組み。">Learning loop</abbr></strong></td>
+<td>stage 内の修正を、永続的な practice と <abbr title=".claude/sensors/ の manifest で定義される決定論的な検証チェック（例: aidlc-linter.md、aidlc-type-check.md）。">Sensor</abbr> に変える仕組み。learnings が on で、次回も通用する形であなたが agent を修正した場合、agent は続く人の approval gate の前に、そうした修正ごとに 1 回、<code>You asked me to &lt;your change&gt;. Keep that for next time?</code> と尋ね、<strong>Yes, for this project</strong>、<strong>Yes, for the team</strong>、<strong>No</strong> を提示する。修正がなければ何も尋ねず、残すようはっきり依頼したメモは、確認の質問なしで残される。残すことにした修正は、<code>aidlc/spaces/&lt;active-space&gt;/memory/project.md</code> または <code>team.md</code> に、agent が選んだ見出しの下に practice として書かれ、現在の workflow の次の該当 stage から適用される。残すことにしたチェックは新しい <abbr title=".claude/sensors/ の manifest で定義される決定論的な検証チェック（例: aidlc-linter.md、aidlc-type-check.md）。">Sensor</abbr> のひな形を作り、次の stage-graph のコンパイルで結び付けられる。stage の <code>memory.md</code> の日誌が、残すものとして提示されることはない。<a href="../09-rules-and-the-learning-loop/">rule と learning loop</a>を参照。</td>
 </tr>
 <tr>
-<td><strong>Lifecycle</strong></td>
+<td><strong><abbr title="AI-DLC の方法論全体: AI-Driven Development Life Cycle。">Lifecycle</abbr></strong></td>
 <td>AI-DLC の方法論全体: AI-Driven Development Life Cycle。方法論の 1 回の実行が workflow である。公開されている native の操作は <code>config</code>、<code>doctor</code>、<code>version</code>、<code>update</code>、<code>use</code>、<code>uninstall</code> である。</td>
 </tr>
 <tr>
-<td><strong>Machine lifecycle command</strong></td>
+<td><strong><abbr title="ユーザーごとのリリースや設定を管理する native の aidlc の経路。">Machine lifecycle command</abbr></strong></td>
 <td>ユーザーごとのリリースや設定を管理する native の <code>aidlc</code> の経路。プロジェクトの <code>.aidlc-version</code> の固定に従わず、常にアクティブな binary から実行され、プロジェクトの workflow データは変更しない。</td>
 </tr>
 <tr>
-<td><strong>Manifest</strong></td>
-<td>harness の <code>harness/&lt;name&gt;/manifest.ts</code>。<strong>Core</strong> をその harness の <strong>Distribution</strong> へどう投影するか（ディレクトリの対応、rules の改名、手書きのファイル、任意の <code>emit</code> plugin）を <strong>Packager</strong> に伝える宣言的な契約。harness の追加は、ほとんど manifest を 1 つ書くことである。</td>
+<td><strong><abbr title="harness の harness/&lt;name&gt;/manifest.ts。">Manifest</abbr></strong></td>
+<td>harness の <code>harness/&lt;name&gt;/manifest.ts</code>。<strong><abbr title="core/ にある、手書きで harness 非依存の信頼できる唯一の情報源。">Core</abbr></strong> をその harness の <strong><abbr title="Packager が Core から生成する、1 つの harness 向けの projection。">Distribution</abbr></strong> へどう投影するか（ディレクトリの対応、rules の改名、手書きのファイル、任意の <code>emit</code> plugin）を <strong><abbr title="scripts/package.ts。">Packager</abbr></strong> に伝える宣言的な契約。harness の追加は、ほとんど manifest を 1 つ書くことである。</td>
 </tr>
 <tr>
-<td><strong>MCP server</strong></td>
-<td>プロジェクトのルート（<code>.claude/</code> の隣）の <code>.mcp.json</code> で宣言され、Claude Code のセッションに提供される外部ツールサーバー。この実装には 5 つ同梱される: <code>context7</code> と 4 つの AWS サーバー（<code>aws-mcp</code>、<code>aws-pricing</code>、<code>aws-iac</code>、<code>aws-serverless</code>）。すべての agent はセッションの全 MCP サーバーを引き継ぐ。agent ごとの許可はなく、agent に使わせないようにするには、<code>tools:</code> 許可リストを特定の <code>mcp__&lt;server&gt;__&lt;tool&gt;</code> の id に絞る。認証情報を持たないサーバーは単に利用できないだけで、workflow を妨げることはない。<a href="../../../docs/reference/14-claude-features/#mcp-servers">Harness Primitives Mapping — MCP Servers</a> と <a href="../01-getting-started/#mcp-servers-optional">はじめに</a>を参照。</td>
+<td><strong><abbr title="プロジェクトのルート（.claude/ の隣）の .mcp.json で宣言され、Claude Code のセッションに提供される外部ツールサーバー。">MCP server</abbr></strong></td>
+<td>プロジェクトのルート（<code>.claude/</code> の隣）の <code>.mcp.json</code> で宣言され、Claude Code のセッションに提供される外部ツールサーバー。この実装には 5 つ同梱される: <code>context7</code> と 4 つの AWS サーバー（<code>aws-mcp</code>、<code>aws-pricing</code>、<code>aws-iac</code>、<code>aws-serverless</code>）。すべての agent はセッションの全 MCP サーバーを引き継ぐ。agent ごとの許可はなく、agent に使わせないようにするには、<code>tools:</code> 許可リストを特定の <code>mcp__&lt;server&gt;__&lt;tool&gt;</code> の id に絞る。認証情報を持たないサーバーは単に利用できないだけで、workflow を妨げることはない。<a href="../../../docs/reference/14-claude-features/#mcp-servers"><abbr title="AI-DLC core の CLI 配布物。">Harness</abbr> Primitives Mapping — MCP Servers</a> と <a href="../01-getting-started/#mcp-servers-optional">はじめに</a>を参照。</td>
 </tr>
 <tr>
-<td><strong>memory.md</strong></td>
+<td><strong><abbr title="&lt;record&gt;/&lt;phase&gt;/&lt;stage&gt;/memory.md（intent の record dir の下）にある stage ごとの観察日誌。">memory.md</abbr></strong></td>
 <td><code>&lt;record&gt;/&lt;phase&gt;/&lt;stage&gt;/memory.md</code>（intent の record dir の下）にある stage ごとの観察日誌。Unit ごとに 1 回実行される stage では <code>&lt;record&gt;/construction/&lt;unit&gt;/&lt;stage&gt;/memory.md</code>（日誌の場所を移した更新より前に始めた作業は、メモを stage の日誌に保持し、そこから引き続き読まれる）。learnings の手順が on の場合にだけ、engine が run-stage directive を出力するときに作成し、orchestrator が維持する（手で編集しない）。Interpretations、Deviations、Tradeoffs、Open questions を記録する。これは agent の推論についての stage の記録であり、learning loop がこれを残すものとして提示することはない。</td>
 </tr>
 <tr>
-<td><strong>Mob execution</strong></td>
+<td><strong><abbr title="上限のあるラウンドで dispatch される mesh（mode: mob）。">Mob execution</abbr></strong></td>
 <td>上限のあるラウンドで dispatch される mesh（<code>mode: mob</code>）。lead が下書きし、互いの内容が見えない collaborator が並行して contribution ファイルを書き、lead が統合し、解決しない判断は人に委ねることがある。同梱の mob は User Stories (2.4) である。collaborator が off の場合（<code>enterprise</code> を除くすべての同梱 scope）、lead は mob ラウンドなしで単独で実行する。</td>
 </tr>
 <tr>
-<td><strong>Multi-repo intent</strong></td>
+<td><strong><abbr title="作業が複数の兄弟コード repo にまたがる intent。">Multi-repo intent</abbr></strong></td>
 <td>作業が複数の兄弟コード repo にまたがる intent。repo の集合は作成時に取得され（<code>--repos a,b</code> で明示するか、<code>repos.json</code> が宣言していてディスク上にある repo（<code>path</code> がどこを指していても対象）と、workspace ルート直下で <code>.git</code> を持つほかのすべての子ディレクトリから取得する。ただし、隣に独自のコードを持つプロジェクトの git submodule は除く）、intent の <code>intents.json</code> の行に <code>repos</code> として保存される。Construction は、各 git 操作を <code>--repo &lt;name&gt;</code> で特定の repo に固定する。repo の記録がない intent は、従来の単一 repo の場合である（git はプロジェクトディレクトリで実行される）。<a href="../14-artifacts-reference/">Artifacts Reference</a>を参照。</td>
 </tr>
 <tr>
-<td><strong>Native channel</strong></td>
+<td><strong><abbr title="推奨されるユーザーごとのインストール経路。">Native channel</abbr></strong></td>
 <td>推奨されるユーザーごとのインストール経路。native の <code>aidlc</code> binary と、バージョンが一致する harness runtime をマシンの versions ディレクトリに置く。そのインストーラーとプロジェクトの bootstrap には、Bun、Node.js、Git は不要である。Alpine の musl ホストでは、まず <code>apk add libgcc libstdc++</code> で、Bun と Node.js に共通する runtime の前提をインストールする。</td>
 </tr>
 <tr>
-<td><strong>Offline package</strong></td>
+<td><strong><abbr title="ネットワークなしでインストールするために、そのまま丸ごと転送するリリース asset 一式。">Offline package</abbr></strong></td>
 <td>ネットワークなしでインストールするために、そのまま丸ごと転送するリリース asset 一式。プラットフォームの binary、runtime の payload、インストーラー、<code>version.json</code>、<code>checksums.txt</code>、<code>aidlc-release.intoto.jsonl</code> provenance bundle を含む。</td>
 </tr>
 <tr>
-<td><strong>opencode</strong></td>
-<td>opencode の harness（opencode.ai）。現在の AI-DLC の harness 配布物の 1 つ。ソースからのビルドでは、<code>core/</code> + <code>harness/opencode/</code> から git 管理外のローカル projection を <code>dist/opencode/</code> に生成する。リリースでは <code>runtime/opencode/</code> に含まれる。engine のツリーは <code>.aidlc/</code> に配置される（opencode は <code>.opencode/tools/*.ts</code> を custom tool として自動 import するため、engine はそこに置けない）。<code>.opencode/</code> には native の shell（subagent、<code>/aidlc</code> コマンド、hook-adapter plugin）だけがあり、AIDLC の method はプロジェクトルートの <code>opencode.json</code> の <code>instructions</code> の glob を通じて読み込まれる。<code>/aidlc</code> で呼び出す。<a href="../harnesses/opencode/">opencode での AI-DLC</a>を参照。</td>
+<td><strong><abbr title="opencode の harness（opencode.ai）。">opencode</abbr></strong></td>
+<td><abbr title="opencode の harness（opencode.ai）。">opencode</abbr> の harness（<abbr title="opencode の harness（opencode.ai）。">opencode</abbr>.ai）。現在の AI-DLC の harness 配布物の 1 つ。ソースからのビルドでは、<code>core/</code> + <code>harness/opencode/</code> から git 管理外のローカル projection を <code>dist/opencode/</code> に生成する。リリースでは <code>runtime/opencode/</code> に含まれる。engine のツリーは <code>.aidlc/</code> に配置される（<abbr title="opencode の harness（opencode.ai）。">opencode</abbr> は <code>.opencode/tools/*.ts</code> を custom tool として自動 import するため、engine はそこに置けない）。<code>.opencode/</code> には native の shell（subagent、<code>/aidlc</code> コマンド、hook-adapter plugin）だけがあり、AIDLC の method はプロジェクトルートの <code>opencode.json</code> の <code>instructions</code> の glob を通じて読み込まれる。<code>/aidlc</code> で呼び出す。<a href="../harnesses/opencode/"><abbr title="opencode の harness（opencode.ai）。">opencode</abbr> での AI-DLC</a>を参照。</td>
 </tr>
 <tr>
-<td><strong>GitHub Copilot</strong></td>
-<td>GitHub Copilot の harness。現在の AI-DLC の harness 配布物の 1 つ。ソースからのビルドでは、<code>core/</code> + <code>harness/copilot/</code> から git 管理外のローカル projection を <code>dist/copilot/</code> に生成する。リリースでは <code>runtime/copilot/</code> に含まれる。1 回のインストールで Copilot の両方の画面（Copilot CLI と VS Code の agent mode。どちらも同じプロジェクトファイルを読む）に対応する。engine のツリーは <code>.aidlc/</code> に配置される。<code>.github/</code> には aidlc の名前が付いた native の出力（hook の配線 <code>hooks/aidlc.json</code>、persona の custom agent、skills ツリー）だけがあり、あなたの repo の <code>.github/</code> を置き換えるのではなく、そこにマージされる。AIDLC の method は、プロジェクトルートの <code>AGENTS.md</code> の <code>@</code> import 行を通じて読み込まれる。<code>/aidlc</code> で呼び出す。<a href="../harnesses/copilot/">GitHub Copilot での AI-DLC</a>を参照。</td>
+<td><strong><abbr title="GitHub Copilot の harness。">GitHub Copilot</abbr></strong></td>
+<td><abbr title="GitHub Copilot の harness。">GitHub Copilot</abbr> の harness。現在の AI-DLC の harness 配布物の 1 つ。ソースからのビルドでは、<code>core/</code> + <code>harness/copilot/</code> から git 管理外のローカル projection を <code>dist/copilot/</code> に生成する。リリースでは <code>runtime/copilot/</code> に含まれる。1 回のインストールで Copilot の両方の画面（Copilot CLI と VS Code の agent mode。どちらも同じプロジェクトファイルを読む）に対応する。engine のツリーは <code>.aidlc/</code> に配置される。<code>.github/</code> には aidlc の名前が付いた native の出力（hook の配線 <code>hooks/aidlc.json</code>、persona の custom agent、skills ツリー）だけがあり、あなたの repo の <code>.github/</code> を置き換えるのではなく、そこにマージされる。AIDLC の method は、プロジェクトルートの <code>AGENTS.md</code> の <code>@</code> import 行を通じて読み込まれる。<code>/aidlc</code> で呼び出す。<a href="../harnesses/copilot/"><abbr title="GitHub Copilot の harness。">GitHub Copilot</abbr> での AI-DLC</a>を参照。</td>
 </tr>
 <tr>
-<td><strong>Orchestrator</strong></td>
-<td>workflow の駆動の仕方を指す総称。次に何が起きるかを決める決定論的な <strong>Engine</strong> と、それを実行する <strong>Conductor</strong>（<code>SKILL.md</code>）からなる。<code>/aidlc</code> で呼び出す。<a href="../../../docs/reference/17-skill-system/">Engine と Skill System</a>を参照。</td>
+<td><strong><abbr title="workflow の駆動の仕方を指す総称。">Orchestrator</abbr></strong></td>
+<td>workflow の駆動の仕方を指す総称。次に何が起きるかを決める決定論的な <strong><abbr title="決定論的なオーケストレーションのツール（aidlc-orchestrate.ts。">Engine</abbr></strong> と、それを実行する <strong><abbr title="/aidlc セッションそのもの（SKILL.md）。">Conductor</abbr></strong>（<code>SKILL.md</code>）からなる。<code>/aidlc</code> で呼び出す。<a href="../../../docs/reference/17-skill-system/"><abbr title="決定論的なオーケストレーションのツール（aidlc-orchestrate.ts。">Engine</abbr> と <abbr title="harness がコマンドとして提供する、YAML frontmatter 付きの Markdown ファイル。">Skill</abbr> System</a>を参照。</td>
 </tr>
 <tr>
-<td><strong>Packager</strong></td>
-<td><code>scripts/package.ts</code>。<strong>Core</strong> と各 <strong>Manifest</strong> から、git 管理外のローカルの <code>dist/&lt;harness&gt;/</code>、<code>dist-release/&lt;harness&gt;/</code>、plugin の projection をすべて生成するビルド。<code>bun scripts/package.ts</code> はすべてをビルドする。<code>--check</code> は独立した一時ルートで 2 回ビルドし、CI の決定性の guard として結果をバイト単位で比較する。</td>
+<td><strong><abbr title="scripts/package.ts。">Packager</abbr></strong></td>
+<td><code>scripts/package.ts</code>。<strong><abbr title="core/ にある、手書きで harness 非依存の信頼できる唯一の情報源。">Core</abbr></strong> と各 <strong><abbr title="harness の harness/&lt;name&gt;/manifest.ts。">Manifest</abbr></strong> から、git 管理外のローカルの <code>dist/&lt;harness&gt;/</code>、<code>dist-release/&lt;harness&gt;/</code>、plugin の projection をすべて生成するビルド。<code>bun scripts/package.ts</code> はすべてをビルドする。<code>--check</code> は独立した一時ルートで 2 回ビルドし、CI の決定性の guard として結果をバイト単位で比較する。</td>
 </tr>
 <tr>
-<td><strong>Parallel batch</strong></td>
-<td><code>unit-of-work-dependency.md</code> (2.7) に基づく、依存関係が満たされた Unit の実行時のグループ。互いに依存せず、並行して実行できる。実行時の batch は Bolt の計画のグループ分けではない。autonomous swarm では、engine がすべての DAG の batch を収束させてから、Code Generation の stage gate を 1 つだけ提示する（中間の batch ごとに gate を出すことはない）。<code>SWARM_COMPLETED</code> が各実行時 batch を閉じる。</td>
+<td><strong><abbr title="unit-of-work-dependency.md (2.7) に基づく、依存関係が満たされた Unit の実行時のグループ。">Parallel batch</abbr></strong></td>
+<td><code>unit-of-work-dependency.md</code> (2.7) に基づく、依存関係が満たされた Unit の実行時のグループ。互いに依存せず、並行して実行できる。実行時の batch は <abbr title="依存関係でつながった 1 つ以上の Unit にまたがる、計画された Construction の提供単位。">Bolt</abbr> の計画のグループ分けではない。autonomous swarm では、engine がすべての DAG の batch を収束させてから、Code Generation の stage gate を 1 つだけ提示する（中間の batch ごとに gate を出すことはない）。<code>SWARM_COMPLETED</code> が各実行時 batch を閉じる。</td>
 </tr>
 <tr>
-<td><strong>Pipeline execution</strong></td>
+<td><strong><abbr title="宣言された順に link が実行される dispatch の連鎖（mode: pipeline）。">Pipeline execution</abbr></strong></td>
 <td>宣言された順に link が実行される dispatch の連鎖（<code>mode: pipeline</code>）。各 link は上流の作業をすべて参照する。各 return は現在の試行の永続的な receipt を発行し、最後の link が artifact を完成させる。同梱の pipeline は Reverse Engineering (2.1) で、登録された repo ごとに完全な receipt の連鎖が 1 つ必要である。</td>
 </tr>
 <tr>
-<td><strong>Phase</strong></td>
+<td><strong><abbr title="ライフサイクルの 5 つの大きな区分の 1 つ: Initialization (0)、Ideation (1)、Inception (2)、Construction (3)、Operation (4)。">Phase</abbr></strong></td>
 <td>ライフサイクルの 5 つの大きな区分の 1 つ: Initialization (0)、Ideation (1)、Inception (2)、Construction (3)、Operation (4)。各 phase は 3-9 の stage を含む（Initialization 3、Ideation 7、Inception 9、Construction 7、Operation 7）。</td>
 </tr>
 <tr>
-<td><strong>Phase boundary verification</strong></td>
+<td><strong><abbr title="Ideation、Inception、Construction の最後の stage（Approval and Handoff、Delivery Planning、CI Pipeline）が &lt;record&gt;/verification/ に書く追跡可能性のチェック。">Phase boundary verification</abbr></strong></td>
 <td>Ideation、Inception、Construction の最後の stage（Approval and Handoff、Delivery Planning、CI Pipeline）が <code>&lt;record&gt;/verification/</code> に書く追跡可能性のチェック。下流の stage がその上に積み上げる前に、欠けた対応関係、孤立した artifact、不整合を検出する。それらの stage のいずれかを skip する計画では、その phase のチェックは行われない。<a href="../14-artifacts-reference/#phase-boundary-verification">Artifacts Reference</a>を参照。</td>
 </tr>
 <tr>
-<td><strong>Plane</strong></td>
-<td>framework が分離する 3 つの関心事の 1 つで、ネットワークアーキテクチャから借りた概念。<strong>control plane</strong>（stage の定義、Rules、Sensors。何が実行されるべきかのスキーマで、コンパイル時に解決される）、<strong>data plane</strong>（実際の stage の実行、Bolt、監査テレメトリー）、<strong>management plane</strong>（<code>/aidlc --doctor</code>、監査の照会、<code>CLAUDE.md</code>）。ユーザー向けの説明は<a href="../09-rules-and-the-learning-loop/">rule と learning loop</a>、完全なモデルは <code>docs/reference/02-plane-architecture.md</code> を参照。</td>
+<td><strong><abbr title="framework が分離する 3 つの関心事の 1 つで、ネットワークアーキテクチャから借りた概念。">Plane</abbr></strong></td>
+<td>framework が分離する 3 つの関心事の 1 つで、ネットワークアーキテクチャから借りた概念。<strong>control plane</strong>（stage の定義、<abbr title="workspace ルートの active space の memory layer（aidlc/spaces/&lt;active-space&gt;/memory/）に一度だけ書き、各 harness の native な取り込み（Claude の @ import stub、K…">Rule</abbr>、<abbr title=".claude/sensors/ の manifest で定義される決定論的な検証チェック（例: aidlc-linter.md、aidlc-type-check.md）。">Sensor</abbr>。何が実行されるべきかのスキーマで、コンパイル時に解決される）、<strong>data plane</strong>（実際の stage の実行、<abbr title="依存関係でつながった 1 つ以上の Unit にまたがる、計画された Construction の提供単位。">Bolt</abbr>、監査テレメトリー）、<strong>management plane</strong>（<code>/aidlc --doctor</code>、監査の照会、<code>CLAUDE.md</code>）。ユーザー向けの説明は<a href="../09-rules-and-the-learning-loop/">rule と learning loop</a>、完全なモデルは <code>docs/reference/02-plane-architecture.md</code> を参照。</td>
 </tr>
 <tr>
-<td><strong>Project pin</strong></td>
+<td><strong><abbr title="engine コマンドに使う保持済みの native engine を選択する、commit される厳密な semver の .aidlc-version ファイル。">Project pin</abbr></strong></td>
 <td>engine コマンドに使う保持済みの native engine を選択する、commit される厳密な semver の <code>.aidlc-version</code> ファイル。<code>aidlc config --pin</code> は、完全な binary と対応するプロジェクトの harness を検証し、マシンローカルの解決先を記録し、<code>pins.json</code> に pin を登録してそのリリースを pruning から保護する。安定したコマンドランチャーは、整合性を確認するアクティブな dispatcher を起動し、dispatcher はプロジェクトの操作を実行する前に、固定された runtime を検証して選択する。</td>
 </tr>
 <tr>
-<td><strong>Projection stamp</strong></td>
+<td><strong><abbr title="生成される tools/data/aidlc-stamp.json の識別情報。">Projection stamp</abbr></strong></td>
 <td>生成される <code>tools/data/aidlc-stamp.json</code> の識別情報。投影されたツリーの framework のバージョン、配布物、harness ディレクトリを記録する。起動時と doctor は、これを使ってバージョンのずれを検出する。</td>
 </tr>
 <tr>
-<td><strong>Record dir</strong></td>
-<td>1 つの intent の artifact、stage ごとの <code>memory.md</code> 日誌、<code>aidlc-state.md</code>、<code>audit/</code> の shard を保持する intent ごとのディレクトリ: <code>aidlc/spaces/&lt;space&gt;/intents/&lt;YYMMDD&gt;-&lt;label&gt;/</code>（<code>&lt;record&gt;/</code> と表記する）。intent ごとに 1 つあり、明示的な selector やセッションごとの binding が、共有の <code>active-intent</code> ポインターより優先される。<strong>Space</strong>、<strong>Intent</strong> を参照。</td>
+<td><strong><abbr title="1 つの intent の artifact、stage ごとの memory.md 日誌、aidlc-state.md、audit/ の shard を保持する intent ごとのディレクトリ: aidlc/spaces/&lt;space&gt;/intents/&lt;YYM…">Record dir</abbr></strong></td>
+<td>1 つの intent の artifact、stage ごとの <code>memory.md</code> 日誌、<code>aidlc-state.md</code>、<code>audit/</code> の shard を保持する intent ごとのディレクトリ: <code>aidlc/spaces/&lt;space&gt;/intents/&lt;YYMMDD&gt;-&lt;label&gt;/</code>（<code>&lt;record&gt;/</code> と表記する）。intent ごとに 1 つあり、明示的な selector やセッションごとの binding が、共有の <code>active-intent</code> ポインターより優先される。<strong><abbr title="aidlc/spaces/&lt;space&gt;/ にある workspace 内のチームごとの領域。">Space</abbr></strong>、<strong><abbr title="space の intents.json レジストリの 1 行（{uuid, slug, dirName, scope, repos, status}）として追跡される作業単位。">Intent</abbr></strong> を参照。</td>
 </tr>
 <tr>
-<td><strong>Refresh baseline</strong></td>
+<td><strong><abbr title="init が所有する tools/data/aidlc-manifest.json。">Refresh baseline</abbr></strong></td>
 <td>init が所有する <code>tools/data/aidlc-manifest.json</code>。framework が所有するファイルと型付きの root contribution のハッシュを記録する。<code>aidlc config</code> はこれを使って refresh の操作を分類し、ローカルの編集を検出し、廃止された所有内容を安全に削除し、プロジェクトが所有するデータを保持する。</td>
 </tr>
 <tr>
-<td><strong>Release channel</strong></td>
-<td><strong>Native channel</strong> を参照。その <code>aidlc-runtime-X.Y.Z.tar.gz</code> の payload は、新しく再生成したローカルの <code>dist-release/&lt;harness&gt;/</code> の projection から組み立てられ、TLS と SHA-256 で認証され、リリース workflow が provenance を証明する。</td>
+<td><strong><abbr title="Native channel を参照。">Release channel</abbr></strong></td>
+<td><strong><abbr title="推奨されるユーザーごとのインストール経路。">Native channel</abbr></strong> を参照。その <code>aidlc-runtime-X.Y.Z.tar.gz</code> の payload は、新しく再生成したローカルの <code>dist-release/&lt;harness&gt;/</code> の projection から組み立てられ、TLS と SHA-256 で認証され、リリース workflow が provenance を証明する。</td>
 </tr>
 <tr>
-<td><strong>Retained version</strong></td>
+<td><strong><abbr title="ユーザーごとの versions ディレクトリに並べて保存される、完全な native binary、リリース manifest、0 個以上の harness runtime。">Retained version</abbr></strong></td>
 <td>ユーザーごとの versions ディレクトリに並べて保存される、完全な native binary、リリース manifest、0 個以上の harness runtime。アクティブ、rollback、登録された固定のバージョンは pruning から保護される。</td>
 </tr>
 <tr>
-<td><strong>Root integration</strong></td>
+<td><strong><abbr title="宣言された方針（managed block、JSON map、JSON array、ファイル全体）に従って aidlc config が調整する、プロジェクトルートのファイルへの contribution。">Root integration</abbr></strong></td>
 <td>宣言された方針（managed block、JSON map、JSON array、ファイル全体）に従って <code>aidlc config</code> が調整する、プロジェクトルートのファイルへの contribution。所有権は明示され、無関係なプロジェクトの内容は保持されるか、衝突となる。</td>
 </tr>
 <tr>
-<td><strong>Result</strong></td>
+<td><strong><abbr title="チームの push が Unit の claim に送り返すもの。">Result</abbr></strong></td>
 <td>チームの push が Unit の claim に送り返すもの。repo ごとの branch、開始した commit、push したすべての head、変更した各ファイルの blob に加え、lead のプロジェクトの後続 stage が読む Unit の出力を含む。lead のプロジェクトは、これを各 repo の integration branch と照合する。</td>
 </tr>
 <tr>
-<td><strong>Reviewer</strong></td>
-<td>quality gate の agent（<code>aidlc-product-lead-agent</code>（requirements/stories/mockups）または <code>aidlc-architecture-reviewer-agent</code>（技術設計））。stage が <code>reviewer:</code> と、明示的に必須の Markdown の <code>review_artifact:</code> を宣言している場合に、stage 本体が artifact を生成した後、別の sub-agent として呼び出される。reviewer はレビューを 1 件（READY / NOT-READY と指摘事項）、依頼が指定するレビューファイルに書き、artifact には書かない。engine はそれをその artifact をキーとするレビュー記録として記録する。依頼時点の artifact/source の fingerprint、厳密な Verdict/Reviewer/Iteration フィールド、安定した完了スナップショットにより、変更された作業が認証されることを防ぐ。adversarial な NOT-READY では builder が再実行し、<code>reviewer_max_iterations</code>（デフォルト 2）まで繰り返してから、未解決の指摘を人の承認ゲートで提示する。reviewer には厳格なターン数の上限がある（Claude Code では <code>maxTurns: 60</code>、opencode では <code>steps: 60</code>、その他では文章での指示）。未完了のレビューは 1 回再試行し、その後は最終的な NOT-READY を記録する。reviewer が先へ進むのを止めることはなく、常に人が決める。<a href="../06-agents/">Agents</a>を参照。</td>
+<td><strong><abbr title="quality gate の agent（aidlc-product-lead-agent（requirements/stories/mockups）または aidlc-architecture-reviewer-agent（技術設計））。">Reviewer</abbr></strong></td>
+<td>quality gate の agent（<code>aidlc-product-lead-agent</code>（requirements/stories/mockups）または <code>aidlc-architecture-reviewer-agent</code>（技術設計））。stage が <code>reviewer:</code> と、明示的に必須の Markdown の <code>review_artifact:</code> を宣言している場合に、stage 本体が artifact を生成した後、別の subagent として呼び出される。reviewer はレビューを 1 件（READY / NOT-READY と指摘事項）、依頼が指定するレビューファイルに書き、artifact には書かない。engine はそれをその artifact をキーとするレビュー記録として記録する。依頼時点の artifact/source の fingerprint、厳密な Verdict/<abbr title="quality gate の agent（aidlc-product-lead-agent（requirements/stories/mockups）または aidlc-architecture-reviewer-agent（技術設計））。">Reviewer</abbr>/Iteration フィールド、安定した完了スナップショットにより、変更された作業が認証されることを防ぐ。adversarial な NOT-READY では builder が再実行し、<code>reviewer_max_iterations</code>（デフォルト 2）まで繰り返してから、未解決の指摘を人の approval gate で提示する。reviewer には厳格なターン数の上限がある（Claude Code では <code>maxTurns: 60</code>、<abbr title="opencode の harness（opencode.ai）。">opencode</abbr> では <code>steps: 60</code>、その他では文章での指示）。未完了のレビューは 1 回再試行し、その後は最終的な NOT-READY を記録する。reviewer が先へ進むのを止めることはなく、常に人が決める。<a href="../06-agents/">Agents</a>を参照。</td>
 </tr>
 <tr>
-<td><strong>Rule</strong></td>
-<td>workspace ルートの active space の memory layer（<code>aidlc/spaces/&lt;active-space&gt;/memory/</code>）に一度だけ書き、各 harness の native な取り込み（Claude の <code>@</code> import stub、Kiro CLI の resources や IDE の steering、Codex では engine によるステップごとの rule の配信、opencode の <code>instructions</code> glob、Copilot の <code>AGENTS.md</code> の <code>@</code> import）でコンテキストに読み込まれ、対象のすべての stage に適用される永続的な行動の rule。rule は、厳密に追加のみの 5 層の連鎖（org → team → project → phase → stage）で解決され、該当する rule はすべてコンテキストに現れる。より広い層が上書きされることはなく、追加されるだけである。rule は <strong>control loop</strong> の feedforward 側であり、決定論的な検証のために Sensor と組み合わせることができる。<a href="../09-rules-and-the-learning-loop/">rule と learning loop</a>を参照。</td>
+<td><strong><abbr title="workspace ルートの active space の memory layer（aidlc/spaces/&lt;active-space&gt;/memory/）に一度だけ書き、各 harness の native な取り込み（Claude の @ import stub、K…">Rule</abbr></strong></td>
+<td>workspace ルートの active space の memory layer（<code>aidlc/spaces/&lt;active-space&gt;/memory/</code>）に一度だけ書き、各 harness の native な取り込み（Claude の <code>@</code> import stub、<abbr title="Kiro の harness。">Kiro</abbr> CLI の resources や IDE の steering、<abbr title="OpenAI Codex CLI の harness。">Codex</abbr> では engine によるステップごとの <abbr title="workspace ルートの active space の memory layer（aidlc/spaces/&lt;active-space&gt;/memory/）に一度だけ書き、各 harness の native な取り込み（Claude の @ import stub、K…">Rule</abbr> の配信、<abbr title="opencode の harness（opencode.ai）。">opencode</abbr> の <code>instructions</code> glob、Copilot の <code>AGENTS.md</code> の <code>@</code> import）でコンテキストに読み込まれ、対象のすべての stage に適用される永続的な行動の <abbr title="workspace ルートの active space の memory layer（aidlc/spaces/&lt;active-space&gt;/memory/）に一度だけ書き、各 harness の native な取り込み（Claude の @ import stub、K…">Rule</abbr>。<abbr title="workspace ルートの active space の memory layer（aidlc/spaces/&lt;active-space&gt;/memory/）に一度だけ書き、各 harness の native な取り込み（Claude の @ import stub、K…">Rule</abbr> は、厳密に追加のみの 5 層の連鎖（org → team → project → phase → stage）で解決され、該当する <abbr title="workspace ルートの active space の memory layer（aidlc/spaces/&lt;active-space&gt;/memory/）に一度だけ書き、各 harness の native な取り込み（Claude の @ import stub、K…">Rule</abbr> はすべてコンテキストに現れる。より広い層が上書きされることはなく、追加されるだけである。<abbr title="workspace ルートの active space の memory layer（aidlc/spaces/&lt;active-space&gt;/memory/）に一度だけ書き、各 harness の native な取り込み（Claude の @ import stub、K…">Rule</abbr> は <strong>control loop</strong> の feedforward 側であり、決定論的な検証のために <abbr title=".claude/sensors/ の manifest で定義される決定論的な検証チェック（例: aidlc-linter.md、aidlc-type-check.md）。">Sensor</abbr> と組み合わせることができる。<a href="../09-rules-and-the-learning-loop/">rule と learning loop</a>を参照。</td>
 </tr>
 <tr>
-<td><strong>Runtime graph</strong></td>
-<td>intent の record dir にある、workflow ごとの <code>runtime-graph.json</code> という artefact。構造上の stage graph を data plane で写したもので、承認ゲートのたびに監査ログから具体化される。どの stage が実行され、どの Bolt が分岐し、どの Sensor が発火したか、<code>memory.md</code> のエントリー数を記録する。doctor と learning loop が読む、照会可能な実行ビューである。</td>
+<td><strong><abbr title="intent の record dir にある、workflow ごとの runtime-graph.json という artifact。">Runtime graph</abbr></strong></td>
+<td>intent の record dir にある、workflow ごとの <code>runtime-graph.json</code> という artifact。構造上の stage graph を data plane で写したもので、approval gate のたびに監査ログから具体化される。どの stage が実行され、どの <abbr title="依存関係でつながった 1 つ以上の Unit にまたがる、計画された Construction の提供単位。">Bolt</abbr> が分岐し、どの <abbr title=".claude/sensors/ の manifest で定義される決定論的な検証チェック（例: aidlc-linter.md、aidlc-type-check.md）。">Sensor</abbr> が発火したか、<code>memory.md</code> のエントリー数を記録する。doctor と learning loop が読む、照会可能な実行ビューである。</td>
 </tr>
 <tr>
-<td><strong>Scope</strong></td>
+<td><strong><abbr title="どの stage をどの depth で実行するかを決める、11 の名前付き構成（enterprise、feature、mvp、poc、bugfix、refactor、infra、security-patch、classic、workshop、express）の 1 つ。">Scope</abbr></strong></td>
 <td>どの stage をどの depth で実行するかを決める、11 の名前付き構成（enterprise、feature、mvp、poc、bugfix、refactor、infra、security-patch、classic、workshop、express）の 1 つ。agent が自由記述の intent から 1 つを提案し、あなたが確認する。</td>
 </tr>
 <tr>
-<td><strong>Sensor</strong></td>
-<td><code>.claude/sensors/</code> の manifest で定義される決定論的な検証チェック（例: <code>aidlc-linter.md</code>、<code>aidlc-type-check.md</code>）。Sensor は、対象に一致する Write/Edit の呼び出し時、または人が回答する承認ゲートで既存の成果物ごとに 1 回（stage 全体を読むチェックは出力フォルダーごとに 1 回）実行され（Construction の autonomy で承認される gate では blocking の Sensor だけが実行される）、<code>SENSOR_*</code> の監査行を記録する。gate で発火する binding は advisory か blocking のいずれかで、blocking の指摘には修正か、監査に残る明示的な override が必要である。stage は frontmatter の <code>sensors:</code> リストで、どの Sensor が発火するかを宣言する。Sensor は <strong>control loop</strong> の feedback 側で、Rule は feedforward 側である。<a href="../09-rules-and-the-learning-loop/">rule と learning loop</a>を参照。</td>
+<td><strong><abbr title=".claude/sensors/ の manifest で定義される決定論的な検証チェック（例: aidlc-linter.md、aidlc-type-check.md）。">Sensor</abbr></strong></td>
+<td><code>.claude/sensors/</code> の manifest で定義される決定論的な検証チェック（例: <code>aidlc-linter.md</code>、<code>aidlc-type-check.md</code>）。<abbr title=".claude/sensors/ の manifest で定義される決定論的な検証チェック（例: aidlc-linter.md、aidlc-type-check.md）。">Sensor</abbr> は、対象に一致する Write/Edit の呼び出し時、または人が回答する approval gate で既存の成果物ごとに 1 回（stage 全体を読むチェックは出力フォルダーごとに 1 回）実行され（Construction の autonomy で承認される gate では blocking の <abbr title=".claude/sensors/ の manifest で定義される決定論的な検証チェック（例: aidlc-linter.md、aidlc-type-check.md）。">Sensor</abbr> だけが実行される）、<code>SENSOR_*</code> の監査行を記録する。gate で発火する binding は advisory か blocking のいずれかで、blocking の指摘には修正か、監査に残る明示的な override が必要である。stage は frontmatter の <code>sensors:</code> リストで、どの <abbr title=".claude/sensors/ の manifest で定義される決定論的な検証チェック（例: aidlc-linter.md、aidlc-type-check.md）。">Sensor</abbr> が発火するかを宣言する。<abbr title=".claude/sensors/ の manifest で定義される決定論的な検証チェック（例: aidlc-linter.md、aidlc-type-check.md）。">Sensor</abbr> は <strong>control loop</strong> の feedback 側で、<abbr title="workspace ルートの active space の memory layer（aidlc/spaces/&lt;active-space&gt;/memory/）に一度だけ書き、各 harness の native な取り込み（Claude の @ import stub、K…">Rule</abbr> は feedforward 側である。<a href="../09-rules-and-the-learning-loop/">rule と learning loop</a>を参照。</td>
 </tr>
 <tr>
-<td><strong>Test strategy</strong></td>
+<td><strong><abbr title="生成するテストの数と含めるテストの種類を制御する、3 つのテスト量のレベル（Minimal、Standard、Comprehensive）の 1 つ。">Test strategy</abbr></strong></td>
 <td>生成するテストの数と含めるテストの種類を制御する、3 つのテスト量のレベル（Minimal、Standard、Comprehensive）の 1 つ。depth とは独立で、scope が上書きを宣言していなければ、有効な depth がデフォルトになる。<a href="../05-scopes-and-depth/#the-3-test-strategy-levels">scope、depth、test strategy</a>を参照。</td>
 </tr>
 <tr>
-<td><strong>Transaction</strong></td>
+<td><strong><abbr title="宛先のファイルシステム上にステージングし、期待する現在の状態と照合し、アトミックな rename で commit する、プロジェクトまたはマシンの変更。">Transaction</abbr></strong></td>
 <td>宛先のファイルシステム上にステージングし、期待する現在の状態と照合し、アトミックな rename で commit する、プロジェクトまたはマシンの変更。commit に失敗した場合は rollback する。復旧できない証拠は、doctor が報告する <code>.aidlc-recovery-*</code> の隔離領域に保持される。</td>
 </tr>
 <tr>
-<td><strong>Session</strong></td>
-<td><code>/aidlc</code>（Codex では <code>$aidlc</code>）を実行する、harness での 1 つの会話（Claude Code のセッション、Kiro IDE のチャット、Codex CLI のセッションなど）。再開の仕組みにより、workflow は複数のセッションにまたがることができる。</td>
+<td><strong><abbr title="/aidlc（Codex では $aidlc）を実行する、harness での 1 つの会話（Claude Code のセッション、Kiro IDE のチャット、Codex CLI のセッションなど）。">Session</abbr></strong></td>
+<td><code>/aidlc</code>（<abbr title="OpenAI Codex CLI の harness。">Codex</abbr> では <code>$aidlc</code>）を実行する、harness での 1 つの会話（Claude Code のセッション、<abbr title="Kiro の harness。">Kiro</abbr> IDE のチャット、<abbr title="OpenAI Codex CLI の harness。">Codex</abbr> CLI のセッションなど）。再開の仕組みにより、workflow は複数のセッションにまたがることができる。</td>
 </tr>
 <tr>
-<td><strong>Skill</strong></td>
-<td>harness がコマンドとして提供する、YAML frontmatter 付きの Markdown ファイル。Claude Code では <code>.claude/skills/</code> にあり <code>/</code> で入力する。Codex では <code>.agents/skills/</code> にあり <code>$</code> で入力する。harness ごとに独自のフォルダーがある（<a href="../17-skills/">skill と runner コマンド</a>を参照）。AI-DLC の orchestrator は <code>aidlc</code> skill として実装されている。ユーザー向けの文書では、「skill」より「command」を使うことが望ましい。</td>
+<td><strong><abbr title="harness がコマンドとして提供する、YAML frontmatter 付きの Markdown ファイル。">Skill</abbr></strong></td>
+<td>harness がコマンドとして提供する、YAML frontmatter 付きの Markdown ファイル。Claude Code では <code>.claude/skills/</code> にあり <code>/</code> で入力する。<abbr title="OpenAI Codex CLI の harness。">Codex</abbr> では <code>.agents/skills/</code> にあり <code>$</code> で入力する。harness ごとに独自のフォルダーがある（<a href="../17-skills/"><abbr title="harness がコマンドとして提供する、YAML frontmatter 付きの Markdown ファイル。">Skill</abbr> と runner コマンド</a>を参照）。AI-DLC の orchestrator は <code>aidlc</code> skill として実装されている。ユーザー向けの文書では、「skill」より「command」を使うことが望ましい。</td>
 </tr>
 <tr>
-<td><strong>Space</strong></td>
-<td><code>aidlc/spaces/&lt;space&gt;/</code> にある workspace 内のチームごとの領域。独自の <code>memory/</code>、<code>knowledge/</code>、intent の record（<code>intents/</code>）を持つ。明示的な selector やセッションごとの binding が、git 管理外の <code>aidlc/active-space</code> ポインター（デフォルトは <code>default</code>）より優先される。単一チームのユーザーが目にするのは <code>spaces/default/</code> だけである。<strong>Intent</strong>、<strong>Knowledge</strong> を参照。</td>
+<td><strong><abbr title="aidlc/spaces/&lt;space&gt;/ にある workspace 内のチームごとの領域。">Space</abbr></strong></td>
+<td><code>aidlc/spaces/&lt;space&gt;/</code> にある workspace 内のチームごとの領域。独自の <code>memory/</code>、<code>knowledge/</code>、intent の record（<code>intents/</code>）を持つ。明示的な selector やセッションごとの binding が、git 管理外の <code>aidlc/active-space</code> ポインター（デフォルトは <code>default</code>）より優先される。単一チームのユーザーが目にするのは <code>spaces/default/</code> だけである。<strong><abbr title="space の intents.json レジストリの 1 行（{uuid, slug, dirName, scope, repos, status}）として追跡される作業単位。">Intent</abbr></strong>、<strong><abbr title="stage の開始時に agent が読み込む参考資料。">Knowledge</abbr></strong> を参照。</td>
 </tr>
 <tr>
-<td><strong>Stage</strong></td>
+<td><strong><abbr title="ライフサイクルの 33 の個別のステップの 1 つ。">Stage</abbr></strong></td>
 <td>ライフサイクルの 33 の個別のステップの 1 つ。各 stage には lead agent と定義された入出力があり、stage protocol に従う。stage は phase ごとに番号が付く（例: 1.1、2.4、3.5）。</td>
 </tr>
 <tr>
-<td><strong>State file</strong></td>
+<td><strong><abbr title="aidlc/spaces/&lt;space&gt;/intents/&lt;YYMMDD&gt;-&lt;label&gt;/aidlc-state.md（intent の record dir の下）にある、intent ごとの永続的な workflow の状態。">State file</abbr></strong></td>
 <td><code>aidlc/spaces/&lt;space&gt;/intents/&lt;YYMMDD&gt;-&lt;label&gt;/aidlc-state.md</code>（intent の record dir の下）にある、intent ごとの永続的な workflow の状態。6 状態のチェックボックス（<code>[ ]</code> / <code>[-]</code> / <code>[?]</code> / <code>[R]</code> / <code>[x]</code> / <code>[S]</code>）で、stage の進捗、scope、workspace のコンテキスト、セッション再開の情報を追跡する。</td>
 </tr>
 <tr>
-<td><strong>Subagent execution</strong></td>
+<td><strong><abbr title="conductor が harness の dispatch ツールを通じて別の agent コンテキストを呼び出す、dispatch の hub（mode: subagent）。">Subagent execution</abbr></strong></td>
 <td>conductor が harness の dispatch ツールを通じて別の agent コンテキストを呼び出す、dispatch の hub（<code>mode: subagent</code>）。Code Generation (3.5) は、1 つの agent に絞った実行である。Practices Discovery (2.2) は hub-and-spoke で、lead の下書き、互いの内容が見えない 3 つの support の contribution、人へのインタビュー、その後の lead による統合という流れになる。collaborator が off の場合、lead は spoke なしで実行する。</td>
 </tr>
 <tr>
-<td><strong>Unit's build</strong></td>
-<td>チームが lead の作業の 1 つの Unit をビルドする、独立した作業。take を行った space で、その space の rule に従い、lead が承認したもののコピー（<code>approved-inputs.md</code>）を基にする。状態には <code>Unit Build</code> と lead のプロジェクトの場所が記録され、lead の Inception はそこでは完了として表示される。</td>
+<td><strong><abbr title="チームが lead の作業の 1 つの Unit をビルドする、独立した作業。">Unit's build</abbr></strong></td>
+<td>チームが lead の作業の 1 つの Unit をビルドする、独立した作業。take を行った space で、その space の <abbr title="workspace ルートの active space の memory layer（aidlc/spaces/&lt;active-space&gt;/memory/）に一度だけ書き、各 harness の native な取り込み（Claude の @ import stub、K…">Rule</abbr> に従い、lead が承認したもののコピー（<code>approved-inputs.md</code>）を基にする。状態には <code>Unit Build</code> と lead のプロジェクトの場所が記録され、lead の Inception はそこでは完了として表示される。</td>
 </tr>
 <tr>
-<td><strong>Unit of work</strong></td>
-<td>「何を」にあたるもの。独立して実装できるソリューションの一部分で、stage 2.7 (Units Generation) で分解され、<code>unit-of-work-dependency.md</code> に列挙される。依存関係でつながった 1 つ以上の Unit が Bolt の scope を構成する。</td>
+<td><strong><abbr title="「何を」にあたるもの。">Unit of work</abbr></strong></td>
+<td>「何を」にあたるもの。独立して実装できるソリューションの一部分で、stage 2.7 (Units Generation) で分解され、<code>unit-of-work-dependency.md</code> に列挙される。依存関係でつながった 1 つ以上の Unit が <abbr title="依存関係でつながった 1 つ以上の Unit にまたがる、計画された Construction の提供単位。">Bolt</abbr> の対象範囲を構成する。</td>
 </tr>
 <tr>
-<td><strong>Walk order</strong></td>
+<td><strong><abbr title="ソースを生成する新しい単独の Unit workflow は、デフォルトで unit-major（1 つの Unit が該当するすべての per-unit stage を通ってから次へ進む）になる。">Walk order</abbr></strong></td>
 <td>ソースを生成する新しい単独の Unit workflow は、デフォルトで unit-major（1 つの Unit が該当するすべての per-unit stage を通ってから次へ進む）になる。明示的な stage-major も引き続き利用できる。対象となる skeleton-on の作業では、どちらの順序でも、最初の統合された Unit を後の Unit より先に完了させる。従来の workflow、設計のみの workflow、チームが所有する workflow は、既存の経路を維持する。実行時の batch は <code>unit-of-work-dependency.md</code> に基づく。<code>bolt-plan.md</code> は計画の内容である。</td>
 </tr>
 <tr>
-<td><strong>Walking skeleton</strong></td>
-<td>動作する最小の統合された部分で、skeleton-on の場合は DAG の最初の Unit として計画される。対象となるチェックポイント有効の単独の作業では、その Unit が該当する設計 stage と Code Generation を完了し、記録され人が承認した end-to-end の verification command を実行し、人の承認を受けてから、後の Unit が始まる。最後まで実行されたが通らなかったチェックがあっても、チームが Guard Policy を strict に固定していなければ、人は承認できる。従来の最初の Construction stage のレビューは stage gate であり、動作する skeleton の証拠ではない。</td>
+<td><strong><abbr title="動作する最小の統合された部分で、skeleton-on の場合は DAG の最初の Unit として計画される。">Walking skeleton</abbr></strong></td>
+<td>動作する最小の統合された部分で、skeleton-on の場合は DAG の最初の Unit として計画される。対象となるチェックポイント有効の単独の作業では、その Unit が該当する設計 stage と Code Generation を完了し、記録され人が承認した end-to-end の verification command を実行し、人の承認を受けてから、後の Unit が始まる。最後まで実行されたが通らなかったチェックがあっても、チームが <abbr title="1 件の作業で guard がどこまで退くかを決める intent ごとの設定（strict、relaxed、off）。">Guard Policy</abbr> を strict に固定していなければ、人は承認できる。従来の最初の Construction stage のレビューは stage gate であり、動作する skeleton の証拠ではない。</td>
 </tr>
 <tr>
-<td><strong>Utility command</strong></td>
-<td><code>/aidlc</code> に渡す <code>--status</code>、<code>--config</code>、<code>--doctor</code>、<code>--version</code>、<code>--stage</code>、<code>--phase</code>、<code>--scope</code> などの端末フラグ。workflow の stage を実行せずに、特定の照会、設定の変更、移動の操作を行う。</td>
+<td><strong><abbr title="/aidlc に渡す --status、--config、--doctor、--version、--stage、--phase、--scope などの、それだけで処理が完結するフラグ（terminal flag）。">Utility command</abbr></strong></td>
+<td><code>/aidlc</code> に渡す <code>--status</code>、<code>--config</code>、<code>--doctor</code>、<code>--version</code>、<code>--stage</code>、<code>--phase</code>、<code>--scope</code> などの、それだけで処理が完結するフラグ（terminal flag）。workflow の stage を実行せずに、特定の照会、設定の変更、移動の操作を行う。</td>
 </tr>
 <tr>
-<td><strong>Worktree</strong></td>
-<td>swarm 実行で Unit に使う git の分離の仕組み。そのディレクトリと <code>bolt-&lt;id8&gt;_&lt;slug&gt;</code> branch がその Unit の作業を保持し、Unit の claim と同じように intent レジストリの UUID で範囲が区切られる。<a href="../../../core/knowledge/aidlc-shared/worktree-info-schema/#bolt-identity">Bolt identity</a>を参照。実行では、ガイド付きまたは自動の完了承認を使える。worktree は、計画された Bolt でも swarm batch でもない。</td>
+<td><strong><abbr title="swarm 実行で Unit に使う git の分離の仕組み。">Worktree</abbr></strong></td>
+<td>swarm 実行で Unit に使う git の分離の仕組み。そのディレクトリと <code>bolt-&lt;id8&gt;_&lt;slug&gt;</code> branch がその Unit の作業を保持し、Unit の claim と同じように intent レジストリの UUID で範囲が区切られる。<a href="../../../core/knowledge/aidlc-shared/worktree-info-schema/#bolt-identity"><abbr title="依存関係でつながった 1 つ以上の Unit にまたがる、計画された Construction の提供単位。">Bolt</abbr> identity</a>を参照。実行では、ガイド付きまたは自動の完了承認を使える。worktree は、計画された <abbr title="依存関係でつながった 1 つ以上の Unit にまたがる、計画された Construction の提供単位。">Bolt</abbr> でも swarm batch でもない。</td>
 </tr>
 <tr>
-<td><strong>Workspace</strong></td>
+<td><strong><abbr title="aidlc config がインストールする先のフォルダー（実行した場所、または --project-dir で指定した場所）。">Workspace</abbr></strong></td>
 <td><code>aidlc config</code> がインストールする先のフォルダー（実行した場所、または <code>--project-dir</code> で指定した場所）。harness フォルダー、<code>aidlc/</code>、そして 1 つのコード repo（そのフォルダー自体が repo）または <code>aidlc/</code> の隣に並ぶコード repo を持つ。AI-DLC は git のルートを上位に探さないため、そのフォルダーが workspace になる。project folder、project dir、workspace root とも呼ばれる。<a href="../03-spaces-and-intents/#where-aidlc-lives"><code>aidlc/</code> の置き場所</a>を参照。</td>
 </tr>
 <tr>
-<td><strong>Workflow</strong></td>
+<td><strong><abbr title="/aidlc の呼び出しから stage の完了まで、AI-DLC ライフサイクルを端から端まで 1 回実行すること。">Workflow</abbr></strong></td>
 <td><code>/aidlc</code> の呼び出しから stage の完了まで、AI-DLC ライフサイクルを端から端まで 1 回実行すること。特定のタスク（feature、bugfix など）を対象とする。</td>
 </tr>
 <tr>
-<td><strong>Workflow profile</strong></td>
-<td>User Guide における scope の呼び名。Classic、Express、Feature、Bugfix のように、ある種類の作業向けに用意されたライフサイクル。選択した profile が、stage の経路と、<code>aidlc-state.md</code> に <code>Scope</code> として保存されるデフォルトを決める。<a href="../workflow-profiles/">Workflow Profiles</a>を参照。</td>
+<td><strong><abbr title="User Guide における scope の呼び名。">Workflow profile</abbr></strong></td>
+<td>User Guide における scope の呼び名。Classic、Express、Feature、Bugfix のように、ある種類の作業向けに用意されたライフサイクル。選択した profile が、stage の経路と、<code>aidlc-state.md</code> に <code>Scope</code> として保存されるデフォルトを決める。<a href="../workflow-profiles/"><abbr title="/aidlc の呼び出しから stage の完了まで、AI-DLC ライフサイクルを端から端まで 1 回実行すること。">Workflow</abbr> Profiles</a>を参照。</td>
 </tr>
 </tbody>
 </table>

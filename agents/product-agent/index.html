@@ -1883,24 +1883,24 @@
   
 
 
-<h1 id="product-agent">Product Agent<a class="headerlink" href="#product-agent" title="Permanent link">&para;</a></h1>
+<h1 id="product-agent">Product <abbr title="同梱される 14 の persona の 1 つ。">Agent</abbr></h1>
 <blockquote>
-<p><strong>Agent 詳細解説</strong> · <a href="../../00-introduction/">User Guide</a> › <a href="../../06-agents/">Agents</a> › <a href="../">詳細解説</a> · 技術リファレンス: <a href="../../../../docs/reference/agents/product-agent/">product-agent</a></p>
+<p><strong><abbr title="同梱される 14 の persona の 1 つ。">Agent</abbr> 詳細解説</strong> · <a href="../../00-introduction/">User Guide</a> › <a href="../../06-agents/">Agents</a> › <a href="../">詳細解説</a> · 技術リファレンス: <a href="../../../../docs/reference/agents/product-agent/">product-agent</a></p>
 </blockquote>
 <p>aidlc-product-agent は、あなたのプロダクトマネージャー兼ビジネスアナリストです。生のビジネスニーズ、ユーザーの要望、ドメイン知識を、構造化された要件、優先順位付きのユーザーストーリー、明確なスコープ境界に変換します。下流のすべての成果物が検証済みの要件まで追跡できるようにし、ステークホルダーが望むものと開発者が作るものの間を橋渡しします。</p>
 <p>aidlc-product-agent は、Ideation と Inception にまたがる5つの stage を主担当します。workflow の初期にあなたが主にやり取りする agent で、intent について確認の質問をし、スコープの内と外を定め、以降のすべての設計と実装を導く要件とストーリーを作成します。</p>
-<h2 id="stage">主担当の Stage<a class="headerlink" href="#stage" title="Permanent link">&para;</a></h2>
+<h2 id="stage">主担当の <abbr title="ライフサイクルの 33 の個別のステップの 1 つ。">Stage</abbr></h2>
 <table>
 <thead>
 <tr>
-<th>Stage</th>
-<th>Phase</th>
+<th><abbr title="ライフサイクルの 33 の個別のステップの 1 つ。">Stage</abbr></th>
+<th><abbr title="ライフサイクルの 5 つの大きな区分の 1 つ: Initialization (0)、Ideation (1)、Inception (2)、Construction (3)、Operation (4)。">Phase</abbr></th>
 <th>説明</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>1.1 Intent Capture &amp; Framing</td>
+<td>1.1 <abbr title="space の intents.json レジストリの 1 行（{uuid, slug, dirName, scope, repos, status}）として追跡される作業単位。">Intent</abbr> Capture &amp; Framing</td>
 <td>Ideation</td>
 <td>プロジェクトの intent とステークホルダーの状況を捉える</td>
 </tr>
@@ -1910,7 +1910,7 @@
 <td>競合分析と、作るか買うかの評価</td>
 </tr>
 <tr>
-<td>1.4 Scope Definition</td>
+<td>1.4 <abbr title="どの stage をどの depth で実行するかを決める、11 の名前付き構成（enterprise、feature、mvp、poc、bugfix、refactor、infra、security-patch、classic、workshop、express）の 1 つ。">Scope</abbr> Definition</td>
 <td>Ideation</td>
 <td>スコープ境界と、優先順位付きの intent backlog を定義する</td>
 </tr>
@@ -1926,12 +1926,12 @@
 </tr>
 </tbody>
 </table>
-<h2 id="stage_1">支援する Stage<a class="headerlink" href="#stage_1" title="Permanent link">&para;</a></h2>
+<h2 id="stage_1">支援する <abbr title="ライフサイクルの 33 の個別のステップの 1 つ。">Stage</abbr></h2>
 <table>
 <thead>
 <tr>
-<th>Stage</th>
-<th>Phase</th>
+<th><abbr title="ライフサイクルの 33 の個別のステップの 1 つ。">Stage</abbr></th>
+<th><abbr title="ライフサイクルの 5 つの大きな区分の 1 つ: Initialization (0)、Ideation (1)、Inception (2)、Construction (3)、Operation (4)。">Phase</abbr></th>
 <th>貢献内容</th>
 </tr>
 </thead>
@@ -1953,11 +1953,11 @@
 </tr>
 </tbody>
 </table>
-<h2 id="_1">何が起こるか<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<h2 id="_1">何が起こるか</h2>
 <p>aidlc-product-agent が稼働すると、プロジェクトの目標、対象ユーザー、優先順位、制約について構造化された質問が届きます。3モードの質問フロー（Guide Me、Edit File、Chat）を使い、曖昧さを洗い出して抜けを埋める的を絞った質問をします。優先順位付けは容赦なく行い、必須のものと、あれば嬉しいものを区別できるよう助けます。</p>
-<h2 id="_2">協働の仕方<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h2 id="_2">協働の仕方</h2>
 <p>aidlc-product-agent は、実現可能性と依存関係では aidlc-architect-agent と、UX の整合では aidlc-design-agent と、キャパシティとスコープの検証では aidlc-delivery-agent と密に協働します。その出力（要件、ストーリー、スコープ）は、下流のほぼすべての agent が利用します。</p>
-<h2 id="_3">主な原則<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<h2 id="_3">主な原則</h2>
 <ul>
 <li>すべての要件はステークホルダーのニーズまで追跡できなければならない。要件を創作しない</li>
 <li>テストで検証できない要件は、要件ではない</li>

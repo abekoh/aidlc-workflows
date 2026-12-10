@@ -2069,14 +2069,14 @@
   
 
 
-<h1 id="_1">成果物リファレンス<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
+<h1 id="_1">成果物リファレンス</h1>
 <p>AI-DLC の各 workflow は、その <strong>intent の record dir</strong> の下に成果物を作ります。場所は
 <code>aidlc/spaces/&lt;space&gt;/intents/&lt;YYMMDD&gt;-&lt;label&gt;/</code> です（<code>&lt;space&gt;</code> は、デフォルト以外の
 space を使っていない限り <code>default</code> で、<code>&lt;YYMMDD&gt;-&lt;label&gt;</code> が intent のディレクトリです。
 以下では <code>&lt;record&gt;/</code> と表記します）。この章は、ディレクトリ構造、成果物ごとの説明、
 ライフサイクル、git の方針をまとめた完全なリファレンスです。</p>
 <hr />
-<h2 id="_2">ディレクトリツリー<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h2 id="_2">ディレクトリツリー</h2>
 <p>これは成果物が置かれうる場所をすべて示したもので、作りたての record がこう見えるわけではありません。
 intent の作成時には、scope が実行する phase ごとにフォルダが 1 つ（加えて
 <code>verification/</code>）作られます。残りは作業が進むにつれて現れ、stage ごとのフォルダは
@@ -2086,107 +2086,107 @@ intent の作成時には、scope が実行する phase ごとにフォルダが
 sensor の指摘と要約の承認は、対応する新しいディレクトリが存在しない場合に限り、
 旧ディレクトリを使います。新しい書き込みは <code>.aidlc-engine/</code> を使い、その他の
 一時ファイルや派生ファイルはそこに再作成されます。</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>aidlc/spaces/&lt;space&gt;/intents/&lt;YYMMDD&gt;-&lt;label&gt;/   # one record dir per intent
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>  aidlc-state.md                    # Workflow state (commit)
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>  project-description.json          # Your first request, exactly as given (commit)
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>  audit/                            # Audit trail — per-clone shards (commit)
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    &lt;host&gt;-&lt;clone&gt;.md               # this clone's shard; readers glob + merge by timestamp
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>  .aidlc-engine/                    # Framework state (gitignore)
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    sensors/                       # Advisory findings and type-check cache
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    reviews/                       # Digest-bound review records and drafts
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    summary-authorization/         # Active summary confirmations
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    source-review/                 # Local reviewed-source snapshots
-</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    hooks-health/                  # Hook heartbeats and drop counters
-</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    plan.json                      # Derived scope plan
-</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    state-writes.json              # Recent state writes, for doctor
-</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>    stop-hook/                     # No-progress guard counters
-</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>    human-turn                     # Last human prompt marker
-</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>    engine-touch                   # Last engine advance marker
-</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>    turn-end                       # Last step that ended the turn, until the person replies
-</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>    reviewer-dispatch.json         # Active per-unit reviewer scope
-</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>    document-input-path            # Document input handoff
-</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>    active-directive.json           # Transient execution cursor
-</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>    active-directive.lock/          # Cursor coordination
-</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>    guard-refusals/                 # Repeated refusal counters
-</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>    steering-token-key             # Local continuation signing key
-</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>    codekb-stage-&lt;repo&gt;/            # Temporary CodeKB candidates
-</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>  runtime-graph.json                # Execution telemetry view (gitignore)
-</span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>
-</span><span id="__span-0-27"><a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>  verification/                     # Phase boundary checks (commit)
-</span><span id="__span-0-28"><a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>    phase-check-ideation.md         # written by Approval and Handoff
-</span><span id="__span-0-29"><a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>    phase-check-inception.md        # written by Delivery Planning
-</span><span id="__span-0-30"><a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>    phase-check-construction.md     # written by CI Pipeline
-</span><span id="__span-0-31"><a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>
-</span><span id="__span-0-32"><a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a>  initialization/                   # Phase 0: stays empty (state and audit only)
-</span><span id="__span-0-33"><a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>
-</span><span id="__span-0-34"><a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a>  ideation/                         # Phase 1 artifacts
-</span><span id="__span-0-35"><a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a>    intent-capture/
-</span><span id="__span-0-36"><a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a>    market-research/                (conditional)
-</span><span id="__span-0-37"><a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a>    feasibility/                    (conditional)
-</span><span id="__span-0-38"><a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a>    scope-definition/
-</span><span id="__span-0-39"><a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a>    team-formation/                 (conditional)
-</span><span id="__span-0-40"><a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a>    rough-mockups/                  (conditional)
-</span><span id="__span-0-41"><a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a>    approval-handoff/
-</span><span id="__span-0-42"><a id="__codelineno-0-42" name="__codelineno-0-42" href="#__codelineno-0-42"></a>
-</span><span id="__span-0-43"><a id="__codelineno-0-43" name="__codelineno-0-43" href="#__codelineno-0-43"></a>  inception/                        # Phase 2 artifacts
-</span><span id="__span-0-44"><a id="__codelineno-0-44" name="__codelineno-0-44" href="#__codelineno-0-44"></a>    practices-discovery/            (conditional)
-</span><span id="__span-0-45"><a id="__codelineno-0-45" name="__codelineno-0-45" href="#__codelineno-0-45"></a>    requirements-analysis/
-</span><span id="__span-0-46"><a id="__codelineno-0-46" name="__codelineno-0-46" href="#__codelineno-0-46"></a>    user-stories/                   (conditional)
-</span><span id="__span-0-47"><a id="__codelineno-0-47" name="__codelineno-0-47" href="#__codelineno-0-47"></a>    refined-mockups/                (conditional)
-</span><span id="__span-0-48"><a id="__codelineno-0-48" name="__codelineno-0-48" href="#__codelineno-0-48"></a>    domain-design/             (conditional)
-</span><span id="__span-0-49"><a id="__codelineno-0-49" name="__codelineno-0-49" href="#__codelineno-0-49"></a>    units-generation/
-</span><span id="__span-0-50"><a id="__codelineno-0-50" name="__codelineno-0-50" href="#__codelineno-0-50"></a>    contract-design/           (conditional)
-</span><span id="__span-0-51"><a id="__codelineno-0-51" name="__codelineno-0-51" href="#__codelineno-0-51"></a>    delivery-planning/
-</span><span id="__span-0-52"><a id="__codelineno-0-52" name="__codelineno-0-52" href="#__codelineno-0-52"></a>
-</span><span id="__span-0-53"><a id="__codelineno-0-53" name="__codelineno-0-53" href="#__codelineno-0-53"></a>  construction/                     # Phase 3 artifacts
-</span><span id="__span-0-54"><a id="__codelineno-0-54" name="__codelineno-0-54" href="#__codelineno-0-54"></a>    {unit-name}/                    (per unit of work, repeated)
-</span><span id="__span-0-55"><a id="__codelineno-0-55" name="__codelineno-0-55" href="#__codelineno-0-55"></a>      functional-design/            (conditional)
-</span><span id="__span-0-56"><a id="__codelineno-0-56" name="__codelineno-0-56" href="#__codelineno-0-56"></a>      nfr-requirements/             (conditional)
-</span><span id="__span-0-57"><a id="__codelineno-0-57" name="__codelineno-0-57" href="#__codelineno-0-57"></a>      nfr-design/                   (conditional)
-</span><span id="__span-0-58"><a id="__codelineno-0-58" name="__codelineno-0-58" href="#__codelineno-0-58"></a>      infrastructure-design/        (conditional)
-</span><span id="__span-0-59"><a id="__codelineno-0-59" name="__codelineno-0-59" href="#__codelineno-0-59"></a>      code-generation/
-</span><span id="__span-0-60"><a id="__codelineno-0-60" name="__codelineno-0-60" href="#__codelineno-0-60"></a>    build-and-test/
-</span><span id="__span-0-61"><a id="__codelineno-0-61" name="__codelineno-0-61" href="#__codelineno-0-61"></a>    ci-pipeline/                    (conditional)
-</span><span id="__span-0-62"><a id="__codelineno-0-62" name="__codelineno-0-62" href="#__codelineno-0-62"></a>
-</span><span id="__span-0-63"><a id="__codelineno-0-63" name="__codelineno-0-63" href="#__codelineno-0-63"></a>  operation/                        # Phase 4 artifacts
-</span><span id="__span-0-64"><a id="__codelineno-0-64" name="__codelineno-0-64" href="#__codelineno-0-64"></a>    deployment-pipeline/            (conditional)
-</span><span id="__span-0-65"><a id="__codelineno-0-65" name="__codelineno-0-65" href="#__codelineno-0-65"></a>    environment-provisioning/       (conditional)
-</span><span id="__span-0-66"><a id="__codelineno-0-66" name="__codelineno-0-66" href="#__codelineno-0-66"></a>    deployment-execution/           (conditional)
-</span><span id="__span-0-67"><a id="__codelineno-0-67" name="__codelineno-0-67" href="#__codelineno-0-67"></a>    observability-setup/            (conditional)
-</span><span id="__span-0-68"><a id="__codelineno-0-68" name="__codelineno-0-68" href="#__codelineno-0-68"></a>    incident-response/              (conditional)
-</span><span id="__span-0-69"><a id="__codelineno-0-69" name="__codelineno-0-69" href="#__codelineno-0-69"></a>    performance-validation/         (conditional)
-</span><span id="__span-0-70"><a id="__codelineno-0-70" name="__codelineno-0-70" href="#__codelineno-0-70"></a>    feedback-optimization/          (conditional)
-</span><span id="__span-0-71"><a id="__codelineno-0-71" name="__codelineno-0-71" href="#__codelineno-0-71"></a>
-</span><span id="__span-0-72"><a id="__codelineno-0-72" name="__codelineno-0-72" href="#__codelineno-0-72"></a>  archive/                          (created on-demand)
-</span><span id="__span-0-73"><a id="__codelineno-0-73" name="__codelineno-0-73" href="#__codelineno-0-73"></a>    {ISO-date}-{stage-name}/
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code>aidlc/spaces/&lt;space&gt;/intents/&lt;YYMMDD&gt;-&lt;label&gt;/   # one record dir per intent
+  aidlc-state.md                    # Workflow state (commit)
+  project-description.json          # Your first request, exactly as given (commit)
+  audit/                            # Audit trail — per-clone shards (commit)
+    &lt;host&gt;-&lt;clone&gt;.md               # this clone's shard; readers glob + merge by timestamp
+  .aidlc-engine/                    # Framework state (gitignore)
+    sensors/                       # Advisory findings and type-check cache
+    reviews/                       # Digest-bound review records and drafts
+    summary-authorization/         # Active summary confirmations
+    source-review/                 # Local reviewed-source snapshots
+    hooks-health/                  # Hook heartbeats and drop counters
+    plan.json                      # Derived scope plan
+    state-writes.json              # Recent state writes, for doctor
+    stop-hook/                     # No-progress guard counters
+    human-turn                     # Last human prompt marker
+    engine-touch                   # Last engine advance marker
+    turn-end                       # Last step that ended the turn, until the person replies
+    reviewer-dispatch.json         # Active per-unit reviewer scope
+    document-input-path            # Document input handoff
+    active-directive.json           # Transient execution cursor
+    active-directive.lock/          # Cursor coordination
+    guard-refusals/                 # Repeated refusal counters
+    steering-token-key             # Local continuation signing key
+    codekb-stage-&lt;repo&gt;/            # Temporary CodeKB candidates
+  runtime-graph.json                # Execution telemetry view (gitignore)
+
+  verification/                     # Phase boundary checks (commit)
+    phase-check-ideation.md         # written by Approval and Handoff
+    phase-check-inception.md        # written by Delivery Planning
+    phase-check-construction.md     # written by CI Pipeline
+
+  initialization/                   # Phase 0: stays empty (state and audit only)
+
+  ideation/                         # Phase 1 artifacts
+    intent-capture/
+    market-research/                (conditional)
+    feasibility/                    (conditional)
+    scope-definition/
+    team-formation/                 (conditional)
+    rough-mockups/                  (conditional)
+    approval-handoff/
+
+  inception/                        # Phase 2 artifacts
+    practices-discovery/            (conditional)
+    requirements-analysis/
+    user-stories/                   (conditional)
+    refined-mockups/                (conditional)
+    domain-design/             (conditional)
+    units-generation/
+    contract-design/           (conditional)
+    delivery-planning/
+
+  construction/                     # Phase 3 artifacts
+    {unit-name}/                    (per unit of work, repeated)
+      functional-design/            (conditional)
+      nfr-requirements/             (conditional)
+      nfr-design/                   (conditional)
+      infrastructure-design/        (conditional)
+      code-generation/
+    build-and-test/
+    ci-pipeline/                    (conditional)
+
+  operation/                        # Phase 4 artifacts
+    deployment-pipeline/            (conditional)
+    environment-provisioning/       (conditional)
+    deployment-execution/           (conditional)
+    observability-setup/            (conditional)
+    incident-response/              (conditional)
+    performance-validation/         (conditional)
+    feedback-optimization/          (conditional)
+
+  archive/                          (created on-demand)
+    {ISO-date}-{stage-name}/
+</code></pre></div>
 <p>stage フォルダの中には、その stage の成果物、質問ファイル、learnings が有効な場合は
 <code>memory.md</code> の日誌、そして <code>reviews/review-NN.md</code> が入ります。<code>reviews/review-NN.md</code> は
 その stage の各レビューの読みやすいコピーで、判定が出た順に番号が振られます。<code>mvp</code> の
-plan で Intent Capture が終わり、Feasibility を開始した時点で、ある record には
+plan で <abbr title="space の intents.json レジストリの 1 行（{uuid, slug, dirName, scope, repos, status}）として追跡される作業単位。">Intent</abbr> Capture が終わり、Feasibility を開始した時点で、ある record には
 次のものがありました（実際の取得結果で、<code>.aidlc-engine/</code> は省略しています）。</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>aidlc/spaces/default/intents/261013-inventory-api/
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>  aidlc-state.md
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>  project-description.json
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>  runtime-graph.json
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>  audit/
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>    &lt;host&gt;-&lt;clone&gt;.md
-</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>  construction/
-</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>  ideation/
-</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>    feasibility/
-</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>      feasibility-questions.md
-</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>      memory.md
-</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>    intent-capture/
-</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>      intent-capture-questions.md
-</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>      intent-statement.md
-</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>      memory.md
-</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>      reviews/
-</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>        review-01.md
-</span><span id="__span-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>      stakeholder-map.md
-</span><span id="__span-1-19"><a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>  inception/
-</span><span id="__span-1-20"><a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>  initialization/
-</span><span id="__span-1-21"><a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a>  verification/
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code>aidlc/spaces/default/intents/261013-inventory-api/
+  aidlc-state.md
+  project-description.json
+  runtime-graph.json
+  audit/
+    &lt;host&gt;-&lt;clone&gt;.md
+  construction/
+  ideation/
+    feasibility/
+      feasibility-questions.md
+      memory.md
+    intent-capture/
+      intent-capture-questions.md
+      intent-statement.md
+      memory.md
+      reviews/
+        review-01.md
+      stakeholder-map.md
+  inception/
+  initialization/
+  verification/
+</code></pre></div>
 <p><strong>reverse-engineering の 9 つの成果物は record dir にはありません。</strong> これら
 （<code>architecture.md</code>、<code>code-structure.md</code>、<code>technology-stack.md</code> など）は 1 つ上の階層、
 space レベルのリポジトリ別 CodeKB である
@@ -2221,7 +2221,7 @@ intent ごとの証跡にも、何がいつ変わったかが残ります。</p>
 1 つの intent の record に閉じ込められず、space 内のすべての intent にわたって
 蓄積されます。engine はこれを空の状態で作り、チームは任意の
 <code>aidlc-shared/</code> と agent ごとのサブディレクトリの下に自由形式のファイルを追加します。
-<a href="../08-knowledge/">Knowledge</a> を参照してください。</p>
+<a href="../08-knowledge/"><abbr title="stage の開始時に agent が読み込む参考資料。">Knowledge</abbr></a> を参照してください。</p>
 <p><strong>stage ごとのメモリ日誌。</strong> learnings の手順が有効な場合、実行された各 stage は、
 成果物の横にコミット対象の <code>memory.md</code> も持ちます（例:
 <code>&lt;record&gt;/inception/requirements-analysis/memory.md</code>）。これは stage の
@@ -2242,9 +2242,9 @@ method、state、監査、成果物だけで、アプリケーションコード
 そのうちの 1 つに固定します。<code>repos</code> が記録されていない intent は、単一リポジトリがデフォルトです。
 <a href="../12-cli-commands/">CLI Commands</a> を参照してください。</p>
 <hr />
-<h2 id="_3">成果物のライフサイクル<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<h2 id="_3">成果物のライフサイクル</h2>
 <p>成果物は、作成されてから下流の stage に使われるまで、予測可能なライフサイクルをたどります。</p>
-<pre class="mermaid"><code>flowchart LR
+<div class="highlight"><pre><span></span><code>flowchart LR
     CREATE["Stage creates\nartifact"]
     REVIEW["Reviewed at\napproval gate"]
     COMMIT["Committed to\nversion control"]
@@ -2255,7 +2255,8 @@ method、state、監査、成果物だけで、アプリケーションコード
 
     style CREATE fill:#e3f2fd,stroke:#2196f3,color:#000
     style REVIEW fill:#fff3e0,stroke:#ff9800,color:#000
-    style VERIFY fill:#fce4ec,stroke:#e91e63,color:#000</code></pre>
+    style VERIFY fill:#fce4ec,stroke:#e91e63,color:#000
+</code></pre></div>
 <!-- Text fallback: Stage creates artifact, reviewed at approval gate, committed to version control, consumed by downstream stages, verified at phase boundary. -->
 
 <ol>
@@ -2266,24 +2267,24 @@ method、state、監査、成果物だけで、アプリケーションコード
 <li><strong>検証</strong> — phase 境界の検証で、phase 内の全成果物のトレーサビリティを確認する</li>
 </ol>
 <hr />
-<h2 id="phase">phase ごとの成果物<a class="headerlink" href="#phase" title="Permanent link">&para;</a></h2>
-<h3 id="initializationstage-01-03">Initialization（stage 0.1-0.3）<a class="headerlink" href="#initializationstage-01-03" title="Permanent link">&para;</a></h3>
+<h2 id="phase">phase ごとの成果物</h2>
+<h3 id="initializationstage-01-03">Initialization（stage 0.1-0.3）</h3>
 <table>
 <thead>
 <tr>
-<th>Stage</th>
+<th><abbr title="ライフサイクルの 33 の個別のステップの 1 つ。">Stage</abbr></th>
 <th>残るもの</th>
 <th>備考</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>0.1 Workspace Scaffold</td>
+<td>0.1 <abbr title="aidlc config がインストールする先のフォルダー（実行した場所、または --project-dir で指定した場所）。">Workspace</abbr> Scaffold</td>
 <td>record dir（plan が実行する phase ごとに 1 フォルダと <code>verification/</code>）、および space の <code>knowledge/</code></td>
 <td>決定的（<code>aidlc-utility intent-create</code> の内部で実行）</td>
 </tr>
 <tr>
-<td>0.2 Workspace Detection</td>
+<td>0.2 <abbr title="aidlc config がインストールする先のフォルダー（実行した場所、または --project-dir で指定した場所）。">Workspace</abbr> Detection</td>
 <td><code>aidlc-state.md</code> の <code>Project Type</code> と <code>Workspace State</code> の根拠となるスキャン、および監査行 <code>WORKSPACE_SCANNED</code></td>
 <td>決定的なルールベースのスキャナ</td>
 </tr>
@@ -2296,18 +2297,18 @@ method、state、監査、成果物だけで、アプリケーションコード
 </table>
 <p>この 3 つはいずれも独自の文書を書かないため、<code>initialization/</code> は空のままです。</p>
 <p>ウェルカムメッセージは、<code>settings.json</code> の <code>companyAnnouncements</code> によってセッション開始時に表示されます。これは stage ではなく、成果物も作りません。</p>
-<h3 id="ideationstage-11-17">Ideation（stage 1.1-1.7）<a class="headerlink" href="#ideationstage-11-17" title="Permanent link">&para;</a></h3>
+<h3 id="ideationstage-11-17">Ideation（stage 1.1-1.7）</h3>
 <table>
 <thead>
 <tr>
-<th>Stage</th>
+<th><abbr title="ライフサイクルの 33 の個別のステップの 1 つ。">Stage</abbr></th>
 <th>主な成果物</th>
 <th>条件</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>1.1 Intent Capture</td>
+<td>1.1 <abbr title="space の intents.json レジストリの 1 行（{uuid, slug, dirName, scope, repos, status}）として追跡される作業単位。">Intent</abbr> Capture</td>
 <td><code>intent-capture-questions.md</code>（情報源の登録簿と確認済みの回答）、<code>intent-statement.md</code>、<code>stakeholder-map.md</code>（インラインの出典タグと必須の前提セクション）</td>
 <td>常に</td>
 </tr>
@@ -2322,7 +2323,7 @@ method、state、監査、成果物だけで、アプリケーションコード
 <td>条件付き</td>
 </tr>
 <tr>
-<td>1.4 Scope Definition</td>
+<td>1.4 <abbr title="どの stage をどの depth で実行するかを決める、11 の名前付き構成（enterprise、feature、mvp、poc、bugfix、refactor、infra、security-patch、classic、workshop、express）の 1 つ。">Scope</abbr> Definition</td>
 <td><code>scope-document.md</code>, <code>intent-backlog.md</code></td>
 <td>常に</td>
 </tr>
@@ -2343,11 +2344,11 @@ method、state、監査、成果物だけで、アプリケーションコード
 </tr>
 </tbody>
 </table>
-<h3 id="inceptionstage-21-29">Inception（stage 2.1-2.9）<a class="headerlink" href="#inceptionstage-21-29" title="Permanent link">&para;</a></h3>
+<h3 id="inceptionstage-21-29">Inception（stage 2.1-2.9）</h3>
 <table>
 <thead>
 <tr>
-<th>Stage</th>
+<th><abbr title="ライフサイクルの 33 の個別のステップの 1 つ。">Stage</abbr></th>
 <th>主な成果物</th>
 <th>条件</th>
 </tr>
@@ -2400,13 +2401,13 @@ method、state、監査、成果物だけで、アプリケーションコード
 </tr>
 </tbody>
 </table>
-<h3 id="constructionstage-31-37">Construction（stage 3.1-3.7）<a class="headerlink" href="#constructionstage-31-37" title="Permanent link">&para;</a></h3>
+<h3 id="constructionstage-31-37">Construction（stage 3.1-3.7）</h3>
 <p>stage 3.1-3.5 は unit of work ごとに繰り返します。成果物は <code>construction/{unit-name}/{stage-name}/</code> に置かれます。stage 3.6-3.7 は、すべての Unit が終わった後に 1 回実行します。</p>
-<p>4 つの設計 stage（3.1-3.4）は、各 Unit の <strong>kind</strong>（2.7 のエッジブロックで <code>service</code>、<code>spec</code>、<code>ui</code>、<code>packaging</code>、<code>library</code> のいずれかをタグ付け）に合わせて成果物を絞り込みます。<code>spec</code> の Unit はスケーラビリティの文書が不要で、<code>packaging</code> の Unit は機能仕様が不要です。タグを付けていない Unit には、下の表のすべてが適用されます。どの成果物がどの kind に適用されるかは、stage の frontmatter のデータです（<code>produces_kinds</code>、<a href="../../../docs/reference/15-stage-definition/">Stage definition</a> を参照）。ある stage の成果物がどれも当てはまらない Unit は、ファイルなしでその stage を完了した扱いになります。</p>
+<p>4 つの設計 stage（3.1-3.4）は、各 Unit の <strong>kind</strong>（2.7 のエッジブロックで <code>service</code>、<code>spec</code>、<code>ui</code>、<code>packaging</code>、<code>library</code> のいずれかをタグ付け）に合わせて成果物を絞り込みます。<code>spec</code> の Unit はスケーラビリティの文書が不要で、<code>packaging</code> の Unit は機能仕様が不要です。タグを付けていない Unit には、下の表のすべてが適用されます。どの成果物がどの kind に適用されるかは、stage の frontmatter のデータです（<code>produces_kinds</code>、<a href="../../../docs/reference/15-stage-definition/"><abbr title="ライフサイクルの 33 の個別のステップの 1 つ。">Stage</abbr> definition</a> を参照）。ある stage の成果物がどれも当てはまらない Unit は、ファイルなしでその stage を完了した扱いになります。</p>
 <table>
 <thead>
 <tr>
-<th>Stage</th>
+<th><abbr title="ライフサイクルの 33 の個別のステップの 1 つ。">Stage</abbr></th>
 <th>主な成果物</th>
 <th>条件</th>
 </tr>
@@ -2459,11 +2460,11 @@ method、state、監査、成果物だけで、アプリケーションコード
 </tr>
 </tbody>
 </table>
-<h3 id="operationstage-41-47">Operation（stage 4.1-4.7）<a class="headerlink" href="#operationstage-41-47" title="Permanent link">&para;</a></h3>
+<h3 id="operationstage-41-47">Operation（stage 4.1-4.7）</h3>
 <table>
 <thead>
 <tr>
-<th>Stage</th>
+<th><abbr title="ライフサイクルの 33 の個別のステップの 1 つ。">Stage</abbr></th>
 <th>主な成果物</th>
 <th>条件</th>
 </tr>
@@ -2507,8 +2508,8 @@ method、state、監査、成果物だけで、アプリケーションコード
 </tbody>
 </table>
 <hr />
-<h2 id="_4">質問ファイル<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
-<p>ユーザーの入力を集める stage はすべて、<code>{stage-name}-questions.md</code> という名前の質問ファイルを同じ場所に作ります。質問は、アルファベット付きの選択肢（A-E。質問ボックスに表示できるのが Claude Code は 4 つ、Codex は 3 つのため、それぞれ A-D、A-C）に必須の <code>X. Other (please specify)</code> を加えた形式で、回答は <code>[Answer]:</code> タグに記録します。agent が作るファイルでは、通常の質問の見出しに、普通は誰が回答するかが示されます（<code>## Q3. [Developer] ...</code>）。ある人の回答を待つ必要がある場合を除き、同じ人への質問はまとめて配置されます。後から追加する質問は末尾に置きます。確認、変更依頼、承認のセクションにはラベルが付きません。既存のファイルの質問は、そのまま保たれます。ただし stage を最初からやり直すよう依頼した場合は、新しいファイルに置き換わります。</p>
+<h2 id="_4">質問ファイル</h2>
+<p>ユーザーの入力を集める stage はすべて、<code>{stage-name}-questions.md</code> という名前の質問ファイルを同じ場所に作ります。質問は、アルファベット付きの選択肢（A-E。質問ボックスに表示できるのが Claude Code は 4 つ、<abbr title="OpenAI Codex CLI の harness。">Codex</abbr> は 3 つのため、それぞれ A-D、A-C）に必須の <code>X. Other (please specify)</code> を加えた形式で、回答は <code>[Answer]:</code> タグに記録します。agent が作るファイルでは、通常の質問の見出しに、普通は誰が回答するかが示されます（<code>## Q3. [Developer] ...</code>）。ある人の回答を待つ必要がある場合を除き、同じ人への質問はまとめて配置されます。後から追加する質問は末尾に置きます。確認、変更依頼、承認のセクションにはラベルが付きません。既存のファイルの質問は、そのまま保たれます。ただし stage を最初からやり直すよう依頼した場合は、新しいファイルに置き換わります。</p>
 <p>各 stage で、回答の方法を選びます。</p>
 <table>
 <thead>
@@ -2535,7 +2536,7 @@ method、state、監査、成果物だけで、アプリケーションコード
 <p>以降の stage の質問も、agent に任せることができます。自分の言葉でそう伝えると、agent は後の各 stage で推奨の回答を選び、何を選んだかを伝えます。</p>
 <p>以降の stage では、選んだ方法が引き続き使われます。stage の途中で切り替えることもできます。常に質問ファイルが正となります。<a href="../07-interaction-modes/">Interaction Modes</a> を参照してください。</p>
 <hr />
-<h2 id="gitignore">コミットするものと gitignore するもの<a id="what-to-commit-vs-gitignore"></a><a class="headerlink" href="#gitignore" title="Permanent link">&para;</a></h2>
+<h2 id="gitignore">コミットするものと gitignore するもの<a id="what-to-commit-vs-gitignore"></a></h2>
 <p>同梱の <code>.gitignore</code> は、この区分を反映しています。共有する成果（method、レジストリ、
 state、監査、成果物）はコミットし、ユーザーごとのセッションカーソル、個人の
 設定、マシンローカルの派生状態は無視します。</p>
@@ -2598,10 +2599,10 @@ state、監査、成果物）はコミットし、ユーザーごとのセッシ
 </tbody>
 </table>
 <hr />
-<h2 id="_5">入力と依存関係<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<h2 id="_5">入力と依存関係</h2>
 <p>各 stage は、前の stage の成果物を入力として読みます。主な依存の連鎖は次のとおりです。</p>
 <ul>
-<li><strong>Intent Capture</strong> の成果物は、Market Research、Feasibility、Scope Definition、Rough Mockups へ流れる</li>
+<li><strong><abbr title="space の intents.json レジストリの 1 行（{uuid, slug, dirName, scope, repos, status}）として追跡される作業単位。">Intent</abbr> Capture</strong> の成果物は、Market Research、Feasibility、<abbr title="どの stage をどの depth で実行するかを決める、11 の名前付き構成（enterprise、feature、mvp、poc、bugfix、refactor、infra、security-patch、classic、workshop、express）の 1 つ。">Scope</abbr> Definition、Rough Mockups へ流れる</li>
 <li><strong>Requirements Analysis</strong> の成果物は、User Stories、Domain Design、すべての Construction stage へ流れる</li>
 <li><strong>Domain Design</strong> と <strong>Units Generation</strong> の成果物は、Unit ごとのすべての Construction stage へ流れる</li>
 <li><strong>すべての Construction の成果物</strong> は、Build and Test と CI Pipeline へ流れる</li>
@@ -2609,7 +2610,7 @@ state、監査、成果物）はコミットし、ユーザーごとのセッシ
 </ul>
 <p>各 stage 固有の入力は、Developer Reference の phase ページに一覧があります: <a href="../../../docs/reference/04-stages/initialization/">Initialization</a>、<a href="../../../docs/reference/04-stages/ideation/">Ideation</a>、<a href="../../../docs/reference/04-stages/inception/">Inception</a>、<a href="../../../docs/reference/04-stages/construction/">Construction</a>、<a href="../../../docs/reference/04-stages/operation/">Operation</a>。</p>
 <hr />
-<h2 id="phase_1">phase 境界の検証<a id="phase-boundary-verification"></a><a class="headerlink" href="#phase_1" title="Permanent link">&para;</a></h2>
+<h2 id="phase_1">phase 境界の検証<a id="phase-boundary-verification"></a></h2>
 <p>3 つの stage は、phase の終わりにトレーサビリティのチェックを行い、<code>verification/</code> に書き込みます。その stage をスキップする plan では、その phase のチェックは行われません（例えば <code>mvp</code> は Approval and Handoff をスキップします）。</p>
 <table>
 <thead>
@@ -2638,10 +2639,10 @@ state、監査、成果物）はコミットし、ユーザーごとのセッシ
 </tbody>
 </table>
 <hr />
-<h2 id="_6">次のステップ<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<h2 id="_6">次のステップ</h2>
 <ul>
 <li><a href="../10-state-and-audit/">State Tracking and Audit Trail</a> — state ファイルと監査証跡の詳細</li>
-<li><a href="../04-phases-and-stages/">How a Stage Runs</a> — stage の実行と成果物の生成</li>
+<li><a href="../04-phases-and-stages/">How a <abbr title="ライフサイクルの 33 の個別のステップの 1 つ。">Stage</abbr> Runs</a> — stage の実行と成果物の生成</li>
 <li><a href="../glossary/">Glossary</a> — artifact、phase boundary verification、question file の定義</li>
 </ul>
 

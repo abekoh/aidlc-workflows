@@ -2303,12 +2303,12 @@
   
 
 
-<h1 id="agent">agent<a class="headerlink" href="#agent" title="Permanent link">&para;</a></h1>
+<h1 id="agent">agent</h1>
 <p>AI-DLC には 14 の agent ペルソナが同梱されています。stage の作業を実行する 11 のドメインエキスパート、レビュー専用の 2 つの agent、adaptive-workflows の composer です。この章では、ドメイン agent から始めて、レビュアーと composer までの全員を説明します。</p>
 <hr />
-<h2 id="agent_1">考え方: 少人数のモブと幅広い agent<a class="headerlink" href="#agent_1" title="Permanent link">&para;</a></h2>
+<h2 id="agent_1">考え方: 少人数のモブと幅広い agent</h2>
 <p>何十もの狭い専門家（ウォーターフォールの引き継ぎの連鎖を再現してしまいます）ではなく、AI-DLC は <strong>幅広い能力を持つ 11 の agent</strong> を使い、各 agent が複数の stage と phase に参加します。</p>
-<h3 id="30-11">なぜ 30 ではなく 11 なのか<a class="headerlink" href="#30-11" title="Permanent link">&para;</a></h3>
+<h3 id="30-11">なぜ 30 ではなく 11 なのか</h3>
 <p>人間のソフトウェアチームでは、3〜5 人のモブが、要件からデプロイまで機能全体を担当します。各人は複数の専門にまたがる幅広いスキルを持っています。AI-DLC はこのモデルを反映しています。</p>
 <ul>
 <li>
@@ -2325,9 +2325,9 @@
 </li>
 </ul>
 <hr />
-<h2 id="agent_2">agent の協働マップ<a class="headerlink" href="#agent_2" title="Permanent link">&para;</a></h2>
+<h2 id="agent_2">agent の協働マップ</h2>
 <p>次の図は、workflow 中に agent がどう情報をやり取りするかを示します。実線の矢印は主な成果物の流れ、破線の矢印は助言やレビューの関係を表します。operations から product へのフィードバックループが、ライフサイクル全体を閉じます。</p>
-<pre class="mermaid"><code>flowchart TD
+<div class="highlight"><pre><span></span><code>flowchart TD
     ORCH(["SKILL.md (Conductor)"])
 
     PA["aidlc-product-agent\n(Product Manager)"]
@@ -2376,16 +2376,17 @@
     style PA fill:#c8e6c9,stroke:#388e3c,color:#000
     style OA fill:#fce4ec,stroke:#c62828,color:#000
     style DEVA fill:#fff3e0,stroke:#e65100,color:#000
-    style AA fill:#bbdefb,stroke:#1565c0,color:#000</code></pre>
+    style AA fill:#bbdefb,stroke:#1565c0,color:#000
+</code></pre></div>
 <!-- Text fallback: The SKILL.md conductor delegates to all 11 agents. Key flows: aidlc-product-agent sends requirements/stories to aidlc-architect-agent, who sends specs to aidlc-developer-agent. aidlc-developer-agent sends code to aidlc-quality-agent, who sends test results back. aidlc-aws-platform-agent provisions infrastructure for aidlc-pipeline-deploy-agent, who deploys for aidlc-operations-agent. The feedback loop: aidlc-operations-agent sends operational insights back to aidlc-product-agent, closing the cycle. -->
 
 <hr />
-<h2 id="11-agent">11 のドメイン agent<a class="headerlink" href="#11-agent" title="Permanent link">&para;</a></h2>
+<h2 id="11-agent">11 のドメイン agent</h2>
 <blockquote>
-<p><strong>同梱の agent が知っていることをカスタマイズしたい場合:</strong> <code>.claude/agents/*.md</code> にある同梱の 14 の agent ファイルは編集しないでください。これらはフレームワークのファイルで、アップグレードで上書きされます。代わりに、会社の標準を space レベルの <code>aidlc/spaces/&lt;space&gt;/knowledge/&lt;agent-name&gt;/</code> に追加してください。手順全体は <a href="../08-knowledge/">Knowledge</a> を参照してください。<em>新しい</em> agent が必要なチームは、必須の frontmatter を持つファイルを <code>.claude/agents/&lt;slug&gt;.md</code> に置けます。そのファイルは利用者のものです。<a href="../../../docs/reference/11-contributing/#adding-an-agent">Contributing: Adding an Agent</a> を参照してください。harness 独自の subagent も同じディレクトリに置けます。AI-DLC のペルソナ用キー（<code>display_name</code>、<code>examples</code>、<code>tier</code>、<code>plugin</code>）を一つも持たず、<code>aidlc-</code> の接頭辞もないファイルは harness に任され、<code>aidlc doctor --verbose</code> が参考情報として一覧表示します。</p>
+<p><strong>同梱の agent が知っていることをカスタマイズしたい場合:</strong> <code>.claude/agents/*.md</code> にある同梱の 14 の agent ファイルは編集しないでください。これらはフレームワークのファイルで、アップグレードで上書きされます。代わりに、会社の標準を space レベルの <code>aidlc/spaces/&lt;space&gt;/knowledge/&lt;agent-name&gt;/</code> に追加してください。手順全体は <a href="../08-knowledge/"><abbr title="stage の開始時に agent が読み込む参考資料。">Knowledge</abbr></a> を参照してください。<em>新しい</em> agent が必要なチームは、必須の frontmatter を持つファイルを <code>.claude/agents/&lt;slug&gt;.md</code> に置けます。そのファイルは利用者のものです。<a href="../../../docs/reference/11-contributing/#adding-an-agent">Contributing: Adding an <abbr title="同梱される 14 の persona の 1 つ。">Agent</abbr></a> を参照してください。harness 独自の subagent も同じディレクトリに置けます。AI-DLC のペルソナ用キー（<code>display_name</code>、<code>examples</code>、<code>tier</code>、<code>plugin</code>）を一つも持たず、<code>aidlc-</code> の接頭辞もないファイルは harness に任され、<code>aidlc doctor --verbose</code> が参考情報として一覧表示します。</p>
 </blockquote>
 <p>以下の各 agent には <strong>詳細ページ</strong> があり、全責任、主導する stage と支援する stage、読み込む knowledge を説明しています。<a href="../agents/">agent 詳細の索引</a> に 11 すべてが載っており、各 agent へのリンクはそれぞれの見出しの下にもあります。</p>
-<h3 id="aidlc-product-agent"><a href="../agents/product-agent/">aidlc-product-agent</a><a class="headerlink" href="#aidlc-product-agent" title="Permanent link">&para;</a></h3>
+<h3 id="aidlc-product-agent"><a href="../agents/product-agent/">aidlc-product-agent</a></h3>
 <p><strong>ドメイン:</strong> 要件、ユーザーストーリー、scope、市場調査</p>
 <p>aidlc-product-agent は、プロダクトマネージャー兼ビジネスアナリストとして働きます。intent を捉え、市場調査を行い、scope を定め、要件を引き出し、ユーザーストーリーを作成します。Ideation と Inception の phase で最も活発な agent です。</p>
 <ul>
@@ -2393,7 +2394,7 @@
 <li><strong>支援:</strong> rough-mockups、approval-handoff、refined-mockups</li>
 <li><strong>特別なツール:</strong> WebSearch（市場調査用）</li>
 </ul>
-<h3 id="aidlc-design-agent"><a href="../agents/design-agent/">aidlc-design-agent</a><a class="headerlink" href="#aidlc-design-agent" title="Permanent link">&para;</a></h3>
+<h3 id="aidlc-design-agent"><a href="../agents/design-agent/">aidlc-design-agent</a></h3>
 <p><strong>ドメイン:</strong> UX/UI デザイン、ワイヤーフレーム、インタラクションデザイン、アクセシビリティ</p>
 <p>aidlc-design-agent は、ワイヤーフレーム、モックアップ、インタラクション仕様を作成します。利用者向けの機能では aidlc-product-agent と密に協働し、設計が実装可能であることを確かめるために aidlc-developer-agent と協働します。</p>
 <ul>
@@ -2401,7 +2402,7 @@
 <li><strong>支援:</strong> user-stories、domain-design</li>
 <li><strong>特別なツール:</strong> WebSearch（デザイン調査用）</li>
 </ul>
-<h3 id="aidlc-delivery-agent"><a href="../agents/delivery-agent/">aidlc-delivery-agent</a><a class="headerlink" href="#aidlc-delivery-agent" title="Permanent link">&para;</a></h3>
+<h3 id="aidlc-delivery-agent"><a href="../agents/delivery-agent/">aidlc-delivery-agent</a></h3>
 <p><strong>ドメイン:</strong> チーム編成、キャパシティ計画、デリバリーの順序付け</p>
 <p>aidlc-delivery-agent は、エンジニアリングマネージャーとして働きます。チームのキャパシティを評価し、モブの構成を組み、デリバリーの順序を計画し、phase 間の引き継ぎを管理します。</p>
 <ul>
@@ -2409,14 +2410,14 @@
 <li><strong>支援:</strong> scope-definition、units-generation</li>
 <li><strong>特別なツール:</strong> 共有の組以外はなし</li>
 </ul>
-<h3 id="aidlc-architect-agent"><a href="../agents/architect-agent/">aidlc-architect-agent</a><a class="headerlink" href="#aidlc-architect-agent" title="Permanent link">&para;</a></h3>
+<h3 id="aidlc-architect-agent"><a href="../agents/architect-agent/">aidlc-architect-agent</a></h3>
 <p><strong>ドメイン:</strong> ドメイン設計、ドメインモデリング、NFR、コンポーネント分解</p>
-<p>aidlc-architect-agent は、設計の中心的な権限者です。関与する stage の幅が最も広く（3 つの phase にわたる 10 stage）、判断力を要する他の 7 つの agent（product、design、developer、quality、devsecops、compliance、aws-platform）とともに <code>judgment</code> tier を持ちます。モデルの方針が記録されていない場合、judgment の agent はセッションのモデルと effort を引き継ぎます。delivery、pipeline-deploy、operations は、出力の中心が計画、CI/CD の YAML、runbook の雛形であるため <code>templated</code> tier を持ちます。同梱の基準でもこれらは引き継ぎます。reviewer tier は、Claude Code では Sonnet の medium effort を使い、Codex と opencode ではセッションのモデルを引き継いで medium の reasoning effort を適用します。ウィザードの既定である <code>balanced</code> preset は、3 つのグループすべてに対する明示的な effort の上書きで、モデルを変えずにそれぞれを medium にします。Kiro CLI では対話セッション全体に 1 つの effort を設定します。Kiro IDE、Cursor、Copilot はグループごとの effort の調整を表現できないため、ウィザードはそこでは preset を記録しません。<a href="../18-install-and-lifecycle/#model-policy">Model Policy</a> を参照してください。</p>
+<p>aidlc-architect-agent は、設計の中心的な権限者です。関与する stage の幅が最も広く（3 つの phase にわたる 10 stage）、判断力を要する他の 7 つの agent（product、design、developer、quality、devsecops、compliance、aws-platform）とともに <code>judgment</code> tier を持ちます。モデルの方針が記録されていない場合、judgment の agent はセッションのモデルと effort を引き継ぎます。delivery、pipeline-deploy、operations は、出力の中心が計画、CI/CD の YAML、runbook の雛形であるため <code>templated</code> tier を持ちます。同梱の基準でもこれらは引き継ぎます。reviewer tier は、Claude Code では Sonnet の medium effort を使い、<abbr title="OpenAI Codex CLI の harness。">Codex</abbr> と <abbr title="opencode の harness（opencode.ai）。">opencode</abbr> ではセッションのモデルを引き継いで medium の reasoning effort を適用します。ウィザードの既定である <code>balanced</code> preset は、3 つのグループすべてに対する明示的な effort の上書きで、モデルを変えずにそれぞれを medium にします。<abbr title="Kiro の harness。">Kiro</abbr> CLI では対話セッション全体に 1 つの effort を設定します。<abbr title="Kiro の harness。">Kiro</abbr> IDE、<abbr title="Cursor の harness（cursor.com）。">Cursor</abbr>、Copilot はグループごとの effort の調整を表現できないため、ウィザードはそこでは preset を記録しません。<a href="../18-install-and-lifecycle/#model-policy">Model Policy</a> を参照してください。</p>
 <ul>
 <li><strong>主導:</strong> feasibility、domain-design、units-generation、contract-design、functional-design、nfr-requirements、nfr-design</li>
 <li><strong>支援:</strong> intent-capture、reverse-engineering（synthesis）、delivery-planning</li>
 </ul>
-<h3 id="aidlc-aws-platform-agent"><a href="../agents/aws-platform-agent/">aidlc-aws-platform-agent</a><a class="headerlink" href="#aidlc-aws-platform-agent" title="Permanent link">&para;</a></h3>
+<h3 id="aidlc-aws-platform-agent"><a href="../agents/aws-platform-agent/">aidlc-aws-platform-agent</a></h3>
 <p><strong>ドメイン:</strong> AWS インフラ、CDK/CloudFormation、コスト最適化</p>
 <p>aidlc-aws-platform-agent は、インフラを設計し、環境をプロビジョニングし、コストを最適化します。AWS CLI と CDK のコマンドを実行するための Bash アクセスを持ちます。</p>
 <ul>
@@ -2424,7 +2425,7 @@
 <li><strong>支援:</strong> feasibility、domain-design、contract-design、nfr-design、feedback-optimization</li>
 <li><strong>特別なツール:</strong> Bash（<code>aws</code>、<code>cdk</code> コマンド用）</li>
 </ul>
-<h3 id="aidlc-compliance-agent"><a href="../agents/compliance-agent/">aidlc-compliance-agent</a><a class="headerlink" href="#aidlc-compliance-agent" title="Permanent link">&para;</a></h3>
+<h3 id="aidlc-compliance-agent"><a href="../agents/compliance-agent/">aidlc-compliance-agent</a></h3>
 <p><strong>ドメイン:</strong> 規制のスキャン、データ分類、リスク評価</p>
 <p>aidlc-compliance-agent は、純粋に助言の立場で働き、主導する stage はありません。他の agent、特に aidlc-architect-agent と aidlc-devsecops-agent が主導する stage に、規制上の制約を提供します。</p>
 <ul>
@@ -2432,7 +2433,7 @@
 <li><strong>支援:</strong> feasibility、nfr-requirements、infrastructure-design、environment-provisioning</li>
 <li><strong>特別なツール:</strong> WebSearch（規制調査用）</li>
 </ul>
-<h3 id="aidlc-devsecops-agent"><a href="../agents/devsecops-agent/">aidlc-devsecops-agent</a><a class="headerlink" href="#aidlc-devsecops-agent" title="Permanent link">&para;</a></h3>
+<h3 id="aidlc-devsecops-agent"><a href="../agents/devsecops-agent/">aidlc-devsecops-agent</a></h3>
 <p><strong>ドメイン:</strong> 脅威モデリング、セキュリティスキャン、DevSecOps パイプライン</p>
 <p>aidlc-devsecops-agent は、設計をセキュリティの観点でレビューし、セキュリティ要件を定義し、CI/CD パイプラインにセキュリティを組み込みます。aidlc-compliance-agent と同じく、支援の役割で働きます。</p>
 <ul>
@@ -2440,7 +2441,7 @@
 <li><strong>支援:</strong> practices-discovery、nfr-requirements、infrastructure-design、build-and-test、environment-provisioning</li>
 <li><strong>特別なツール:</strong> Bash（セキュリティスキャン用）</li>
 </ul>
-<h3 id="aidlc-developer-agent"><a href="../agents/developer-agent/">aidlc-developer-agent</a><a class="headerlink" href="#aidlc-developer-agent" title="Permanent link">&para;</a></h3>
+<h3 id="aidlc-developer-agent"><a href="../agents/developer-agent/">aidlc-developer-agent</a></h3>
 <p><strong>ドメイン:</strong> コード実装、コード分析、データモデリング</p>
 <p>aidlc-developer-agent は、Inception の reverse engineering から Operation のデプロイ支援まで、3 つの phase にまたがります。既存のコードベースをスキャンし、実装コードを生成します。</p>
 <ul>
@@ -2449,7 +2450,7 @@
 </ul>
 <p>workspace の検出（workspace-detection）は、以前は aidlc-developer-agent の subagent でした。現在は <code>aidlc-utility intent-create</code> の中で、ファイルとマニフェストのルールベースの検出により決定論的に実行されます。
 - <strong>特別なツール:</strong> Bash（ビルドと実行のコマンド用）</p>
-<h3 id="aidlc-quality-agent"><a href="../agents/quality-agent/">aidlc-quality-agent</a><a class="headerlink" href="#aidlc-quality-agent" title="Permanent link">&para;</a></h3>
+<h3 id="aidlc-quality-agent"><a href="../agents/quality-agent/">aidlc-quality-agent</a></h3>
 <p><strong>ドメイン:</strong> test strategy、テスト生成、性能検証</p>
 <p>aidlc-quality-agent は、test strategy を定め、テストスイートを生成し、品質ゲートを検証し、性能テストを実行します。</p>
 <ul>
@@ -2457,7 +2458,7 @@
 <li><strong>支援:</strong> practices-discovery、user-stories、nfr-requirements</li>
 <li><strong>特別なツール:</strong> Bash（テスト実行用）</li>
 </ul>
-<h3 id="aidlc-pipeline-deploy-agent"><a href="../agents/pipeline-deploy-agent/">aidlc-pipeline-deploy-agent</a><a class="headerlink" href="#aidlc-pipeline-deploy-agent" title="Permanent link">&para;</a></h3>
+<h3 id="aidlc-pipeline-deploy-agent"><a href="../agents/pipeline-deploy-agent/">aidlc-pipeline-deploy-agent</a></h3>
 <p><strong>ドメイン:</strong> CI/CD パイプライン、デプロイ戦略、リリースの実行</p>
 <p>aidlc-pipeline-deploy-agent は、CI/CD パイプラインを設定し、デプロイ戦略を計画し、ロールバック機能を備えたリリースを実行します。</p>
 <ul>
@@ -2465,7 +2466,7 @@
 <li><strong>支援:</strong> なし</li>
 <li><strong>特別なツール:</strong> Bash（パイプラインとデプロイのコマンド用）</li>
 </ul>
-<h3 id="aidlc-operations-agent"><a href="../agents/operations-agent/">aidlc-operations-agent</a><a class="headerlink" href="#aidlc-operations-agent" title="Permanent link">&para;</a></h3>
+<h3 id="aidlc-operations-agent"><a href="../agents/operations-agent/">aidlc-operations-agent</a></h3>
 <p><strong>ドメイン:</strong> オブザーバビリティ、インシデント対応、SLO の追跡、フィードバックループ</p>
 <p>aidlc-operations-agent は、監視を構築し、インシデント対応手順を定め、次の反復のために運用上の知見を aidlc-product-agent に返してライフサイクルのループを閉じます。</p>
 <ul>
@@ -2474,17 +2475,17 @@
 <li><strong>特別なツール:</strong> Bash（オブザーバビリティと監視のコマンド用）</li>
 </ul>
 <hr />
-<h2 id="phase">phase への参加<a class="headerlink" href="#phase" title="Permanent link">&para;</a></h2>
+<h2 id="phase">phase への参加</h2>
 <p>この表は、どの agent がどの phase で活動し、lead（L）と support（S）のどちらを務めるかを示します。</p>
 <table>
 <thead>
 <tr>
 <th>agent</th>
-<th>Phase 0</th>
-<th>Phase 1</th>
-<th>Phase 2</th>
-<th>Phase 3</th>
-<th>Phase 4</th>
+<th><abbr title="ライフサイクルの 5 つの大きな区分の 1 つ: Initialization (0)、Ideation (1)、Inception (2)、Construction (3)、Operation (4)。">Phase</abbr> 0</th>
+<th><abbr title="ライフサイクルの 5 つの大きな区分の 1 つ: Initialization (0)、Ideation (1)、Inception (2)、Construction (3)、Operation (4)。">Phase</abbr> 1</th>
+<th><abbr title="ライフサイクルの 5 つの大きな区分の 1 つ: Initialization (0)、Ideation (1)、Inception (2)、Construction (3)、Operation (4)。">Phase</abbr> 2</th>
+<th><abbr title="ライフサイクルの 5 つの大きな区分の 1 つ: Initialization (0)、Ideation (1)、Inception (2)、Construction (3)、Operation (4)。">Phase</abbr> 3</th>
+<th><abbr title="ライフサイクルの 5 つの大きな区分の 1 つ: Initialization (0)、Ideation (1)、Inception (2)、Construction (3)、Operation (4)。">Phase</abbr> 4</th>
 </tr>
 </thead>
 <tbody>
@@ -2578,7 +2579,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="_1">注目点<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
+<h3 id="_1">注目点</h3>
 <ul>
 <li><strong>aidlc-architect-agent</strong> は関与の幅が最も広い agent です（3 つの phase にわたる 10 stage）。判断力を要する他の 7 つの agent と同じく <code>judgment</code> tier を持ちます（セッションのモデルと effort を引き継ぎます）。<code>templated</code> tier を持つのは <strong>aidlc-delivery-agent</strong>、<strong>aidlc-pipeline-deploy-agent</strong>、<strong>aidlc-operations-agent</strong> だけです</li>
 <li><strong>aidlc-developer-agent</strong> は Inception、Construction、Operation の 3 つの phase にまたがります</li>
@@ -2586,8 +2587,8 @@
 <li><strong>aidlc-operations-agent</strong> は、知見を aidlc-product-agent に返してライフサイクルのループを閉じます</li>
 </ul>
 <hr />
-<h2 id="agent_3">agent のツールアクセス<a class="headerlink" href="#agent_3" title="Permanent link">&para;</a></h2>
-<p>Claude Code では、すべての agent が <strong>セッションの全ツールセット</strong> とプロビジョニングされた MCP ツールを引き継ぎ、<code>disallowedTools: Task</code> で入れ子の委譲を禁止します。他の harness は同じ境界をネイティブのツールポリシーで実現します。Kiro の委譲の許可リストは <code>subagent</code> を省き、投影される agent の Markdown は、サポートされない Claude のキーを持ちません。次の表は、各ペルソナが作業で使うことを <em>想定している</em> ツールを記録したもので、agent ごとの許可ではありません。</p>
+<h2 id="agent_3">agent のツールアクセス</h2>
+<p>Claude Code では、すべての agent が <strong>セッションの全ツールセット</strong> とプロビジョニングされた MCP ツールを引き継ぎ、<code>disallowedTools: Task</code> で入れ子の委譲を禁止します。他の harness は同じ境界をネイティブのツールポリシーで実現します。<abbr title="Kiro の harness。">Kiro</abbr> の委譲の許可リストは <code>subagent</code> を省き、投影される agent の Markdown は、サポートされない Claude のキーを持ちません。次の表は、各ペルソナが作業で使うことを <em>想定している</em> ツールを記録したもので、agent ごとの許可ではありません。</p>
 <table>
 <thead>
 <tr>
@@ -2615,11 +2616,11 @@
 </tbody>
 </table>
 <p>Claude のペルソナを制限するには、frontmatter に任意の <code>tools:</code> 許可リストを追加します。ただしそうすると、完全修飾の <code>mcp__&lt;server&gt;__&lt;tool&gt;</code> id も列挙しない限り、引き継がれる MCP アクセスが失われます。他の harness は、それぞれのネイティブの agent 設定を使います。</p>
-<h3 id="mcp-agent">MCP サーバーは agent ごとではなく共有<a class="headerlink" href="#mcp-agent" title="Permanent link">&para;</a></h3>
+<h3 id="mcp-agent">MCP サーバーは agent ごとではなく共有</h3>
 <p>上の表は、各ペルソナが使うことを想定する組み込みツールを示しています。実際には、すべての agent がその全部を引き継ぎます。MCP サーバーも同じ「全部引き継ぐ」モデルに従います。この実装は、プロジェクトルート（<code>.claude/</code> の隣）の <code>.mcp.json</code> で一度だけ宣言し、Claude Code がセッションにプロビジョニングして、すべての agent がその全部を引き継ぎます。agent ごとの許可はありません。14 の各 agent は、追加の設定なしで宣言されたすべてのサーバー（<code>context7</code> と 4 つの AWS サーバー）に到達できます。認証情報のないサーバーは、妨げになるのではなく、単に利用できないだけです。特定の agent をサーバーに到達させないようにするには、その agent の <code>tools:</code> 許可リストを、残すべき完全修飾の <code>mcp__&lt;server&gt;__&lt;tool&gt;</code> id（たとえば <code>mcp__context7__&lt;tool&gt;</code>）に絞ります。この実装は現在、そのような制限を同梱していません。</p>
-<p>サーバーのレジストリと認証情報は <a href="../01-getting-started/">Getting Started</a> を、MCP が Claude Code のネイティブのツールモデルにどう対応するかは <a href="../../../docs/reference/14-claude-features/#mcp-servers">Harness Primitives Mapping</a> を参照してください。</p>
+<p>サーバーのレジストリと認証情報は <a href="../01-getting-started/">Getting Started</a> を、MCP が Claude Code のネイティブのツールモデルにどう対応するかは <a href="../../../docs/reference/14-claude-features/#mcp-servers"><abbr title="AI-DLC core の CLI 配布物。">Harness</abbr> Primitives Mapping</a> を参照してください。</p>
 <hr />
-<h2 id="agent_4">レビュアー agent<a class="headerlink" href="#agent_4" title="Permanent link">&para;</a></h2>
+<h2 id="agent_4">レビュアー agent</h2>
 <p>11 のドメインエキスパート agent に加えて、AI-DLC には <strong>2 つの品質ゲートのレビュアー
 agent</strong> が同梱されています。これらは成果物を作りません。builder が作ったものをレビューして
 異議を唱え、ゲートで顧客（またはレビュー委員会）の立場を代表します。</p>
@@ -2644,8 +2645,8 @@ agent</strong> が同梱されています。これらは成果物を作りま�
 </tr>
 </tbody>
 </table>
-<h2 id="composer-agent">composer agent<a class="headerlink" href="#composer-agent" title="Permanent link">&para;</a></h2>
-<p>どちらのグループにも属さない agent がもう 1 つあります。adaptive-workflows の composer である <code>aidlc-composer-agent</code> です。conductor は compose の依頼（<code>/aidlc compose</code>、cold start 時の compose の提案、<code>--report</code>、<code>--new-scope</code>）でこれを派遣します。タスクの実装エントロピー（5 つの要素: intent の曖昧さ、構造的な不確実性、検証のエントロピー、リスク、未解決の前提。設定されていれば CodeKB MCP の分析、そうでなければ workspace のスキャンに基づく）を推定し、スコアの内訳と stage ごとの根拠を添えて、最小限で実行可能な EXECUTE/SKIP の grid を提案します。ゲートであなたが承認した後にだけ、その作業の plan が作成されるか（front/report。composer は scope ファイルを書かず、engine はあなたが依頼した場合にだけ plan を scope として保存します）、未実行の stage の切り替えが決定論的な <code>recompose</code> 動詞で適用されます（in-flight）。このペルソナは、エントロピーのプロファイルに照らして、含める理由と含めない理由の両方を示します。すべての EXECUTE はそれが減らす要素を挙げ、すべての SKIP はすでにそれをカバーしているものを挙げます。背骨（core、検証、要となる discovery の stage）を切ることは、危険な失敗として扱います。<a href="../05-scopes-and-depth/#the-adaptive-composer">Scopes and Depth - The Adaptive Composer</a> を参照してください。</p>
+<h2 id="composer-agent">composer agent</h2>
+<p>どちらのグループにも属さない agent がもう 1 つあります。adaptive-workflows の composer である <code>aidlc-composer-agent</code> です。conductor は compose の依頼（<code>/aidlc compose</code>、cold start 時の compose の提案、<code>--report</code>、<code>--new-scope</code>）でこれを派遣します。タスクの実装エントロピー（5 つの要素: intent の曖昧さ、構造的な不確実性、検証のエントロピー、リスク、未解決の前提。設定されていれば CodeKB MCP の分析、そうでなければ workspace のスキャンに基づく）を推定し、スコアの内訳と stage ごとの根拠を添えて、最小限で実行可能な EXECUTE/SKIP の grid を提案します。ゲートであなたが承認した後にだけ、その作業の plan が作成されるか（front/report。composer は scope ファイルを書かず、engine はあなたが依頼した場合にだけ plan を scope として保存します）、未実行の stage の切り替えが決定論的な <code>recompose</code> 動詞で適用されます（in-flight）。このペルソナは、エントロピーのプロファイルに照らして、含める理由と含めない理由の両方を示します。すべての EXECUTE はそれが減らす要素を挙げ、すべての SKIP はすでにそれをカバーしているものを挙げます。背骨（core、検証、要となる discovery の stage）を切ることは、危険な失敗として扱います。<a href="../05-scopes-and-depth/#the-adaptive-composer">Scopes and <abbr title="各 stage がどれだけ詳しく出力するかを制御する 3 つの詳細度（Minimal、Standard、Comprehensive）の 1 つ。">Depth</abbr> - The Adaptive Composer</a> を参照してください。</p>
 <p>レビュアーは、stage が <code>reviewer:</code> フィールドを宣言している場合にだけ起動します。現在、product
 lead は <code>intent-capture</code>、<code>rough-mockups</code>、<code>refined-mockups</code>、
 <code>requirements-analysis</code>、<code>user-stories</code> をレビューし、architecture reviewer は
@@ -2680,7 +2681,7 @@ decide?」（決める前に新しいアプローチを確認させますか）�
 回数を超えてレビューが再実行され、その後で承認が求められます。approve と答えれば、
 そのまま承認されます。</p>
 <p>レビュアーには厳格なターン予算もあります。ペルソナの frontmatter に書かれた
-<code>maxTurns: 60</code> で、Claude Code ではネイティブに強制され、opencode では agent ごとの
+<code>maxTurns: 60</code> で、Claude Code ではネイティブに強制され、<abbr title="opencode の harness（opencode.ai）。">opencode</abbr> では agent ごとの
 <code>steps: 60</code> に投影されます。その他ではペルソナの文章として同梱されます。レビューが
 使える判定なしで戻った場合、つまりレビューファイルがないか、正規の READY / NOT-READY の
 行がちょうど 1 つではない場合（上限到達、クラッシュ、途中で切れたレビュアー）、
@@ -2702,10 +2703,10 @@ stage 自体の class を保ち、どちらの上限もそこには適用され�
 レビュアーがブロックすることはありません。最終的な決定権は常に人間にあります。</p>
 <p>（重要: 示されているとおり、バッククォート内の素の agent 名を使ってください。Markdown リンクにしないでください。agent ごとのレビュアーのドキュメントページはまだ存在しません。）</p>
 <hr />
-<h2 id="_2">次のステップ<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h2 id="_2">次のステップ</h2>
 <ul>
 <li><a href="../04-phases-and-stages/">Phases and Stages</a> — stage の流れ全体の中で agent を見る</li>
-<li><a href="../08-knowledge/">Knowledge</a> — agent が方法論とチームの knowledge を読み込む仕組み</li>
+<li><a href="../08-knowledge/"><abbr title="stage の開始時に agent が読み込む参考資料。">Knowledge</abbr></a> — agent が方法論とチームの knowledge を読み込む仕組み</li>
 <li><a href="../09-rules-and-the-learning-loop/">Rules and the Learning Loop</a> — agent の振る舞いを制約する振る舞いの rule</li>
 <li><a href="../glossary/">Glossary</a> — 用語のリファレンス</li>
 </ul>

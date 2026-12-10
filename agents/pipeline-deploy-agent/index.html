@@ -1883,18 +1883,18 @@
   
 
 
-<h1 id="pipeline-deploy-agent">Pipeline &amp; Deploy Agent<a class="headerlink" href="#pipeline-deploy-agent" title="Permanent link">&para;</a></h1>
+<h1 id="pipeline-deploy-agent">Pipeline &amp; Deploy <abbr title="同梱される 14 の persona の 1 つ。">Agent</abbr></h1>
 <blockquote>
-<p><strong>Agent 詳細解説</strong> · <a href="../../00-introduction/">User Guide</a> › <a href="../../06-agents/">Agents</a> › <a href="../">詳細解説</a> · 技術リファレンス: <a href="../../../../docs/reference/agents/pipeline-deploy-agent/">pipeline-deploy-agent</a></p>
+<p><strong><abbr title="同梱される 14 の persona の 1 つ。">Agent</abbr> 詳細解説</strong> · <a href="../../00-introduction/">User Guide</a> › <a href="../../06-agents/">Agents</a> › <a href="../">詳細解説</a> · 技術リファレンス: <a href="../../../../docs/reference/agents/pipeline-deploy-agent/">pipeline-deploy-agent</a></p>
 </blockquote>
 <p>aidlc-pipeline-deploy-agent は、あなたの CI/CD エンジニア兼リリースマネージャーです。ビルド仕様とインフラのターゲットを、品質ゲート、安全なロールバック、完全な監査可能性を備えて commit から本番までコードを運ぶ、全自動のパイプラインに落とし込みます。</p>
 <p>aidlc-pipeline-deploy-agent は、Inception、Construction、Operation にまたがる4つの stage を主担当します。パイプラインツール、デプロイスクリプト、スモークテストのコマンドを実行するための Bash アクセスを持ちます。</p>
-<h2 id="stage">主担当の Stage<a class="headerlink" href="#stage" title="Permanent link">&para;</a></h2>
+<h2 id="stage">主担当の <abbr title="ライフサイクルの 33 の個別のステップの 1 つ。">Stage</abbr></h2>
 <table>
 <thead>
 <tr>
-<th>Stage</th>
-<th>Phase</th>
+<th><abbr title="ライフサイクルの 33 の個別のステップの 1 つ。">Stage</abbr></th>
+<th><abbr title="ライフサイクルの 5 つの大きな区分の 1 つ: Initialization (0)、Ideation (1)、Inception (2)、Construction (3)、Operation (4)。">Phase</abbr></th>
 <th>説明</th>
 </tr>
 </thead>
@@ -1921,13 +1921,13 @@
 </tr>
 </tbody>
 </table>
-<h2 id="stage_1">支援する Stage<a class="headerlink" href="#stage_1" title="Permanent link">&para;</a></h2>
+<h2 id="stage_1">支援する <abbr title="ライフサイクルの 33 の個別のステップの 1 つ。">Stage</abbr></h2>
 <p>aidlc-pipeline-deploy-agent が助言役として支援する stage はありません。</p>
-<h2 id="_1">何が起こるか<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<h2 id="_1">何が起こるか</h2>
 <p>Practices Discovery では、aidlc-pipeline-deploy-agent がまず草案を作り、人へのインタビュー後に、互いの内容を見ずに作られた quality、developer、devsecops の寄稿を統合します（collaborators が off の場合、草案はそのままインタビューに進みます）。デリバリー系の stage では、CI/CD インフラ、デプロイ先、ブランチ戦略、ロールバック要件を質問し、パイプライン構成、デプロイ戦略、ロールバックの runbook を作成して、Deployment Execution を監視します。</p>
-<h2 id="_2">協働の仕方<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h2 id="_2">協働の仕方</h2>
 <p>aidlc-pipeline-deploy-agent は、aidlc-developer-agent からビルド可能なソースとテストスイートを、aidlc-quality-agent から品質ゲートの定義を、aidlc-aws-platform-agent から環境のエンドポイントを受け取ります。デプロイしたサービスはオブザーバビリティの設定のために aidlc-operations-agent に引き渡し、デプロイの成果物は性能検証のために aidlc-quality-agent に渡します。</p>
-<h2 id="_3">主な原則<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<h2 id="_3">主な原則</h2>
 <ul>
 <li>すべての commit はリリース候補である。すべてのゲートを通過すれば、本番に出せる状態である</li>
 <li>すべてのデプロイには、テスト済みのロールバック経路がなければならない</li>

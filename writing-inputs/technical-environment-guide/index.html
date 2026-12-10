@@ -2139,7 +2139,7 @@
   
 
 
-<h1 id="_1">技術環境文書の書き方<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
+<h1 id="_1">技術環境文書の書き方</h1>
 <p>技術環境文書は、<strong>プロジェクトをどう構築するか</strong> を述べます。使わなければならない
 言語、フレームワーク、クラウドサービス、セキュリティルール、テストと、使っては
 ならないものです。<a href="../vision-document-guide/">ビジョン文書</a> の技術面の対になるもので、
@@ -2148,7 +2148,7 @@ Construction の stage が作業の基準にする資料です。</p>
 必要になるデフォルトを選びます。理由を添えた許可リストと禁止リストがあれば、
 agent は推測せずに済みます。</p>
 <hr />
-<h2 id="ai-dlc">AI-DLC での置き場所<a class="headerlink" href="#ai-dlc" title="Permanent link">&para;</a></h2>
+<h2 id="ai-dlc">AI-DLC での置き場所</h2>
 <p>ビジョン文書は最初の依頼に入れます。技術環境文書は、すべての stage が読む場所、
 つまり space のチーム knowledge に置きます。</p>
 <ol>
@@ -2176,27 +2176,27 @@ Discovery が含まれる場合、Inception の早い段階で、チームの働
 <a href="../vision-document-guide/#when-the-vision-and-the-technical-environment-disagree">When the vision and the technical environment disagree</a>
 を参照してください。</p>
 <hr />
-<h2 id="_2">短縮版<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>1. Language and version
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>2. Package manager
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>3. Web framework (if any)
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>4. Cloud provider and deployment model, or "local only"
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>5. Test framework
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>6. Prohibited libraries and services, as a table: prohibited | reason | use instead
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>7. Security basics: how users sign in, how input is validated, where secrets live
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>8. Example code: one short example each of a typical endpoint, function and test
-</span></code></pre></div>
+<h2 id="_2">短縮版</h2>
+<div class="highlight"><pre><span></span><code>1. Language and version
+2. Package manager
+3. Web framework (if any)
+4. Cloud provider and deployment model, or "local only"
+5. Test framework
+6. Prohibited libraries and services, as a table: prohibited | reason | use instead
+7. Security basics: how users sign in, how input is validated, where secrets live
+8. Example code: one short example each of a typical endpoint, function and test
+</code></pre></div>
 <p>項目 6 では、理由と代替案が重要です。それがないと、agent は禁止には従いますが、
 よい代わりを判断できません。</p>
 <p>項目 8 では、短い例が 1 つか 2 つあるだけでも、Code Generation はパターンを
 自分で考え出さず、それに従えます。基本項目以外で最も役立つ追加内容です。</p>
-<h3 id="_3">既存のコードベースでの作業の場合<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>1. Existing stack: language, framework, database, infrastructure, with versions
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>2. What never changes: services, schemas, contracts, configuration no piece of work may touch
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>3. Prohibited patterns: libraries or approaches that conflict with the existing code
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>4. Security basics: how sign-in and secrets work in the existing system
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>5. Example code taken from the existing codebase
-</span></code></pre></div>
+<h3 id="_3">既存のコードベースでの作業の場合</h3>
+<div class="highlight"><pre><span></span><code>1. Existing stack: language, framework, database, infrastructure, with versions
+2. What never changes: services, schemas, contracts, configuration no piece of work may touch
+3. Prohibited patterns: libraries or approaches that conflict with the existing code
+4. Security basics: how sign-in and secrets work in the existing system
+5. Example code taken from the existing codebase
+</code></pre></div>
 <p>例は実際のファイルから取って、新しいコードが周囲になじむようにします。
 Reverse Engineering もコードを読みますが、どのパターンを残したいのか、どれから
 離れようとしているのかは判断できません。</p>
@@ -2208,137 +2208,137 @@ Reverse Engineering もコードを読みますが、どのパターンを残し
 判断されます。AI-DLC が既存のプロジェクトを新規と判断した場合は、依頼でそう
 伝えるか、<code>/aidlc --project-type brownfield</code> で開始してください。</p>
 <hr />
-<h2 id="_4">完全な構成<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<h2 id="_4">完全な構成</h2>
 <p>各セクションに、対象となるプロジェクトの種類を示します。新規プロジェクトは
 <strong>(New)</strong>、既存のコードベースでの作業は <strong>(Existing)</strong>、両方は <strong>(Both)</strong> です。</p>
-<h3 id="1-project-technical-summary-both">1. Project Technical Summary (Both)<a class="headerlink" href="#1-project-technical-summary-both" title="Permanent link">&para;</a></h3>
-<div class="language-markdown highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="gu">## Project Technical Summary</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="k">-</span><span class="w"> </span><span class="gs">**Project name**</span>: [Name]
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="k">-</span><span class="w"> </span><span class="gs">**Project type**</span>: [New / Existing codebase]
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="k">-</span><span class="w"> </span><span class="gs">**Runtime environment**</span>: [Cloud / On-premises / Hybrid]
-</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="k">-</span><span class="w"> </span><span class="gs">**Cloud provider**</span>: [AWS / Azure / GCP / Multi-cloud / None]
-</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="k">-</span><span class="w"> </span><span class="gs">**Deployment model**</span>: [Serverless / Containers / VMs / Hybrid]
-</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="k">-</span><span class="w"> </span><span class="gs">**Team size and key skills**</span>: [Number, experience relevant to the choices]
-</span></code></pre></div>
-<h3 id="2-programming-languages-both">2. Programming Languages (Both)<a class="headerlink" href="#2-programming-languages-both" title="Permanent link">&para;</a></h3>
-<div class="language-markdown highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="gu">## Programming Languages</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="gu">### Required</span>
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>| Language | Version | Purpose | Reason |
-</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>|----------|---------|---------|--------|
-</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>| TypeScript | 5.x | Backend services, infrastructure code | Team expertise, type safety |
-</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>
-</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="gu">### Permitted with justification</span>
-</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>| Language | When it may be used |
-</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>|----------|---------------------|
-</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>| Go | High-throughput services where latency is critical |
-</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>
-</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="gu">### Prohibited</span>
-</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>| Language | Reason |
-</span><span id="__span-3-15"><a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a>|----------|--------|
-</span><span id="__span-3-16"><a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a>| PHP | No team expertise, not the platform direction |
-</span></code></pre></div>
+<h3 id="1-project-technical-summary-both">1. Project Technical Summary (Both)</h3>
+<div class="highlight"><pre><span></span><code><span class="gu">## Project Technical Summary</span>
+
+<span class="k">-</span><span class="w"> </span><span class="gs">**Project name**</span>: [Name]
+<span class="k">-</span><span class="w"> </span><span class="gs">**Project type**</span>: [New / Existing codebase]
+<span class="k">-</span><span class="w"> </span><span class="gs">**Runtime environment**</span>: [Cloud / On-premises / Hybrid]
+<span class="k">-</span><span class="w"> </span><span class="gs">**Cloud provider**</span>: [AWS / Azure / GCP / Multi-cloud / None]
+<span class="k">-</span><span class="w"> </span><span class="gs">**Deployment model**</span>: [Serverless / Containers / VMs / Hybrid]
+<span class="k">-</span><span class="w"> </span><span class="gs">**Team size and key skills**</span>: [Number, experience relevant to the choices]
+</code></pre></div>
+<h3 id="2-programming-languages-both">2. Programming Languages (Both)</h3>
+<div class="highlight"><pre><span></span><code><span class="gu">## Programming Languages</span>
+
+<span class="gu">### Required</span>
+| Language | Version | Purpose | Reason |
+|----------|---------|---------|--------|
+| TypeScript | 5.x | Backend services, infrastructure code | Team expertise, type safety |
+
+<span class="gu">### Permitted with justification</span>
+| Language | When it may be used |
+|----------|---------------------|
+| Go | High-throughput services where latency is critical |
+
+<span class="gu">### Prohibited</span>
+| Language | Reason |
+|----------|--------|
+| PHP | No team expertise, not the platform direction |
+</code></pre></div>
 <p>既存のコードベースでは、すでに使っている言語と、それぞれの方針（維持、
 アップグレード、移行）を追加します。</p>
-<h3 id="3-frameworks-and-libraries-both">3. Frameworks and Libraries (Both)<a class="headerlink" href="#3-frameworks-and-libraries-both" title="Permanent link">&para;</a></h3>
-<div class="language-markdown highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="gu">## Frameworks and Libraries</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="gu">### Required</span>
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>| Framework or library | Version | Area | Reason |
-</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>|----------------------|---------|------|--------|
-</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>| React | 18.x | Frontend UI | Organisational standard |
-</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>| Jest | 29.x | Unit tests | One test runner across projects |
-</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>
-</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="gu">### Preferred when the need arises</span>
-</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>| Library | Purpose | Use when |
-</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>|---------|---------|----------|
-</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>| Zod | Runtime validation | Any external input or API payload |
-</span><span id="__span-4-13"><a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>| Pino | Structured logging | Every service that logs |
-</span><span id="__span-4-14"><a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>
-</span><span id="__span-4-15"><a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="gu">### Prohibited</span>
-</span><span id="__span-4-16"><a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>| Library | Reason | Use instead |
-</span><span id="__span-4-17"><a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a>|---------|--------|-------------|
-</span><span id="__span-4-18"><a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a>| Moment.js | Deprecated, large | date-fns or Luxon |
-</span><span id="__span-4-19"><a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a>| request | Deprecated | Native fetch |
-</span><span id="__span-4-20"><a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a>
-</span><span id="__span-4-21"><a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a><span class="gu">### Getting a new library approved</span>
-</span><span id="__span-4-22"><a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a>[Who approves a library that is not listed, and what they need to see.]
-</span></code></pre></div>
-<h3 id="4-cloud-environment-and-services-both">4. Cloud Environment and Services (Both)<a class="headerlink" href="#4-cloud-environment-and-services-both" title="Permanent link">&para;</a></h3>
-<div class="language-markdown highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="gu">## Cloud Environment</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="k">-</span><span class="w"> </span><span class="gs">**Provider**</span>: [AWS / Azure / GCP]
-</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="k">-</span><span class="w"> </span><span class="gs">**Account structure**</span>: [Single account / Multi-account]
-</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="k">-</span><span class="w"> </span><span class="gs">**Regions**</span>: [Primary, and disaster recovery if any]
-</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>
-</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="gu">### Allowed services</span>
-</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>| Service | Approved use | Constraints |
-</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>|---------|--------------|-------------|
-</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>| AWS Lambda | Event-driven compute, API handlers | 15 min timeout |
-</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>| Amazon DynamoDB | Key-value and document storage | On-demand for dev |
-</span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>| Amazon S3 | Objects, static assets | Versioning and encryption on |
-</span><span id="__span-5-13"><a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a>
-</span><span id="__span-5-14"><a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a><span class="gu">### Disallowed services</span>
-</span><span id="__span-5-15"><a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a>| Service | Reason | Use instead |
-</span><span id="__span-5-16"><a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a>|---------|--------|-------------|
-</span><span id="__span-5-17"><a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a>| Amazon EC2 (direct) | Prefer managed compute | Lambda or ECS Fargate |
-</span><span id="__span-5-18"><a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a>
-</span><span id="__span-5-19"><a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a><span class="gu">### Getting a new service approved</span>
-</span><span id="__span-5-20"><a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a>[Who approves a service that is not listed, and what they need to see.]
-</span></code></pre></div>
-<h3 id="5-architecture-and-patterns-both">5. Architecture and Patterns (Both)<a class="headerlink" href="#5-architecture-and-patterns-both" title="Permanent link">&para;</a></h3>
-<div class="language-markdown highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="gu">## Architecture and Patterns</span>
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
-</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>| Pattern | When to use | When not to use |
-</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>|---------|-------------|-----------------|
-</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>| Serverless-first | Default for new services | Long-running or connection-heavy work |
-</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>| Modular monolith | Single-team projects, first releases | Independently scaled domains |
-</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>
-</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="gu">### API standards</span>
-</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="k">-</span><span class="w"> </span><span class="gs">**Style**</span>: [REST / GraphQL / gRPC]
-</span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="k">-</span><span class="w"> </span><span class="gs">**Versioning**</span>: [URL path / header]
-</span><span id="__span-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="k">-</span><span class="w"> </span><span class="gs">**Documentation**</span>: [OpenAPI 3.x for every REST API]
-</span><span id="__span-6-12"><a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="k">-</span><span class="w"> </span><span class="gs">**Naming**</span>: [kebab-case URLs, camelCase JSON fields]
-</span><span id="__span-6-13"><a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a><span class="k">-</span><span class="w"> </span><span class="gs">**Errors**</span>: [The standard error response shape]
-</span><span id="__span-6-14"><a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>
-</span><span id="__span-6-15"><a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a><span class="gu">### Data</span>
-</span><span id="__span-6-16"><a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a><span class="k">-</span><span class="w"> </span><span class="gs">**Primary store**</span>: [e.g. DynamoDB for service-owned data]
-</span><span id="__span-6-17"><a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a><span class="k">-</span><span class="w"> </span><span class="gs">**Relational data**</span>: [e.g. PostgreSQL when queries need joins]
-</span><span id="__span-6-18"><a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a><span class="k">-</span><span class="w"> </span><span class="gs">**Ownership**</span>: [e.g. each service owns its data; no shared databases]
-</span><span id="__span-6-19"><a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a>
-</span><span id="__span-6-20"><a id="__codelineno-6-20" name="__codelineno-6-20" href="#__codelineno-6-20"></a><span class="gu">### Messaging</span>
-</span><span id="__span-6-21"><a id="__codelineno-6-21" name="__codelineno-6-21" href="#__codelineno-6-21"></a><span class="k">-</span><span class="w"> </span><span class="gs">**Synchronous**</span>: [e.g. HTTP between services]
-</span><span id="__span-6-22"><a id="__codelineno-6-22" name="__codelineno-6-22" href="#__codelineno-6-22"></a><span class="k">-</span><span class="w"> </span><span class="gs">**Asynchronous**</span>: [e.g. a queue for tasks, an event bus for events]
-</span><span id="__span-6-23"><a id="__codelineno-6-23" name="__codelineno-6-23" href="#__codelineno-6-23"></a>
-</span><span id="__span-6-24"><a id="__codelineno-6-24" name="__codelineno-6-24" href="#__codelineno-6-24"></a><span class="gu">### Frontend (if any)</span>
-</span><span id="__span-6-25"><a id="__codelineno-6-25" name="__codelineno-6-25" href="#__codelineno-6-25"></a><span class="k">-</span><span class="w"> </span><span class="gs">**Components, state, routing, build tool**</span>: [Your choices]
-</span></code></pre></div>
-<h3 id="6-security-both">6. Security (Both)<a class="headerlink" href="#6-security-both" title="Permanent link">&para;</a></h3>
-<div class="language-markdown highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="gu">## Security</span>
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>
-</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="gu">### Sign-in and access</span>
-</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="k">-</span><span class="w"> </span><span class="gs">**Authentication**</span>: [e.g. Amazon Cognito, OIDC, SAML]
-</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="k">-</span><span class="w"> </span><span class="gs">**Authorisation model**</span>: [e.g. role-based]
-</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="k">-</span><span class="w"> </span><span class="gs">**Tokens and sessions**</span>: [Format, expiry, refresh]
-</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>
-</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="gu">### Data protection</span>
-</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="k">-</span><span class="w"> </span><span class="gs">**At rest**</span>: [Encryption required, key management]
-</span><span id="__span-7-10"><a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="k">-</span><span class="w"> </span><span class="gs">**In transit**</span>: [TLS 1.2 or later]
-</span><span id="__span-7-11"><a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a><span class="k">-</span><span class="w"> </span><span class="gs">**Personal data**</span>: [Fields, masking, retention]
-</span><span id="__span-7-12"><a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a>
-</span><span id="__span-7-13"><a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a><span class="gu">### Secrets</span>
-</span><span id="__span-7-14"><a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a><span class="k">-</span><span class="w"> </span><span class="gs">**Storage**</span>: [e.g. AWS Secrets Manager]
-</span><span id="__span-7-15"><a id="__codelineno-7-15" name="__codelineno-7-15" href="#__codelineno-7-15"></a><span class="k">-</span><span class="w"> </span><span class="gs">**Rotation**</span>: [Every N days]
-</span><span id="__span-7-16"><a id="__codelineno-7-16" name="__codelineno-7-16" href="#__codelineno-7-16"></a><span class="k">-</span><span class="w"> </span><span class="gs">**Never**</span>: secrets in source code, in config files, or shared between services
-</span><span id="__span-7-17"><a id="__codelineno-7-17" name="__codelineno-7-17" href="#__codelineno-7-17"></a>
-</span><span id="__span-7-18"><a id="__codelineno-7-18" name="__codelineno-7-18" href="#__codelineno-7-18"></a><span class="gu">### Compliance</span>
-</span><span id="__span-7-19"><a id="__codelineno-7-19" name="__codelineno-7-19" href="#__codelineno-7-19"></a><span class="k">-</span><span class="w"> </span><span class="gs">**Standards**</span>: [SOC 2, HIPAA, PCI-DSS, GDPR, or "none specific"]
-</span><span id="__span-7-20"><a id="__codelineno-7-20" name="__codelineno-7-20" href="#__codelineno-7-20"></a><span class="k">-</span><span class="w"> </span><span class="gs">**Audit logging**</span>: [What is logged, and for how long]
-</span><span id="__span-7-21"><a id="__codelineno-7-21" name="__codelineno-7-21" href="#__codelineno-7-21"></a><span class="k">-</span><span class="w"> </span><span class="gs">**Scanning**</span>: [Dependency and image scanning tools]
-</span><span id="__span-7-22"><a id="__codelineno-7-22" name="__codelineno-7-22" href="#__codelineno-7-22"></a><span class="k">-</span><span class="w"> </span><span class="gs">**Licences**</span>: [Allowed: MIT, Apache 2.0, BSD. Prohibited: GPL, AGPL]
-</span></code></pre></div>
-<h4 id="_5">セキュリティフレームワークを選ぶ<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h4>
+<h3 id="3-frameworks-and-libraries-both">3. Frameworks and Libraries (Both)</h3>
+<div class="highlight"><pre><span></span><code><span class="gu">## Frameworks and Libraries</span>
+
+<span class="gu">### Required</span>
+| Framework or library | Version | Area | Reason |
+|----------------------|---------|------|--------|
+| React | 18.x | Frontend UI | Organisational standard |
+| Jest | 29.x | Unit tests | One test runner across projects |
+
+<span class="gu">### Preferred when the need arises</span>
+| Library | Purpose | Use when |
+|---------|---------|----------|
+| Zod | Runtime validation | Any external input or API payload |
+| Pino | Structured logging | Every service that logs |
+
+<span class="gu">### Prohibited</span>
+| Library | Reason | Use instead |
+|---------|--------|-------------|
+| Moment.js | Deprecated, large | date-fns or Luxon |
+| request | Deprecated | Native fetch |
+
+<span class="gu">### Getting a new library approved</span>
+[Who approves a library that is not listed, and what they need to see.]
+</code></pre></div>
+<h3 id="4-cloud-environment-and-services-both">4. Cloud Environment and Services (Both)</h3>
+<div class="highlight"><pre><span></span><code><span class="gu">## Cloud Environment</span>
+
+<span class="k">-</span><span class="w"> </span><span class="gs">**Provider**</span>: [AWS / Azure / GCP]
+<span class="k">-</span><span class="w"> </span><span class="gs">**Account structure**</span>: [Single account / Multi-account]
+<span class="k">-</span><span class="w"> </span><span class="gs">**Regions**</span>: [Primary, and disaster recovery if any]
+
+<span class="gu">### Allowed services</span>
+| Service | Approved use | Constraints |
+|---------|--------------|-------------|
+| AWS Lambda | Event-driven compute, API handlers | 15 min timeout |
+| Amazon DynamoDB | Key-value and document storage | On-demand for dev |
+| Amazon S3 | Objects, static assets | Versioning and encryption on |
+
+<span class="gu">### Disallowed services</span>
+| Service | Reason | Use instead |
+|---------|--------|-------------|
+| Amazon EC2 (direct) | Prefer managed compute | Lambda or ECS Fargate |
+
+<span class="gu">### Getting a new service approved</span>
+[Who approves a service that is not listed, and what they need to see.]
+</code></pre></div>
+<h3 id="5-architecture-and-patterns-both">5. Architecture and Patterns (Both)</h3>
+<div class="highlight"><pre><span></span><code><span class="gu">## Architecture and Patterns</span>
+
+| Pattern | When to use | When not to use |
+|---------|-------------|-----------------|
+| Serverless-first | Default for new services | Long-running or connection-heavy work |
+| Modular monolith | Single-team projects, first releases | Independently scaled domains |
+
+<span class="gu">### API standards</span>
+<span class="k">-</span><span class="w"> </span><span class="gs">**Style**</span>: [REST / GraphQL / gRPC]
+<span class="k">-</span><span class="w"> </span><span class="gs">**Versioning**</span>: [URL path / header]
+<span class="k">-</span><span class="w"> </span><span class="gs">**Documentation**</span>: [OpenAPI 3.x for every REST API]
+<span class="k">-</span><span class="w"> </span><span class="gs">**Naming**</span>: [kebab-case URLs, camelCase JSON fields]
+<span class="k">-</span><span class="w"> </span><span class="gs">**Errors**</span>: [The standard error response shape]
+
+<span class="gu">### Data</span>
+<span class="k">-</span><span class="w"> </span><span class="gs">**Primary store**</span>: [e.g. DynamoDB for service-owned data]
+<span class="k">-</span><span class="w"> </span><span class="gs">**Relational data**</span>: [e.g. PostgreSQL when queries need joins]
+<span class="k">-</span><span class="w"> </span><span class="gs">**Ownership**</span>: [e.g. each service owns its data; no shared databases]
+
+<span class="gu">### Messaging</span>
+<span class="k">-</span><span class="w"> </span><span class="gs">**Synchronous**</span>: [e.g. HTTP between services]
+<span class="k">-</span><span class="w"> </span><span class="gs">**Asynchronous**</span>: [e.g. a queue for tasks, an event bus for events]
+
+<span class="gu">### Frontend (if any)</span>
+<span class="k">-</span><span class="w"> </span><span class="gs">**Components, state, routing, build tool**</span>: [Your choices]
+</code></pre></div>
+<h3 id="6-security-both">6. Security (Both)</h3>
+<div class="highlight"><pre><span></span><code><span class="gu">## Security</span>
+
+<span class="gu">### Sign-in and access</span>
+<span class="k">-</span><span class="w"> </span><span class="gs">**Authentication**</span>: [e.g. Amazon Cognito, OIDC, SAML]
+<span class="k">-</span><span class="w"> </span><span class="gs">**Authorisation model**</span>: [e.g. role-based]
+<span class="k">-</span><span class="w"> </span><span class="gs">**Tokens and sessions**</span>: [Format, expiry, refresh]
+
+<span class="gu">### Data protection</span>
+<span class="k">-</span><span class="w"> </span><span class="gs">**At rest**</span>: [Encryption required, key management]
+<span class="k">-</span><span class="w"> </span><span class="gs">**In transit**</span>: [TLS 1.2 or later]
+<span class="k">-</span><span class="w"> </span><span class="gs">**Personal data**</span>: [Fields, masking, retention]
+
+<span class="gu">### Secrets</span>
+<span class="k">-</span><span class="w"> </span><span class="gs">**Storage**</span>: [e.g. AWS Secrets Manager]
+<span class="k">-</span><span class="w"> </span><span class="gs">**Rotation**</span>: [Every N days]
+<span class="k">-</span><span class="w"> </span><span class="gs">**Never**</span>: secrets in source code, in config files, or shared between services
+
+<span class="gu">### Compliance</span>
+<span class="k">-</span><span class="w"> </span><span class="gs">**Standards**</span>: [SOC 2, HIPAA, PCI-DSS, GDPR, or "none specific"]
+<span class="k">-</span><span class="w"> </span><span class="gs">**Audit logging**</span>: [What is logged, and for how long]
+<span class="k">-</span><span class="w"> </span><span class="gs">**Scanning**</span>: [Dependency and image scanning tools]
+<span class="k">-</span><span class="w"> </span><span class="gs">**Licences**</span>: [Allowed: MIT, Apache 2.0, BSD. Prohibited: GPL, AGPL]
+</code></pre></div>
+<h4 id="_5">セキュリティフレームワークを選ぶ</h4>
 <p>フレームワークを 1 つ選び、その各カテゴリにプロジェクトがどう対応するかを
 述べます。該当しないカテゴリは理由を書きます。後で導入する予定の対策は、
 不足点と対応する phase を示します。</p>
@@ -2371,47 +2371,47 @@ Reverse Engineering もコードを読みますが、どのパターンを残し
 <p>カテゴリが 10 個以下のフレームワークなら、表全体をこの文書に入れます。大きな
 ものは、この文書の隣の専用ファイル（例: <code>aidlc-shared/nist-800-53-compliance.md</code>）に
 置き、ここからリンクします。</p>
-<h3 id="7-testing-both">7. Testing (Both)<a class="headerlink" href="#7-testing-both" title="Permanent link">&para;</a></h3>
-<div class="language-markdown highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="gu">## Testing</span>
-</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>
-</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>| Test type | Required | Target | Tooling |
-</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>|-----------|----------|--------|---------|
-</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>| Unit | Yes | 80% line coverage | Jest / pytest |
-</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>| Integration | Yes | Every service-to-service call | Testcontainers |
-</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>| End-to-end | For key journeys | Critical user journeys | Playwright |
-</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>| Performance | When there are targets | The stated response times | k6 |
-</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>| Security | Yes | Every public endpoint | OWASP ZAP |
-</span><span id="__span-8-10"><a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>
-</span><span id="__span-8-11"><a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a><span class="k">-</span><span class="w"> </span><span class="gs">**Mocking**</span>: [Mock external dependencies, never internal business logic]
-</span><span id="__span-8-12"><a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a><span class="k">-</span><span class="w"> </span><span class="gs">**Test location**</span>: [Next to the source, or a separate tests/ tree]
-</span><span id="__span-8-13"><a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a><span class="k">-</span><span class="w"> </span><span class="gs">**Naming**</span>: [e.g. describe / it]
-</span><span id="__span-8-14"><a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a>
-</span><span id="__span-8-15"><a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a><span class="gu">### Pipeline gates</span>
-</span><span id="__span-8-16"><a id="__codelineno-8-16" name="__codelineno-8-16" href="#__codelineno-8-16"></a>| Pipeline step | Tests that must pass | On failure |
-</span><span id="__span-8-17"><a id="__codelineno-8-17" name="__codelineno-8-17" href="#__codelineno-8-17"></a>|---------------|----------------------|------------|
-</span><span id="__span-8-18"><a id="__codelineno-8-18" name="__codelineno-8-18" href="#__codelineno-8-18"></a>| Pull request | Unit and integration | Block the merge |
-</span><span id="__span-8-19"><a id="__codelineno-8-19" name="__codelineno-8-19" href="#__codelineno-8-19"></a>| Before staging deploy | End-to-end | Block the deploy |
-</span></code></pre></div>
+<h3 id="7-testing-both">7. Testing (Both)</h3>
+<div class="highlight"><pre><span></span><code><span class="gu">## Testing</span>
+
+| Test type | Required | Target | Tooling |
+|-----------|----------|--------|---------|
+| Unit | Yes | 80% line coverage | Jest / pytest |
+| Integration | Yes | Every service-to-service call | Testcontainers |
+| End-to-end | For key journeys | Critical user journeys | Playwright |
+| Performance | When there are targets | The stated response times | k6 |
+| Security | Yes | Every public endpoint | OWASP ZAP |
+
+<span class="k">-</span><span class="w"> </span><span class="gs">**Mocking**</span>: [Mock external dependencies, never internal business logic]
+<span class="k">-</span><span class="w"> </span><span class="gs">**Test location**</span>: [Next to the source, or a separate tests/ tree]
+<span class="k">-</span><span class="w"> </span><span class="gs">**Naming**</span>: [e.g. describe / it]
+
+<span class="gu">### Pipeline gates</span>
+| Pipeline step | Tests that must pass | On failure |
+|---------------|----------------------|------------|
+| Pull request | Unit and integration | Block the merge |
+| Before staging deploy | End-to-end | Block the deploy |
+</code></pre></div>
 <p>workflow が書くテストの数は、その作業に選んだ test strategy にも従います。
-<a href="../../05-scopes-and-depth/">Scopes, Depth, and Test Strategy</a> を参照してください。</p>
-<h3 id="8-example-code-both">8. Example Code (Both)<a class="headerlink" href="#8-example-code-both" title="Permanent link">&para;</a></h3>
+<a href="../../05-scopes-and-depth/">Scopes, <abbr title="各 stage がどれだけ詳しく出力するかを制御する 3 つの詳細度（Minimal、Standard、Comprehensive）の 1 つ。">Depth</abbr>, and Test Strategy</a> を参照してください。</p>
+<h3 id="8-example-code-both">8. Example Code (Both)</h3>
 <p>example code は、よくある作業の標準的なやり方を示すもので、生成されるコードが
 新しいスタイルを作り出さず、それに従うようになります。</p>
 <p>プロジェクトにあるものについて、例を用意してください: プロジェクトの構成、
 API エンドポイント、データベースアクセス、エラー処理、認可の適用、単体テストと
 結合テスト、ロギング、設定の読み込み、インフラのモジュール。</p>
 <p>リポジトリ内に置きます。例:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>project-root/
-</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>  examples/
-</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>    api-endpoint/
-</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>      handler.ts          # working code, not pseudocode
-</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>      handler.test.ts     # how to test it
-</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>      README.md           # what it shows, when to use it, what to change
-</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>    database-access/
-</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>      repository.ts
-</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>      repository.test.ts
-</span><span id="__span-9-10"><a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>      README.md
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code>project-root/
+  examples/
+    api-endpoint/
+      handler.ts          # working code, not pseudocode
+      handler.test.ts     # how to test it
+      README.md           # what it shows, when to use it, what to change
+    database-access/
+      repository.ts
+      repository.test.ts
+      README.md
+</code></pre></div>
 <p>各例は実行でき、テストが付いていて、短い README を持つべきです。README には、
 示しているパターン、使う場面と使わない場面、カスタマイズする部分とそのまま残す
 部分を書きます。</p>
@@ -2420,39 +2420,39 @@ API エンドポイント、データベースアクセス、エラー処理、�
 <code>examples/api-endpoint/</code>"、すべての API エンドポイントは <code>examples/api-endpoint/</code> に従う）。そうすれば Code Generation は、その手順を計画するときに
 例を開きます。標準が変わったら例も最新に保ち、置き換えられた例は <code>deprecated-</code> の
 接頭辞を付けた名前に変えて、後継を示すメモを残します。</p>
-<h3 id="9-existing-codebase-only">9. Existing Codebase Only<a class="headerlink" href="#9-existing-codebase-only" title="Permanent link">&para;</a></h3>
-<div class="language-markdown highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="gu">## Existing Technical Inventory</span>
-</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>
-</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="k">-</span><span class="w"> </span><span class="gs">**Languages and frameworks, with versions**</span>: [List]
-</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="k">-</span><span class="w"> </span><span class="gs">**Infrastructure and deployment**</span>: [Services, model]
-</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="k">-</span><span class="w"> </span><span class="gs">**Test coverage today**</span>: [Figure or a short assessment]
-</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="k">-</span><span class="w"> </span><span class="gs">**Known technical debt**</span>: [Key items]
-</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>
-</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="gu">### Keep</span>
-</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>| Technology | Reason to keep |
-</span><span id="__span-10-10"><a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a>|------------|----------------|
-</span><span id="__span-10-11"><a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a>
-</span><span id="__span-10-12"><a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a><span class="gu">### Migrate</span>
-</span><span id="__span-10-13"><a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a>| Today | Target | Priority | Approach |
-</span><span id="__span-10-14"><a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a>|-------|--------|----------|----------|
-</span><span id="__span-10-15"><a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a>| JavaScript | TypeScript | High | File by file |
-</span><span id="__span-10-16"><a id="__codelineno-10-16" name="__codelineno-10-16" href="#__codelineno-10-16"></a>
-</span><span id="__span-10-17"><a id="__codelineno-10-17" name="__codelineno-10-17" href="#__codelineno-10-17"></a><span class="gu">### Remove</span>
-</span><span id="__span-10-18"><a id="__codelineno-10-18" name="__codelineno-10-18" href="#__codelineno-10-18"></a>| Item | Reason | When |
-</span><span id="__span-10-19"><a id="__codelineno-10-19" name="__codelineno-10-19" href="#__codelineno-10-19"></a>|------|--------|------|
-</span><span id="__span-10-20"><a id="__codelineno-10-20" name="__codelineno-10-20" href="#__codelineno-10-20"></a>
-</span><span id="__span-10-21"><a id="__codelineno-10-21" name="__codelineno-10-21" href="#__codelineno-10-21"></a><span class="gu">### While old and new coexist</span>
-</span><span id="__span-10-22"><a id="__codelineno-10-22" name="__codelineno-10-22" href="#__codelineno-10-22"></a><span class="k">-</span><span class="w"> </span><span class="gs">**API versions**</span>: [How v1 and v2 run side by side]
-</span><span id="__span-10-23"><a id="__codelineno-10-23" name="__codelineno-10-23" href="#__codelineno-10-23"></a><span class="k">-</span><span class="w"> </span><span class="gs">**Schema changes**</span>: [How migrations run alongside existing data]
-</span><span id="__span-10-24"><a id="__codelineno-10-24" name="__codelineno-10-24" href="#__codelineno-10-24"></a><span class="k">-</span><span class="w"> </span><span class="gs">**Feature flags**</span>: [How new behaviour is switched on]
-</span></code></pre></div>
+<h3 id="9-existing-codebase-only">9. Existing Codebase Only</h3>
+<div class="highlight"><pre><span></span><code><span class="gu">## Existing Technical Inventory</span>
+
+<span class="k">-</span><span class="w"> </span><span class="gs">**Languages and frameworks, with versions**</span>: [List]
+<span class="k">-</span><span class="w"> </span><span class="gs">**Infrastructure and deployment**</span>: [Services, model]
+<span class="k">-</span><span class="w"> </span><span class="gs">**Test coverage today**</span>: [Figure or a short assessment]
+<span class="k">-</span><span class="w"> </span><span class="gs">**Known technical debt**</span>: [Key items]
+
+<span class="gu">### Keep</span>
+| Technology | Reason to keep |
+|------------|----------------|
+
+<span class="gu">### Migrate</span>
+| Today | Target | Priority | Approach |
+|-------|--------|----------|----------|
+| JavaScript | TypeScript | High | File by file |
+
+<span class="gu">### Remove</span>
+| Item | Reason | When |
+|------|--------|------|
+
+<span class="gu">### While old and new coexist</span>
+<span class="k">-</span><span class="w"> </span><span class="gs">**API versions**</span>: [How v1 and v2 run side by side]
+<span class="k">-</span><span class="w"> </span><span class="gs">**Schema changes**</span>: [How migrations run alongside existing data]
+<span class="k">-</span><span class="w"> </span><span class="gs">**Feature flags**</span>: [How new behaviour is switched on]
+</code></pre></div>
 <hr />
-<h2 id="_6">各セクションの使われ方<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<h2 id="_6">各セクションの使われ方</h2>
 <table>
 <thead>
 <tr>
 <th>セクション</th>
-<th>Stage</th>
+<th><abbr title="ライフサイクルの 33 の個別のステップの 1 つ。">Stage</abbr></th>
 <th>使われ方</th>
 </tr>
 </thead>

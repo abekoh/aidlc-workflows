@@ -2125,10 +2125,10 @@
   
 
 
-<h1 id="state">state の追跡と監査証跡<a class="headerlink" href="#state" title="Permanent link">&para;</a></h1>
+<h1 id="state">state の追跡と監査証跡</h1>
 <p>各作業は、コミットされる 2 つの記録を持ち、それらを合わせて intent から本番までの完全な追跡可能性が得られます。<strong>state ファイル</strong> は workflow の現在の位置を追跡し、<strong>監査証跡</strong>（ファイルのフォルダ）はその途中のすべての決定、行動、イベントを記録します。</p>
 <hr />
-<h2 id="state-aidlc-statemd">state ファイル（<code>aidlc-state.md</code>）<a class="headerlink" href="#state-aidlc-statemd" title="Permanent link">&para;</a></h2>
+<h2 id="state-aidlc-statemd">state ファイル（<code>aidlc-state.md</code>）</h2>
 <p>各 intent は、<code>aidlc/spaces/&lt;space&gt;/intents/&lt;YYMMDD&gt;-&lt;label&gt;/aidlc-state.md</code>（intent の record dir の下）に独自の state ファイルを持ちます。その intent の workflow の進捗についての唯一の正とする情報源です。engine はセッションの開始のたびにアクティブな intent の state ファイルを読み、何が完了し、何が進行中で、次に何があるかを判定します。</p>
 <p>最初の説明は、その隣の <code>project-description.json</code> に 1 つの JSON 文字列として保存されます。
 キー、トークン、パスワードの形をしたものがマスクされる以外は、入力したとおりです
@@ -2139,7 +2139,7 @@
 フィールドを説明として使います。マーカーのある新しい記録で、ファイルがないか不正な
 場合は、黙って劣化するのではなく、source の検証が失敗します。
 JSON のデコードは、Git がサイドカーの末尾の改行を正規化しても、元の説明を保ちます。</p>
-<h3 id="_1">内容<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
+<h3 id="_1">内容</h3>
 <table>
 <thead>
 <tr>
@@ -2153,11 +2153,11 @@ JSON のデコードは、Git がサイドカーの末尾の改行を正規化�
 <td>プロジェクトの説明、種類（greenfield/brownfield）とそれを設定した人（<code>Project Type Source</code>: <code>workspace scan</code> または <code>you</code>）、scope、開始日、アクティブな agent</td>
 </tr>
 <tr>
-<td><strong>Scope Configuration</strong></td>
+<td><strong><abbr title="どの stage をどの depth で実行するかを決める、11 の名前付き構成（enterprise、feature、mvp、poc、bugfix、refactor、infra、security-patch、classic、workshop、express）の 1 つ。">Scope</abbr> Configuration</strong></td>
 <td>実行する stage、スキップする stage（理由付き）、depth レベル、test strategy、<code>Review Override</code>、intent ごとの設定: <code>Guard Policy</code>、<code>Guards Off</code>（この作業で下げた fence）、<code>Guards On</code>（ポリシー語より上に強制的に有効にした fence）、<code>Sensors</code>、<code>Learnings</code>、<code>Summary Confirmation</code>、<code>Plan Approval</code>、<code>Collaborators</code>。fence の行は使うときだけ現れ、作業ごとの切り替えがない人間の存在は含まれない。</td>
 </tr>
 <tr>
-<td><strong>Workspace State</strong></td>
+<td><strong><abbr title="aidlc config がインストールする先のフォルダー（実行した場所、または --project-dir で指定した場所）。">Workspace</abbr> State</strong></td>
 <td>プロジェクトルート、検出した言語、フレームワーク、ビルドシステム</td>
 </tr>
 <tr>
@@ -2166,14 +2166,14 @@ JSON のデコードは、Git がサイドカーの末尾の改行を正規化�
 </tr>
 <tr>
 <td><strong>Runtime State</strong></td>
-<td>改訂回数、Construction のチェックポイント、反復と実行の設定、receipt に結び付いた Construction Verification Command、任意の Unit の所有と Unit のゲートのリズム</td>
+<td>改訂回数、Construction のチェックポイント、反復と実行の設定、receipt に結び付いた <abbr title="すべての Unit/batch のチェックポイントで再利用される、intent 単位のプロジェクトのチェック。">Construction Verification Command</abbr>、任意の Unit の所有と Unit のゲートのリズム</td>
 </tr>
 <tr>
-<td><strong>Phase Progress</strong></td>
+<td><strong><abbr title="ライフサイクルの 5 つの大きな区分の 1 つ: Initialization (0)、Ideation (1)、Inception (2)、Construction (3)、Operation (4)。">Phase</abbr> Progress</strong></td>
 <td>各 phase の <code>Pending</code>、<code>Active</code>、<code>Verified</code>、<code>Skipped</code> の状態</td>
 </tr>
 <tr>
-<td><strong>Stage Progress</strong></td>
+<td><strong><abbr title="ライフサイクルの 33 の個別のステップの 1 つ。">Stage</abbr> Progress</strong></td>
 <td>完了状況を追跡する stage ごとのチェックボックス</td>
 </tr>
 <tr>
@@ -2185,45 +2185,45 @@ JSON のデコードは、Git がサイドカーの末尾の改行を正規化�
 <td>ライフサイクルの phase、現在と次の stage、状態、最終更新の日時</td>
 </tr>
 <tr>
-<td><strong>Session Resume Point</strong></td>
+<td><strong><abbr title="/aidlc（Codex では $aidlc）を実行する、harness での 1 つの会話（Claude Code のセッション、Kiro IDE のチャット、Codex CLI のセッションなど）。">Session</abbr> Resume Point</strong></td>
 <td>最後に完了した stage、次の操作、保留中の成果物</td>
 </tr>
 </tbody>
 </table>
-<p>次はその一部です。<code>mvp</code> の plan で Claude Code を実行し、Intent Capture が承認された直後のものです（短縮。ファイルでは各 stage と <code>EXECUTE</code> や <code>SKIP</code> の間に長いダッシュが入りますが、ここでは <code>-</code> で示します）。</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>## Scope Configuration
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>- **Depth**: Standard
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>- **Test Strategy**: Minimal
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>- **Review Override**:
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>- **Guard Policy**: off (from scope mvp)
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>- **Sensors**: on (from scope mvp)
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>- **Learnings**: on (from scope mvp)
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>- **Summary Confirmation**: on (from scope mvp)
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>- **Plan Approval**: on (from scope mvp)
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>- **Collaborators**: off (from scope mvp)
-</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
-</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>## Phase Progress
-</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>- **Initialization**: Verified
-</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>- **Ideation**: Active
-</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>- **Inception**: Pending
-</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>- **Construction**: Pending
-</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>- **Operation**: Skipped
-</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>
-</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>## Stage Progress
-</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>### IDEATION PHASE
-</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>- [x] intent-capture - EXECUTE
-</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>- [ ] market-research - SKIP
-</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>- [-] feasibility - EXECUTE
-</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>- [ ] scope-definition - EXECUTE
-</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>...
-</span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>
-</span><span id="__span-0-27"><a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>## Current Status
-</span><span id="__span-0-28"><a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>- **Lifecycle Phase**: IDEATION
-</span><span id="__span-0-29"><a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>- **Current Stage**: feasibility
-</span><span id="__span-0-30"><a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>- **Next Stage**: scope-definition
-</span><span id="__span-0-31"><a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>- **Status**: Running
-</span><span id="__span-0-32"><a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a>- **Last Updated**: 2026-10-13T10:43:59Z
-</span></code></pre></div>
+<p>次はその一部です。<code>mvp</code> の plan で Claude Code を実行し、<abbr title="space の intents.json レジストリの 1 行（{uuid, slug, dirName, scope, repos, status}）として追跡される作業単位。">Intent</abbr> Capture が承認された直後のものです（短縮。ファイルでは各 stage と <code>EXECUTE</code> や <code>SKIP</code> の間に長いダッシュが入りますが、ここでは <code>-</code> で示します）。</p>
+<div class="highlight"><pre><span></span><code>## Scope Configuration
+- **Depth**: Standard
+- **Test Strategy**: Minimal
+- **Review Override**:
+- **Guard Policy**: off (from scope mvp)
+- **Sensors**: on (from scope mvp)
+- **Learnings**: on (from scope mvp)
+- **Summary Confirmation**: on (from scope mvp)
+- **Plan Approval**: on (from scope mvp)
+- **Collaborators**: off (from scope mvp)
+
+## Phase Progress
+- **Initialization**: Verified
+- **Ideation**: Active
+- **Inception**: Pending
+- **Construction**: Pending
+- **Operation**: Skipped
+
+## Stage Progress
+### IDEATION PHASE
+- [x] intent-capture - EXECUTE
+- [ ] market-research - SKIP
+- [-] feasibility - EXECUTE
+- [ ] scope-definition - EXECUTE
+...
+
+## Current Status
+- **Lifecycle Phase**: IDEATION
+- **Current Stage**: feasibility
+- **Next Stage**: scope-definition
+- **Status**: Running
+- **Last Updated**: 2026-10-13T10:43:59Z
+</code></pre></div>
 <p><code>Guard Policy</code> と廃止された <code>Change Control</code> の両方が異なるポリシー語で現れる場合、
 status は次の <code>next</code> まで <code>strict (from conflicting state lines)</code> と表示します。<code>next</code> は
 一方を残して唯一の行として書きます。監査証跡で最後に設定されたと分かるもの、
@@ -2244,7 +2244,7 @@ status は次の <code>next</code> まで <code>strict (from conflicting state l
 新しいチャットでも有効です。<strong>Approve</strong> だけが receipt を認可します。無関係な返答、
 <strong>Request Changes</strong>、別の質問への返答は認可しません。
 <a href="../12-cli-commands/#construction-verification-command-record-human-authorization">記録されたコマンドの流れ</a> を参照してください。</p>
-<h3 id="6">6 状態のチェックボックス<a class="headerlink" href="#6" title="Permanent link">&para;</a></h3>
+<h3 id="6">6 状態のチェックボックス</h3>
 <p>stage の進捗は、6 状態のチェックボックス表記を使います。</p>
 <table>
 <thead>
@@ -2283,8 +2283,8 @@ status は次の <code>next</code> まで <code>strict (from conflicting state l
 <p>plan が除外した stage は、ボックスが変わりません。上の <code>market-research</code> のように、名前の後に <code>SKIP</code> が付いた <code>[ ]</code> のままです。</p>
 <p>stage は、通常の流れでは <code>[ ]</code> → <code>[-]</code> → <code>[?]</code> → <code>[x]</code> と遷移します。ゲートで却下すると、改訂中は <code>[R]</code> に移り、準備ができると <code>[?]</code> に戻り、承認で最後に <code>[x]</code> になります。<code>/aidlc --status</code> はチェックボックスを読み、誰が止めているかを伝えます。<code>[?]</code> なら「Awaiting your approval on \&lt;stage&gt;」、<code>[R]</code> なら「Revising \&lt;stage&gt; (revision N of 3)」です。</p>
 <p>state machine の正規のリファレンス（遷移表、監査イベントの発行元）は、<a href="../../../docs/reference/12-state-machine/">Developer Reference: State Machine</a> を参照してください。</p>
-<h3 id="state_1">state の遷移<a class="headerlink" href="#state_1" title="Permanent link">&para;</a></h3>
-<pre class="mermaid"><code>stateDiagram-v2
+<h3 id="state_1">state の遷移</h3>
+<div class="highlight"><pre><span></span><code>stateDiagram-v2
     state "[ ] Not Started" as NotStarted
     state "[-] In Progress" as InProgress
     state "[?] Awaiting Approval" as Awaiting
@@ -2302,10 +2302,11 @@ status は次の <code>next</code> まで <code>strict (from conflicting state l
     InProgress --&gt; Skipped : Cut mid-flight
     Revising --&gt; Skipped : Abandon after rejection
     Awaiting --&gt; Skipped : Forward jump
-    Completed --&gt; NotStarted : Redo</code></pre>
+    Completed --&gt; NotStarted : Redo
+</code></pre></div>
 <!-- Text fallback: [ ] Not Started transitions to [-] In Progress when a stage begins. [-] In Progress transitions to [?] Awaiting Approval when stage work is done and the gate opens. [?] Awaiting Approval transitions to [x] Completed when you approve, or to [R] Revising when you request changes. [R] Revising transitions back to [?] Awaiting Approval when revision is complete. [ ] Not Started, [-] In Progress, [?] Awaiting Approval, and [R] Revising can each transition to [S] Skipped via a skip, a jump, or abandonment. [x] Completed transitions back to [ ] Not Started on redo. -->
 
-<h3 id="_2">通常、改訂、スキップ、やり直し、ジャンプの流れ<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<h3 id="_2">通常、改訂、スキップ、やり直し、ジャンプの流れ</h3>
 <ul>
 <li><strong>通常の流れ</strong>: <code>[ ]</code> -&gt; <code>[-]</code> -&gt; <code>[?]</code> -&gt; <code>[x]</code>（stage が始まり、作業が完了し、ゲートが開き、あなたが承認する）</li>
 <li><strong>改訂の流れ</strong>: <code>[?]</code> -&gt; <code>[R]</code> -&gt; <code>[?]</code> -&gt; <code>[x]</code>（あなたが却下し、stage が改訂され、ゲートが再び開き、あなたが承認する）</li>
@@ -2314,13 +2315,13 @@ status は次の <code>next</code> まで <code>strict (from conflicting state l
 <li><strong>ジャンプの流れ</strong>: stage A で <code>[-]</code> のとき stage B へのジャンプを依頼すると、途中の stage は <code>[S]</code> になる</li>
 </ul>
 <hr />
-<h2 id="audit">監査証跡（<code>audit/</code>）<a class="headerlink" href="#audit" title="Permanent link">&para;</a></h2>
+<h2 id="audit">監査証跡（<code>audit/</code>）</h2>
 <p>監査証跡は、後の stage と回復のために、アクティブな intent の決定とイベントを記録します。
 書くのは AIDLC のツールと hook で、読むのはどんな手段でも自由です。書き込みの guard は
 ガードレールであり、セキュリティ境界ではありません。書き込むコマンドと読み取り専用の
 照会の取り決めは、<a href="../../../docs/reference/04-stage-protocol/#audit-trail-rules">監査証跡の規則</a> を
 参照してください。</p>
-<h3 id="145">145 イベントの分類<a class="headerlink" href="#145" title="Permanent link">&para;</a></h3>
+<h3 id="145">145 イベントの分類</h3>
 <p>イベントは 27 のカテゴリに整理されています。</p>
 <table>
 <thead>
@@ -2332,22 +2333,22 @@ status は次の <code>next</code> まで <code>strict (from conflicting state l
 </thead>
 <tbody>
 <tr>
-<td><strong>Workflow Lifecycle</strong></td>
+<td><strong><abbr title="/aidlc の呼び出しから stage の完了まで、AI-DLC ライフサイクルを端から端まで 1 回実行すること。">Workflow</abbr> <abbr title="AI-DLC の方法論全体: AI-Driven Development Life Cycle。">Lifecycle</abbr></strong></td>
 <td style="text-align: right;">10</td>
 <td><code>WORKFLOW_STARTED</code>, <code>WORKFLOW_COMPLETED</code>, <code>WORKFLOW_PARKED</code>, <code>WORKFLOW_UNPARKED</code>, <code>WORKFLOW_ARCHIVED</code>, <code>WORKFLOW_UNARCHIVED</code>, <code>STATE_UPGRADED</code>（古い AI-DLC が記録した作業を、engine が最初に読んだときに現行版に引き上げたもの）, <code>INTENT_REPOS_CHANGED</code>, <code>INTENT_CHECKOUTS_CHANGED</code>, <code>INTENT_DELETED</code></td>
 </tr>
 <tr>
-<td><strong>Phase Lifecycle</strong></td>
+<td><strong><abbr title="ライフサイクルの 5 つの大きな区分の 1 つ: Initialization (0)、Ideation (1)、Inception (2)、Construction (3)、Operation (4)。">Phase</abbr> <abbr title="AI-DLC の方法論全体: AI-Driven Development Life Cycle。">Lifecycle</abbr></strong></td>
 <td style="text-align: right;">4</td>
 <td><code>PHASE_STARTED</code>, <code>PHASE_COMPLETED</code>, <code>PHASE_VERIFIED</code>, <code>PHASE_SKIPPED</code></td>
 </tr>
 <tr>
-<td><strong>Stage Lifecycle</strong></td>
+<td><strong><abbr title="ライフサイクルの 33 の個別のステップの 1 つ。">Stage</abbr> <abbr title="AI-DLC の方法論全体: AI-Driven Development Life Cycle。">Lifecycle</abbr></strong></td>
 <td style="text-align: right;">10</td>
-<td><code>STAGE_STARTED</code>, <code>STAGE_AWAITING_APPROVAL</code>, <code>STAGE_REVISING</code>, <code>STAGE_COMPLETED</code>, <code>STAGE_SKIPPED</code>, <code>STAGE_JUMPED</code>, <code>STAGE_DEFINITION_CHANGED</code>, <code>SHARED_INPUT_AMENDED</code>, <code>STAGE_OUTPUT_AMENDED</code>（承認後、次のメッセージの前に stage 自身の文書が変わった）, <code>SOURCE_WORK_NOT_FOUND</code>（Code Generation が探した場所に新しいコードがなく、その対応: agent に伝えた、あなたに質問した、または Guard Policy が off で見送った）</td>
+<td><code>STAGE_STARTED</code>, <code>STAGE_AWAITING_APPROVAL</code>, <code>STAGE_REVISING</code>, <code>STAGE_COMPLETED</code>, <code>STAGE_SKIPPED</code>, <code>STAGE_JUMPED</code>, <code>STAGE_DEFINITION_CHANGED</code>, <code>SHARED_INPUT_AMENDED</code>, <code>STAGE_OUTPUT_AMENDED</code>（承認後、次のメッセージの前に stage 自身の文書が変わった）, <code>SOURCE_WORK_NOT_FOUND</code>（Code Generation が探した場所に新しいコードがなく、その対応: agent に伝えた、あなたに質問した、または <abbr title="1 件の作業で guard がどこまで退くかを決める intent ごとの設定（strict、relaxed、off）。">Guard Policy</abbr> が off で見送った）</td>
 </tr>
 <tr>
-<td><strong>Session</strong></td>
+<td><strong><abbr title="/aidlc（Codex では $aidlc）を実行する、harness での 1 つの会話（Claude Code のセッション、Kiro IDE のチャット、Codex CLI のセッションなど）。">Session</abbr></strong></td>
 <td style="text-align: right;">6</td>
 <td><code>SESSION_STARTED</code>, <code>SESSION_RESUMED</code>, <code>SESSION_COMPACTED</code>, <code>SESSION_ENDED</code>, <code>HUMAN_TURN</code>（hook が発行）, <code>HOST_TURN</code>（ホストが agent 向けに作ったプロンプトで、人のターンではない。Claude Code では、Message Id を指定するものが、定期的な起動のように最初は人のものと記録されたターンを取り消す）</td>
 </tr>
@@ -2362,7 +2363,7 @@ status は次の <code>next</code> まで <code>strict (from conflicting state l
 <td><code>SCOPE_CHANGED</code>, <code>SCOPE_DETECTED</code>, <code>DEPTH_CHANGED</code>, <code>TEST_STRATEGY_CHANGED</code>, <code>REVIEW_CLASS_CHANGED</code>, <code>RECOMPOSED</code>, <code>WORKSPACE_RECLASSIFIED</code>, <code>SCOPE_SAVED</code>, <code>PLUGIN_SELECTION_CHANGED</code></td>
 </tr>
 <tr>
-<td><strong>Guard Policy</strong></td>
+<td><strong><abbr title="1 件の作業で guard がどこまで退くかを決める intent ごとの設定（strict、relaxed、off）。">Guard Policy</abbr></strong></td>
 <td style="text-align: right;">5</td>
 <td><code>GUARD_POLICY_SET</code>, <code>CHANGE_CONTROL_SET</code>（廃止された名前。引き続き読まれる）, <code>CHANGE_ACCEPTED</code>, <code>GUARD_RESTORED</code>, <code>GUARD_STOOD_ASIDE</code></td>
 </tr>
@@ -2377,22 +2378,22 @@ status は次の <code>next</code> まで <code>strict (from conflicting state l
 <td><code>DECISION_RECORDED</code>, <code>GATE_APPROVED</code>, <code>GATE_REJECTED</code>, <code>QUESTION_ANSWERED</code>, <code>QUESTION_REPLIED</code>, <code>QUESTION_UNANSWERED</code>, <code>QUESTION_ASKED</code>, <code>QUESTION_SHOWN</code>, <code>REQUEST_ROUTED</code>, <code>SUMMARY_CONFIRMATION_RECORDED</code>, <code>VERIFICATION_COMMAND_RECORDED</code>, <code>CONSTRUCTION_POLICY_RECORDED</code>, <code>CHECKPOINT_VERIFICATION_RECORDED</code>, <code>PLAN_APPROVAL_RECORDED</code>, <code>PLAN_APPROVAL_SKIPPED</code>, <code>PLAN_APPROVAL_OVERRIDDEN</code>, <code>REVIEW_REQUESTED</code>, <code>REVIEW_COMPLETED</code>, <code>PIPELINE_LINK_COMPLETED</code></td>
 </tr>
 <tr>
-<td><strong>Unit Configuration and Lifecycle</strong></td>
+<td><strong>Unit Configuration and <abbr title="AI-DLC の方法論全体: AI-Driven Development Life Cycle。">Lifecycle</abbr></strong></td>
 <td style="text-align: right;">16</td>
 <td><code>UNIT_OWNERSHIP_SET</code>, <code>UNITS_ASSIGNED</code>, <code>UNIT_TAKEN_IN</code>, <code>UNIT_PUSHED</code>, <code>UNIT_GATE_RHYTHM_SET</code>, <code>LEAD_SIGN_OFF_SET</code>, <code>LEAD_HERE_SET</code>, <code>CONSTRUCTION_POLICY_SET</code>, <code>UNIT_STARTED</code>, <code>UNIT_PAUSED</code>, <code>UNIT_RESUMED</code>, <code>UNIT_COMPLETED</code>, <code>UNIT_SKIPPED</code>, <code>UNIT_MERGED</code>, <code>UNIT_SENT_BACK</code>, <code>UNIT_MERGE_TAKEN_BACK</code></td>
 </tr>
 <tr>
-<td><strong>Artifact</strong></td>
+<td><strong><abbr title="stage が生成し、intent の record dir（aidlc/spaces/&lt;space&gt;/intents/&lt;YYMMDD&gt;-&lt;label&gt;/）に保存するファイル。">Artifact</abbr></strong></td>
 <td style="text-align: right;">3</td>
 <td><code>ARTIFACT_CREATED</code>, <code>ARTIFACT_UPDATED</code>（write-audit-log hook）, <code>ARTIFACT_REUSED</code></td>
 </tr>
 <tr>
 <td><strong>Subagent</strong></td>
 <td style="text-align: right;">4</td>
-<td><code>SUBAGENT_DISPATCHED</code>（deliver-stage-rules hook、Cursor と Kiro IDE では log-subagent）, <code>SUBAGENT_COMPLETED</code>（log-subagent hook）, <code>SUBAGENT_PROMPT_UNMATCHED</code>（Copilot アダプタ、助言）, <code>REVIEW_VERDICT_DICTATED</code>（現在は書かれない。以前のリリースの plan-approval-guard hook。レビュアー自身の <code>**Verdict Dictated:**</code> 行は現在 <code>REVIEW_COMPLETED</code> に載る）</td>
+<td><code>SUBAGENT_DISPATCHED</code>（deliver-stage-rules hook、<abbr title="Cursor の harness（cursor.com）。">Cursor</abbr> と <abbr title="Kiro の harness。">Kiro</abbr> IDE では log-subagent）, <code>SUBAGENT_COMPLETED</code>（log-subagent hook）, <code>SUBAGENT_PROMPT_UNMATCHED</code>（Copilot アダプタ、助言）, <code>REVIEW_VERDICT_DICTATED</code>（現在は書かれない。以前のリリースの plan-approval-guard hook。レビュアー自身の <code>**Verdict Dictated:**</code> 行は現在 <code>REVIEW_COMPLETED</code> に載る）</td>
 </tr>
 <tr>
-<td><strong>Reviewer Enforcement</strong></td>
+<td><strong><abbr title="quality gate の agent（aidlc-product-lead-agent（requirements/stories/mockups）または aidlc-architecture-reviewer-agent（技術設計））。">Reviewer</abbr> Enforcement</strong></td>
 <td style="text-align: right;">2</td>
 <td><code>REVIEWER_SCOPE_BLOCKED</code>（reviewer-scope hook）, <code>REVIEW_FREEZE_BLOCKED</code>（review-freeze hook）</td>
 </tr>
@@ -2427,12 +2428,12 @@ status は次の <code>next</code> まで <code>strict (from conflicting state l
 <td><code>ERROR_LOGGED</code>, <code>RECOVERY_COMPLETED</code>, <code>COORDINATION_STOOD_ASIDE</code></td>
 </tr>
 <tr>
-<td><strong>Construction Bolt</strong></td>
+<td><strong>Construction <abbr title="依存関係でつながった 1 つ以上の Unit にまたがる、計画された Construction の提供単位。">Bolt</abbr></strong></td>
 <td style="text-align: right;">4</td>
 <td><code>BOLT_STARTED</code>, <code>BOLT_COMPLETED</code>, <code>BOLT_FAILED</code>, <code>AUTONOMY_MODE_SET</code></td>
 </tr>
 <tr>
-<td><strong>Worktree</strong></td>
+<td><strong><abbr title="swarm 実行で Unit に使う git の分離の仕組み。">Worktree</abbr></strong></td>
 <td style="text-align: right;">7</td>
 <td><code>WORKTREE_CREATED</code>, <code>WORKTREE_MERGED</code>, <code>WORKTREE_DISCARDED</code>, <code>STATE_FORKED</code>, <code>STATE_MERGED</code>, <code>AUDIT_FORKED</code>, <code>AUDIT_MERGED</code></td>
 </tr>
@@ -2468,7 +2469,7 @@ status は次の <code>next</code> まで <code>strict (from conflicting state l
 </tr>
 </tbody>
 </table>
-<h3 id="_3">いつ何が記録されるか<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<h3 id="_3">いつ何が記録されるか</h3>
 <ul>
 <li><strong>すべての stage の開始と完了</strong> が、<code>STAGE_STARTED</code> と <code>STAGE_COMPLETED</code> のイベントで記録される</li>
 <li>intent の record dir か space の <code>codekb/</code> に <strong>agent がファイルツールで書くか編集するすべてのファイル</strong>（<code>audit/</code> の shard 自体を除く）が、write-audit-log hook で記録される。シェルコマンドで書かれたファイルは記録されない</li>
@@ -2477,24 +2478,24 @@ status は次の <code>next</code> まで <code>strict (from conflicting state l
 <li><strong>すべての subagent の完了</strong> が log-subagent hook で記録され、送り出したすべての補助役は送った時点で記録される</li>
 <li><strong>すべてのエラーと回復</strong> が記録される</li>
 </ul>
-<h3 id="_4">監査ログの読み方<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
-<p>各 shard は素の Markdown で、イベントごとに 1 ブロックです。上の実行の Intent Capture
+<h3 id="_4">監査ログの読み方</h3>
+<p>各 shard は素の Markdown で、イベントごとに 1 ブロックです。上の実行の <abbr title="space の intents.json レジストリの 1 行（{uuid, slug, dirName, scope, repos, status}）として追跡される作業単位。">Intent</abbr> Capture
 stage から 2 つ示します。</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>## Stage Start
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>**Timestamp**: 2026-10-13T10:27:19Z
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>**Event**: STAGE_STARTED
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>**Stage**: intent-capture
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>**Agent**: aidlc-product-agent
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>
-</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>---
-</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>
-</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>## Question Answered
-</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>**Timestamp**: 2026-10-13T10:34:07Z
-</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>**Event**: QUESTION_ANSWERED
-</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>**Stage**: intent-capture
-</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>**Details**: Q9: One total per SKU
-</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>**Person Reply**: One total per SKU
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code>## Stage Start
+**Timestamp**: 2026-10-13T10:27:19Z
+**Event**: STAGE_STARTED
+**Stage**: intent-capture
+**Agent**: aidlc-product-agent
+
+---
+
+## Question Answered
+**Timestamp**: 2026-10-13T10:34:07Z
+**Event**: QUESTION_ANSWERED
+**Stage**: intent-capture
+**Details**: Q9: One total per SKU
+**Person Reply**: One total per SKU
+</code></pre></div>
 <p>イベントの時系列を JSON で得るには <code>aidlc engine audit history</code> を実行し、1 つの stage を
 確認するには <code>--stage &lt;slug&gt;</code> を追加します。各イベントはタイムスタンプ、種類、名前付きの
 フィールドを持ちます。結果は古い順で、<code>unordered: true</code> は、書き手の間で順序が分からない
@@ -2510,12 +2511,12 @@ stage から 2 つ示します。</p>
 ロックも取りません。</p>
 <p>agent が質問の選択肢の 1 つに「(Recommended)」と付けた場合、記録はその選択肢を
 <code>Recommended</code> として保持します。記録した選択肢に印がある場合は質問の <code>Decision Recorded</code>
-エントリに、Claude Code や Codex の質問ボックスで回答した場合は <code>Question Replied</code>
+エントリに、Claude Code や <abbr title="OpenAI Codex CLI の harness。">Codex</abbr> の質問ボックスで回答した場合は <code>Question Replied</code>
 エントリに、ボックスの <code>Options</code> とあなたの <code>Reply</code> の隣に入るので、推奨に従ったかが
 分かります。<code>log answers</code> は、記録された質問の <code>Recommended</code> を、その <code>options</code> と
 あなたの回答の隣に <code>recommended</code> として一覧表示します。これより前に書かれたエントリには
 <code>Recommended</code> がなく、これまでどおりに読めます。</p>
-<h3 id="_5">入力したキーとパスワード<a id="keys-and-passwords-you-type"></a><a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<h3 id="_5">入力したキーとパスワード<a id="keys-and-passwords-you-type"></a></h3>
 <p>state ファイル、<code>project-description.json</code>、監査の shard は作業とともにコミットされるため、
 AI-DLC は書き込む前に、キー、トークン、パスワードの形をしたものをマスクします。
 ベンダーのトークン（GitHub、GitLab、Slack、Stripe、OpenAI、Anthropic、Google、npm、
@@ -2531,7 +2532,7 @@ Hugging Face、AWS のアクセスキー）、秘密鍵のブロック、JWT や
 伝えます。チャット自体はそれを受け取っているので、本物のキーなら発行元で変更してください。
 マスクは形だけで判断するため、別の書き方の秘密（<code>my password is hunter2</code>）は入力のまま
 残ります。doctor の bundle は、同じ形に加えてさらに多くをマスクします。</p>
-<h3 id="_6">誰が決めたか<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<h3 id="_6">誰が決めたか</h3>
 <p>stage を承認する、変更を依頼する、stage にスキップやジャンプする、チェックを off や on に
 する、変更された入力を通す、といった操作をすると、監査の行にはあなたの git の名前も
 記録されます。たとえば <code>**Git Name**: Jane Doe</code> です。このプロジェクトで
@@ -2543,9 +2544,9 @@ git に名前がなければ何も記録しません。これは git が報告�
 人を示します。たとえば <code>Last Completed: Requirements Analysis (approved by Jane
 Doe)</code> です。どの行にこれが含まれるかは、harness のフォルダの
 <code>knowledge/aidlc-shared/audit-format.md</code> の「Git Name」に一覧があります。</p>
-<h3 id="_7">監査イベントの流れ<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
+<h3 id="_7">監査イベントの流れ</h3>
 <p>stage が実行されて成果物を作るとき、監査証跡は一連の流れ全体を捉えます。</p>
-<pre class="mermaid"><code>sequenceDiagram
+<div class="highlight"><pre><span></span><code>sequenceDiagram
     participant O as Orchestrator
     participant E as Engine
     participant S as Stage Execution
@@ -2563,18 +2564,19 @@ Doe)</code> です。どの行にこれが含まれるかは、harness のフォ
     O-&gt;&gt;O: Present approval gate to user
     O-&gt;&gt;E: Report approved or rejected
     E-&gt;&gt;A: Emit gate outcome
-    E-&gt;&gt;A: Emit STAGE_COMPLETED on approval</code></pre>
+    E-&gt;&gt;A: Emit STAGE_COMPLETED on approval
+</code></pre></div>
 <!-- Text fallback: The orchestrator requests the next directive and the engine emits STAGE_STARTED. Stage execution writes artifacts; the PostToolUse hook appends ARTIFACT_CREATED or ARTIFACT_UPDATED. After the stage work and approval gate, the orchestrator reports the outcome. The engine emits the gate result and, on approval, STAGE_COMPLETED while updating state and routing. -->
 
 <hr />
-<h3 id="source-receipt">source に結び付いたレビュー receipt<a class="headerlink" href="#source-receipt" title="Permanent link">&para;</a></h3>
+<h3 id="source-receipt">source に結び付いたレビュー receipt</h3>
 <p>Code Generation は、intent の record の外にアプリケーションのソースを書くため、
 その Unit ごとの最終レビュー receipt は、markdown の成果物以上のものに結び付きます。
 レビューされた Unit の厳密な <code>source-manifest.json</code> は、作成、変更、削除したソースの
 パスを列挙し、<code>Unit Source Fingerprint</code> がその申告と manifest のバイト列を結び付けます。
 完了時に engine は、新しいものから順に各 Unit を検証し（新しくレビューされた申告が、
 意図的な共有ファイルの統合を所有できます）、その後、新しい申告の和集合を stage 開始時の
-ソースの baseline と比較します。Guard Policy が strict の場合、カバーされない変更や
+ソースの baseline と比較します。<abbr title="1 件の作業で guard がどこまで退くかを決める intent ごとの設定（strict、relaxed、off）。">Guard Policy</abbr> が strict の場合、カバーされない変更や
 古くなった Unit は、4 つの完了経路すべてをブロックし、その Unit の上限付きの
 古い receipt の回復を 1 回提示します。どの Unit も申告できない、Git が無視するファイル
 （追跡されておらず <code>.aidlc-source-paths.json</code> にも登録されていないもの。ビルド出力や
@@ -2588,7 +2590,7 @@ Doe)</code> です。どの行にこれが含まれるかは、harness のフォ
 完了時に <code>CHANGE_ACCEPTED</code> として一度記録され、ファイル名が 1 行で示されます
 （「These files changed outside
 any unit's work in Code Generation: ... Kept them.」）。このマシンにない stage 開始時の
-baseline（新しい clone）は、どの Guard Policy でも 1 行を出して確認をスキップします。
+baseline（新しい clone）は、どの <abbr title="1 件の作業で guard がどこまで退くかを決める intent ごとの設定（strict、relaxed、off）。">Guard Policy</abbr> でも 1 行を出して確認をスキップします。
 ここにあって一致しないものは、strict では引き続き完了をブロックします。</p>
 <p>workspace 全体の <code>Source Fingerprint</code> は、通常、レビュー後の変更の外側の境界です。
 1 つの限定された調停により、文書化された「revert」の回復が実際に機能します。
@@ -2604,7 +2606,7 @@ fail closed になります。<code>AIDLC_SKIP_SOURCE_FRESHNESS=1</code> は決�
 <code>Source Listing</code> がこのマシンにあれば、レビューは最新のままです。それがない receipt は、
 上記のとおり <code>Source Fingerprint</code> で比較されます。</p>
 <hr />
-<h2 id="state_2">state と監査の連携<a class="headerlink" href="#state_2" title="Permanent link">&para;</a></h2>
+<h2 id="state_2">state と監査の連携</h2>
 <p>state ファイルと監査証跡は、補い合う目的を持ちます。</p>
 <table>
 <thead>
@@ -2648,9 +2650,9 @@ Construction はさらに、アクティブな intent の監査 shard から、U
 保ちます。監査証跡により、intent から本番までのすべての決定を追跡することもできます。</p>
 <p>state ファイルが壊れた場合は、<code>STAGE_STARTED</code> と <code>STAGE_COMPLETED</code> のイベントを確認して、監査証跡から再構築できます。修復の手順は <a href="../15-troubleshooting/">Troubleshooting</a> を参照してください。</p>
 <hr />
-<h2 id="_8">次のステップ<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
+<h2 id="_8">次のステップ</h2>
 <ul>
-<li><a href="../11-session-management/">Session Management</a> — セッションの再開で state が使われる仕組み</li>
+<li><a href="../11-session-management/"><abbr title="/aidlc（Codex では $aidlc）を実行する、harness での 1 つの会話（Claude Code のセッション、Kiro IDE のチャット、Codex CLI のセッションなど）。">Session</abbr> Management</a> — セッションの再開で state が使われる仕組み</li>
 <li><a href="../14-artifacts-reference/">Artifacts Reference</a> — intent の record dir に保存されるもの</li>
 <li><a href="../15-troubleshooting/">Troubleshooting</a> — state の破損の修復</li>
 <li><a href="../glossary/">Glossary</a> — state ファイル、監査証跡、checkpoint、compaction の定義</li>

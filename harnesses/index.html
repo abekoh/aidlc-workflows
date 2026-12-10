@@ -1737,7 +1737,7 @@
   
 
 
-<h1 id="harness">ほかの harness で実行する<a class="headerlink" href="#harness" title="Permanent link">&para;</a></h1>
+<h1 id="harness">ほかの harness で実行する</h1>
 <p>AI-DLC は、harness に依存しない1つの core を、あなたが使う CLI 向けに展開したものです。
 方法論（<a href="../04-phases-and-stages/">phase と stage</a>、<a href="../06-agents/">agent</a>、
 <a href="../05-scopes-and-depth/">scope</a>、<a href="../07-interaction-modes/">承認ゲート</a>）は、
@@ -1749,7 +1749,7 @@ harness のインストール手順、前提条件、harness に依存しない�
 <table>
 <thead>
 <tr>
-<th>Harness</th>
+<th><abbr title="AI-DLC core の CLI 配布物。">Harness</abbr></th>
 <th>Onboarding ファイル</th>
 </tr>
 </thead>
@@ -1759,44 +1759,44 @@ harness のインストール手順、前提条件、harness に依存しない�
 <td><code>.claude/CLAUDE.md</code>（完全な onboarding）</td>
 </tr>
 <tr>
-<td>Kiro CLI と Kiro IDE</td>
+<td><abbr title="Kiro の harness。">Kiro</abbr> CLI と <abbr title="Kiro の harness。">Kiro</abbr> IDE</td>
 <td><code>.kiro/steering/aidlc-onboarding.md</code></td>
 </tr>
 <tr>
-<td>Codex CLI</td>
+<td><abbr title="OpenAI Codex CLI の harness。">Codex</abbr> CLI</td>
 <td><code>.codex/onboarding.md</code>（プロジェクトが信頼されている場合は、<code>.codex/config.toml</code> の <code>developer_instructions</code> 経由でも注入される）</td>
 </tr>
 <tr>
-<td>Cursor</td>
+<td><abbr title="Cursor の harness（cursor.com）。">Cursor</abbr></td>
 <td><code>.cursor/rules/aidlc-onboarding.mdc</code></td>
 </tr>
 <tr>
-<td>opencode</td>
+<td><abbr title="opencode の harness（opencode.ai）。">opencode</abbr></td>
 <td><code>.aidlc/onboarding.md</code></td>
 </tr>
 <tr>
-<td>GitHub Copilot</td>
+<td><abbr title="GitHub Copilot の harness。">GitHub Copilot</abbr></td>
 <td>ルートの <code>AGENTS.md</code>（method の import を含む完全な onboarding）</td>
 </tr>
 </tbody>
 </table>
-<p>Kiro、Kiro IDE、Codex、Cursor、opencode は、harness に依存しないルート <code>AGENTS.md</code> の
+<p><abbr title="Kiro の harness。">Kiro</abbr>、<abbr title="Kiro の harness。">Kiro</abbr> IDE、<abbr title="OpenAI Codex CLI の harness。">Codex</abbr>、<abbr title="Cursor の harness（cursor.com）。">Cursor</abbr>、<abbr title="opencode の harness（opencode.ai）。">opencode</abbr> は、harness に依存しないルート <code>AGENTS.md</code> の
 ブロックを、インストール済みのほかの harness と共有します。各 harness 固有のセットアップは
 上記のファイルに収まります。Copilot のルートの完全なブロックは、引き続き専有です。
 また、異なる harness を共存させるには、engine ディレクトリも別々にする必要があります。</p>
-<h2 id="_1">まずインストールする<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<h2 id="_1">まずインストールする</h2>
 <p>どの harness でも、初回に推奨する手順は、checksum を検証する native インストーラーを
 実行してから <code>aidlc config</code> を実行することです。</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nv">tmp</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>mktemp<span class="w"> </span>-d<span class="k">)</span><span class="s2">"</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>curl<span class="w"> </span>-fsSL<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span>https://github.com/awslabs/aidlc-workflows/releases/latest/download/install.sh<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">  </span>-o<span class="w"> </span><span class="s2">"</span><span class="nv">$tmp</span><span class="s2">/install.sh"</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>sh<span class="w"> </span><span class="s2">"</span><span class="nv">$tmp</span><span class="s2">/install.sh"</span>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>rm<span class="w"> </span>-rf<span class="w"> </span><span class="s2">"</span><span class="nv">$tmp</span><span class="s2">"</span>
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="nb">cd</span><span class="w"> </span>your-project
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>aidlc<span class="w"> </span>config
-</span></code></pre></div>
-<p>インストーラーには、常にすべての harness の runtime が含まれます。<code>aidlc config --harness &lt;name&gt;</code> で、プロジェクトに設定する harness を選びます。ホスト側の前提条件は引き続き適用されます。Codex では、プロジェクトの hook を検出するために、
+<div class="highlight"><pre><span></span><code><span class="nv">tmp</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>mktemp<span class="w"> </span>-d<span class="k">)</span><span class="s2">"</span>
+curl<span class="w"> </span>-fsSL<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>https://github.com/awslabs/aidlc-workflows/releases/latest/download/install.sh<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-o<span class="w"> </span><span class="s2">"</span><span class="nv">$tmp</span><span class="s2">/install.sh"</span>
+sh<span class="w"> </span><span class="s2">"</span><span class="nv">$tmp</span><span class="s2">/install.sh"</span>
+rm<span class="w"> </span>-rf<span class="w"> </span><span class="s2">"</span><span class="nv">$tmp</span><span class="s2">"</span>
+<span class="nb">cd</span><span class="w"> </span>your-project
+aidlc<span class="w"> </span>config
+</code></pre></div>
+<p>インストーラーには、常にすべての harness の runtime が含まれます。<code>aidlc config --harness &lt;name&gt;</code> で、プロジェクトに設定する harness を選びます。ホスト側の前提条件は引き続き適用されます。<abbr title="OpenAI Codex CLI の harness。">Codex</abbr> では、プロジェクトの hook を検出するために、
 対象プロジェクトが Git リポジトリである必要があります。</p>
 <p>Windows では、<code>install.ps1</code> をダウンロードし、その PowerShell ウィンドウで
 <code>Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force</code> を実行して
@@ -1807,7 +1807,7 @@ harness のインストール手順、前提条件、harness に依存しない�
 <table>
 <thead>
 <tr>
-<th>Harness</th>
+<th><abbr title="AI-DLC core の CLI 配布物。">Harness</abbr></th>
 <th>呼び出し</th>
 <th>章</th>
 </tr>
@@ -1819,47 +1819,47 @@ harness のインストール手順、前提条件、harness に依存しない�
 <td><a href="../00-introduction/">User Guide</a> 全体で扱います（例は Claude Code で実行したものです）。インストールは <a href="../01-getting-started/">Getting Started</a> を参照してください。</td>
 </tr>
 <tr>
-<td><strong>Kiro IDE</strong>（≥ 1.1.70）と <strong>Kiro CLI</strong>（≥ 2.24.1、v3 エンジン）。セットアップでは Kiro（<code>--harness kiro</code>）と表示</td>
+<td><strong><abbr title="Kiro の harness。">Kiro</abbr> IDE</strong>（≥ 1.1.70）と <strong><abbr title="Kiro の harness。">Kiro</abbr> CLI</strong>（≥ 2.24.1、v3 エンジン）。セットアップでは <abbr title="Kiro の harness。">Kiro</abbr>（<code>--harness kiro</code>）と表示</td>
 <td><code>/aidlc</code></td>
-<td><a href="kiro/">Kiro で AI-DLC を実行する</a>: 両方で1つのツリーを使います。前提条件（Opus 5.5）、インストール、hooks、Kiro での違い。</td>
+<td><a href="kiro/"><abbr title="Kiro の harness。">Kiro</abbr> で AI-DLC を実行する</a>: 両方で1つのツリーを使います。前提条件（Opus 5.5）、インストール、hooks、<abbr title="Kiro の harness。">Kiro</abbr> での違い。</td>
 </tr>
 <tr>
-<td><strong>Kiro CLI</strong>（≥ 2.6）。セットアップでは Kiro CLI (V2)（<code>--harness kiro-v2</code>）と表示</td>
+<td><strong><abbr title="Kiro の harness。">Kiro</abbr> CLI</strong>（≥ 2.6）。セットアップでは <abbr title="Kiro の harness。">Kiro</abbr> CLI (V2)（<code>--harness kiro-v2</code>）と表示</td>
 <td><code>/aidlc</code></td>
-<td>同じページの <a href="kiro/#kiro-cli-v2">Kiro CLI (V2)</a> の節: エンジンを固定しない harness です。前提条件、インストール、Kiro での違い。Kiro CLI ≥ 2.24.1 で Kiro の v3 エンジンを使う場合は、上の Kiro を使ってください。</td>
+<td>同じページの <a href="kiro/#kiro-cli-v2"><abbr title="Kiro の harness。">Kiro</abbr> CLI (V2)</a> の節: エンジンを固定しない harness です。前提条件、インストール、<abbr title="Kiro の harness。">Kiro</abbr> での違い。<abbr title="Kiro の harness。">Kiro</abbr> CLI ≥ 2.24.1 で <abbr title="Kiro の harness。">Kiro</abbr> の v3 エンジンを使う場合は、上の <abbr title="Kiro の harness。">Kiro</abbr> を使ってください。</td>
 </tr>
 <tr>
-<td><strong>Codex CLI</strong>（≥ 0.145.0）</td>
+<td><strong><abbr title="OpenAI Codex CLI の harness。">Codex</abbr> CLI</strong>（≥ 0.145.0）</td>
 <td><code>$aidlc</code></td>
-<td><a href="codex-cli/">Codex CLI で AI-DLC を使う</a>: 前提条件、trust の事前登録、Bedrock の設定、git リポジトリの要件。</td>
+<td><a href="codex-cli/"><abbr title="OpenAI Codex CLI の harness。">Codex</abbr> CLI で AI-DLC を使う</a>: 前提条件、trust の事前登録、Bedrock の設定、git リポジトリの要件。</td>
 </tr>
 <tr>
-<td><strong>Cursor</strong></td>
+<td><strong><abbr title="Cursor の harness（cursor.com）。">Cursor</abbr></strong></td>
 <td><code>/aidlc</code></td>
-<td><a href="cursor/">Cursor で AI-DLC を使う</a>: Cursor の IDE と CLI で1つのツリー、ネイティブの subagent と skill、hooks.json アダプター、Cursor での違い。</td>
+<td><a href="cursor/"><abbr title="Cursor の harness（cursor.com）。">Cursor</abbr> で AI-DLC を使う</a>: <abbr title="Cursor の harness（cursor.com）。">Cursor</abbr> の IDE と CLI で1つのツリー、ネイティブの subagent と skill、hooks.json アダプター、<abbr title="Cursor の harness（cursor.com）。">Cursor</abbr> での違い。</td>
 </tr>
 <tr>
-<td><strong>opencode</strong>（1.18.29 以降、または OpenCode 2）</td>
+<td><strong><abbr title="opencode の harness（opencode.ai）。">opencode</abbr></strong>（1.18.29 以降、または OpenCode 2）</td>
 <td><code>/aidlc</code></td>
-<td><a href="opencode/">opencode で AI-DLC を使う</a>: <code>.aidlc/</code> と <code>.opencode/</code> に分かれた構成、アダプタープラグイン、opencode での違い。</td>
+<td><a href="opencode/"><abbr title="opencode の harness（opencode.ai）。">opencode</abbr> で AI-DLC を使う</a>: <code>.aidlc/</code> と <code>.opencode/</code> に分かれた構成、アダプタープラグイン、<abbr title="opencode の harness（opencode.ai）。">opencode</abbr> での違い。</td>
 </tr>
 <tr>
-<td><strong>GitHub Copilot</strong>（CLI ≥ 1.0.74 / VS Code ≥ 1.130）</td>
+<td><strong><abbr title="GitHub Copilot の harness。">GitHub Copilot</abbr></strong>（CLI ≥ 1.0.74 / VS Code ≥ 1.130）</td>
 <td><code>/aidlc</code></td>
-<td><a href="copilot/">GitHub Copilot で AI-DLC を使う</a>: 両方で1回のインストール、<code>.github/</code> のマージ、フォルダーの信頼、Copilot での違い。</td>
+<td><a href="copilot/"><abbr title="GitHub Copilot の harness。">GitHub Copilot</abbr> で AI-DLC を使う</a>: 両方で1回のインストール、<code>.github/</code> のマージ、フォルダーの信頼、Copilot での違い。</td>
 </tr>
 </tbody>
 </table>
-<p>Kiro（IDE または CLI）の AI-DLC は <strong>Claude Opus 5.5</strong> で最もよく動作します。これには <strong>有料の Kiro プラン</strong> が必要です。</p>
+<p><abbr title="Kiro の harness。">Kiro</abbr>（IDE または CLI）の AI-DLC は <strong>Claude Opus 5.5</strong> で最もよく動作します。これには <strong>有料の <abbr title="Kiro の harness。">Kiro</abbr> プラン</strong> が必要です。</p>
 <p>手動でコピーする場合は、Bun をインストールし、特定のリリースの
 <code>aidlc-copy-runtime-X.Y.Z.tar.gz</code> をダウンロードして展開し、<code>runtime/&lt;harness&gt;/</code>
 ディレクトリ全体をコピーして、その中のセットアップを1回実行します
 （<a href="../18-install-and-lifecycle/#copy-channel">Copy Channel</a> を参照）。native の
-<code>aidlc</code> 実行ファイルは不要です。Kiro の場合は、代わりにガイドの手動コピー手順で
-インストールしてください。<a href="kiro/#versioned-manual-copy-alternative">Kiro</a> は
+<code>aidlc</code> 実行ファイルは不要です。<abbr title="Kiro の harness。">Kiro</abbr> の場合は、代わりにガイドの手動コピー手順で
+インストールしてください。<a href="kiro/#versioned-manual-copy-alternative"><abbr title="Kiro の harness。">Kiro</abbr></a> は
 <code>runtime/kiro-ide/</code> をコピーし、
-<a href="kiro/#kiro-cli-v2-versioned-manual-copy-alternative">Kiro CLI (V2)</a> は
-<code>runtime/kiro/</code> をコピーします。どちらも、プロジェクト独自の Kiro 設定を保つ方法を説明しています。コピーが <code>.gitignore</code> や
+<a href="kiro/#kiro-cli-v2-versioned-manual-copy-alternative"><abbr title="Kiro の harness。">Kiro</abbr> CLI (V2)</a> は
+<code>runtime/kiro/</code> をコピーします。どちらも、プロジェクト独自の <abbr title="Kiro の harness。">Kiro</abbr> 設定を保つ方法を説明しています。コピーが <code>.gitignore</code> や
 <code>AGENTS.md</code> を置き換えることはありません。AI-DLC はそこに自身の行を追加します。
 リポジトリの checkout から生成済みツリーをコピーしないでください。フレームワーク開発者は、
 代わりにソースの checkout で <code>bun scripts/package.ts</code> を実行し、ignore 対象のローカル出力
@@ -1874,10 +1874,10 @@ harness のインストール手順、前提条件、harness に依存しない�
 いけません。記録されたセットアップの回答と plugin の選択が置き換わってしまいます。</p>
 <p>この一覧は拡張できます。新しい harness には、同じテンプレートから専用の章がここに
 追加されます。新しい harness を <em>作る</em> には（ソースの契約: manifest、hook アダプター、
-<code>emit.ts</code>）、Harness Engineer Guide の
-<a href="../../../docs/harness-engineering/09-porting-to-a-new-harness/">Porting to a New Harness</a> を参照してください。</p>
+<code>emit.ts</code>）、<abbr title="AI-DLC core の CLI 配布物。">Harness</abbr> Engineer Guide の
+<a href="../../../docs/harness-engineering/09-porting-to-a-new-harness/">Porting to a New <abbr title="AI-DLC core の CLI 配布物。">Harness</abbr></a> を参照してください。</p>
 <p>どの harness を使っても方法論は同じです。まず
-<a href="../02-your-first-workflow/">Your First Workflow</a> と
+<a href="../02-your-first-workflow/">Your First <abbr title="/aidlc の呼び出しから stage の完了まで、AI-DLC ライフサイクルを端から端まで 1 回実行すること。">Workflow</abbr></a> と
 <a href="../04-phases-and-stages/">Phases and Stages</a> を読んでください。</p>
 <p>ワークショップを運営したり、チームを支援したりする場合は、
 <a href="../facilitator-guide/#how-strongly-each-harness-enforces-the-workflow">Facilitator Guide</a>

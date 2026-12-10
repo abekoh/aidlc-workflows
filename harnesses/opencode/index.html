@@ -1983,9 +1983,9 @@
   
 
 
-<h1 id="opencode-ai-dlc">opencode での AI-DLC<a class="headerlink" href="#opencode-ai-dlc" title="Permanent link">&para;</a></h1>
-<p>opencode runtime は、フレームワークの harness 配布物の 1 つで、オープンソースの
-<strong>opencode</strong> harness（opencode.ai）向けです。1 つの決定論的な core、多数の
+<h1 id="opencode-ai-dlc"><abbr title="opencode の harness（opencode.ai）。">opencode</abbr> での AI-DLC</h1>
+<p><abbr title="opencode の harness（opencode.ai）。">opencode</abbr> runtime は、フレームワークの harness 配布物の 1 つで、オープンソースの
+<strong><abbr title="opencode の harness（opencode.ai）。">opencode</abbr></strong> harness（<abbr title="opencode の harness（opencode.ai）。">opencode</abbr>.ai）向けです。1 つの決定論的な core、多数の
 harness という構成です。engine、state machine、audit log、graph、swarm referee、
 learnings gate はすべての配布物でバイト単位で同一で、異なるのはシェル部分だけです。
 ソース／開発用ツリーは、<code>bun scripts/package.ts opencode</code> によって <code>core/</code> +
@@ -1994,30 +1994,30 @@ learnings gate はすべての配布物でバイト単位で同一で、異な�
 <p>harness 固有のオンボーディングは <code>.aidlc/onboarding.md</code> にあり、<code>opencode.json</code> の
 <code>instructions</code> の一覧で読み込まれます。ルートの <code>AGENTS.md</code> ブロックは harness に
 依存せず、engine ディレクトリが異なる、インストール済みの他の harness と共有
-されます。opencode と Copilot は 1 つの <code>.aidlc/</code> インストールを共有できません。</p>
-<h2 id="2">レイアウト: 意図的に 2 つのドットディレクトリ<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
-<p>opencode は <code>.opencode/tools/</code> と <code>.opencode/tool/</code> 配下のすべての <code>*.ts</code> を
+されます。<abbr title="opencode の harness（opencode.ai）。">opencode</abbr> と Copilot は 1 つの <code>.aidlc/</code> インストールを共有できません。</p>
+<h2 id="2">レイアウト: 意図的に 2 つのドットディレクトリ</h2>
+<p><abbr title="opencode の harness（opencode.ai）。">opencode</abbr> は <code>.opencode/tools/</code> と <code>.opencode/tool/</code> 配下のすべての <code>*.ts</code> を
 カスタム tool の定義として自動的に import します。CLI 形式の engine スクリプト
 （最上位のディスパッチ、<code>process.exit</code>）を import するとセッションがクラッシュします
-（opencode 1.17.18 で実機再現）。そのため、この配布物は次のように分割しています。</p>
+（<abbr title="opencode の harness（opencode.ai）。">opencode</abbr> 1.17.18 で実機再現）。そのため、この配布物は次のように分割しています。</p>
 <ul>
 <li><strong><code>.aidlc/</code></strong> — AIDLC の engine ツリー（tools、hooks、skills、agents、
-  knowledge、scopes、sensors、aidlc-common）。opencode はここを一切スキャン
+  knowledge、scopes、sensors、aidlc-common）。<abbr title="opencode の harness（opencode.ai）。">opencode</abbr> はここを一切スキャン
   しません。配布する <code>opencode.json</code> が <code>skills.paths: [".aidlc/skills"]</code> を登録
   するため、orchestrator skill と生成されたすべての runner はそこで検出されます。</li>
 <li><strong><code>.opencode/</code></strong> — ネイティブに読み込まれる要素だけを置きます。14 個のペルソナの
   subagent（<code>agents/*.md</code>、<code>mode: subagent</code>）、<code>/aidlc</code> コマンド
   （<code>command/aidlc.md</code>）、hook adapter の plugin
-  （<code>plugin/aidlc-opencode-adapter.ts</code>。opencode が自動検出）です。
+  （<code>plugin/aidlc-opencode-adapter.ts</code>。<abbr title="opencode の harness（opencode.ai）。">opencode</abbr> が自動検出）です。
   このコマンドは、入力されるたびに、インストール済みの skill を自身の中に出力します
   （<code>aidlc engine skill-text --harness-dir .aidlc</code>）。そのため agent は skill 全体を
-  受け取れます。opencode は、自身の skill tool で読み込んだ skill を 50 KiB で
+  受け取れます。<abbr title="opencode の harness（opencode.ai）。">opencode</abbr> は、自身の skill tool で読み込んだ skill を 50 KiB で
   打ち切り、残りをプロジェクト外の自身のデータフォルダに保存するためです。</li>
 </ul>
-<h2 id="_1">前提条件<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<h2 id="_1">前提条件</h2>
 <ul>
-<li><strong>opencode 1.18.29 以降、または OpenCode 2</strong> — adapter の plugin は、両方の系列が
-  読み込める 1 つのオブジェクトを default export します。opencode 1 はその
+<li><strong><abbr title="opencode の harness（opencode.ai）。">opencode</abbr> 1.18.29 以降、または OpenCode 2</strong> — adapter の plugin は、両方の系列が
+  読み込める 1 つのオブジェクトを default export します。<abbr title="opencode の harness（opencode.ai）。">opencode</abbr> 1 はその
   <code>server()</code> を呼び（<code>tool.execute.before</code>、<code>tool.execute.after</code>、<code>chat.message</code>、
   <code>session.idle</code>、<code>experimental.session.compacting</code>、<code>shell.env</code> の各 hook。
   オブジェクトのエントリポイントには 1.18.29 が必要）、OpenCode 2 は <code>setup()</code> を
@@ -2028,23 +2028,23 @@ learnings gate はすべての配布物でバイト単位で同一で、異な�
   runtime を生成または実行する場合にのみ必要です。ネイティブインストールは、
   インストール済みの <code>aidlc</code> 実行ファイルを通じてディスパッチします。</li>
 <li><strong>モデルプロバイダー</strong> — 配布するプロジェクトの <code>opencode.json</code> と agent の定義は
-  モデルを固定しません。グローバルの opencode 設定がプロバイダーとセッションの
+  モデルを固定しません。グローバルの <abbr title="opencode の harness（opencode.ai）。">opencode</abbr> 設定がプロバイダーとセッションの
   モデルを提供します。balanced の reviewer は、中程度の reasoning variant だけを
   保持します。</li>
 </ul>
-<h2 id="_2">インストール<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
-<h3 id="_3">ネイティブチャネル（推奨）<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nv">tmp</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>mktemp<span class="w"> </span>-d<span class="k">)</span><span class="s2">"</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>curl<span class="w"> </span>-fsSL<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span>https://github.com/awslabs/aidlc-workflows/releases/latest/download/install.sh<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">  </span>-o<span class="w"> </span><span class="s2">"</span><span class="nv">$tmp</span><span class="s2">/install.sh"</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>sh<span class="w"> </span><span class="s2">"</span><span class="nv">$tmp</span><span class="s2">/install.sh"</span>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>rm<span class="w"> </span>-rf<span class="w"> </span><span class="s2">"</span><span class="nv">$tmp</span><span class="s2">"</span>
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="nb">cd</span><span class="w"> </span>your-project
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>aidlc<span class="w"> </span>config
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>aidlc<span class="w"> </span>doctor
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>opencode
-</span></code></pre></div>
+<h2 id="_2">インストール</h2>
+<h3 id="_3">ネイティブチャネル（推奨）</h3>
+<div class="highlight"><pre><span></span><code><span class="nv">tmp</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>mktemp<span class="w"> </span>-d<span class="k">)</span><span class="s2">"</span>
+curl<span class="w"> </span>-fsSL<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>https://github.com/awslabs/aidlc-workflows/releases/latest/download/install.sh<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-o<span class="w"> </span><span class="s2">"</span><span class="nv">$tmp</span><span class="s2">/install.sh"</span>
+sh<span class="w"> </span><span class="s2">"</span><span class="nv">$tmp</span><span class="s2">/install.sh"</span>
+rm<span class="w"> </span>-rf<span class="w"> </span><span class="s2">"</span><span class="nv">$tmp</span><span class="s2">"</span>
+<span class="nb">cd</span><span class="w"> </span>your-project
+aidlc<span class="w"> </span>config
+aidlc<span class="w"> </span>doctor
+opencode
+</code></pre></div>
 <p>インストーラーは、リリースのメタデータ、実行ファイル、全 harness 分の runtime アーカイブを、公開されている SHA-256 チェックサムと照合して検証します。インストールされた runtime は Bun、Node.js、Git を必要としません。harness の選択は <code>aidlc config</code> で行います。</p>
 <p>Windows では <code>install.ps1</code> をダウンロードし、その PowerShell ウィンドウで
 <code>Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force</code> を実行して
@@ -2061,19 +2061,19 @@ Windows では <code>&amp; $installer -From &lt;release-directory&gt; -Offline</
 エントリを投影します。これらのエントリは skill とメソッドのファイルを検出させ、
 AI-DLC 自体の直接の <code>aidlc engine *</code> コマンドを確認なしで実行させ、<code>rm -r...</code> と
 <code>git push</code> の前には一度確認します。その他のすべてのシェルコマンドは、あなた自身の
-opencode の設定に従います。すでに <code>opencode.json</code> があるプロジェクトは、モデル、
+<abbr title="opencode の harness（opencode.ai）。">opencode</abbr> の設定に従います。すでに <code>opencode.json</code> があるプロジェクトは、モデル、
 プロバイダー、instructions、権限ルール、コメントをそのまま保ちます。AI-DLC は自身の
 エントリだけを追加し、2 つの確認ルールは <code>bash</code> マップの先頭に置くため、その後に
-あるあなた自身のルールが判定します。グローバルの opencode 設定では、シェルのルールを
-マップとして書いてください（<code>"bash": {"*": "ask"}</code>）。opencode は、グローバルの短縮形
+あるあなた自身のルールが判定します。グローバルの <abbr title="opencode の harness（opencode.ai）。">opencode</abbr> 設定では、シェルのルールを
+マップとして書いてください（<code>"bash": {"*": "ask"}</code>）。<abbr title="opencode の harness（opencode.ai）。">opencode</abbr> は、グローバルの短縮形
 <code>"bash": "ask"</code> を、このファイルを含むあらゆるプロジェクトのマップで置き換えます。
 グローバルの <code>"git *": "allow"</code> があっても、AI-DLC の <code>git push</code> の確認には一度
 当たります。"Allow always" を選べば以後は出ません。<code>aidlc config</code> と <code>aidlc doctor</code> は、
 グローバル設定に短縮形を見つけた場合、1 行でそのことを伝えます。プロジェクトで
-opencode を起動して <code>/aidlc --doctor</code> を実行してから、<code>/aidlc</code> に続けて作りたいものを
+<abbr title="opencode の harness（opencode.ai）。">opencode</abbr> を起動して <code>/aidlc --doctor</code> を実行してから、<code>/aidlc</code> に続けて作りたいものを
 入力します。</p>
-<h3 id="_4">バージョン付き手動コピーという代替手段<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
-<p><a href="../../18-install-and-lifecycle/#copy-channel">Install and Lifecycle: Copy Channel</a>
+<h3 id="_4">バージョン付き手動コピーという代替手段</h3>
+<p><a href="../../18-install-and-lifecycle/#copy-channel">Install and <abbr title="AI-DLC の方法論全体: AI-Driven Development Life Cycle。">Lifecycle</abbr>: Copy Channel</a>
 の説明に従って、特定のリリースの <code>aidlc-copy-runtime-X.Y.Z.tar.gz</code> をダウンロードして
 展開し、<code>RUNTIME_ROOT</code> に展開後の <code>runtime/</code> ディレクトリを設定します。</p>
 <p>手順 2 を AI-DLC 2.11.1 以降で実行したプロジェクトは、手順 1 を省略します。新しい
@@ -2085,10 +2085,10 @@ opencode を起動して <code>/aidlc --doctor</code> を実行してから、<c
 <ol>
 <li>配布物をプロジェクトにコピーします。</li>
 </ol>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>cp<span class="w"> </span>-R<span class="w"> </span><span class="s2">"</span><span class="nv">$RUNTIME_ROOT</span><span class="s2">/opencode/.aidlc/."</span><span class="w">    </span>your-project/.aidlc/
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>cp<span class="w"> </span>-R<span class="w"> </span><span class="s2">"</span><span class="nv">$RUNTIME_ROOT</span><span class="s2">/opencode/.opencode/."</span><span class="w"> </span>your-project/.opencode/
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>cp<span class="w"> </span>-r<span class="w"> </span><span class="s2">"</span><span class="nv">$RUNTIME_ROOT</span><span class="s2">/opencode/aidlc/"</span><span class="w">     </span>your-project/aidlc/<span class="w">      </span><span class="c1"># the workspace shell — a sibling of .aidlc/, not inside it</span>
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code>cp<span class="w"> </span>-R<span class="w"> </span><span class="s2">"</span><span class="nv">$RUNTIME_ROOT</span><span class="s2">/opencode/.aidlc/."</span><span class="w">    </span>your-project/.aidlc/
+cp<span class="w"> </span>-R<span class="w"> </span><span class="s2">"</span><span class="nv">$RUNTIME_ROOT</span><span class="s2">/opencode/.opencode/."</span><span class="w"> </span>your-project/.opencode/
+cp<span class="w"> </span>-r<span class="w"> </span><span class="s2">"</span><span class="nv">$RUNTIME_ROOT</span><span class="s2">/opencode/aidlc/"</span><span class="w">     </span>your-project/aidlc/<span class="w">      </span><span class="c1"># the workspace shell — a sibling of .aidlc/, not inside it</span>
+</code></pre></div>
 <p>copy runtime には <code>opencode.json</code> がないため、コピーであなたのファイルが
    置き換わることはありません。手順 2 は、AI-DLC の動作に不可欠な 3 つの部分を
    そこに追加するか、ファイルがなければ書き出します。<code>skills.paths</code>
@@ -2108,18 +2108,18 @@ opencode を起動して <code>/aidlc --doctor</code> を実行してから、<c
 <ol>
 <li>プロジェクトから、コピー版のセットアップを 1 回実行します。</li>
 </ol>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>bun<span class="w"> </span>.aidlc/tools/aidlc.ts<span class="w"> </span>config<span class="w"> </span>--from<span class="w"> </span><span class="s2">"</span><span class="nv">$RUNTIME_ROOT</span><span class="s2">"</span><span class="w"> </span>--harness<span class="w"> </span>opencode
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code>bun<span class="w"> </span>.aidlc/tools/aidlc.ts<span class="w"> </span>config<span class="w"> </span>--from<span class="w"> </span><span class="s2">"</span><span class="nv">$RUNTIME_ROOT</span><span class="s2">"</span><span class="w"> </span>--harness<span class="w"> </span>opencode
+</code></pre></div>
 <p>これは、最初の workflow の前に、AI-DLC の行を <code>AGENTS.md</code> と <code>.gitignore</code> の
    既存の内容すべての後ろと、<code>.gitattributes</code> の先頭に追加し、AI-DLC のエントリを
    <code>opencode.json</code> に追加します（なければ作成します）
    （クローンごとの audit シャードは意図的にコミットし、カーソルとマシンローカルの
    runtime は無視したままにします）。</p>
 <ol>
-<li>プロジェクトで opencode を起動して <code>/aidlc --doctor</code> を実行してから、<code>/aidlc</code> に
+<li>プロジェクトで <abbr title="opencode の harness（opencode.ai）。">opencode</abbr> を起動して <code>/aidlc --doctor</code> を実行してから、<code>/aidlc</code> に
    続けて作りたいものを入力します。</li>
 </ol>
-<p>opencode には、session-start hook が注入するコンテキストを受け取るチャネルがない
+<p><abbr title="opencode の harness（opencode.ai）。">opencode</abbr> には、session-start hook が注入するコンテキストを受け取るチャネルがない
 ため、引数なしで呼び出すと、<code>/aidlc</code> skill が読み取り専用のステータス確認を 1 回
 行います。既存の workflow は、<code>/aidlc --resume</code> と同じく中断した箇所から継続
 します（別のことをするには、やり直し、stage へのジャンプ、新規開始を依頼します）。
@@ -2127,13 +2127,13 @@ opencode を起動して <code>/aidlc --doctor</code> を実行してから、<c
 <p>Bun 形式の投影が必要なフレームワーク開発者は、リポジトリをクローンして
 <code>bun install --frozen-lockfile</code> と <code>bun scripts/package.ts</code> を実行し、
 Git 管理外のローカル出力 <code>dist/opencode/</code> を使えます。</p>
-<h2 id="_5">更新とバージョンのずれ<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<h2 id="_5">更新とバージョンのずれ</h2>
 <p><code>aidlc update</code> はプロジェクトを書き換えずに、マシンの runtime を更新します。
 <code>aidlc doctor</code> は、選択中の engine と異なるプロジェクトのスタンプを報告します。
 workflow の合間に、更新をプレビューして適用します。</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>aidlc<span class="w"> </span>config<span class="w"> </span>--dry-run
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>aidlc<span class="w"> </span>config
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code>aidlc<span class="w"> </span>config<span class="w"> </span>--dry-run
+aidlc<span class="w"> </span>config
+</code></pre></div>
 <p>config は管理対象のルートブロックとユーザー所有のファイルを保持し、フレームワークへの
 ローカル編集を競合として報告します。<code>opencode.json</code> では、更新は AI-DLC が書いて
 誰も変更していないエントリだけを更新します。あなた自身のエントリと、あなたが編集した
@@ -2142,12 +2142,12 @@ workflow が開いている間の更新も、設定の変更（<code>config
 models</code>、<code>flags</code>、<code>providers</code>）と同様に実行され、開いている作業がそのまま続くことを
 伝えます。アップグレードとロールバックはプロジェクトに触れないため、workflow の
 実行中でも安全です。</p>
-<h2 id="harness">この harness での違い<a class="headerlink" href="#harness" title="Permanent link">&para;</a></h2>
+<h2 id="harness">この harness での違い</h2>
 <ul>
 <li><strong>質問は番号付きの文章の選択肢として表示されます</strong>（構造化質問のウィジェットは
   ありません）。<code>[Answer]:</code> タグを持つ質問ファイルが引き続き正の情報源です。</li>
-<li><strong>hooks は adapter の plugin に載ります。</strong> opencode には hooks.json や設定の hook
-  レジストリがありません。<code>.opencode/plugin/aidlc-opencode-adapter.ts</code> が、opencode の
+<li><strong>hooks は adapter の plugin に載ります。</strong> <abbr title="opencode の harness（opencode.ai）。">opencode</abbr> には hooks.json や設定の hook
+  レジストリがありません。<code>.opencode/plugin/aidlc-opencode-adapter.ts</code> が、<abbr title="opencode の harness（opencode.ai）。">opencode</abbr> の
   plugin hook のタイミングを <code>.aidlc/hooks/</code> の core の hook 本体（bun の
   サブプロセスとして実行）に対応付けます。tool 実行前の reviewer の読み取り scope と
   AIDLC の bash の境界、write/edit/apply_patch 時の audit + sensors、bash 実行時の
@@ -2161,10 +2161,10 @@ models</code>、<code>flags</code>、<code>providers</code>）と同様に実行
   agent は読みますが、あなたのチャットには表示されません。Esc でターンを止めた場合や、
   agent が実行を求めたコマンドを拒否した場合は、あなたが再び書き込むまで促しは
   続きません。雑談中や一時停止中の人は、hook の対話向けの上限によって解放されます。</li>
-<li><strong><code>/aidlc</code> はあなたが入力したものを表示します。</strong> opencode はコマンドのテンプレート
+<li><strong><code>/aidlc</code> はあなたが入力したものを表示します。</strong> <abbr title="opencode の harness（opencode.ai）。">opencode</abbr> はコマンドのテンプレート
   全体をあなたのメッセージとして表示してしまいます。plugin はテンプレートを agent 向けに
   保持し、代わりにあなたの <code>/aidlc ...</code> の行を表示します。</li>
-<li><strong>あなたの返答は、あなたが入力したものだけです。</strong> opencode が、エディタで開いて
+<li><strong>あなたの返答は、あなたが入力したものだけです。</strong> <abbr title="opencode の harness（opencode.ai）。">opencode</abbr> が、エディタで開いて
   いるファイルや選択範囲をメッセージに追加する場合（Zed のターミナル、またはエディタ
   拡張を入れた VS Code のターミナル）、agent は引き続きそれを参照し、AI-DLC はあなたの
   言葉として入力した内容だけを保持します。</li>
@@ -2176,7 +2176,7 @@ models</code>、<code>flags</code>、<code>providers</code>）と同様に実行
   カンマを削除せずに、<code>opencode.json</code> または <code>opencode.jsonc</code> のメソッドの glob を
   更新し、明示的なペルソナの memory のパスを揃えます。</li>
 <li><strong>Construction の swarm は task tool のファンアウトとしてのみ実行されます</strong>
-  （<code>AIDLC_USE_SWARM=1</code> は何もしないことを明示的に通知します。Workflow tool は
+  （<code>AIDLC_USE_SWARM=1</code> は何もしないことを明示的に通知します。<abbr title="/aidlc の呼び出しから stage の完了まで、AI-DLC ライフサイクルを端から端まで 1 回実行すること。">Workflow</abbr> tool は
   存在しません）。</li>
 <li><strong>セッション終了のタイミングがありません</strong> — <code>SESSION_ENDED</code> の audit イベントは
   出力されません。コンパクション前の検証は発火します
@@ -2186,8 +2186,8 @@ models</code>、<code>flags</code>、<code>providers</code>）と同様に実行
 <li><strong>MCP サーバー</strong>: 同梱はありません。必要な場合は <code>opencode.json</code> の <code>mcp:</code> の下に
   自分で設定してください。</li>
 </ul>
-<h2 id="opencode-2">OpenCode 2 の場合<a id="on-opencode-2"></a><a class="headerlink" href="#opencode-2" title="Permanent link">&para;</a></h2>
-<p>OpenCode 2 は opencode 1 の plugin 関数を実行しないため、adapter は V2 用の
+<h2 id="opencode-2">OpenCode 2 の場合<a id="on-opencode-2"></a></h2>
+<p>OpenCode 2 は <abbr title="opencode の harness（opencode.ai）。">opencode</abbr> 1 の plugin 関数を実行しないため、adapter は V2 用の
 エントリポイント <code>setup(ctx)</code> も持っています。これは V2 の plugin API から同じ hook の
 ロジックを駆動します（2.0.24 で実機確認）。</p>
 <table>
@@ -2231,13 +2231,13 @@ models</code>、<code>flags</code>、<code>providers</code>）と同様に実行
 ターンに数えられることはありません。subagent のプロンプトはプロンプト hook に届くため、
 adapter は親の有無で子セッションを認識して飛ばします。</p>
 <p>OpenCode 2 のシェルイベントはコマンドの環境を持ちますが、セッションは持たないため、
-adapter は直前のシェル tool 呼び出しからセッションを取得します。opencode 自体の
-ターミナルに入力したコマンドにはそのような呼び出しがなく、opencode 1 と同じく、
+adapter は直前のシェル tool 呼び出しからセッションを取得します。<abbr title="opencode の harness（opencode.ai）。">opencode</abbr> 自体の
+ターミナルに入力したコマンドにはそのような呼び出しがなく、<abbr title="opencode の harness（opencode.ai）。">opencode</abbr> 1 と同じく、
 どのチャットも指定しません。</p>
-<p>配布する <code>opencode.json</code>、agent ファイル、<code>/aidlc</code> コマンドは opencode 1 の形式の
+<p>配布する <code>opencode.json</code>、agent ファイル、<code>/aidlc</code> コマンドは <abbr title="opencode の harness（opencode.ai）。">opencode</abbr> 1 の形式の
 ままで、OpenCode 2 はそのまま読みます。この形式を維持してください。<code>aidlc doctor</code> と
 <code>aidlc config</code> はこの形式を確認します。</p>
-<p>opencode 1 と比べた機能の低下は次のとおりです。</p>
+<p><abbr title="opencode の harness（opencode.ai）。">opencode</abbr> 1 と比べた機能の低下は次のとおりです。</p>
 <ul>
 <li><strong>ステータス行の同期がない。</strong> OpenCode 2 には todo tool がないため、
   <code>aidlc-sync-workflow-state.ts</code> を実行する <code>todowrite</code> のタイミングが発生しません。
@@ -2247,7 +2247,7 @@ adapter は直前のシェル tool 呼び出しからセッションを取得し
   hook がないため、あなたのチャットには入力した行ではなくコマンドのテンプレートが
   表示されます。adapter はテンプレートからあなたの入力行を読み戻すため、
   <code>/aidlc --review none</code> のような切り替えは保たれ、引数なしの <code>/aidlc</code> は
-  opencode 1 と同じくコマンドとして数えられます。</li>
+  <abbr title="opencode の harness（opencode.ai）。">opencode</abbr> 1 と同じくコマンドとして数えられます。</li>
 <li><strong>engine エラーのトーストがない。</strong> OpenCode 2 は plugin に TUI のトーストの
   チャネルを提供しません。conductor skill は引き続き engine のエラーメッセージを
   そのまま出力します。</li>
@@ -2255,12 +2255,12 @@ adapter は直前のシェル tool 呼び出しからセッションを取得し
   bash の境界は、プラットフォームのデフォルトシェル（Linux と macOS では POSIX <code>sh</code>）と
   同じようにコマンドを解釈します。</li>
 </ul>
-<h2 id="_6">インストールの確認<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>aidlc<span class="w"> </span>doctor<span class="w">                               </span><span class="c1"># native install</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>bun<span class="w"> </span>.aidlc/tools/aidlc-utility.ts<span class="w"> </span>doctor<span class="w">   </span><span class="c1"># source/development copy</span>
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>opencode<span class="w"> </span>run<span class="w"> </span>--command<span class="w"> </span>aidlc<span class="w"> </span>--<span class="w"> </span><span class="s2">"--status"</span><span class="w">  </span><span class="c1"># /aidlc --status through the harness</span>
-</span></code></pre></div>
-<p>doctor の opencode 固有のチェックは、<code>.opencode/plugin/</code> に adapter の plugin がある
+<h2 id="_6">インストールの確認</h2>
+<div class="highlight"><pre><span></span><code>aidlc<span class="w"> </span>doctor<span class="w">                               </span><span class="c1"># native install</span>
+bun<span class="w"> </span>.aidlc/tools/aidlc-utility.ts<span class="w"> </span>doctor<span class="w">   </span><span class="c1"># source/development copy</span>
+opencode<span class="w"> </span>run<span class="w"> </span>--command<span class="w"> </span>aidlc<span class="w"> </span>--<span class="w"> </span><span class="s2">"--status"</span><span class="w">  </span><span class="c1"># /aidlc --status through the harness</span>
+</code></pre></div>
+<p>doctor の <abbr title="opencode の harness（opencode.ai）。">opencode</abbr> 固有のチェックは、<code>.opencode/plugin/</code> に adapter の plugin がある
 こと、プロジェクトルートに <code>opencode.json</code> または <code>opencode.jsonc</code> があること、
 <code>.opencode/command/aidlc.md</code> があることです。</p>
 

@@ -2135,13 +2135,13 @@
   
 
 
-<h1 id="_1">ファシリテーターガイド<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
+<h1 id="_1">ファシリテーターガイド</h1>
 <p>このページは、AI-DLC のワークショップを運営する人や、チームの最初の workflow を
 支援する人向けです。当日前に確認すること、実行を小さく保つ方法、チームが
 行き詰まったときの対処を扱います。参加者は代わりに
 <a href="../onboarding/">Onboarding</a> を読んでください。</p>
 <hr />
-<h2 id="_2">ワークショップ前: 準備完了の合格基準<a id="before-the-workshop-the-readiness-pass-mark"></a><a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h2 id="_2">ワークショップ前: 準備完了の合格基準<a id="before-the-workshop-the-readiness-pass-mark"></a></h2>
 <p>チームに AI-DLC をインストールして問題があれば報告してもらうだけでは不十分です。
 hook がまったく動かないマシンは何も報告せず、ほとんどの harness では、
 インストール直後の <code>aidlc doctor</code> は、どの hook もまだ実行される機会がない段階で合格します。
@@ -2161,11 +2161,11 @@ doctor が hook の発火を示したときだけです。</p>
      合格です。Copilot では、Copilot CLI がフォルダを信頼していないと <code>Trust</code> の行が
      <code>[needs]</code> になります。また VS Code 独自のスイッチは確認できないため、
      手で確認してください。
-     <a href="#github-copilot-on-windows">Windows 上の GitHub Copilot</a> を参照してください。</li>
+     <a href="#github-copilot-on-windows">Windows 上の <abbr title="GitHub Copilot の harness。">GitHub Copilot</abbr></a> を参照してください。</li>
 <li><code>Models</code> や <code>Providers</code> が <code>[needs]</code> でも、hook は止まりません。何を回答するかは
      <a href="../15-troubleshooting/#native-install-channel">Troubleshooting</a> の
      <code>Models</code> と <code>Providers</code> の行を参照してください。</li>
-<li>GitHub Copilot、Cursor、Kiro IDE では、<code>Models</code> の行は <code>[ok]</code> となり、
+<li><abbr title="GitHub Copilot の harness。">GitHub Copilot</abbr>、<abbr title="Cursor の harness（cursor.com）。">Cursor</abbr>、<abbr title="Kiro の harness。">Kiro</abbr> IDE では、<code>Models</code> の行は <code>[ok]</code> となり、
      ホストの名前が示されます（例: <code>every agent uses your GitHub Copilot
      session's model and effort</code>）。そこでどのモデルと effort を選ぶかは、当日前に
      チームと合意してください。Opus を使えないチームは、medium の effort から
@@ -2176,19 +2176,19 @@ doctor が hook の発火を示したときだけです。</p>
 <li>合格: 要約行が <code>0 problems</code> を示す。</li>
 <li>警告はすべて読んでください。<code>Runtime hook PATH</code> の警告は、ホストが <code>aidlc</code> を
      見つけられないまま hook を起動するおそれがあることを意味します。まずこれを
-     直してください。GitHub Copilot と Kiro IDE では、フォルダで最初のチャットをする前は
+     直してください。<abbr title="GitHub Copilot の harness。">GitHub Copilot</abbr> と <abbr title="Kiro の harness。">Kiro</abbr> IDE では、フォルダで最初のチャットをする前は
      <code>AIDLC hooks have not run in this project yet</code> が出るのは想定どおりです。
      hook が動くかどうかは手順 4 でわかります。</li>
 <li><strong>stage を 1 つ実行する。</strong> 同じフォルダで harness を開き、使い捨ての
    workflow を開始します。例:</li>
 </ol>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>/aidlc express Add a --version flag to the CLI
-</span></code></pre></div>
-<p>（Codex CLI では <code>$aidlc</code>。）initialization の stage は自動で実行されます。
+<div class="highlight"><pre><span></span><code>/aidlc express Add a --version flag to the CLI
+</code></pre></div>
+<p>（<abbr title="OpenAI Codex CLI の harness。">Codex</abbr> CLI では <code>$aidlc</code>。）initialization の stage は自動で実行されます。
    最初の実質的な stage が何かを尋ねてきたら（質問か承認）、harness の表示に
-   従って回答します。選択ピッカーが出る場合（Claude Code、Codex CLI）は選択肢を選び、
-   選択肢に番号が振られる場合（GitHub Copilot など）は、番号か回答をチャットに
-   入力します。GitHub Copilot で、AI-DLC の hook がこのプロジェクトで動いていないと
+   従って回答します。選択ピッカーが出る場合（Claude Code、<abbr title="OpenAI Codex CLI の harness。">Codex</abbr> CLI）は選択肢を選び、
+   選択肢に番号が振られる場合（<abbr title="GitHub Copilot の harness。">GitHub Copilot</abbr> など）は、番号か回答をチャットに
+   入力します。<abbr title="GitHub Copilot の harness。">GitHub Copilot</abbr> で、AI-DLC の hook がこのプロジェクトで動いていないと
    agent が言ったら、指摘されたスイッチをワークショップ前に直してください。
 4. <strong>hook が発火したことを確認する。</strong> ターミナルに戻り、
    <code>aidlc doctor --verbose</code> を実行します。
@@ -2216,14 +2216,14 @@ doctor が hook の発火を示したときだけです。</p>
 <p><code>workshop</code> scope（<code>/aidlc workshop</code>）は、ファシリテーターが進行するグループセッション
 そのもの向けです。23 stage の実行であり、準備確認ではありません。</p>
 <hr />
-<h2 id="_3">ワークショップ前: ビジョンメモと技術環境メモを持参してもらう<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<h2 id="_3">ワークショップ前: ビジョンメモと技術環境メモを持参してもらう</h2>
 <p>各チームに、短いメモ 2 つを最初のセッションに持参してもらいます。これにより、
 最初の 1 時間が、質問に答える時間から、答えを確認する時間に変わります。</p>
 <ul>
 <li><strong>ビジョンメモ</strong>: 何を誰のために作るのかを 1 段落、最初のリリースに入る機能、
   入らないもの、まだ決まっていないとわかっている質問。当日は最初の依頼に入れます:
   <code>/aidlc workshop Read ./vision.md and build what it describes</code>
-  （Codex CLI では <code>$aidlc workshop ...</code>）。<a href="../writing-inputs/vision-document-guide/">Writing a Vision Document</a> を参照してください。</li>
+  （<abbr title="OpenAI Codex CLI の harness。">Codex</abbr> CLI では <code>$aidlc workshop ...</code>）。<a href="../writing-inputs/vision-document-guide/">Writing a Vision Document</a> を参照してください。</li>
 <li><strong>技術環境メモ</strong>: 言語とバージョン、フレームワーク、テストツール、
   クラウドとデプロイモデル（または "local only"）、禁止ライブラリとその理由と代わりに
   使うもの、セキュリティの基本、典型的なエンドポイント、関数、テストの短い例を
@@ -2237,7 +2237,7 @@ doctor が hook の発火を示したときだけです。</p>
 コードベースで作業するチームは、今回の作業で変えてはならないものを
 ビジョンメモに追加します。</p>
 <hr />
-<h2 id="scope">脇の作業は小さく保つ: scope を指定する<a class="headerlink" href="#scope" title="Permanent link">&para;</a></h2>
+<h2 id="scope">脇の作業は小さく保つ: scope を指定する</h2>
 <p>単に <code>/aidlc &lt;description&gt;</code> とすると、agent はその文言から plan を提案するか、
 plan の組み立てを申し出ます。デフォルトの <code>classic</code> は、セットアップ後の 30 stage の
 うち 15 を実行します。平易な言葉で書いたバグ報告には、通常 <code>bugfix</code> が提案されます。
@@ -2249,7 +2249,7 @@ scope を最初の単語として指定してください。</p>
 <tr>
 <th>脇の作業の内容</th>
 <th>入力</th>
-<th>Stage 数</th>
+<th><abbr title="ライフサイクルの 33 の個別のステップの 1 つ。">Stage</abbr> 数</th>
 </tr>
 </thead>
 <tbody>
@@ -2266,13 +2266,13 @@ scope を最初の単語として指定してください。</p>
 </tbody>
 </table>
 <p><code>feature</code> はすべての stage を実行します（30 / 30）。本番向けの機能に適していて、
-脇の作業には向きません。すべての scope は <a href="../workflow-profiles/">Workflow Profiles</a> を参照してください。</p>
+脇の作業には向きません。すべての scope は <a href="../workflow-profiles/"><abbr title="/aidlc の呼び出しから stage の完了まで、AI-DLC ライフサイクルを端から端まで 1 回実行すること。">Workflow</abbr> Profiles</a> を参照してください。</p>
 <p>脇の作業は専用のプロジェクトフォルダで始めて、チームのメインの workflow と
 混ざらないようにします。</p>
 <p>キックオフで参加者にこう伝えます: 予定したユースケース以外の脇の作業は、
 デフォルトではなく <code>bugfix</code> か <code>express</code> を使う。</p>
 <hr />
-<h2 id="depth">質問を減らす: depth<a class="headerlink" href="#depth" title="Permanent link">&para;</a></h2>
+<h2 id="depth">質問を減らす: depth</h2>
 <p>depth は、各 stage が尋ねる質問の数と、文書の長さを決めます。<code>Standard</code> の
 depth では stage は約 5 から 8 問を目安にし、<code>Minimal</code> では約 2 から 4 問が
 目安です。これは目標であって上限ではありません。あいまいな回答や矛盾には、
@@ -2286,15 +2286,15 @@ depth では stage は約 5 から 8 問を目安にし、<code>Minimal</code> �
 <p><code>bugfix</code>、<code>express</code>、<code>poc</code>、<code>refactor</code>、<code>security-patch</code> は、すでに
 <code>Minimal</code> がデフォルトです。<code>classic</code>、<code>feature</code>、<code>workshop</code> は <code>Standard</code> が
 デフォルトです。
-<a href="../05-scopes-and-depth/#the-3-depth-levels">Scopes and Depth</a> を参照してください。</p>
+<a href="../05-scopes-and-depth/#the-3-depth-levels">Scopes and <abbr title="各 stage がどれだけ詳しく出力するかを制御する 3 つの詳細度（Minimal、Standard、Comprehensive）の 1 つ。">Depth</abbr></a> を参照してください。</p>
 <hr />
-<h2 id="learnings">停止を減らす: learnings と要約の確認<a class="headerlink" href="#learnings" title="Permanent link">&para;</a></h2>
+<h2 id="learnings">停止を減らす: learnings と要約の確認</h2>
 <p><code>workshop</code> は、すべての stage で 2 つの確認を行います: <code>Looks correct</code> の要約確認と、
 グループが agent を訂正した後の "Keep that for next time?"（次回のために残しますか）という
 learnings の質問です。会場では、グループが必要とする以上の停止になりがちです。
 作業開始時に両方を無効にします。</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>/aidlc workshop --learnings off --summary-confirmation off &lt;the work&gt;
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code>/aidlc workshop --learnings off --summary-confirmation off &lt;the work&gt;
+</code></pre></div>
 <p>質問と承認ゲートは引き続き実行されます。learnings を無効にすると、この実行の
 内容は project や team のメモリに何も保存されません。要約の確認を無効にすると、
 回答の読み違いは、成果物が書かれる前ではなく承認ゲートで見つかることになります。
@@ -2303,7 +2303,7 @@ learnings の質問です。会場では、グループが必要とする以上�
 <a href="../05-scopes-and-depth/#fewer-stops-for-a-workshop-or-small-work">Fewer stops</a>
 を参照してください。</p>
 <hr />
-<h2 id="construction-unit-1">Construction: Unit を 1 つずつ<a class="headerlink" href="#construction-unit-1" title="Permanent link">&para;</a></h2>
+<h2 id="construction-unit-1">Construction: Unit を 1 つずつ</h2>
 <p>Inception が作業を複数の Unit に分割した場合、Construction の実行方法は
 2 つあります。</p>
 <ul>
@@ -2319,8 +2319,8 @@ learnings の質問です。会場では、グループが必要とする以上�
 この行を確認してください。<code>stage-major</code> と書かれているか、行がない場合
 （これも stage-major を意味します）は、Inception のうちに切り替えます。agent に
 頼むか、プロジェクトフォルダで次を実行します。</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>aidlc<span class="w"> </span>engine<span class="w"> </span>state<span class="w"> </span>set-construction-iteration<span class="w"> </span>unit-major
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code>aidlc<span class="w"> </span>engine<span class="w"> </span>state<span class="w"> </span>set-construction-iteration<span class="w"> </span>unit-major
+</code></pre></div>
 <p>これが <code>Select Construction Execution: serial</code> で拒否された場合、その作業は Unit を
 並列に構築する設定です。先に
 <code>aidlc engine state set-construction-execution serial</code> を実行してから切り替えます。</p>
@@ -2339,19 +2339,19 @@ off each taken Unit's result yourself before it counts as done."、意味: <name
 <a href="../workshop-mode/#a-second-person-on-solo-work-and-the-leads-sign-off">A second person on solo work</a>
 を参照してください。</p>
 <hr />
-<h2 id="_4">復旧手順<a id="recovery-playbook"></a><a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<h2 id="_4">復旧手順<a id="recovery-playbook"></a></h2>
 <p>再試行しても同じ拒否が返る、agent がコマンドを繰り返して同じエラーになる、
 agent が実行する <code>aidlc</code> コマンドがすべて拒否される、といった状態は、チームが
 行き詰まっています。こうしたループは待っても解消せず、agent が考えて抜け出すことも
 できません。</p>
-<h3 id="1">1. ループを止める<a class="headerlink" href="#1" title="Permanent link">&para;</a></h3>
+<h3 id="1">1. ループを止める</h3>
 <p>agent を停止します（チャットの停止ボタン、またはターミナル型の harness では Esc）。
 再試行のたびに、数分の時間とクレジットがかかります。</p>
-<h3 id="2">2. 自分のターミナルで診断レポートを取得する<a class="headerlink" href="#2" title="Permanent link">&para;</a></h3>
+<h3 id="2">2. 自分のターミナルで診断レポートを取得する</h3>
 <p>自分で（agent を介さずに）ターミナルを開き、プロジェクトフォルダに移動して、
 次を実行します。</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>aidlc<span class="w"> </span>doctor<span class="w"> </span>--export
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code>aidlc<span class="w"> </span>doctor<span class="w"> </span>--export
+</code></pre></div>
 <p>AI-DLC のチェックは、agent の行動に対して働きます。自分のターミナルで入力する
 コマンドは agent の行動ではないため、agent が試すコマンドがすべて拒否される場合でも
 これは動作します。doctor は、機密情報を伏せたレポートを <code>aidlc/diagnostics/</code> の下に
@@ -2359,10 +2359,10 @@ agent が実行する <code>aidlc</code> コマンドがすべて拒否される
 含まれません。問題を報告するときに添付してください。
 <a href="../15-troubleshooting/#sharing-a-diagnostic-report">Sharing a Diagnostic Report</a>
 を参照してください。</p>
-<h3 id="3-fix">3. fix の行を読む<a class="headerlink" href="#3-fix" title="Permanent link">&para;</a></h3>
+<h3 id="3-fix">3. fix の行を読む</h3>
 <p><code>aidlc doctor</code> は、すべての問題と警告の下に <code>fix:</code> の行を表示します。何よりも先に
 それに従ってください。</p>
-<h3 id="4">4. 症状を照合する<a class="headerlink" href="#4" title="Permanent link">&para;</a></h3>
+<h3 id="4">4. 症状を照合する</h3>
 <table>
 <thead>
 <tr>
@@ -2385,7 +2385,7 @@ agent が実行する <code>aidlc</code> コマンドがすべて拒否される
 </tr>
 <tr>
 <td>plan を承認した後も、Code Generation の作業が <code>AI-DLC is not on the build step</code> または <code>the Code Generation step went out of date</code> で拒否される（Unit を並列構築中は <code>a change goes through only inside one Unit's own prepared worktree</code>）</td>
-<td>まず、拒否メッセージが挙げるコマンドを、書かれたとおりに単独で agent に実行させます。拒否メッセージは、このインストールでの実行形式でコマンドを示します: ネイティブインストールでは <code>aidlc engine orchestrate next</code>、コピーインストールでは <code>bun &lt;harness-dir&gt;/tools/aidlc-orchestrate.ts next</code>。拒否メッセージが plan は承認済みだと言う場合、誰ももう一度承認する必要はありません。同じ拒否が返る場合は、下の最終手段を使います。<code>/aidlc --plan-approval off</code> や Guard Policy の <code>off</code> では、この拒否は解除されません。ただし例外が 3 つあります。Guard Policy が <code>off</code> の場合、チャットの圧縮で脇に置かれたビルドステップは、plan が承認済みならそのまま自動で進むため、この拒否はそこでは現れません。Guard Policy が <code>relaxed</code> か <code>off</code> の場合の開いている Code Generation の gate でも現れず、作業は承認済みの plan から進みます。Unit を並列構築中は、fence を下げると書き込みが脇に退く旨の行とともに通り、fence が有効な場合、Unit のコードは <code>.aidlc/worktrees/</code> の下の準備済み worktree に置くべきもので、そこでは通ります。</td>
+<td>まず、拒否メッセージが挙げるコマンドを、書かれたとおりに単独で agent に実行させます。拒否メッセージは、このインストールでの実行形式でコマンドを示します: ネイティブインストールでは <code>aidlc engine orchestrate next</code>、コピーインストールでは <code>bun &lt;harness-dir&gt;/tools/aidlc-orchestrate.ts next</code>。拒否メッセージが plan は承認済みだと言う場合、誰ももう一度承認する必要はありません。同じ拒否が返る場合は、下の最終手段を使います。<code>/aidlc --plan-approval off</code> や <abbr title="1 件の作業で guard がどこまで退くかを決める intent ごとの設定（strict、relaxed、off）。">Guard Policy</abbr> の <code>off</code> では、この拒否は解除されません。ただし例外が 3 つあります。<abbr title="1 件の作業で guard がどこまで退くかを決める intent ごとの設定（strict、relaxed、off）。">Guard Policy</abbr> が <code>off</code> の場合、チャットの圧縮で脇に置かれたビルドステップは、plan が承認済みならそのまま自動で進むため、この拒否はそこでは現れません。<abbr title="1 件の作業で guard がどこまで退くかを決める intent ごとの設定（strict、relaxed、off）。">Guard Policy</abbr> が <code>relaxed</code> か <code>off</code> の場合の開いている Code Generation の gate でも現れず、作業は承認済みの plan から進みます。Unit を並列構築中は、fence を下げると書き込みが脇に退く旨の行とともに通り、fence が有効な場合、Unit のコードは <code>.aidlc/worktrees/</code> の下の準備済み worktree に置くべきもので、そこでは通ります。</td>
 </tr>
 <tr>
 <td>会話が長くなった、または混乱している</td>
@@ -2393,7 +2393,7 @@ agent が実行する <code>aidlc</code> コマンドがすべて拒否される
 </tr>
 </tbody>
 </table>
-<h3 id="plan-approval">最終手段: Plan Approval のチェックを無効にする<a class="headerlink" href="#plan-approval" title="Permanent link">&para;</a></h3>
+<h3 id="plan-approval">最終手段: Plan Approval のチェックを無効にする</h3>
 <p><code>AIDLC_DISABLE_PLAN_APPROVAL_GUARD</code> は、Code Generation 中に作業を拒否するチェックを
 無効にします。人がセッションを見ている間に限り、かつ誤った拒否を通過するためだけに
 使ってください。</p>
@@ -2401,13 +2401,13 @@ agent が実行する <code>aidlc</code> コマンドがすべて拒否される
 plan 承認チェックを無効にして」）。agent が下のコマンドを実行し、あなたが
 依頼した直後なので、チェックはそれを通します。または、プロジェクトフォルダの
 ターミナルで自分で実行します。</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>aidlc<span class="w"> </span>config<span class="w"> </span>flags<span class="w"> </span>--bypass<span class="w"> </span>AIDLC_DISABLE_PLAN_APPROVAL_GUARD<span class="w"> </span>--local<span class="w"> </span>--yes
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code>aidlc<span class="w"> </span>config<span class="w"> </span>flags<span class="w"> </span>--bypass<span class="w"> </span>AIDLC_DISABLE_PLAN_APPROVAL_GUARD<span class="w"> </span>--local<span class="w"> </span>--yes
+</code></pre></div>
 <p>これは workflow の実行中にも効き、このマシンのこのプロジェクトのすべての
 workflow で、agent の次の行動からチェックが無効になります。その後 AI-DLC は、
 このチェックが何のためのものか、いつから無効になっているかをチャットで伝え、
 再び有効にすることを提案します。無効である間は、すべてのチャットの開始時に
-これを繰り返します（セッション開始時のコンテキストを表示しない opencode を除く）。
+これを繰り返します（セッション開始時のコンテキストを表示しない <abbr title="opencode の harness（opencode.ai）。">opencode</abbr> を除く）。
 チームが問題を抜けたら、すぐにその提案に自分の言葉で答えるか、同じコマンドの
 <code>--bypass</code> を <code>--clear-bypass</code> に置き換えて実行してください。</p>
 <p>または、harness を起動する環境に <code>AIDLC_DISABLE_PLAN_APPROVAL_GUARD=1</code> を設定します。
@@ -2417,9 +2417,9 @@ workflow で、agent の次の行動からチェックが無効になります�
 <li>まず、harness のウィンドウをすべて閉じます。</li>
 <li>VS Code を使う Windows PowerShell の場合:</li>
 </ul>
-<div class="language-powershell highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nv">$env:AIDLC_DISABLE_PLAN_APPROVAL_GUARD</span> <span class="p">=</span> <span class="s2">"1"</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="n">code</span> <span class="n">C</span><span class="p">:\</span><span class="n">path</span><span class="p">\</span><span class="n">to</span><span class="p">\</span><span class="n">project</span>
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="nv">$env:AIDLC_DISABLE_PLAN_APPROVAL_GUARD</span> <span class="p">=</span> <span class="s2">"1"</span>
+<span class="n">code</span> <span class="n">C</span><span class="p">:\</span><span class="n">path</span><span class="p">\</span><span class="n">to</span><span class="p">\</span><span class="n">project</span>
+</code></pre></div>
 <ul>
 <li>macOS または Linux の場合: <code>AIDLC_DISABLE_PLAN_APPROVAL_GUARD=1 code /path/to/project</code>
   （<code>code</code> の代わりに harness 自身のコマンドでもかまいません）。</li>
@@ -2427,20 +2427,20 @@ workflow で、agent の次の行動からチェックが無効になります�
 <p>チームが問題を抜けたら、すぐにこの変数なしで harness を起動し直してください。</p>
 <p>どちらの方法でも、チェックが無効な間は、workflow の監査証跡に無効だったことが
 記録されます（<code>GUARD_DISABLED</code>）。</p>
-<h3 id="_5">方針を切り替えるとき<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<h3 id="_5">方針を切り替えるとき</h3>
 <p>チームは AI-DLC のデバッグをしに来たのではありません。この手順を一通り試した後も
 同じ失敗に 2 回当たったら、そこで中止します。診断レポートを保管し、チームを
 代替プラン（例えば、そのマシンで準備完了の合格基準を満たした harness）に移します。
 切り替えが数分で済むように、代替プランはワークショップ前に合意しておいてください。</p>
 <hr />
-<h2 id="harness-workflow">各 harness が workflow を強制する度合い<a id="how-strongly-each-harness-enforces-the-workflow"></a><a class="headerlink" href="#harness-workflow" title="Permanent link">&para;</a></h2>
+<h2 id="harness-workflow">各 harness が workflow を強制する度合い<a id="how-strongly-each-harness-enforces-the-workflow"></a></h2>
 <p>AI-DLC はどこでも同じ engine を実行しますが、ホストごとに hook に与える権限が
 異なります。権限の弱い行ほど、workflow は agent が指示に従うことに依存し、
 失敗を見落としやすくなります。</p>
 <table>
 <thead>
 <tr>
-<th>Harness</th>
+<th><abbr title="AI-DLC core の CLI 配布物。">Harness</abbr></th>
 <th>質問の表示方法</th>
 <th>AI-DLC は agent の行動を拒否できるか</th>
 <th>ターンの終了時</th>
@@ -2458,7 +2458,7 @@ workflow で、agent の次の行動からチェックが無効になります�
 <td>特になし</td>
 </tr>
 <tr>
-<td>Codex CLI</td>
+<td><abbr title="OpenAI Codex CLI の harness。">Codex</abbr> CLI</td>
 <td>ピッカー。代替は番号付きの文章。ピッカーの回答は有効</td>
 <td>はい、すべてのチェック</td>
 <td>workflow を継続させる</td>
@@ -2466,7 +2466,7 @@ workflow で、agent の次の行動からチェックが無効になります�
 <td>AI-DLC のステータスラインは、プロジェクト全員に適用されるプロジェクトの選択（<code>$aidlc --statusline on</code>）</td>
 </tr>
 <tr>
-<td>GitHub Copilot（CLI と VS Code）</td>
+<td><abbr title="GitHub Copilot の harness。">GitHub Copilot</abbr>（CLI と VS Code）</td>
 <td>番号付きの文章。回答を入力する。ピッカーの回答は無効なため、workflow の実行中はピッカーを拒否する</td>
 <td>はい、Copilot の拒否チャネル経由。CLI では実環境で検証済み。VS Code では文書化されているが実環境では未検証</td>
 <td>workflow を継続させる</td>
@@ -2474,7 +2474,7 @@ workflow で、agent の次の行動からチェックが無効になります�
 <td>ステータスラインなし。そのフォルダで Copilot のチャットを開始するまで doctor は警告し、あなたのメッセージに対して hook が動いていなければチャットがそう伝える。それでも完全な準備確認は、実際の stage とあなたの返答</td>
 </tr>
 <tr>
-<td>Cursor</td>
+<td><abbr title="Cursor の harness（cursor.com）。">Cursor</abbr></td>
 <td>番号付きの文章</td>
 <td>はい</td>
 <td>ターンを保持できない。リマインダーは後続のメッセージとして届く</td>
@@ -2482,7 +2482,7 @@ workflow で、agent の次の行動からチェックが無効になります�
 <td>ヘッドレスの <code>agent -p</code> 実行は承認ゲートを通過できない。ステータスラインなし</td>
 </tr>
 <tr>
-<td>Kiro CLI</td>
+<td><abbr title="Kiro の harness。">Kiro</abbr> CLI</td>
 <td>番号付きの文章</td>
 <td>はい</td>
 <td>対話セッションでは workflow を継続させる。<code>--no-interactive</code> の実行では不可</td>
@@ -2490,15 +2490,15 @@ workflow で、agent の次の行動からチェックが無効になります�
 <td>ステータスラインなし。セッション終了と圧縮前の hook なし</td>
 </tr>
 <tr>
-<td>Kiro IDE</td>
+<td><abbr title="Kiro の harness。">Kiro</abbr> IDE</td>
 <td>番号付きの文章</td>
-<td>一部: Plan Approval、review-freeze、状態遷移のチェック、ターミナルコマンドのチェック。レビュアーの読み取り scope のチェックは hook ではない。その作業でチェックが有効な間、Kiro は AI-DLC が書くレビュアーのコピーを通じて、各 Unit のレビュアーをその Unit に制限する</td>
+<td>一部: Plan Approval、review-freeze、状態遷移のチェック、ターミナルコマンドのチェック。レビュアーの読み取り scope のチェックは hook ではない。その作業でチェックが有効な間、<abbr title="Kiro の harness。">Kiro</abbr> は AI-DLC が書くレビュアーのコピーを通じて、各 Unit のレビュアーをその Unit に制限する</td>
 <td>ターンを保持できない。agent 自身の指示が workflow を継続させる</td>
 <td>フォルダが信頼され、ウィンドウを再読み込みし、<code>aidlc</code> agent が選択されている（hook が実行されるまで doctor は警告）</td>
 <td>ステータスラインなし</td>
 </tr>
 <tr>
-<td>opencode</td>
+<td><abbr title="opencode の harness（opencode.ai）。">opencode</abbr></td>
 <td>番号付きの文章</td>
 <td>はい</td>
 <td>ターンを保持できない。リマインダーは新しいプロンプトとして送られる</td>
@@ -2507,11 +2507,11 @@ workflow で、agent の次の行動からチェックが無効になります�
 </tr>
 </tbody>
 </table>
-<p>ステータスラインがない場合は、<code>/aidlc --status</code>（Codex CLI では
+<p>ステータスラインがない場合は、<code>/aidlc --status</code>（<abbr title="OpenAI Codex CLI の harness。">Codex</abbr> CLI では
 <code>$aidlc --status</code>）と、各 gate の進捗行を使います。詳細は
 <a href="../harnesses/">Running on other harnesses</a> の各 harness の章にあります。</p>
 <hr />
-<h2 id="windows-github-copilot">Windows 上の GitHub Copilot<a id="github-copilot-on-windows"></a><a class="headerlink" href="#windows-github-copilot" title="Permanent link">&para;</a></h2>
+<h2 id="windows-github-copilot">Windows 上の <abbr title="GitHub Copilot の harness。">GitHub Copilot</abbr><a id="github-copilot-on-windows"></a></h2>
 <p>多くのワークショップは、Windows の VS Code で Copilot を使います。当日前に次を
 確認してください。</p>
 <ul>
@@ -2542,13 +2542,13 @@ workflow で、agent の次の行動からチェックが無効になります�
   確認です。</li>
 </ul>
 <p>Copilot のその他のセットアップは、
-<a href="../harnesses/copilot/">AI-DLC on GitHub Copilot</a> を参照してください。</p>
+<a href="../harnesses/copilot/">AI-DLC on <abbr title="GitHub Copilot の harness。">GitHub Copilot</abbr></a> を参照してください。</p>
 <hr />
-<h2 id="_6">関連資料<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<h2 id="_6">関連資料</h2>
 <ul>
 <li><a href="../onboarding/">Onboarding</a> - 参加者の最初の 1 週間</li>
 <li><a href="../workshop-mode/">Multi-Team Construction and Workshop Mode</a> - 1 つの intent の Unit を複数のチームで構築する</li>
-<li><a href="../workflow-profiles/">Workflow Profiles</a> - すべての scope と使いどころ</li>
+<li><a href="../workflow-profiles/"><abbr title="/aidlc の呼び出しから stage の完了まで、AI-DLC ライフサイクルを端から端まで 1 回実行すること。">Workflow</abbr> Profiles</a> - すべての scope と使いどころ</li>
 <li><a href="../writing-inputs/vision-document-guide/">Writing a Vision Document</a> と <a href="../writing-inputs/technical-environment-guide/">Writing a Technical Environment Document</a> - 事前準備の 2 つのメモ</li>
 <li><a href="../15-troubleshooting/">Troubleshooting</a> - 症状と対処</li>
 </ul>

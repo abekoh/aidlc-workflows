@@ -1883,18 +1883,18 @@
   
 
 
-<h1 id="delivery-agent">Delivery Agent<a class="headerlink" href="#delivery-agent" title="Permanent link">&para;</a></h1>
+<h1 id="delivery-agent">Delivery <abbr title="同梱される 14 の persona の 1 つ。">Agent</abbr></h1>
 <blockquote>
-<p><strong>Agent 詳細解説</strong> · <a href="../../00-introduction/">User Guide</a> › <a href="../../06-agents/">Agents</a> › <a href="../">詳細解説</a> · 技術リファレンス: <a href="../../../../docs/reference/agents/delivery-agent/">delivery-agent</a></p>
+<p><strong><abbr title="同梱される 14 の persona の 1 つ。">Agent</abbr> 詳細解説</strong> · <a href="../../00-introduction/">User Guide</a> › <a href="../../06-agents/">Agents</a> › <a href="../">詳細解説</a> · 技術リファレンス: <a href="../../../../docs/reference/agents/delivery-agent/">delivery-agent</a></p>
 </blockquote>
 <p>aidlc-delivery-agent は、あなたのエンジニアリングマネージャー兼デリバリープランナーです。スコープ定義とアーキテクチャ設計を、チームの割り当て、ビルド順、順序付けを含む実行可能なデリバリー計画に落とし込みます。Ideation から Construction への橋渡しとなる initiative brief を担当し、完全なトレーサビリティを保った円滑な phase の引き継ぎを実現します。</p>
 <p>aidlc-delivery-agent は、Ideation と Inception にまたがる3つの stage を主担当します。設計されたものが実際にデリバリーできるか、そしてどの順で行うかに責任を持つ agent です。</p>
-<h2 id="stage">主担当の Stage<a class="headerlink" href="#stage" title="Permanent link">&para;</a></h2>
+<h2 id="stage">主担当の <abbr title="ライフサイクルの 33 の個別のステップの 1 つ。">Stage</abbr></h2>
 <table>
 <thead>
 <tr>
-<th>Stage</th>
-<th>Phase</th>
+<th><abbr title="ライフサイクルの 33 の個別のステップの 1 つ。">Stage</abbr></th>
+<th><abbr title="ライフサイクルの 5 つの大きな区分の 1 つ: Initialization (0)、Ideation (1)、Inception (2)、Construction (3)、Operation (4)。">Phase</abbr></th>
 <th>説明</th>
 </tr>
 </thead>
@@ -1912,22 +1912,22 @@
 <tr>
 <td>2.9 Delivery Planning</td>
 <td>Inception</td>
-<td>Bolt の順序（2.7 の DAG に沿った経済的な順序付け）を、チーム配分、リスクと順序の根拠、外部依存の一覧とともに計画する</td>
+<td><abbr title="依存関係でつながった 1 つ以上の Unit にまたがる、計画された Construction の提供単位。">Bolt</abbr> の順序（2.7 の DAG に沿った経済的な順序付け）を、チーム配分、リスクと順序の根拠、外部依存の一覧とともに計画する</td>
 </tr>
 </tbody>
 </table>
-<h2 id="stage_1">支援する Stage<a class="headerlink" href="#stage_1" title="Permanent link">&para;</a></h2>
+<h2 id="stage_1">支援する <abbr title="ライフサイクルの 33 の個別のステップの 1 つ。">Stage</abbr></h2>
 <table>
 <thead>
 <tr>
-<th>Stage</th>
-<th>Phase</th>
+<th><abbr title="ライフサイクルの 33 の個別のステップの 1 つ。">Stage</abbr></th>
+<th><abbr title="ライフサイクルの 5 つの大きな区分の 1 つ: Initialization (0)、Ideation (1)、Inception (2)、Construction (3)、Operation (4)。">Phase</abbr></th>
 <th>貢献内容</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>1.4 Scope Definition</td>
+<td>1.4 <abbr title="どの stage をどの depth で実行するかを決める、11 の名前付き構成（enterprise、feature、mvp、poc、bugfix、refactor、infra、security-patch、classic、workshop、express）の 1 つ。">Scope</abbr> Definition</td>
 <td>Ideation</td>
 <td>スコープをデリバリーの実現可能性の面から検証する</td>
 </tr>
@@ -1938,11 +1938,11 @@
 </tr>
 </tbody>
 </table>
-<h2 id="_1">何が起こるか<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<h2 id="_1">何が起こるか</h2>
 <p>aidlc-delivery-agent が稼働すると、順序付けと実現可能性に集中します。チームの規模、確保できる専門性、デリバリーの進め方の好みを質問します。unit of work をビルド順に対応付け、クリティカルパスを特定し、進行を妨げうる依存関係を指摘する、構造化された計画を作成します。</p>
-<h2 id="_2">協働の仕方<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h2 id="_2">協働の仕方</h2>
 <p>aidlc-delivery-agent は、aidlc-product-agent からスコープと優先順位を、aidlc-architect-agent から unit の仕様と複雑さの見積もりを受け取ります。デリバリー計画は、Construction のすべての agent がビルド順とチーム割り当てを把握するために利用します。</p>
-<h2 id="_3">主な原則<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<h2 id="_3">主な原則</h2>
 <ul>
 <li>計画は生きた文書である。変えられない計画は失敗する</li>
 <li>小さなバッチ、速いフィードバック。増分が小さいほどリスクは早く表面化する</li>

@@ -1901,20 +1901,20 @@
   
 
 
-<h1 id="_1">はじめに<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
+<h1 id="_1">はじめに</h1>
 <blockquote>
-<p><a href="../../docs/">AI-DLC ドキュメント</a> の一部 · <strong>User Guide</strong> · <a href="../../docs/harness-engineering/00-overview/">Harness Engineer Guide</a> · <a href="../../docs/reference/00-overview/">Developer Reference</a></p>
+<p><a href="../../docs/">AI-DLC ドキュメント</a> の一部 · <strong>User Guide</strong> · <a href="../../docs/harness-engineering/00-overview/"><abbr title="AI-DLC core の CLI 配布物。">Harness</abbr> Engineer Guide</a> · <a href="../../docs/reference/00-overview/">Developer Reference</a></p>
 </blockquote>
-<h2 id="ai-dlc">AI-DLC とは<a class="headerlink" href="#ai-dlc" title="Permanent link">&para;</a></h2>
-<p>AI-DLC（AI-Driven Development Life Cycle）は、AI を活用したソフトウェア開発を、繰り返し可能で追跡可能な phase に構造化する方法論です。<a href="https://aws.amazon.com/blogs/devops/ai-driven-development-life-cycle/">AWS の AI-DLC 方法論</a> を起源としています。このリポジトリは、harness に依存しない1つの core からそれをネイティブに実装しているため、普段使っている CLI harness（現時点では Claude Code、Kiro CLI、Kiro IDE、Codex CLI、Cursor、opencode、GitHub Copilot）の中で動きます。このガイドは harness に依存しない内容です。harness によって異なる点はその旨を記し、対応する harness の章を案内します（<a href="harnesses/">ほかの harness で実行する</a> を参照）。特に断りがない限り、例は Claude Code のものです。</p>
+<h2 id="ai-dlc">AI-DLC とは</h2>
+<p>AI-DLC（AI-Driven Development Life Cycle）は、AI を活用したソフトウェア開発を、繰り返し可能で追跡可能な phase に構造化する方法論です。<a href="https://aws.amazon.com/blogs/devops/ai-driven-development-life-cycle/">AWS の AI-DLC 方法論</a> を起源としています。このリポジトリは、harness に依存しない1つの core からそれをネイティブに実装しているため、普段使っている CLI harness（現時点では Claude Code、<abbr title="Kiro の harness。">Kiro</abbr> CLI、<abbr title="Kiro の harness。">Kiro</abbr> IDE、<abbr title="OpenAI Codex CLI の harness。">Codex</abbr> CLI、<abbr title="Cursor の harness（cursor.com）。">Cursor</abbr>、<abbr title="opencode の harness（opencode.ai）。">opencode</abbr>、<abbr title="GitHub Copilot の harness。">GitHub Copilot</abbr>）の中で動きます。このガイドは harness に依存しない内容です。harness によって異なる点はその旨を記し、対応する harness の章を案内します（<a href="harnesses/">ほかの harness で実行する</a> を参照）。特に断りがない限り、例は Claude Code のものです。</p>
 <p>呼び出しは1つのコマンドで行います。</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>/aidlc Build a REST API for inventory management
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code>/aidlc Build a REST API for inventory management
+</code></pre></div>
 <p>すると AI-DLC は、intent の把握から、要件、設計、実装、テスト、デプロイまでの構造化された workflow を案内します。すべての判断のポイントで、主導権はあなたにあります。</p>
-<h2 id="mob-agent">考え方: 少人数の mob と幅広い agent<a class="headerlink" href="#mob-agent" title="Permanent link">&para;</a></h2>
+<h2 id="mob-agent">考え方: 少人数の mob と幅広い agent</h2>
 <p>AI-DLC は、何十もの狭い専門家（ウォーターフォールの引き継ぎの連鎖を再現してしまうやり方）ではなく、<strong>11の幅広い能力を持つ agent</strong> を使います。各 agent は複数の stage と phase に参加します。agent が stage をまたいで文脈を持ち続けるため、引き継ぎがなくなり、調整の負担が減ります。</p>
 <p>これは、うまく機能する人間のチームの働き方と同じです。3〜5人の mob が1つの機能全体を受け持ち、それぞれが単一の狭い専門ではなく幅広いスキルを持ち寄ります。</p>
-<h2 id="orchestrator">Orchestrator の仕組み<a id="how-the-orchestrator-works"></a><a class="headerlink" href="#orchestrator" title="Permanent link">&para;</a></h2>
+<h2 id="orchestrator"><abbr title="workflow の駆動の仕方を指す総称。">Orchestrator</abbr> の仕組み<a id="how-the-orchestrator-works"></a></h2>
 <p>AI-DLC の中核は単純なループです。決定論的な <strong>engine</strong> が次に何をするかを決め、<strong>conductor</strong>（<code>/aidlc</code> セッション、<code>SKILL.md</code>）がそれを実行してから、engine に次の一手を尋ねます。このループの中で、フレームワークは次のことを行います。</p>
 <ol>
 <li><strong>stage ファイルを読む</strong>: 5つの phase にわたる33の stage 定義があり、それぞれが入力、手順、出力、主担当 agent を指定します</li>
@@ -1923,16 +1923,16 @@
 <li><strong>stage のトポロジーに応じて委譲する</strong>: 集中した自律作業や複数 agent の協働では、hub-and-spoke、pipeline、mob の形で subagent を派遣します</li>
 <li><strong>承認ゲートを提示する</strong>: Ideation 以降の各 stage の後に、あなたがレビューして承認するまで workflow は先に進みません（Construction では、定型的な checkpoint を止まらずに通すことを選べます）</li>
 </ol>
-<p>routing（次の stage、どの scope、いつ止まるか）は engine が担い、実行の品質（stage をうまく進める、良い質問をする、判断すべきことをあなたに示す）は conductor が担います。ほとんどの stage は <strong>inline</strong> で実行されます。conductor が agent の視点を引き受け、会話の中であなたと直接作業します。4つの stage は派遣型のトポロジーを使います。Practices Discovery と Code Generation は <code>subagent</code> の hub、Reverse Engineering は <code>pipeline</code>、User Stories は <code>mob</code> として実行されます。トポロジー全体の内訳は、inline 29 / subagent 2 / pipeline 1 / mob 1 です。支援 agent は collaborators が on のときに参加します（既定で on にするのは <code>enterprise</code> だけです）。off の場合、これらの stage は主担当 agent だけで実行され、Reverse Engineering の pipeline は2段ではなく1段になります。アーキテクチャの全体は、Developer Reference の <a href="../../docs/reference/17-skill-system/">Engine and Skill System</a> を参照してください。</p>
-<h2 id="_2">このガイドの対象読者<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p>routing（次の stage、どの scope、いつ止まるか）は engine が担い、実行の品質（stage をうまく進める、良い質問をする、判断すべきことをあなたに示す）は conductor が担います。ほとんどの stage は <strong>inline</strong> で実行されます。conductor が agent の視点を引き受け、会話の中であなたと直接作業します。4つの stage は派遣型のトポロジーを使います。Practices Discovery と Code Generation は <code>subagent</code> の hub、Reverse Engineering は <code>pipeline</code>、User Stories は <code>mob</code> として実行されます。トポロジー全体の内訳は、inline 29 / subagent 2 / pipeline 1 / mob 1 です。支援 agent は collaborators が on のときに参加します（既定で on にするのは <code>enterprise</code> だけです）。off の場合、これらの stage は主担当 agent だけで実行され、Reverse Engineering の pipeline は2段ではなく1段になります。アーキテクチャの全体は、Developer Reference の <a href="../../docs/reference/17-skill-system/"><abbr title="決定論的なオーケストレーションのツール（aidlc-orchestrate.ts。">Engine</abbr> and <abbr title="harness がコマンドとして提供する、YAML frontmatter 付きの Markdown ファイル。">Skill</abbr> System</a> を参照してください。</p>
+<h2 id="_2">このガイドの対象読者</h2>
 <p>このガイドは、ソフトウェアを作るために AI-DLC を <strong>使う</strong> すべての人向けです。</p>
 <ul>
-<li><strong>新しいユーザー</strong>: <a href="01-getting-started/">Getting Started</a> から始め、<a href="onboarding/">ガイド付きの Onboarding</a>、<a href="workflow-profiles/">Workflow Profiles</a>、<a href="02-your-first-workflow/">Your First Workflow</a>、<a href="03-spaces-and-intents/">Spaces and Intents</a> の順に読んでください</li>
-<li><strong>日常的に使うユーザー</strong>: <a href="12-cli-commands/">CLI Commands</a>、<a href="05-scopes-and-depth/">Scopes, Depth, and Test Strategy</a>、<a href="15-troubleshooting/">Troubleshooting</a> を参照してください</li>
-<li><strong>チームリード</strong>: AI-DLC をチームの標準に合わせてカスタマイズするには、<a href="08-knowledge/">Knowledge</a> と <a href="09-rules-and-the-learning-loop/">Rules and the Learning Loop</a> を参照してください</li>
+<li><strong>新しいユーザー</strong>: <a href="01-getting-started/">Getting Started</a> から始め、<a href="onboarding/">ガイド付きの Onboarding</a>、<a href="workflow-profiles/"><abbr title="/aidlc の呼び出しから stage の完了まで、AI-DLC ライフサイクルを端から端まで 1 回実行すること。">Workflow</abbr> Profiles</a>、<a href="02-your-first-workflow/">Your First <abbr title="/aidlc の呼び出しから stage の完了まで、AI-DLC ライフサイクルを端から端まで 1 回実行すること。">Workflow</abbr></a>、<a href="03-spaces-and-intents/">Spaces and Intents</a> の順に読んでください</li>
+<li><strong>日常的に使うユーザー</strong>: <a href="12-cli-commands/">CLI Commands</a>、<a href="05-scopes-and-depth/">Scopes, <abbr title="各 stage がどれだけ詳しく出力するかを制御する 3 つの詳細度（Minimal、Standard、Comprehensive）の 1 つ。">Depth</abbr>, and Test Strategy</a>、<a href="15-troubleshooting/">Troubleshooting</a> を参照してください</li>
+<li><strong>チームリード</strong>: AI-DLC をチームの標準に合わせてカスタマイズするには、<a href="08-knowledge/"><abbr title="stage の開始時に agent が読み込む参考資料。">Knowledge</abbr></a> と <a href="09-rules-and-the-learning-loop/">Rules and the Learning Loop</a> を参照してください</li>
 </ul>
-<p>AI-DLC の <em>振る舞い方</em> を作り替える（stage や agent の追加、scope の定義、rule や sensor の作成、team knowledge の追加。すべて設定で、コードは不要）には、<a href="../../docs/harness-engineering/00-overview/">Harness Engineer Guide</a> を参照してください。AI-DLC のコードベース自体を変更するには、<a href="../../docs/reference/00-overview/">Developer Reference</a> を参照してください。</p>
-<h2 id="_3">主な数値<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<p>AI-DLC の <em>振る舞い方</em> を作り替える（stage や agent の追加、scope の定義、rule や sensor の作成、team knowledge の追加。すべて設定で、コードは不要）には、<a href="../../docs/harness-engineering/00-overview/"><abbr title="AI-DLC core の CLI 配布物。">Harness</abbr> Engineer Guide</a> を参照してください。AI-DLC のコードベース自体を変更するには、<a href="../../docs/reference/00-overview/">Developer Reference</a> を参照してください。</p>
+<h2 id="_3">主な数値</h2>
 <table>
 <thead>
 <tr>
@@ -1942,27 +1942,27 @@
 </thead>
 <tbody>
 <tr>
-<td>Phase</td>
+<td><abbr title="ライフサイクルの 5 つの大きな区分の 1 つ: Initialization (0)、Ideation (1)、Inception (2)、Construction (3)、Operation (4)。">Phase</abbr></td>
 <td>5（Initialization、Ideation、Inception、Construction、Operation）</td>
 </tr>
 <tr>
-<td>Stage</td>
+<td><abbr title="ライフサイクルの 33 の個別のステップの 1 つ。">Stage</abbr></td>
 <td>33</td>
 </tr>
 <tr>
-<td>Agent</td>
+<td><abbr title="同梱される 14 の persona の 1 つ。">Agent</abbr></td>
 <td>計14: ドメイン専門家11、reviewer 2、composer</td>
 </tr>
 <tr>
-<td>Scope</td>
+<td><abbr title="どの stage をどの depth で実行するかを決める、11 の名前付き構成（enterprise、feature、mvp、poc、bugfix、refactor、infra、security-patch、classic、workshop、express）の 1 つ。">Scope</abbr></td>
 <td>11（enterprise から express まで、加えて workshop）+ あなたの言葉から agent が提案する計画</td>
 </tr>
 <tr>
-<td>Depth のレベル</td>
+<td><abbr title="各 stage がどれだけ詳しく出力するかを制御する 3 つの詳細度（Minimal、Standard、Comprehensive）の 1 つ。">Depth</abbr> のレベル</td>
 <td>3（Minimal、Standard、Comprehensive）</td>
 </tr>
 <tr>
-<td>Test strategy のレベル</td>
+<td><abbr title="生成するテストの数と含めるテストの種類を制御する、3 つのテスト量のレベル（Minimal、Standard、Comprehensive）の 1 つ。">Test strategy</abbr> のレベル</td>
 <td>3（Minimal、Standard、Comprehensive）</td>
 </tr>
 <tr>
@@ -1971,7 +1971,7 @@
 </tr>
 </tbody>
 </table>
-<h2 id="_4">ガイドの構成<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<h2 id="_4">ガイドの構成</h2>
 <table>
 <thead>
 <tr>
@@ -1989,11 +1989,11 @@
 <td>初めてのチーム向けのメンタルモデルと、5回の実行で進む道筋</td>
 </tr>
 <tr>
-<td><a href="workflow-profiles/">Workflow Profiles</a></td>
+<td><a href="workflow-profiles/"><abbr title="/aidlc の呼び出しから stage の完了まで、AI-DLC ライフサイクルを端から端まで 1 回実行すること。">Workflow</abbr> Profiles</a></td>
 <td>Classic、Express、そのほかの workflow の選択肢の解説</td>
 </tr>
 <tr>
-<td><a href="02-your-first-workflow/">Your First Workflow</a></td>
+<td><a href="02-your-first-workflow/">Your First <abbr title="/aidlc の呼び出しから stage の完了まで、AI-DLC ライフサイクルを端から端まで 1 回実行すること。">Workflow</abbr></a></td>
 <td>1回の実行全体の注釈付き解説</td>
 </tr>
 <tr>
@@ -2009,7 +2009,7 @@
 <td>5つの phase と33の stage の解説</td>
 </tr>
 <tr>
-<td><a href="05-scopes-and-depth/">Scopes, Depth, and Test Strategy</a></td>
+<td><a href="05-scopes-and-depth/">Scopes, <abbr title="各 stage がどれだけ詳しく出力するかを制御する 3 つの詳細度（Minimal、Standard、Comprehensive）の 1 つ。">Depth</abbr>, and Test Strategy</a></td>
 <td>scope/depth/test strategy の選び方と上書きの方法</td>
 </tr>
 <tr>
@@ -2021,7 +2021,7 @@
 <td>14 agent の一覧: ドメイン専門家11、reviewer 2、composer</td>
 </tr>
 <tr>
-<td><a href="agents/">Agent 詳細解説</a></td>
+<td><a href="agents/"><abbr title="同梱される 14 の persona の 1 つ。">Agent</abbr> 詳細解説</a></td>
 <td>agent ごとのリファレンス: 責務、stage、knowledge</td>
 </tr>
 <tr>
@@ -2029,7 +2029,7 @@
 <td>Guide Me / Edit File / Chat と承認ゲート</td>
 </tr>
 <tr>
-<td><a href="08-knowledge/">Knowledge</a></td>
+<td><a href="08-knowledge/"><abbr title="stage の開始時に agent が読み込む参考資料。">Knowledge</abbr></a></td>
 <td>会社の標準の追加と、チーム文書のカタログ化</td>
 </tr>
 <tr>
@@ -2041,7 +2041,7 @@
 <td>進捗と判断の追跡の仕組み</td>
 </tr>
 <tr>
-<td><a href="11-session-management/">Session Management</a></td>
+<td><a href="11-session-management/"><abbr title="/aidlc（Codex では $aidlc）を実行する、harness での 1 つの会話（Claude Code のセッション、Kiro IDE のチャット、Codex CLI のセッションなど）。">Session</abbr> Management</a></td>
 <td>resume、redo、jump、リカバリー、セッションレポートの skill</td>
 </tr>
 <tr>
@@ -2069,7 +2069,7 @@
 <td>stage・scope の runner コマンド <code>/aidlc-*</code> と、独自の runner を作る方法</td>
 </tr>
 <tr>
-<td><a href="18-install-and-lifecycle/">Install and Lifecycle</a></td>
+<td><a href="18-install-and-lifecycle/">Install and <abbr title="AI-DLC の方法論全体: AI-Driven Development Life Cycle。">Lifecycle</abbr></a></td>
 <td>native インストール、init、アップグレード、ロールバック、pin、オフラインパッケージ、アンインストール、プロジェクトからの AI-DLC の削除</td>
 </tr>
 <tr>
@@ -2078,7 +2078,7 @@
 </tr>
 <tr>
 <td><a href="harnesses/">ほかの harness で実行する</a></td>
-<td>Kiro CLI、Kiro IDE、Codex CLI、Cursor、opencode、GitHub Copilot でのインストールと実行、および harness ごとの違い</td>
+<td><abbr title="Kiro の harness。">Kiro</abbr> CLI、<abbr title="Kiro の harness。">Kiro</abbr> IDE、<abbr title="OpenAI Codex CLI の harness。">Codex</abbr> CLI、<abbr title="Cursor の harness（cursor.com）。">Cursor</abbr>、<abbr title="opencode の harness（opencode.ai）。">opencode</abbr>、<abbr title="GitHub Copilot の harness。">GitHub Copilot</abbr> でのインストールと実行、および harness ごとの違い</td>
 </tr>
 <tr>
 <td><a href="glossary/">Glossary</a></td>

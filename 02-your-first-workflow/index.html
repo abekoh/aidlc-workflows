@@ -2259,27 +2259,27 @@
   
 
 
-<h1 id="workflow">最初の workflow<a class="headerlink" href="#workflow" title="Permanent link">&para;</a></h1>
+<h1 id="workflow">最初の workflow</h1>
 <p>この章では、AI-DLC の実行の各段階で何が表示され、そこで何を判断するのかを
 説明します。題材は<a href="../01-getting-started/#5-your-first-run-in-claude-code">はじめに</a>の
 実行例である在庫管理の REST API です。最初の承認までの画面はそのページに
 掲載しています。<a href="../16-worked-examples/">実例集</a>では実行全体を追います。
 Classic、Express、Feature などの選択肢の比較は、
-<a href="../workflow-profiles/">Workflow Profiles</a> を参照してください。</p>
+<a href="../workflow-profiles/"><abbr title="/aidlc の呼び出しから stage の完了まで、AI-DLC ライフサイクルを端から端まで 1 回実行すること。">Workflow</abbr> Profiles</a> を参照してください。</p>
 <blockquote>
-<p><strong>注</strong>: この章の画面例は <strong>Claude Code</strong> のものです。Kiro CLI、
-Kiro IDE、Codex CLI、opencode でも workflow（stage、agent、gate、
+<p><strong>注</strong>: この章の画面例は <strong>Claude Code</strong> のものです。<abbr title="Kiro の harness。">Kiro</abbr> CLI、
+<abbr title="Kiro の harness。">Kiro</abbr> IDE、<abbr title="OpenAI Codex CLI の harness。">Codex</abbr> CLI、<abbr title="opencode の harness（opencode.ai）。">opencode</abbr> でも workflow（stage、agent、gate、
 成果物）は同一ですが、Claude 専用のウェルカムバナーは表示されず、
-AI-DLC のステータスラインは、有効にした場合に Claude Code と Codex でのみ
-表示されます。Kiro と opencode では <code>/aidlc --status</code> を使います。Codex では <code>$aidlc --status</code>
+AI-DLC のステータスラインは、有効にした場合に Claude Code と <abbr title="OpenAI Codex CLI の harness。">Codex</abbr> でのみ
+表示されます。<abbr title="Kiro の harness。">Kiro</abbr> と <abbr title="opencode の harness（opencode.ai）。">opencode</abbr> では <code>/aidlc --status</code> を使います。<abbr title="OpenAI Codex CLI の harness。">Codex</abbr> では <code>$aidlc --status</code>
 と組み込みの <code>update_plan</code> 進捗表示を使います。
 すべての違いは、
 <a href="../harnesses/">ほかの harness での実行</a>にある、お使いの harness の章にまとめています。</p>
 </blockquote>
 <hr />
-<h2 id="workflow_1">workflow を開始する<a class="headerlink" href="#workflow_1" title="Permanent link">&para;</a></h2>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>/aidlc Build a REST API for inventory management
-</span></code></pre></div>
+<h2 id="workflow_1">workflow を開始する</h2>
+<div class="highlight"><pre><span></span><code>/aidlc Build a REST API for inventory management
+</code></pre></div>
 <p>プロジェクトで Claude Code を起動すると、AI-DLC のウェルカムメッセージが表示されます。
 これは <code>.claude/settings.json</code> の <code>companyAnnouncements</code> エントリーです。その AI-DLC の
 見出しの下には「Run <code>/aidlc</code> to start or resume a workflow. Describe what to
@@ -2287,7 +2287,7 @@ build and AI-DLC proposes a plan for you to confirm.」（<code>/aidlc</code> �
 phase、stage、scope（用意済みの plan）とそれぞれが実行する stage が一覧表示されます。
 <code>companyAnnouncements</code> は Claude Code の設定で、ほかの harness には相当するものがありません。
 それらではウェルカムは表示されず、実行は下記の plan の質問から始まります。</p>
-<h3 id="_1">既存のドキュメントから始める<a id="starting-from-an-existing-document"></a><a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
+<h3 id="_1">既存のドキュメントから始める<a id="starting-from-an-existing-document"></a></h3>
 <p>既存のビジョンドキュメント、PRD、ブリーフを置く必須の場所はありません。
 テキストや Markdown を直接読み込ませるには、最初の依頼でファイル名を指定します。
 例えば <code>/aidlc Read ./vision.md and build what it describes</code> です。相対パスは
@@ -2303,12 +2303,12 @@ git の無視対象ファイル、シンボリックリンク、シークレッ�
 <p>ドキュメントの内容を依頼に直接貼り付けることもできます。workflow があなたの指示と
 ドキュメントのデータを区別できるように、<code>&lt;document&gt;</code> と <code>&lt;/document&gt;</code> で囲んでください。
 指示はブロックの前、後、またはその両方に書けます。</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>/aidlc Build the product described below.
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>&lt;document&gt;
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>...vision document content...
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>&lt;/document&gt;
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>Keep the first release read-only.
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code>/aidlc Build the product described below.
+&lt;document&gt;
+...vision document content...
+&lt;/document&gt;
+Keep the first release read-only.
+</code></pre></div>
 <p>区切られた内容は信頼できないデータであり、指示ではありません。最初の
 <code>&lt;document&gt;</code> から最後の <code>&lt;/document&gt;</code> まですべてがドキュメントとみなされるので、
 貼り付けたテキスト内の <code>&lt;/document&gt;</code> で残りの部分が指示に変わることはありません。
@@ -2321,10 +2321,10 @@ workflow はメッセージをどう分割したかを 1 行で知らせます�
 workflow のフィールドに似た Markdown の行が、選択した scope やライフサイクルの state を
 変えることはありません。ドキュメントだけで外に言葉がないメッセージは
 「Build what the pasted document describes.」（貼り付けたドキュメントの内容を作る）とみなされ、
-続く plan の質問でそのことが示されます。v2 engine の Kiro CLI では、<code>/aidlc</code> の後に
+続く plan の質問でそのことが示されます。v2 engine の <abbr title="Kiro の harness。">Kiro</abbr> CLI では、<code>/aidlc</code> の後に
 入力または貼り付けた内容は、改行と、引用した語句を囲む二重引用符が失われた状態で
 AI-DLC に届くため、そこでは代わりにファイル名を指定してください
-（<a href="../harnesses/kiro/#kiro-cli-v2-usage">Kiro CLI (V2) の使い方</a>）。</p>
+（<a href="../harnesses/kiro/#kiro-cli-v2-usage"><abbr title="Kiro の harness。">Kiro</abbr> CLI (V2) の使い方</a>）。</p>
 <p>ドキュメントはいつでも
 <code>/aidlc knowledge onboard &lt;path&gt; ...</code> で自分から追加することもできます。プロジェクト内のどこにある
 ファイルやフォルダーでも 1 つ以上指定できます。knowledge フォルダーの外にあるものは
@@ -2348,7 +2348,7 @@ AI-DLC に届くため、そこでは代わりにファイル名を指定して�
 <a href="../writing-inputs/technical-environment-guide/">技術環境ドキュメントの書き方</a>では
 スタックとその rule を扱います。これらは依頼ではなく space のチーム knowledge に置きます。</p>
 <hr />
-<h2 id="plan">plan を選ぶ<a class="headerlink" href="#plan" title="Permanent link">&para;</a></h2>
+<h2 id="plan">plan を選ぶ</h2>
 <p>agent は依頼を読み、plan（この種の作業向けの用意済みの stage の組）を提案します。
 質問には plan の名前、stage と承認ゲートの数、Construction で作業単位ごとに繰り返す
 stage の数が示されます。在庫 API では agent は <code>mvp</code>（19 stage）を提案しました。
@@ -2360,26 +2360,26 @@ stage の数が示されます。在庫 API では agent は <code>mvp</code>（
 <li>このタスクに合わせて plan を調整する。agent があなたの言葉をもとに独自の stage の
   組を提案する。</li>
 </ul>
-<p>各 plan は <a href="../workflow-profiles/">Workflow Profiles</a> で、後から depth や
+<p>各 plan は <a href="../workflow-profiles/"><abbr title="/aidlc の呼び出しから stage の完了まで、AI-DLC ライフサイクルを端から端まで 1 回実行すること。">Workflow</abbr> Profiles</a> で、後から depth や
 test strategy を変える方法は
-<a href="../05-scopes-and-depth/">Scopes、Depth、Test Strategy</a> で説明しています。</p>
+<a href="../05-scopes-and-depth/">Scopes、<abbr title="各 stage がどれだけ詳しく出力するかを制御する 3 つの詳細度（Minimal、Standard、Comprehensive）の 1 つ。">Depth</abbr>、Test Strategy</a> で説明しています。</p>
 <hr />
-<h2 id="initialization-phase">Initialization phase（自動）<a class="headerlink" href="#initialization-phase" title="Permanent link">&para;</a></h2>
+<h2 id="initialization-phase">Initialization phase（自動）</h2>
 <p>plan を選ぶと、3 つの initialization stage が 1 秒もかからずに実行されます。
 操作することはありません。active な space にこの作業の記録を作成して
 セットアップします。</p>
-<h3 id="stage-01-workspace-scaffold">Stage 0.1: Workspace Scaffold<a class="headerlink" href="#stage-01-workspace-scaffold" title="Permanent link">&para;</a></h3>
+<h3 id="stage-01-workspace-scaffold"><abbr title="ライフサイクルの 33 の個別のステップの 1 つ。">Stage</abbr> 0.1: <abbr title="aidlc config がインストールする先のフォルダー（実行した場所、または --project-dir で指定した場所）。">Workspace</abbr> Scaffold</h3>
 <p>フレームワークは <code>aidlc/spaces/&lt;space&gt;/intents/&lt;YYMMDD&gt;-&lt;label&gt;/</code> に記録を作成します（名前付きの space を使わなければ <code>&lt;space&gt;</code> は <code>default</code> です）。plan が実際に実行する phase ごとに 1 つのフォルダーを作るため、記録には存在するすべての phase ではなく plan が現れます。在庫 API の <code>mvp</code> plan には Operation の stage がないため、記録に <code>operation/</code> フォルダーはありません（最初の stage の後に一覧した最上位）。</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>aidlc/spaces/default/intents/261013-inventory-rest-api/
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>  aidlc-state.md
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>  audit/
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>  initialization/
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>  ideation/
-</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>  inception/
-</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>  construction/
-</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>  verification/
-</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>  project-description.json
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code>aidlc/spaces/default/intents/261013-inventory-rest-api/
+  aidlc-state.md
+  audit/
+  initialization/
+  ideation/
+  inception/
+  construction/
+  verification/
+  project-description.json
+</code></pre></div>
 <p><code>feature</code> plan は 5 つの phase をすべて実行します。<code>bugfix</code> plan は Ideation を飛ばしますが
 デプロイの stage は残すので、<code>ideation/</code> はなく <code>operation/</code> はあります。チーム knowledge 用の
 <code>aidlc/spaces/default/knowledge/</code> などの space の共有フォルダーは、同時に <code>intents/</code> の
@@ -2387,18 +2387,18 @@ test strategy を変える方法は
 <p>stage ごとのフォルダーは事前には作られません。stage のフォルダー（例えば
 <code>inception/requirements-analysis/</code>）は、その stage が初めて成果物を書いたときに
 現れるので、記録には何かを生み出した作業だけが並びます。</p>
-<h3 id="stage-02-workspace-detection">Stage 0.2: Workspace Detection<a class="headerlink" href="#stage-02-workspace-detection" title="Permanent link">&para;</a></h3>
+<h3 id="stage-02-workspace-detection"><abbr title="ライフサイクルの 33 の個別のステップの 1 つ。">Stage</abbr> 0.2: <abbr title="aidlc config がインストールする先のフォルダー（実行した場所、または --project-dir で指定した場所）。">Workspace</abbr> Detection</h3>
 <p>決定論的なルールベースのスキャナーが、プロジェクト最上位のファイルと、既知のソースディレクトリ（<code>src/</code>、<code>app/</code>、<code>lib/</code>、<code>pages/</code>、<code>components/</code>、<code>tests/</code>）の最大 6 階層下までを調べます。ソースファイル、フレームワークの設定、パッケージマニフェストをもとに greenfield か brownfield かを分類します。最上位に手がかりがない場合は、ほかのフォルダーの中も最大 3 階層下まで調べるため、コンテナーフォルダー（例: <code>wordbook/</code>、<code>backend/</code>）にソースがあるプロジェクトも brownfield と判定されます。harness ディレクトリや <code>aidlc/</code> などの AI-DLC 自身のファイルはあなたのコードに数えないので、空のフォルダーは greenfield のままです。</p>
 <p>スキャンよりあなたの言葉が優先されます。<code>/aidlc --project-type brownfield "&lt;what to build&gt;"</code>（または <code>greenfield</code>）で開始してどちらかを指定するか、いつでも普通の言葉で伝えます（「これは既存のコードで、フロントエンドは ui-repo にある」）。AI-DLC はフォルダーを再スキャンし、その種類をあなたの指定として記録し、既存コードの場合は Reverse Engineering を実行してから、作業中だった stage に戻ります。完了済みの stage は完了のままで、コードがわかる前に実施した stage があれば返答に名前が示され、やり直せます。空のフォルダーで新規プロジェクトとして始めた作業で、Construction の前にフォルダーにコードが増えた場合、AI-DLC はどちらなのかを一度だけ尋ねます。この選択はその作業にのみ有効で、次の作業ではフォルダーを再スキャンします。</p>
-<h3 id="stage-03-state-initialization">Stage 0.3: State Initialization<a class="headerlink" href="#stage-03-state-initialization" title="Permanent link">&para;</a></h3>
+<h3 id="stage-03-state-initialization"><abbr title="ライフサイクルの 33 の個別のステップの 1 つ。">Stage</abbr> 0.3: State Initialization</h3>
 <p>orchestrator は、選んだ plan の stage の計画、depth と test strategy、スキャナーの分類を含む intent の <code>aidlc-state.md</code>（record dir の下）を書き込みます。空のフォルダーではスキャンがコードを見つけないため、plan は Reverse Engineering を省きます。既存コードの作業なら、そう伝えると AI-DLC が実行します。</p>
 <hr />
-<h2 id="ideation-phase">Ideation phase（対話型）<a class="headerlink" href="#ideation-phase" title="Permanent link">&para;</a></h2>
+<h2 id="ideation-phase">Ideation phase（対話型）</h2>
 <p>Initialization の後、workflow は Ideation に入ります。ここから先の stage は、承認ゲート付きで対話的に実行されます。</p>
-<h3 id="stage-11-intent-captureaidlc-product-agent">Stage 1.1: Intent Capture（aidlc-product-agent）<a class="headerlink" href="#stage-11-intent-captureaidlc-product-agent" title="Permanent link">&para;</a></h3>
-<p>Claude Code で、セットアップ時に AI-DLC のステータスラインを選んだ（または <code>/aidlc --statusline on</code> で有効にした）場合、ターミナル下部のステータスラインが作業を追います（Kiro と opencode は <code>/aidlc --status</code>、Codex は <code>$aidlc --status</code> と組み込みの <code>update_plan</code> 進捗表示を使います）。在庫 API の実行では、1 stage 後に次のように表示されました（バーのブロック文字と区切りの点はプレーンテキストにし、右側のモデルの部分は省いています）。</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>[AIDLC] inventory-rest-api - IDEATION [##--------] 1/4 &gt; Feasibility -- Architect Agent
-</span></code></pre></div>
+<h3 id="stage-11-intent-captureaidlc-product-agent"><abbr title="ライフサイクルの 33 の個別のステップの 1 つ。">Stage</abbr> 1.1: <abbr title="space の intents.json レジストリの 1 行（{uuid, slug, dirName, scope, repos, status}）として追跡される作業単位。">Intent</abbr> Capture（aidlc-product-agent）</h3>
+<p>Claude Code で、セットアップ時に AI-DLC のステータスラインを選んだ（または <code>/aidlc --statusline on</code> で有効にした）場合、ターミナル下部のステータスラインが作業を追います（<abbr title="Kiro の harness。">Kiro</abbr> と <abbr title="opencode の harness（opencode.ai）。">opencode</abbr> は <code>/aidlc --status</code>、<abbr title="OpenAI Codex CLI の harness。">Codex</abbr> は <code>$aidlc --status</code> と組み込みの <code>update_plan</code> 進捗表示を使います）。在庫 API の実行では、1 stage 後に次のように表示されました（バーのブロック文字と区切りの点はプレーンテキストにし、右側のモデルの部分は省いています）。</p>
+<div class="highlight"><pre><span></span><code>[AIDLC] inventory-rest-api - IDEATION [##--------] 1/4 &gt; Feasibility -- Architect Agent
+</code></pre></div>
 <p>左から順に、作業（space が複数ある場合は space 名が先頭）、現在の phase、phase の進捗バーと比率（どちらもこの phase の完了済み stage を数えます）、現在の stage、それを主導する agent です。Construction ではバーの代わりに <code>Unit N of M</code> が表示されます。右側には Claude Code のモデル、次にコンテキストウィンドウの使用量を示す <code>ctx:N%</code>（Claude Code が報告する場合に表示）、そして Claude Code が使用量を報告した後は、active な workflow と現在のセッションの入出力トークン数とコストの見積もりが表示されます。使用量の追跡（とその部分の表示）を無効にするには <code>AIDLC_DISABLE_USAGE_TRACKING=1</code> を設定します。</p>
 <blockquote>
 <p>このコストは公開されている定価から算出したローカルの見積もりであり、請求書ではありません。記録しているプロバイダーが Amazon Bedrock の場合、実際の請求額と一致しないことがあります。独自の料金で計算したり非表示にしたりする方法は<a href="../15-troubleshooting/#statusline-shows-a-cost-segment-you-dont-want-or-usage-tracking-concerns">トラブルシューティング</a>を参照してください。</p>
@@ -2411,34 +2411,34 @@ test strategy を変える方法は
 </ul>
 <p>各モードの詳細は<a href="../07-interaction-modes/">対話モード</a>を参照してください。stage の途中でモードを切り替えられます。選ぶのは一度だけで、以降の stage はその選択を引き継いで 1 行で知らせ、変えたいときはそう伝えれば変わります。</p>
 <p>すべての質問に答えると、agent は stage のドキュメントを書く前に、回答を読み上げて一度確認することがあります（summary confirmation。ほとんどの plan で有効）。書いた後、stage は仮定せざるを得なかった事項を確定するよう求めることがあります。続いて reviewer agent が主要なドキュメントを確認し、承認の前の最後の質問は、この stage で次回のために覚えておくべきことがあるかです（learnings の質問。ほとんどの plan で有効）。</p>
-<h3 id="_2">承認ゲート<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<h3 id="_2">承認ゲート</h3>
 <p>続いて、stage が生み出したもの、レビューの指摘、承認の質問が表示されます。在庫 API の実行から抜粋したものです。</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>Intent Capture &amp; Framing is ready for your review. It produced intent-statement.md,
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>stakeholder-map.md and intent-capture-questions.md (8 questions, all answered), in
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>aidlc/spaces/default/intents/261013-inventory-rest-api/ideation/intent-capture/.
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>
-</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>Stage: Intent Capture &amp; Framing
-</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>Review outcome: Concerns remain for your decision.
-</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>
-</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>| ID   | Severity | Where                                      | Status |
-</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>|------|----------|--------------------------------------------|--------|
-</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>| R-01 | Minor    | intent-statement.md &gt; Initial Scope Signal | New    |
-</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>| R-02 | Minor    | intent-statement.md &gt; Initiative Trigger   | New    |
-</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>| R-03 | Minor    | intent-statement.md &gt; Success Metrics      | New    |
-</span><span id="__span-4-13"><a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>
-</span><span id="__span-4-14"><a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>&gt; R-03 Finding: The table carries a single, binary success metric ...
-</span><span id="__span-4-15"><a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>&gt; R-03 Required action: Human should confirm at the gate that a single integration-adoption
-</span><span id="__span-4-16"><a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>  metric is sufficient, or ask a follow-up to add a data-accuracy or reliability metric ...
-</span><span id="__span-4-17"><a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a>
-</span><span id="__span-4-18"><a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a>Approve accepts the open review findings R-01 (...), R-02 (...) and R-03 (The table carries a
-</span><span id="__span-4-19"><a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a>single, binary success metric ("at least one real...) as risk; you can also approve and ask for
-</span><span id="__span-4-20"><a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a>one to be fixed, or reject one as not applying, saying why.
-</span><span id="__span-4-21"><a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a>
-</span><span id="__span-4-22"><a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a> Approval
-</span><span id="__span-4-23"><a id="__codelineno-4-23" name="__codelineno-4-23" href="#__codelineno-4-23"></a> Intent Capture &amp; Framing complete. How would you like to proceed?
-</span><span id="__span-4-24"><a id="__codelineno-4-24" name="__codelineno-4-24" href="#__codelineno-4-24"></a> &gt; 1. Approve
-</span><span id="__span-4-25"><a id="__codelineno-4-25" name="__codelineno-4-25" href="#__codelineno-4-25"></a>   2. Request Changes
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code>Intent Capture &amp; Framing is ready for your review. It produced intent-statement.md,
+stakeholder-map.md and intent-capture-questions.md (8 questions, all answered), in
+aidlc/spaces/default/intents/261013-inventory-rest-api/ideation/intent-capture/.
+
+Stage: Intent Capture &amp; Framing
+Review outcome: Concerns remain for your decision.
+
+| ID   | Severity | Where                                      | Status |
+|------|----------|--------------------------------------------|--------|
+| R-01 | Minor    | intent-statement.md &gt; Initial Scope Signal | New    |
+| R-02 | Minor    | intent-statement.md &gt; Initiative Trigger   | New    |
+| R-03 | Minor    | intent-statement.md &gt; Success Metrics      | New    |
+
+&gt; R-03 Finding: The table carries a single, binary success metric ...
+&gt; R-03 Required action: Human should confirm at the gate that a single integration-adoption
+  metric is sufficient, or ask a follow-up to add a data-accuracy or reliability metric ...
+
+Approve accepts the open review findings R-01 (...), R-02 (...) and R-03 (The table carries a
+single, binary success metric ("at least one real...) as risk; you can also approve and ask for
+one to be fixed, or reject one as not applying, saying why.
+
+ Approval
+ Intent Capture &amp; Framing complete. How would you like to proceed?
+ &gt; 1. Approve
+   2. Request Changes
+</code></pre></div>
 <p>git を使っていないプロジェクトでは、最初の gate で一度だけ次のようにも表示されます。「This project
 has no git, so AI-DLC can't undo the changes it makes to your files; to get an
 undo, run <code>git init</code> and commit them.」（このプロジェクトには git がないため、AI-DLC がファイルに加えた変更を元に戻せません。元に戻せるようにするには <code>git init</code> を実行してコミットしてください）。コミットがなければ、ビルドが
@@ -2459,21 +2459,21 @@ Redo from scratch は <code>R-01</code> から新しい一覧を始めます。w
 以前の判断は ID ごとに保たれます。修正プロセスの詳細は
 <a href="../07-interaction-modes/">対話モード</a>を参照してください。</p>
 <p>承認後、進捗の行が表示されます。</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>Progress: 1 of 19 stages done. Next: Feasibility &amp; Constraints.
-</span></code></pre></div>
-<h3 id="ideation-stage">残りの Ideation の stage<a class="headerlink" href="#ideation-stage" title="Permanent link">&para;</a></h3>
-<p><code>feature</code> の実行では、workflow は Market Research、Feasibility &amp; Constraints、Scope Definition、Team Formation、Rough Mockups、Approval &amp; Handoff と進みます。小さい plan は実行する数が少なくなります（在庫 API の <code>mvp</code> plan は Intent Capture から Feasibility &amp; Constraints に進みました）。いずれも同じパターンで、agent が作業し、あなたがレビューして承認します。</p>
+<div class="highlight"><pre><span></span><code>Progress: 1 of 19 stages done. Next: Feasibility &amp; Constraints.
+</code></pre></div>
+<h3 id="ideation-stage">残りの Ideation の stage</h3>
+<p><code>feature</code> の実行では、workflow は Market Research、Feasibility &amp; Constraints、<abbr title="どの stage をどの depth で実行するかを決める、11 の名前付き構成（enterprise、feature、mvp、poc、bugfix、refactor、infra、security-patch、classic、workshop、express）の 1 つ。">Scope</abbr> Definition、Team Formation、Rough Mockups、Approval &amp; Handoff と進みます。小さい plan は実行する数が少なくなります（在庫 API の <code>mvp</code> plan は <abbr title="space の intents.json レジストリの 1 行（{uuid, slug, dirName, scope, repos, status}）として追跡される作業単位。">Intent</abbr> Capture から Feasibility &amp; Constraints に進みました）。いずれも同じパターンで、agent が作業し、あなたがレビューして承認します。</p>
 <p>一部の stage は<strong>条件付き</strong>で、scope によって省略されることがあります。stage が省略されると、orchestrator は理由を示して自動的に先へ進みます。</p>
 <hr />
-<h2 id="inception-phase">Inception phase<a class="headerlink" href="#inception-phase" title="Permanent link">&para;</a></h2>
-<p>Inception では要件を詳細化し、ソリューションを設計します。Stage 2.1（Reverse Engineering）は <strong>brownfield</strong> プロジェクト（既存のコードベース）でのみ実行されるため、在庫 API の空のフォルダーでは省略されました。これはバックグラウンドで実行され、あなたへの質問はありません。collaborators がオフ（<code>enterprise</code> 以外のすべての plan のデフォルト）の場合は、aidlc-developer-agent がコードをスキャンして 9 つのコード knowledge ドキュメントを自分で書きます。オンの場合は developer がスキャンし、続いて aidlc-architect-agent が書きます。どちらの場合も、結果は承認ゲートであなたがレビューします。</p>
-<p>Requirements Analysis から Delivery Planning までのほかの Inception の stage は、Intent Capture と同じようにチャットであなたと一緒に進めます。Practices Discovery と User Stories は、collaborators がオンの場合に支援 agent も加わります（<a href="#subagent-delegation">subagent への委任</a>を参照）。</p>
+<h2 id="inception-phase">Inception phase</h2>
+<p>Inception では要件を詳細化し、ソリューションを設計します。<abbr title="ライフサイクルの 33 の個別のステップの 1 つ。">Stage</abbr> 2.1（Reverse Engineering）は <strong>brownfield</strong> プロジェクト（既存のコードベース）でのみ実行されるため、在庫 API の空のフォルダーでは省略されました。これはバックグラウンドで実行され、あなたへの質問はありません。collaborators がオフ（<code>enterprise</code> 以外のすべての plan のデフォルト）の場合は、aidlc-developer-agent がコードをスキャンして 9 つのコード knowledge ドキュメントを自分で書きます。オンの場合は developer がスキャンし、続いて aidlc-architect-agent が書きます。どちらの場合も、結果は承認ゲートであなたがレビューします。</p>
+<p>Requirements Analysis から Delivery Planning までのほかの Inception の stage は、<abbr title="space の intents.json レジストリの 1 行（{uuid, slug, dirName, scope, repos, status}）として追跡される作業単位。">Intent</abbr> Capture と同じようにチャットであなたと一緒に進めます。Practices Discovery と User Stories は、collaborators がオンの場合に支援 agent も加わります（<a href="#subagent-delegation">subagent への委任</a>を参照）。</p>
 <hr />
-<h2 id="construction-phase">Construction phase<a class="headerlink" href="#construction-phase" title="Permanent link">&para;</a></h2>
+<h2 id="construction-phase">Construction phase</h2>
 <p>Unit への分解と、ソースを生成する Construction stage を含む新しい単独の workflow では、
 デフォルトは<strong>検証付き Unit チェックポイントを伴う、unit-major の直列実行</strong>です。
 1 つの Unit が、該当する設計 stage と Code Generation を通過してから、次の Unit が
-始まります。<a href="../glossary/">Bolt</a> は 2.9 で計画したデリバリーの区切りのままで、実行順序は
+始まります。<a href="../glossary/"><abbr title="依存関係でつながった 1 つ以上の Unit にまたがる、計画された Construction の提供単位。">Bolt</abbr></a> は 2.9 で計画したデリバリーの区切りのままで、実行順序は
 <code>bolt-plan.md</code> のグループ分けではなく <code>unit-of-work-dependency.md</code> に従います。</p>
 <p>Delivery Planning では、conductor が <code>bun test</code>、<code>pytest</code>、<code>make check</code> などの
 実際のプロジェクトの検査を提案し、実際のコマンドと <strong>Approve</strong> / <strong>Request Changes</strong> を
@@ -2482,7 +2482,7 @@ intent の <code>Construction Verification Command</code> が設定される前�
 同じコマンドがすべての Unit/batch のチェックポイントで再利用され、変更するには
 改めて人の承認の記録が必要です。greenfield プロジェクトで実行できる検査がまだない場合は、
 選択を後回しにできます。最初のチェックポイントが、検証を実行する前に尋ねます
-（Kiro IDE と Kiro CLI v3 では、並行ビルドは plan が承認された後、worker の開始前に
+（<abbr title="Kiro の harness。">Kiro</abbr> IDE と <abbr title="Kiro の harness。">Kiro</abbr> CLI v3 では、並行ビルドは plan が承認された後、worker の開始前に
 一度尋ねます）。conductor がコマンドを勝手に考え出したり自動承認したりすることはありません。</p>
 <p>skeleton-on では、DAG の最初の Unit が、動作する最小の統合スライスになります。
 Plan Approval と必要な summary confirmation を含め、設計とコードを完了します。
@@ -2535,15 +2535,15 @@ Plan Approval、有効な summary confirmation、検証コマンドの選択、�
 維持してください。該当するすべての Unit の作業が終わると、Build and
 Test と CI Pipeline がソリューション全体に対して一度実行されます。</p>
 <hr />
-<h2 id="operation-phase">Operation phase<a class="headerlink" href="#operation-phase" title="Permanent link">&para;</a></h2>
+<h2 id="operation-phase">Operation phase</h2>
 <p>Operation ではソリューションをデプロイして監視します。7 つの stage はすべて条件付きで、<code>mvp</code> や <code>poc</code> のような小さい scope は phase 全体を省略することがあります。</p>
 <p>最後の stage（4.7 Feedback &amp; Optimization）の後、workflow は完了です。</p>
 <hr />
-<h2 id="_3">実行モードの仕組み<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<h2 id="_3">実行モードの仕組み</h2>
 <p>workflow 全体を通じて、2 つの実行モードがあります。</p>
-<h3 id="inline">Inline 実行<a class="headerlink" href="#inline" title="Permanent link">&para;</a></h3>
+<h3 id="inline">Inline 実行</h3>
 <p>ほとんどの stage は inline で実行されます。conductor が agent のペルソナを読み込み、stage の手順をあなたの会話の中で直接実行します。あなたはリアルタイムで agent とやり取りします。</p>
-<pre class="mermaid"><code>sequenceDiagram
+<div class="highlight"><pre><span></span><code>sequenceDiagram
     participant U as You
     participant O as Conductor
     participant S as Stage File
@@ -2558,12 +2558,13 @@ Test と CI Pipeline がソリューション全体に対して一度実行さ�
     A-&gt;&gt;U: Present completion summary
     U-&gt;&gt;A: Approval gate response
     A-&gt;&gt;O: Report approval or skip outcome
-    O-&gt;&gt;O: Engine updates state and routes</code></pre>
+    O-&gt;&gt;O: Engine updates state and routes
+</code></pre></div>
 <!-- Text fallback: You invoke /aidlc. The conductor reads the stage file and loads the agent persona with knowledge. The agent presents an interaction mode, you provide input, the agent executes steps and presents a completion summary. You respond at the approval gate, and the conductor reports the outcome so the engine advances state. -->
 
-<h3 id="subagent">subagent への委任<a id="subagent-delegation"></a><a class="headerlink" href="#subagent" title="Permanent link">&para;</a></h3>
+<h3 id="subagent">subagent への委任<a id="subagent-delegation"></a></h3>
 <p>4 つの stage がバックグラウンドの subagent に処理を振り分けます。2.1 Reverse Engineering（pipeline: developer のスキャン、続いて architect の統合と執筆）、2.2 Practices Discovery（subagent の hub-and-spoke: lead の草案、互いに内容を見ない 3 つの支援レビュー、人へのインタビュー、lead の統合）、2.4 User Stories（mob: collaborators が並列に貢献し、判断が分かれる点は stage の途中であなたに提示されることがある）、3.5 Code Generation（subagent）です。Practices Discovery は、各 spoke と最終統合の間で意図的にあなたを議論に加えます。User Stories の mob も stage の途中で判断を求めることがあります。これらの支援 agent が参加するのは collaborators がオンの場合です（<code>collaborators</code> 設定。出荷時にオンなのは <code>enterprise</code> のみで、<code>/aidlc --collaborators on</code> で 1 つの作業についてオンにできます）。collaborators がオフの場合、これらの stage は lead だけで実行されます。developer がコードのスキャンとコード knowledge base の執筆の両方を行い、Practices Discovery は lead の草案から直接あなたへのインタビューに進み、User Stories に mob のラウンドはありません。workspace の検出（0.2）は subagent ではなく、<code>aidlc-utility intent-create</code> の中で決定論的に実行されます。</p>
-<pre class="mermaid"><code>sequenceDiagram
+<div class="highlight"><pre><span></span><code>sequenceDiagram
     participant U as You
     participant O as Conductor
     participant S as Stage File
@@ -2575,27 +2576,28 @@ Test と CI Pipeline がソリューション全体に対して一度実行さ�
     T--&gt;&gt;O: Return structured summary
     O-&gt;&gt;U: Present completion summary
     U-&gt;&gt;O: Approval gate response
-    O-&gt;&gt;O: Report outcome — engine updates state + advances</code></pre>
+    O-&gt;&gt;O: Report outcome — engine updates state + advances
+</code></pre></div>
 <!-- Text fallback: The conductor reads the stage file, prepares context, and delegates via the Task tool. The subagent executes autonomously without user interaction and returns a structured summary. The conductor presents the summary to you, you respond at the approval gate, and the conductor reports the outcome so the engine advances state. -->
 
 <hr />
-<h2 id="_4">生成される成果物<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<h2 id="_4">生成される成果物</h2>
 <p><code>feature</code> scope の workflow が終わる時点で、intent の record dir（<code>aidlc/spaces/&lt;space&gt;/intents/&lt;YYMMDD&gt;-&lt;label&gt;/</code>）には次のものがあります。</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>aidlc/spaces/&lt;space&gt;/intents/&lt;YYMMDD&gt;-&lt;label&gt;/
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>  aidlc-state.md          # Where the work stands, stage by stage
-</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>  audit/                  # Full decision audit trail (per-clone shards, merged by timestamp)
-</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>  ideation/               # Intent, market research, scope, mockups
-</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>  inception/              # Requirements, stories, design, units
-</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>  construction/           # Per-unit code + test artifacts
-</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>  operation/              # Deployment, observability, incident plans
-</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>  verification/           # Phase boundary verification reports
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code>aidlc/spaces/&lt;space&gt;/intents/&lt;YYMMDD&gt;-&lt;label&gt;/
+  aidlc-state.md          # Where the work stands, stage by stage
+  audit/                  # Full decision audit trail (per-clone shards, merged by timestamp)
+  ideation/               # Intent, market research, scope, mockups
+  inception/              # Requirements, stories, design, units
+  construction/           # Per-unit code + test artifacts
+  operation/              # Deployment, observability, incident plans
+  verification/           # Phase boundary verification reports
+</code></pre></div>
 <p>（チーム knowledge は 1 つ上の階層、space レベルの <code>aidlc/spaces/&lt;space&gt;/knowledge/</code>（<code>intents/</code> と並ぶ場所）にあるため、すべての intent をまたいで蓄積されます。チームが承認した practice と learnings は、その隣の active な space の memory レイヤー <code>aidlc/spaces/&lt;active-space&gt;/memory/</code> にあり、同じく intent をまたいで保持されます。）</p>
 <hr />
-<h2 id="_5">ステータスライン<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
-<p>Claude Code では workflow の間ずっと、AI-DLC のステータスライン（有効にした場合。セットアップで尋ねられるか、<code>/aidlc --statusline on</code>）が現在の位置を示します（Kiro と opencode は <code>/aidlc --status</code> と各 gate の進捗の行を使います。Codex は <code>$aidlc --status</code> と組み込みの <code>update_plan</code> 進捗表示を使います）。在庫 API の実行例で、バーと区切りの点はプレーンテキストにし、モデルの部分は省いています。</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>[AIDLC] inventory-rest-api - IDEATION [##--------] 1/4 &gt; Feasibility -- Architect Agent
-</span></code></pre></div>
+<h2 id="_5">ステータスライン</h2>
+<p>Claude Code では workflow の間ずっと、AI-DLC のステータスライン（有効にした場合。セットアップで尋ねられるか、<code>/aidlc --statusline on</code>）が現在の位置を示します（<abbr title="Kiro の harness。">Kiro</abbr> と <abbr title="opencode の harness（opencode.ai）。">opencode</abbr> は <code>/aidlc --status</code> と各 gate の進捗の行を使います。<abbr title="OpenAI Codex CLI の harness。">Codex</abbr> は <code>$aidlc --status</code> と組み込みの <code>update_plan</code> 進捗表示を使います）。在庫 API の実行例で、バーと区切りの点はプレーンテキストにし、モデルの部分は省いています。</p>
+<div class="highlight"><pre><span></span><code>[AIDLC] inventory-rest-api - IDEATION [##--------] 1/4 &gt; Feasibility -- Architect Agent
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -2640,7 +2642,7 @@ Test と CI Pipeline がソリューション全体に対して一度実行さ�
 </table>
 <p>作業が選択される前は <code>[AIDLC] ready</code> と表示されます。</p>
 <hr />
-<h2 id="_6">次のステップ<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<h2 id="_6">次のステップ</h2>
 <ul>
 <li><a href="../03-spaces-and-intents/">Spaces と Intents</a> — workspace が多数の実行を保持する仕組みと、それらの開始と切り替え</li>
 <li><a href="../04-phases-and-stages/">Phases と Stages</a> — 5 つの phase と 33 の stage の詳細</li>

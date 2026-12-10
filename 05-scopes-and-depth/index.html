@@ -2713,40 +2713,40 @@
   
 
 
-<h1 id="scopedepthtest-strategy">scope、depth、test strategy<a class="headerlink" href="#scopedepthtest-strategy" title="Permanent link">&para;</a></h1>
+<h1 id="scopedepthtest-strategy">scope、depth、test strategy</h1>
 <p>scope は <strong>どの stage を実行するか</strong> を制御します。depth は各 stage が <strong>どれだけ詳細に</strong> 出力するかを制御します。test strategy は <strong>テストをいくつ</strong> 生成するかを制御します。この 3 つを組み合わせることで、包括的な enterprise 向け機能から手早い bugfix まで、ライフサイクルをタスクに合わせられます。</p>
 <p>この章は、ルーティングの詳細なリファレンスです。どの種類の workflow を実行するかを選んでいる段階なら、
-同じ scope を利用者向けの言葉で説明している <a href="../workflow-profiles/">Workflow Profiles</a> から
+同じ scope を利用者向けの言葉で説明している <a href="../workflow-profiles/"><abbr title="/aidlc の呼び出しから stage の完了まで、AI-DLC ライフサイクルを端から端まで 1 回実行すること。">Workflow</abbr> Profiles</a> から
 読み始めてください。</p>
 <p>フラグを手で組み立てずに <code>/aidlc</code> コマンドを生成するには、
 <a href="../05-1-interactive-composer/">Interactive Composer</a> を使います。scope を選び、その
 設定と stage を調整して、コマンドをコピーします。</p>
 <hr />
-<h2 id="11-core-scope">11 の core scope<a id="the-11-core-scopes"></a><a class="headerlink" href="#11-core-scope" title="Permanent link">&para;</a></h2>
-<p>core には名前付きの scope が 11 個同梱されています。各 scope は、stage の組、既定の depth レベル、既定の Guard Policy の値（<code>enterprise</code> では strict、それ以外では off。値の働きと設定方法は <a href="../13-customization/#guard-policy">Guard Policy</a> を参照）を定義します。plugin のインストールで scope を追加でき、<code>aidlc engine plugin select &lt;names&gt;</code> で、そのインストールで見える plugin の scope を絞れます。<code>plugins</code> の選択で core が無効になっている場合（<code>aidlc</code> を省いた場合）、core の scope ファイルはインストールされたまま残りますが、core を再び有効にするまで実行時の有効な scope にはなりません。Initialization の stage は、有効なすべての scope で引き続き実行されます。</p>
+<h2 id="11-core-scope">11 の core scope<a id="the-11-core-scopes"></a></h2>
+<p>core には名前付きの scope が 11 個同梱されています。各 scope は、stage の組、既定の depth レベル、既定の <abbr title="1 件の作業で guard がどこまで退くかを決める intent ごとの設定（strict、relaxed、off）。">Guard Policy</abbr> の値（<code>enterprise</code> では strict、それ以外では off。値の働きと設定方法は <a href="../13-customization/#guard-policy"><abbr title="1 件の作業で guard がどこまで退くかを決める intent ごとの設定（strict、relaxed、off）。">Guard Policy</abbr></a> を参照）を定義します。plugin のインストールで scope を追加でき、<code>aidlc engine plugin select &lt;names&gt;</code> で、そのインストールで見える plugin の scope を絞れます。<code>plugins</code> の選択で core が無効になっている場合（<code>aidlc</code> を省いた場合）、core の scope ファイルはインストールされたまま残りますが、core を再び有効にするまで実行時の有効な scope にはなりません。Initialization の stage は、有効なすべての scope で引き続き実行されます。</p>
 <p>以下の各 scope の stage 数は、すべての scope が最初に実行する Initialization の 3 つのセットアップ stage の後に実行する stage の数です。これは <code>/aidlc --help</code> が示す数であり、既存コードに対する plan の提示と各 stage の開始時に示される数でもあります。新規プロジェクトでは提示から Reverse Engineering が除かれるため、Reverse Engineering を実行する scope では、提示される数が 1 つ少なくなります。</p>
-<h3 id="enterprise">enterprise<a class="headerlink" href="#enterprise" title="Permanent link">&para;</a></h3>
+<h3 id="enterprise">enterprise</h3>
 <p><strong>使う場面:</strong> 完全な監査証跡、コンプライアンスレビュー、本番品質の運用を必要とする、規制対象の enterprise 向け機能を構築するとき。</p>
 <ul>
 <li><strong>stage:</strong> 30 すべて</li>
 <li><strong>既定の depth:</strong> Comprehensive</li>
 <li><strong>含むもの:</strong> コンプライアンス、セキュリティ、運用の stage すべて</li>
 </ul>
-<h3 id="feature">feature<a class="headerlink" href="#feature" title="Permanent link">&para;</a></h3>
+<h3 id="feature">feature</h3>
 <p><strong>使う場面:</strong> 規模を問わず、33 stage の完全なライフサイクルで新機能を構築するとき。<code>--scope feature</code> または <code>/aidlc-feature</code> で明示的に選びます。</p>
 <ul>
 <li><strong>stage:</strong> 30 すべて</li>
 <li><strong>既定の depth:</strong> Standard</li>
 <li><strong>含むもの:</strong> すべての stage、標準的な詳しさの成果物</li>
 </ul>
-<h3 id="mvp">mvp<a class="headerlink" href="#mvp" title="Permanent link">&para;</a></h3>
+<h3 id="mvp">mvp</h3>
 <p><strong>使う場面:</strong> greenfield の minimum viable product を構築するとき。後半の運用系はスキップしますが、設計と construction はすべて残します。</p>
 <ul>
 <li><strong>stage:</strong> 30 中 20</li>
 <li><strong>既定の depth:</strong> Standard</li>
 <li><strong>スキップ:</strong> Operation の 7 stage すべて（deployment pipeline、environment provisioning、deployment execution、observability、incident response、performance validation、feedback）に加え、Ideation の Market Research、Team Formation、Approval Handoff（10 をスキップ、20 を実行）</li>
 </ul>
-<h3 id="poc">poc<a class="headerlink" href="#poc" title="Permanent link">&para;</a></h3>
+<h3 id="poc">poc</h3>
 <p><strong>使う場面:</strong> 実現可能性を素早く証明したいとき。Ideation と Inception の stage の大半をスキップし、早くコードに到達することに集中します。</p>
 <ul>
 <li><strong>stage:</strong> 30 中 5</li>
@@ -2754,7 +2754,7 @@
 <li><strong>スキップ:</strong> Market Research、Feasibility、Team Formation、Mockups、User Stories、すべての Operation stage</li>
 <li><strong>plan の承認:</strong> off。コードの plan が書かれると、その plan を示す 1 行が表示され、コード生成が始まります。その行には、いつでも plan の確認を依頼できることが書かれています。構築前に plan を見せてもらうことや、すべての plan について確認を求めてもらうことも依頼できます</li>
 </ul>
-<h3 id="bugfix">bugfix<a class="headerlink" href="#bugfix" title="Permanent link">&para;</a></h3>
+<h3 id="bugfix">bugfix</h3>
 <p><strong>使う場面:</strong> 特定のバグを修正するとき。コード生成とテストを通る簡素な経路です。</p>
 <ul>
 <li><strong>stage:</strong> 30 中 6</li>
@@ -2763,7 +2763,7 @@
 <li><strong>スキップ:</strong> Market Research、Feasibility、Team Formation、Mockups、設計とアーキテクチャの stage、environment provisioning、より広い運用準備</li>
 <li><strong>儀式:</strong> stage の日記と、修正指示の後の「Keep that for next time?」（次回のために残しますか）という質問はなく、成果物を書く前の要約の確認もありません。sensor、各 stage の承認、plan の承認は on のままで、各 stage は lead agent だけで実行されます。この作業で戻したい場合は、<code>/aidlc --learnings on</code>、<code>/aidlc --summary-confirmation on</code>、<code>/aidlc --collaborators on</code> を入力します</li>
 </ul>
-<h3 id="refactor">refactor<a class="headerlink" href="#refactor" title="Permanent link">&para;</a></h3>
+<h3 id="refactor">refactor</h3>
 <p><strong>使う場面:</strong> 機能を変えずに、既存コードを整理または再構成するとき。</p>
 <ul>
 <li><strong>stage:</strong> 30 中 7</li>
@@ -2771,7 +2771,7 @@
 <li><strong>含むもの:</strong> Functional Design と、Deployment Pipeline および Deployment Execution</li>
 <li><strong>スキップ:</strong> bugfix と同様。コード分析、設計、実装、既存の経路でのデプロイに集中します</li>
 </ul>
-<h3 id="infra">infra<a class="headerlink" href="#infra" title="Permanent link">&para;</a></h3>
+<h3 id="infra">infra</h3>
 <p><strong>使う場面:</strong> インフラを変更するとき（新しい環境、CDK/CloudFormation の更新、コスト最適化）。</p>
 <ul>
 <li><strong>stage:</strong> 30 中 12</li>
@@ -2779,14 +2779,14 @@
 <li><strong>スキップ:</strong> 利用者向けの stage（stories、mockups、user flows）。アーキテクチャ、インフラ、デプロイに集中します</li>
 <li><strong>IaC を書く場所:</strong> Code Generation で、Plan Approval の下で、Infrastructure Design から書きます。その後 Build and Test が IaC のチェックを実行し、Environment Provisioning が適用します</li>
 </ul>
-<h3 id="security-patch">security-patch<a class="headerlink" href="#security-patch" title="Permanent link">&para;</a></h3>
+<h3 id="security-patch">security-patch</h3>
 <p><strong>使う場面:</strong> CVE やセキュリティ脆弱性に対応するとき。セキュリティに関係する stage を通る高速な経路です。</p>
 <ul>
 <li><strong>stage:</strong> 30 中 7</li>
 <li><strong>既定の depth:</strong> Minimal</li>
 <li><strong>スキップ:</strong> Market Research、Team Formation、Mockups、セキュリティ以外の設計 stage</li>
 </ul>
-<h3 id="classic">classic<a class="headerlink" href="#classic" title="Permanent link">&para;</a></h3>
+<h3 id="classic">classic</h3>
 <p><strong>使う場面:</strong> v1 風の儀式がほしいとき。Inception と Construction を実行し、各 stage で人間が承認します（Construction では、作業に Unit がある場合は Unit ごと）。条件付き stage は実行時にプロジェクトに合わせて調整されます。Operation はプレースホルダーのままです。stage が宣言する実行モードは変わりません。collaborators は off なので、各 stage は lead agent だけで実行されます（<code>/aidlc --collaborators on</code> で support agent を参加させられます）。</p>
 <ul>
 <li><strong>stage:</strong> 30 中 15</li>
@@ -2797,12 +2797,12 @@
 <li><strong>儀式:</strong> walking skeleton と summary confirmation は off。sensor は実行され、learnings の儀式も行われます。レビューは助言扱いです（stage ごとに 1 回、指摘は承認ゲートで提示）。swarm が構築する Unit のレビューは、stage 自体の class を保ちます。</li>
 </ul>
 <p>intent ごとに儀式を上書きするには、<code>/aidlc --sensors on|off</code>、<code>/aidlc --learnings on|off</code>、<code>/aidlc --summary-confirmation on|off</code>、<code>/aidlc --plan-approval on|off</code>、<code>/aidlc --collaborators on|off</code> を使います。グローバルな kill switch である <code>AIDLC_DISABLE_SENSORS=1</code>、<code>AIDLC_DISABLE_LEARNINGS=1</code>、<code>AIDLC_DISABLE_SUMMARY_CONFIRMATION=1</code>、<code>AIDLC_DISABLE_PLAN_APPROVAL_GUARD=1</code>、<code>AIDLC_DISABLE_COLLABORATORS=1</code> は、それぞれを強制的に off にします。あなただけが off にできる plan の承認を除き、承認ゲート、人間の発言に基づく権限、監査、チームの書き込み保護は引き続き適用されます。<a href="../13-customization/#ceremony-switches">儀式のカスタマイズ</a> を参照してください。</p>
-<h4 id="workshop">workshop や小さな作業で停止を減らす<a id="fewer-stops-for-a-workshop-or-small-work"></a><a class="headerlink" href="#workshop" title="Permanent link">&para;</a></h4>
+<h4 id="workshop">workshop や小さな作業で停止を減らす<a id="fewer-stops-for-a-workshop-or-small-work"></a></h4>
 <p>長い実行では、stage ごとの 2 つの確認が停止を増やすことがあります。修正指示の後の
 learnings の質問と、summary confirmation です。これらなしで plan を始めるには、
 依頼と一緒に両方のスイッチを入力します。新しい作業は両方 off の状態で作成されます。</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>/aidlc workshop --learnings off --summary-confirmation off &lt;the work&gt;
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code>/aidlc workshop --learnings off --summary-confirmation off &lt;the work&gt;
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -2829,7 +2829,7 @@ learnings の質問と、summary confirmation です。これらなしで plan �
 off です。すでに進行中の作業では、どちらも自分の言葉で依頼するか、
 <code>/aidlc --learnings off</code> または <code>/aidlc --summary-confirmation off</code> を入力します。summary
 confirmation は、あなたが依頼したときにだけ off になります。</p>
-<h4 id="classic-intent">進行中の classic intent のアップグレード<a class="headerlink" href="#classic-intent" title="Permanent link">&para;</a></h4>
+<h4 id="classic-intent">進行中の classic intent のアップグレード</h4>
 <p>保存された stage plan は保持されます。Operation の stage が <code>EXECUTE</code> と記録されている
 古い classic intent は、引き続きそれらを実行し、ルーティング、次の stage の検索、
 status は記録された plan に従います。新しい classic intent は小さい grid を使います。
@@ -2849,7 +2849,7 @@ Pipeline と Operation の stage を含む）を実行するには、
 Inception から Operation までの完全な plan を保持し、既定では Minimal の test strategy を使います。
 本番向けの Standard の test strategy を保つ必要がある場合は、その scope 変更に
 <code>--test-strategy standard</code> を追加します。</p>
-<h3 id="workshop_1">workshop<a class="headerlink" href="#workshop_1" title="Permanent link">&para;</a></h3>
+<h3 id="workshop_1">workshop</h3>
 <p><strong>使う場面:</strong> 確立された Inception から Operation までの完全なライフサイクルと、
 教育向けの軽めのテスト下限で、ファシリテーター付きの workshop やトレーニングラボを実施するとき。</p>
 <ul>
@@ -2859,7 +2859,7 @@ Inception から Operation までの完全な plan を保持し、既定では M
 <li><strong>スキップ:</strong> Ideation の全 stage（1.1-1.7）</li>
 <li><strong>キーワード:</strong> <code>workshop</code>、<code>lab</code>、<code>training</code></li>
 </ul>
-<h3 id="express">express<a class="headerlink" href="#express" title="Permanent link">&para;</a></h3>
+<h3 id="express">express</h3>
 <p><strong>使う場面:</strong> 設計工程もレビュアーの派遣もなしで、要件からコードとテストを経て条件付きのデプロイに至る、最も軽い経路がほしいとき。</p>
 <ul>
 <li><strong>stage:</strong> 30 中 7</li>
@@ -2870,14 +2870,14 @@ Inception から Operation までの完全な plan を保持し、既定では M
 <li><strong>plan の承認:</strong> poc と同様に off。各コード plan は、その plan を示す 1 行の後、書かれたとおりに構築されます。その行には、いつでも確認を依頼できることが書かれています</li>
 </ul>
 <hr />
-<h2 id="scope">scope のルーティング表<a class="headerlink" href="#scope" title="Permanent link">&para;</a></h2>
+<h2 id="scope">scope のルーティング表</h2>
 <p>正となるデータは、<code>.claude/scopes/aidlc-&lt;name&gt;.md</code> ファイル（scope の定義）、plugin の scope ファイル、各 stage の <code>scopes:</code> frontmatter（所属）にあり、<code>.claude/tools/data/scope-grid.json</code> にコンパイルされます。コンパイル後の grid には、現在の plugin 選択で有効な scope だけが含まれます。最新のコンパイル済みの表は <code>aidlc engine gen scope-table</code> で表示できます（利用者向けの workflow と scope の 1 行説明は <code>aidlc engine orchestrate help</code>）。</p>
 <table>
 <thead>
 <tr>
 <th>scope</th>
 <th>EXECUTE / 合計</th>
-<th>Depth</th>
+<th><abbr title="各 stage がどれだけ詳しく出力するかを制御する 3 つの詳細度（Minimal、Standard、Comprehensive）の 1 つ。">Depth</abbr></th>
 <th>Test Strategy</th>
 <th>用途</th>
 </tr>
@@ -2971,17 +2971,17 @@ Inception から Operation までの完全な plan を保持し、既定では M
 </table>
 <p>scope によって儀式の量は 1 桁違います。<code>poc</code> は狭い 1 回通しの経路を実行しますが、<code>feature</code> は Initialization の後に 30 の stage と 30 の承認ゲートを実行し（Reverse Engineering がスキップされる新規プロジェクトではそれぞれ 29）、Construction では 5 つの stage（4 つの設計 stage と Code Generation）を Unit of Work ごとに繰り返します。scope の確認行は、実際に効く数値、つまり stage 数、承認ゲート数、Unit ごとの展開があればそれを示します。これらはコンパイル済みの grid とワークスペースのスキャンから計算され、推定されることはありません。greenfield の作業は reverse engineering を除外し、<code>units-generation</code> をスキップする scope は Unit の DAG が存在しないため、Unit ごとの句を省きます。workflow が始まる前に、何に同意するのかが分かります。</p>
 <blockquote>
-<p><strong>プロジェクトごとの既定 scope:</strong> チームは <code>.claude/settings.json</code> に <code>AWS_AIDLC_DEFAULT_SCOPE</code> を設定することで、プロジェクトの既定 scope を事前に決められます。<a href="../13-customization/#per-project-default-scope">Customization § Per-Project Default Scope</a> を参照してください。</p>
+<p><strong>プロジェクトごとの既定 scope:</strong> チームは <code>.claude/settings.json</code> に <code>AWS_AIDLC_DEFAULT_SCOPE</code> を設定することで、プロジェクトの既定 scope を事前に決められます。<a href="../13-customization/#per-project-default-scope">Customization § Per-Project Default <abbr title="どの stage をどの depth で実行するかを決める、11 の名前付き構成（enterprise、feature、mvp、poc、bugfix、refactor、infra、security-patch、classic、workshop、express）の 1 つ。">Scope</abbr></a> を参照してください。</p>
 </blockquote>
 <hr />
-<h2 id="stage-scope">stage と scope の対応表<a id="stage-by-scope-matrix"></a><a class="headerlink" href="#stage-scope" title="Permanent link">&para;</a></h2>
+<h2 id="stage-scope">stage と scope の対応表<a id="stage-by-scope-matrix"></a></h2>
 <p>上のルーティング表は数を示します。この対応表は、標準の各 scope で <strong>どの</strong> stage が実行されるかを正確に示すので、workflow を始める前に何を通るかを確認できます。✓ はその scope で stage が EXECUTE であることを、空欄は SKIP を意味します。stage の番号と名前は <a href="../04-phases-and-stages/">Phases and Stages</a> と一致します。</p>
 <!-- BEGIN scope-stage-matrix: derived from each stage's `scopes:` frontmatter via the compiled scope-grid.json — kept in sync by tests/unit/t244-scope-matrix-doc-sync.test.ts; do not hand-edit cells without re-checking that test -->
 <table>
 <thead>
 <tr>
 <th>#</th>
-<th>Stage</th>
+<th><abbr title="ライフサイクルの 33 の個別のステップの 1 つ。">Stage</abbr></th>
 <th style="text-align: center;"><code>enterprise</code></th>
 <th style="text-align: center;"><code>feature</code></th>
 <th style="text-align: center;"><code>mvp</code></th>
@@ -3013,7 +3013,7 @@ Inception から Operation までの完全な plan を保持し、既定では M
 </tr>
 <tr>
 <td>1.1</td>
-<td>Intent Capture &amp; Framing</td>
+<td><abbr title="space の intents.json レジストリの 1 行（{uuid, slug, dirName, scope, repos, status}）として追跡される作業単位。">Intent</abbr> Capture &amp; Framing</td>
 <td style="text-align: center;">✓</td>
 <td style="text-align: center;">✓</td>
 <td style="text-align: center;">✓</td>
@@ -3058,7 +3058,7 @@ Inception から Operation までの完全な plan を保持し、既定では M
 </tr>
 <tr>
 <td>1.4</td>
-<td>Scope Definition</td>
+<td><abbr title="どの stage をどの depth で実行するかを決める、11 の名前付き構成（enterprise、feature、mvp、poc、bugfix、refactor、infra、security-patch、classic、workshop、express）の 1 つ。">Scope</abbr> Definition</td>
 <td style="text-align: center;">✓</td>
 <td style="text-align: center;">✓</td>
 <td style="text-align: center;">✓</td>
@@ -3482,11 +3482,11 @@ Inception から Operation までの完全な plan を保持し、既定では M
 
 <p>✓ は scope への静的な所属を示します。stage がその scope の plan に含まれるという意味であり、無条件に実行されるという意味ではありません。CONDITIONAL の stage は、条件が成り立たなければ実行時にスキップされることがあり（たとえば Reverse Engineering は brownfield のプロジェクトでのみ実行されます）、未実行の stage は承認された composer の提案で組み替えられます（<a href="#the-adaptive-composer">composer</a> を参照）。composed（カスタム）scope はここには載っていません。その grid は標準のものと並んで <code>scope-grid.json</code> にあります。</p>
 <hr />
-<h2 id="agent-plan">agent が plan を提案する<a class="headerlink" href="#agent-plan" title="Permanent link">&para;</a></h2>
+<h2 id="agent-plan">agent が plan を提案する</h2>
 <p>scope を明示的に指定する必要はありません。やりたいことを説明すれば、agent が
 あなたの言葉から plan を提案します。</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>/aidlc Build a REST API for inventory management
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code>/aidlc Build a REST API for inventory management
+</code></pre></div>
 <p>engine は依頼を保持し、このプロジェクトで AI-DLC が提供するすべての plan と一緒に agent に渡します。
 各 plan がここで何 stage 実行するか、何のためのものか、そして plan の作者が plan ファイルに
 書いたヒント語（<code>scopes/aidlc-&lt;name&gt;.md</code> の <code>keywords:</code>）です。
@@ -3496,18 +3496,18 @@ Inception から Operation までの完全な plan を保持し、既定では M
 新規プロジェクトで <code>/aidlc Fix the timeout on the export endpoint</code> を実行すると、
 次のように表示されました。既存のコードベースでは bugfix は Reverse Engineering も実行するため、
 この行は 6 stages と 6 approval gates になります。</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a> Plan
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a> I'd run the "bugfix" plan for: "Fix the timeout on the export endpoint" - 5 stages, 5 approval
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a> gates. Do you want me to go ahead with it, use a different plan, or tailor one to this task?
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a> &gt; 1. Go ahead with the "bugfix" plan
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>      5 stages focused on fixing this specific bug.
-</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>   2. Use a different plan
-</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>      Pick another ready-made plan.
-</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>   3. Tailor a plan to this task
-</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>      Have a plan composed specifically for this fix.
-</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>   4. Type something.
-</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>   5. Chat about this
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code> Plan
+ I'd run the "bugfix" plan for: "Fix the timeout on the export endpoint" - 5 stages, 5 approval
+ gates. Do you want me to go ahead with it, use a different plan, or tailor one to this task?
+ &gt; 1. Go ahead with the "bugfix" plan
+      5 stages focused on fixing this specific bug.
+   2. Use a different plan
+      Pick another ready-made plan.
+   3. Tailor a plan to this task
+      Have a plan composed specifically for this fix.
+   4. Type something.
+   5. Chat about this
+</code></pre></div>
 <p>そのまま進める、別の plan を使う（agent が他の plan を長さとともに一覧表示し、
 あなたが選ぶか名前を入力します）、または workflow が始まる前に軌道修正するために plan を
 仕立てる、のいずれかを選びます。説明に合う既製の plan がない場合、agent は代わりに
@@ -3516,30 +3516,30 @@ fit for ...」）、直接選べる plan も並べて表示します。依頼と
 （<code>--depth minimal</code>、<code>--learnings off</code>）は質問の回答に引き継がれ、作業はその設定で始まります。
 どの plan が提案されても、自分の intent に合うか確認してください。選ぶのは質問に答えるあなたです。</p>
 <hr />
-<h2 id="adaptive-composer">Adaptive Composer<a id="the-adaptive-composer"></a><a class="headerlink" href="#adaptive-composer" title="Permanent link">&para;</a></h2>
+<h2 id="adaptive-composer">Adaptive Composer<a id="the-adaptive-composer"></a></h2>
 <p>plan が指定も提案もされないときに使われる既定の plan は <code>classic</code> です（プロジェクトは
 <code>AWS_AIDLC_DEFAULT_SCOPE</code> で変更できます）。利用者向けの流れでは、
 agent が依頼を読み、既製の plan を提案するか、合うものがなければ仕立てることを
 提案します。あなたが回答するまで何も始まりません。composition を強制することもできます。</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>/aidlc compose "harden the deployment pipeline and add observability"
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>/aidlc-compose "same thing, as a typeable shortcut"
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>/aidlc compose --report sonar.json     # compose from a scan report
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>/aidlc --new-scope "..."               # force a custom plan even on a stock match
-</span></code></pre></div>
-<p>composer agent はタスクを読み、実装のエントロピーの 5 つの要素（intent の曖昧さ、コードベースの構造的な不確実性、検証のエントロピー、リスク、未解決の前提）を推定して、最小限で実行可能な workflow を組み立てます。つまり、成果が依存するすべての成果物を引き続き生み出す、必要最小限の EXECUTE/SKIP の grid です。CodeKB サーバー（任意の外部ツールで、AI-DLC には何も同梱されていません）が設定され索引化されている場合、構造の推定は CodeKB MCP のコールグラフとコンポーネント分析に基づきます。それ以外の場合、composer は範囲を限定したワークスペースのスキャン（brownfield/greenfield、言語）を使います。提案は短い申し出として提示されます。どんな種類の変更に見えるか、composer がどの程度のプロセスを勧めるか、平易な言葉での手順を 2、3 文で述べ、続いて plan の名前、stage 数、承認の質問数を 1 行で示し、さらに承認前に変更できる Guard Policy と scope 設定の行を示します。仕立てた plan が、実行の土台となる標準 scope なら実行する stage や、残す stage が使う stage（その scope が設計上除いているものを超える分）をスキップする場合、提案はそれをすべて挙げた 1 行で一度だけ伝えます（「This plan skips Units Generation, which Contract Design, Functional Design and Code Generation use, and Deployment Execution」）。尋ねれば、agent はスコアの内訳（各要素の LOW/MED/HIGH の区分と根拠）と、すべての EXECUTE と SKIP の理由を示します。既存コードに対しては、仕立てた plan には常に Reverse Engineering が含まれ、再スキャンの前に以前のスキャンが残したコードマップを確認します。ただし composer が CodeKB の根拠を持ち、除外を提案する場合は別です（後述の CodeKB grounding を参照）。plan が作成されると、そのスコアと根拠の取得方法が、作業の最初の監査エントリに残ります。あなたは承認、編集、却下ができます。明示的に承認するまで、何も書き込まれず、workflow は始まりません。plan は承認された作業にだけ適用されるため、依頼しない限り composition が scope 一覧に追加することはありません。承認すると次のようになります。</p>
+<div class="highlight"><pre><span></span><code>/aidlc compose "harden the deployment pipeline and add observability"
+/aidlc-compose "same thing, as a typeable shortcut"
+/aidlc compose --report sonar.json     # compose from a scan report
+/aidlc --new-scope "..."               # force a custom plan even on a stock match
+</code></pre></div>
+<p>composer agent はタスクを読み、実装のエントロピーの 5 つの要素（intent の曖昧さ、コードベースの構造的な不確実性、検証のエントロピー、リスク、未解決の前提）を推定して、最小限で実行可能な workflow を組み立てます。つまり、成果が依存するすべての成果物を引き続き生み出す、必要最小限の EXECUTE/SKIP の grid です。CodeKB サーバー（任意の外部ツールで、AI-DLC には何も同梱されていません）が設定され索引化されている場合、構造の推定は CodeKB MCP のコールグラフとコンポーネント分析に基づきます。それ以外の場合、composer は範囲を限定したワークスペースのスキャン（brownfield/greenfield、言語）を使います。提案は短い申し出として提示されます。どんな種類の変更に見えるか、composer がどの程度のプロセスを勧めるか、平易な言葉での手順を 2、3 文で述べ、続いて plan の名前、stage 数、承認の質問数を 1 行で示し、さらに承認前に変更できる <abbr title="1 件の作業で guard がどこまで退くかを決める intent ごとの設定（strict、relaxed、off）。">Guard Policy</abbr> と scope 設定の行を示します。仕立てた plan が、実行の土台となる標準 scope なら実行する stage や、残す stage が使う stage（その scope が設計上除いているものを超える分）をスキップする場合、提案はそれをすべて挙げた 1 行で一度だけ伝えます（「This plan skips Units Generation, which Contract Design, Functional Design and Code Generation use, and Deployment Execution」）。尋ねれば、agent はスコアの内訳（各要素の LOW/MED/HIGH の区分と根拠）と、すべての EXECUTE と SKIP の理由を示します。既存コードに対しては、仕立てた plan には常に Reverse Engineering が含まれ、再スキャンの前に以前のスキャンが残したコードマップを確認します。ただし composer が CodeKB の根拠を持ち、除外を提案する場合は別です（後述の CodeKB grounding を参照）。plan が作成されると、そのスコアと根拠の取得方法が、作業の最初の監査エントリに残ります。あなたは承認、編集、却下ができます。明示的に承認するまで、何も書き込まれず、workflow は始まりません。plan は承認された作業にだけ適用されるため、依頼しない限り composition が scope 一覧に追加することはありません。承認すると次のようになります。</p>
 <ul>
 <li>提案が標準 scope に MATCHED した場合、AI-DLC はその scope で直接 workflow を作成します（コードレベルの指摘が多いスキャンレポートは、この形で <code>bugfix</code> か <code>security-patch</code> に振り分けられるのが普通です）。</li>
 <li>CUSTOM plan の場合、AI-DLC は最も近い適切な標準 scope（walking skeleton がなく、plan の depth 以外の test strategy を持たないもの。そうすることで plan はゲートで示したとおりに実行されます。新規プロジェクトでは、合うものがあれば <code>bugfix</code>、<code>refactor</code>、<code>security-patch</code> ではなく新規作業向けのもの）の上に、plan 独自の stage 変更と depth で、同じターン内に workflow を作成し、scope ファイルは書きません。作業の state には <code>Plan: &lt;name&gt;</code>（composer が提案しゲートで示した名前。名前がなければ <code>tailored plan</code>）が記録され、<code>/aidlc status</code> に表示されます。plan が土台とする scope の名前はそこには出ません。custom plan のゲートには 2 つ目の承認 <strong>Approve and save as scope</strong>（承認して scope として保存）があります。名前を尋ね（composer が提案します）、plan を再利用可能な scope としても保存します。</li>
-<li>後から plan を保存するには、平易な言葉で依頼します（「save this plan as quick-fix」）。AI-DLC は <code>aidlc engine scope save --name quick-fix</code> を実行し、実行中の作業の現在の plan を設定と Guard Policy とともに scope として書き出し、再利用するコマンド（<code>/aidlc --scope quick-fix "..."</code>）を示します。保存した scope は標準 scope と同じように解決され、グラフの再コンパイルや engine の再インストールを経ても残り、harness 間で持ち運べます（<a href="#where-a-saved-scope-is-stored">保存した scope の格納場所</a> を参照）。</li>
+<li>後から plan を保存するには、平易な言葉で依頼します（「save this plan as quick-fix」）。AI-DLC は <code>aidlc engine scope save --name quick-fix</code> を実行し、実行中の作業の現在の plan を設定と <abbr title="1 件の作業で guard がどこまで退くかを決める intent ごとの設定（strict、relaxed、off）。">Guard Policy</abbr> とともに scope として書き出し、再利用するコマンド（<code>/aidlc --scope quick-fix "..."</code>）を示します。保存した scope は標準 scope と同じように解決され、グラフの再コンパイルや engine の再インストールを経ても残り、harness 間で持ち運べます（<a href="#where-a-saved-scope-is-stored">保存した scope の格納場所</a> を参照）。</li>
 <li>front/report の提案はすべて、空でない <code>creationDescription</code> を持ちます。compose の依頼にタスクの本文が含まれていた場合は、その本文をそのまま使います。1 ステップには長すぎる依頼は、派遣時に保存したコピーの名前で示され、composer は作業の短い要約を自分の言葉で書きます。これにより、どんな長さの概要でも 1 ステップに収まり、作成時には元の言葉が保たれます。report のみ、またはタスクのない提案では、承認された指摘や plan から導きます。report のみ、またはタスクのない同一ターン内の作成では、作業をそのゲートに結び付ける composition の <code>--request</code> id とともに、リテラルの <code>--</code> 区切りの後に、シェルに安全な 1 つの argv 値（シェルで表現するときは POSIX の単一引用符）として渡します。これにより、シェルのメタ文字を含む説明やフラグで始まる説明も、state の Project フィールドと intent-record の slug に保たれます。compose の承認は、scope だけで説明がない状態では続行できません。</li>
 <li>他の作業がすでにあり、どれも選択されていないプロジェクト（たとえば intent の record がコミットされたリポジトリを新しく clone した場合）では、AI-DLC はまず、承認した plan がその作業の一部なのか、別の新しい作業なのか、その作業への変更なのかを尋ねます。別の新しい作業を選ぶと、承認した plan が stage の変更と設定とともに作成されます。そこで別の標準 plan を指定すると、承認した plan 独自の stage 変更なしで、同じ設定でその plan が始まります。いずれの場合も作業は 1 回だけ始まり、ゲートで言った「skip plan approval」は引き続き適用されます。</li>
 </ul>
-<p><strong>ゲートでの設定:</strong> front/report の提案は、stage の grid に加えて、plan の Guard Policy と 6 つの scope 設定（<code>sensors</code>、<code>learnings</code>、<code>summary_confirmation</code>、<code>plan_approval</code>、<code>collaborators</code>、<code>review_cap</code>）を、グループごとに別の行で 1 行の理由を添えて示します。これにより、composed plan は stage そのものだけでなく、stage 内の儀式も削れます。小さくてよく理解された修正なら、sensors と learnings を off、レビューを助言までに制限して実行するかもしれません。matched の提案は標準 scope の値から始まります。custom plan は stage を独自に選びますが、儀式は <code>classic</code> scope、つまり composition なしで得られる workflow の値から始まります。Guard Policy は off、summary confirmation と collaborators は off、レビューは助言、sensors、learnings、plan の承認は on です。composer は、タスクに理由があるときにだけ設定を変え（summary confirmation が on に戻るのは、タスクが非常に曖昧なときだけです）、memory の層が strict に固定していない限り Guard Policy を off に保ちます。ゲートで引き上げることはできます。いずれの場合も、plan が土台とする標準 scope と異なる値は、この作業にだけ適用され、新しい scope ファイルは作られません。保存する plan はその値を frontmatter に格納します。承認前に変更を依頼すれば反映されます。標準 plan の Guard Policy を下げると、その値を持つ標準 scope を土台とする custom plan になります。plan の承認はゲートに表示された値を保つため、土台の標準 scope が確認なしで構築する場合でも、custom plan は on を保ちます。ゲートで「skip plan approval for this work」と言えば、作業はそれを off にした状態で、あなたが設定したものとして作成されます。他の設定が承認ゲートを取り除くことはありません。workflow の途中では、平易な言葉で依頼すれば（「turn sensors off」「give this full reviews」）、ゲートなしで実行中の作業に変更が適用されます（<a href="../13-customization/#ceremony-switches">Ceremony Switches</a> を参照）。作業に設定したレビューレベルは scope の上限を置き換えるので、レビューを強化しても stage は変わりません。scope 自体のレベルを設定すれば、通常のレビューに戻ります。workflow 途中の compose で composer が自ら提案する設定は、ゲートに表示され、承認した場合にだけ適用されます。workflow の途中で summary confirmation を off にするのは、あなた自身が行う変更です。平易な言葉で依頼するか（「skip the looks correct check from now on」）、ゲートで承認すると、agent は off にして、あなたの言葉と元に戻す方法を 1 行で伝えます。plan の承認を off にできるのは、自分の言葉で依頼するか <code>/aidlc config set plan-approval off</code> を入力する、あなただけです。composer が workflow の途中で off を提案することはありません。</p>
-<p><strong>CodeKB grounding（任意）:</strong> CodeKB は、コードベースの事前計算された構造分析（コールグラフ、コンポーネント一覧、パッケージ間の結合）を提供する外部の MCP サーバーです。AI-DLC は同梱も必須にもしていません。なければ composer は範囲を限定したワークスペースのスキャンから構造を評価し、これが通常の経路です。接続した場合、composer はそれを唯一の構造的な根拠とし、提案で引用します（<code>method: codekb</code>）。接続方法は harness によって異なります。Claude Code ではプロジェクトの <code>.mcp.json</code> にサーバーを追加します（subagent はセッションの MCP サーバーを引き継ぎます）。Codex では <code>config.toml</code> に <code>mcp_servers</code> のエントリを追加します。opencode では opencode の設定に追加します。Copilot CLI では <code>~/.copilot/mcp-config.json</code> に、VS Code では <code>.vscode/mcp.json</code> に追加します。Kiro では <code>.kiro/settings/mcp.json</code>（または自分の <code>~/.kiro/settings/mcp.json</code>）に、<code>"disabled": true</code> を付けずに追加します。Kiro CLI の v2 engine ではその後 config をもう一度実行すると composer agent に許可され、v3 engine と Kiro IDE では composer はそのまま利用できます。CodeKB を、フレームワーク自体の「codekb」ディレクトリ（<code>aidlc/spaces/&lt;space&gt;/codekb/</code>）と混同しないでください。こちらは Reverse Engineering stage が書き出すローカルの成果物置き場で、MCP サーバーとは無関係です。なお、CodeKB の根拠がある場合、composer は Reverse Engineering のスキップを提案することがあります。提案は、その場合下流の stage がローカルの置き場なしで実行されることを開示しなければならず、あなたがゲートで判断します。</p>
+<p><strong>ゲートでの設定:</strong> front/report の提案は、stage の grid に加えて、plan の <abbr title="1 件の作業で guard がどこまで退くかを決める intent ごとの設定（strict、relaxed、off）。">Guard Policy</abbr> と 6 つの scope 設定（<code>sensors</code>、<code>learnings</code>、<code>summary_confirmation</code>、<code>plan_approval</code>、<code>collaborators</code>、<code>review_cap</code>）を、グループごとに別の行で 1 行の理由を添えて示します。これにより、composed plan は stage そのものだけでなく、stage 内の儀式も削れます。小さくてよく理解された修正なら、sensors と learnings を off、レビューを助言までに制限して実行するかもしれません。matched の提案は標準 scope の値から始まります。custom plan は stage を独自に選びますが、儀式は <code>classic</code> scope、つまり composition なしで得られる workflow の値から始まります。<abbr title="1 件の作業で guard がどこまで退くかを決める intent ごとの設定（strict、relaxed、off）。">Guard Policy</abbr> は off、summary confirmation と collaborators は off、レビューは助言、sensors、learnings、plan の承認は on です。composer は、タスクに理由があるときにだけ設定を変え（summary confirmation が on に戻るのは、タスクが非常に曖昧なときだけです）、memory の層が strict に固定していない限り <abbr title="1 件の作業で guard がどこまで退くかを決める intent ごとの設定（strict、relaxed、off）。">Guard Policy</abbr> を off に保ちます。ゲートで引き上げることはできます。いずれの場合も、plan が土台とする標準 scope と異なる値は、この作業にだけ適用され、新しい scope ファイルは作られません。保存する plan はその値を frontmatter に格納します。承認前に変更を依頼すれば反映されます。標準 plan の <abbr title="1 件の作業で guard がどこまで退くかを決める intent ごとの設定（strict、relaxed、off）。">Guard Policy</abbr> を下げると、その値を持つ標準 scope を土台とする custom plan になります。plan の承認はゲートに表示された値を保つため、土台の標準 scope が確認なしで構築する場合でも、custom plan は on を保ちます。ゲートで「skip plan approval for this work」と言えば、作業はそれを off にした状態で、あなたが設定したものとして作成されます。他の設定が承認ゲートを取り除くことはありません。workflow の途中では、平易な言葉で依頼すれば（「turn sensors off」「give this full reviews」）、ゲートなしで実行中の作業に変更が適用されます（<a href="../13-customization/#ceremony-switches">Ceremony Switches</a> を参照）。作業に設定したレビューレベルは scope の上限を置き換えるので、レビューを強化しても stage は変わりません。scope 自体のレベルを設定すれば、通常のレビューに戻ります。workflow 途中の compose で composer が自ら提案する設定は、ゲートに表示され、承認した場合にだけ適用されます。workflow の途中で summary confirmation を off にするのは、あなた自身が行う変更です。平易な言葉で依頼するか（「skip the looks correct check from now on」）、ゲートで承認すると、agent は off にして、あなたの言葉と元に戻す方法を 1 行で伝えます。plan の承認を off にできるのは、自分の言葉で依頼するか <code>/aidlc config set plan-approval off</code> を入力する、あなただけです。composer が workflow の途中で off を提案することはありません。</p>
+<p><strong>CodeKB grounding（任意）:</strong> CodeKB は、コードベースの事前計算された構造分析（コールグラフ、コンポーネント一覧、パッケージ間の結合）を提供する外部の MCP サーバーです。AI-DLC は同梱も必須にもしていません。なければ composer は範囲を限定したワークスペースのスキャンから構造を評価し、これが通常の経路です。接続した場合、composer はそれを唯一の構造的な根拠とし、提案で引用します（<code>method: codekb</code>）。接続方法は harness によって異なります。Claude Code ではプロジェクトの <code>.mcp.json</code> にサーバーを追加します（subagent はセッションの MCP サーバーを引き継ぎます）。<abbr title="OpenAI Codex CLI の harness。">Codex</abbr> では <code>config.toml</code> に <code>mcp_servers</code> のエントリを追加します。<abbr title="opencode の harness（opencode.ai）。">opencode</abbr> では <abbr title="opencode の harness（opencode.ai）。">opencode</abbr> の設定に追加します。Copilot CLI では <code>~/.copilot/mcp-config.json</code> に、VS Code では <code>.vscode/mcp.json</code> に追加します。<abbr title="Kiro の harness。">Kiro</abbr> では <code>.kiro/settings/mcp.json</code>（または自分の <code>~/.kiro/settings/mcp.json</code>）に、<code>"disabled": true</code> を付けずに追加します。<abbr title="Kiro の harness。">Kiro</abbr> CLI の v2 engine ではその後 config をもう一度実行すると composer agent に許可され、v3 engine と <abbr title="Kiro の harness。">Kiro</abbr> IDE では composer はそのまま利用できます。CodeKB を、フレームワーク自体の「codekb」ディレクトリ（<code>aidlc/spaces/&lt;space&gt;/codekb/</code>）と混同しないでください。こちらは Reverse Engineering stage が書き出すローカルの成果物置き場で、MCP サーバーとは無関係です。なお、CodeKB の根拠がある場合、composer は Reverse Engineering のスキップを提案することがあります。提案は、その場合下流の stage がローカルの置き場なしで実行されることを開示しなければならず、あなたがゲートで判断します。</p>
 <p><strong>キーワードの衛生:</strong> 保存した scope は <code>keywords: []</code> で作られるため、保存した plan は agent の plan 提案の手順にヒントを持ち込みません。将来の依頼向けにヒントを与えるのは、保存時の明示的な選択です（<code>scope save --keywords &lt;word,...&gt;</code>、単語 1 つずつ。他の plan がすでに持つヒントも保存され、保存時に、plan の提案が両方に載せることを 1 行で伝えます）。副作用で付くことはありません。</p>
 <p><strong>進行中の recompose:</strong> workflow の途中で <code>/aidlc compose</code> を使うと、実行中の workflow の PENDING の stage を組み替える提案がされます。不要になったものはスキップし、必要だと気づいた未実行の stage は追加します。composer は、完了した stage が実際に解決した内容からエントロピーの要素を再推定するため、提案する切り替えのそれぞれが、スコアを動かした根拠を示します（「feasibility settled the integration questions - risk re-scores MED」）。切り替えは未実行でカーソルより先の stage にだけ適用され（完了した stage と進行中の stage は固定）、残りの stage が必要な入力を欠かないよう厳格に検証され、監査ロックの下で決定論的な <code>recompose</code> 動詞を通じて、<code>RECOMPOSED</code> 監査イベントとともに反映されます。1 つの承認が stage の変更と設定の両方を含む場合、同じ <code>recompose</code> が 1 回の書き込みで両方を適用するので、plan が中途半端に変わった状態になることはありません。summary confirmation の off は専用の設定を通じて行われ、承認した直後に agent が適用します。Construction の最初の EXECUTE stage は、recompose で切り替えられません。これは stage ルーティングの基点を守るものであり、最初の設計 stage のレビューが、動作する統合済み skeleton の証明になるわけではありません。完了した作業は、自身の plan に stage を追加できません。追加を依頼すると、最後の stage より後にそれを実行する plan の名前が示され、選んだ plan に切り替える（<code>/aidlc --scope &lt;plan&gt;</code>）と、完了分を保ったまま作業がそこで再開します。</p>
 <p>リテラルの動詞は必須ではありません。「what else can we cut? we already know this market」のような普通の会話は、workflow の途中では組み替えの依頼と認識され、同じゲートと同じ <code>recompose</code> 動詞を通ります。stage を自分で指定した場合（「can we skip market research?」「drop market-research and team-formation」）は、ゲートなしで直ちに plan が変わり、返答には取り消し方が示されます。<code>recompose</code> は、plan が受け付けられない変更は引き続き拒否し、理由を述べます。代わりに plan を指定した場合（「switch this to the express plan」）は、<code>/aidlc --scope express</code> と同じように、ゲートなしでその場で作業が切り替わります。完了したものは完了のままで、返答には何が変わったかが示されます。貼り付けた文書内のテキストは、stage を指定したとは決して見なされません。Claude 以外の harness では、リテラルの <code>/aidlc compose "&lt;request&gt;"</code> 動詞が、引き続き文書化された確実な経路です。</p>
-<h3 id="scope_1">保存した scope の格納場所<a id="where-a-saved-scope-is-stored"></a><a class="headerlink" href="#scope_1" title="Permanent link">&para;</a></h3>
+<h3 id="scope_1">保存した scope の格納場所<a id="where-a-saved-scope-is-stored"></a></h3>
 <p>標準 scope は engine のものです。ビルドのたびに harness のツリーに再生成されます。composed plan から保存した scope は <em>あなたのもの</em> です。engine は何もこれを生成しないため、他の作業と一緒に格納されます。</p>
 <table>
 <thead>
@@ -3568,37 +3568,37 @@ agent が依頼を読み、既製の plan を提案するか、合うものが�
 <li><strong>保存した scope は harness 間で持ち運べます。</strong> record は共有される、ツールに依存しない <code>aidlc/</code> ツリーにあるため、<code>.kiro/</code> や <code>.codex/</code> で作業する協力者は、<code>graph compile</code> を 1 回実行すれば、あなたが <code>.claude/</code> で保存した scope を解決できます。</li>
 </ul>
 <p>以前のリリースで作った composed scope は harness のツリーにしかありません。アップグレード後の最初の <code>graph compile</code> が、一度だけその record を書き出します。以降は record が原本です。</p>
-<h4 id="record">record の形<a class="headerlink" href="#record" title="Permanent link">&para;</a></h4>
+<h4 id="record">record の形</h4>
 <p>センチネルコメントより上は、frontmatter も本文も、自分の Markdown 見出しやコードブロックを含めて自由に編集できます。センチネルの間はすべて生成されます。この領域をファイルの <strong>末尾</strong> として扱ってください。本文はその上に書きます。<code>graph compile</code> が harness のツリーに投影するのはその部分だからです。END センチネルより <em>下</em> に追記したものは record に残りますが（既存の record を書き換えるものはありません）、harness の scope ファイルには引き継がれません。</p>
-<div class="language-markdown highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>---
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>name: my-lean-feature
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>depth: Standard
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="gu">keywords: []</span>
-</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="gu">---</span>
-</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>
-</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="gh"># my-lean-feature</span>
-</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>
-</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>Whatever you want to write, including a "## Stage Grid" heading of your own.
-</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>
-</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>&lt;!-- BEGIN aidlc composed-scope-grid: generated by <span class="sb">`aidlc engine graph compile`</span> — reshape the plan through /aidlc compose, not by editing here --&gt;
-</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>
-</span><span id="__span-4-13"><a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="sb">```json</span>
-</span><span id="__span-4-14"><a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="p">{</span><span class="w"> </span><span class="nt">"stages"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"intent-capture"</span><span class="p">:</span><span class="w"> </span><span class="s2">"EXECUTE"</span><span class="p">,</span><span class="w"> </span><span class="nt">"units-generation"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SKIP"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
-</span><span id="__span-4-15"><a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="sb">```</span>
-</span><span id="__span-4-16"><a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>
-</span><span id="__span-4-17"><a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a>&lt;!-- END aidlc composed-scope-grid --&gt;
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code>---
+name: my-lean-feature
+depth: Standard
+<span class="gu">keywords: []</span>
+<span class="gu">---</span>
+
+<span class="gh"># my-lean-feature</span>
+
+Whatever you want to write, including a "## Stage Grid" heading of your own.
+
+&lt;!-- BEGIN aidlc composed-scope-grid: generated by <span class="sb">`aidlc engine graph compile`</span> — reshape the plan through /aidlc compose, not by editing here --&gt;
+
+<span class="sb">```json</span>
+<span class="p">{</span><span class="w"> </span><span class="nt">"stages"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"intent-capture"</span><span class="p">:</span><span class="w"> </span><span class="s2">"EXECUTE"</span><span class="p">,</span><span class="w"> </span><span class="nt">"units-generation"</span><span class="p">:</span><span class="w"> </span><span class="s2">"SKIP"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<span class="sb">```</span>
+
+&lt;!-- END aidlc composed-scope-grid --&gt;
+</code></pre></div>
 <p>plan の組み替えは、この領域を編集するのではなく <code>/aidlc compose</code> で行ってください。手で編集した grid は stage グラフに対して検証されないため、stage が必要な入力を欠く可能性があります。</p>
 <p>センチネルより上の編集は問題ありませんが、<code>graph compile</code> が harness の scope ファイルを書くのは、それが <strong>存在しない</strong> ときだけで、編集済みのものは上書きしないことに注意してください。そのため record の <code>depth</code> や <code>description</code> を変えた場合は、<code>&lt;harness&gt;/scopes/aidlc-&lt;name&gt;.md</code> を削除して再コンパイルし、再投影してください。plan 自体は常に record から取られるので、影響を受けるのは説明用のフィールドだけです。</p>
-<h4 id="record_1">record が読めないとき<a class="headerlink" href="#record_1" title="Permanent link">&para;</a></h4>
+<h4 id="record_1">record が読めないとき</h4>
 <p>frontmatter、<code>name</code>、生成された grid 領域のいずれかを欠く record は、ファイルパスと必要な編集を示して <code>graph compile</code> と <code>aidlc update</code> を <strong>停止</strong> させます。これはコミットされた作業なので、黙ってスキップされることはありません。指定されたファイルを修復するか、削除してください。harness の projection がまだ残っていれば、次のコンパイルがそこから新しい record を補完します。<code>/aidlc --doctor</code> の <strong>Composed scope durability</strong> チェックは、grid の列がない scope ファイル、まだ投影されていない record、scope が解決できなくなった実行可能な workflow を報告します。</p>
 <hr />
-<h2 id="3-depth">3 つの depth レベル<a id="the-3-depth-levels"></a><a class="headerlink" href="#3-depth" title="Permanent link">&para;</a></h2>
+<h2 id="3-depth">3 つの depth レベル<a id="the-3-depth-levels"></a></h2>
 <p>depth は、各 stage が生成する成果物の詳しさを制御します。scope が既定の depth を設定しますが、上書きできます。</p>
 <table>
 <thead>
 <tr>
-<th>Depth</th>
+<th><abbr title="各 stage がどれだけ詳しく出力するかを制御する 3 つの詳細度（Minimal、Standard、Comprehensive）の 1 つ。">Depth</abbr></th>
 <th>成果物の詳しさ</th>
 <th>使う場面</th>
 </tr>
@@ -3621,21 +3621,21 @@ agent が依頼を読み、既製の plan を提案するか、合うものが�
 </tr>
 </tbody>
 </table>
-<h3 id="depth-stage">depth が stage に与える影響<a class="headerlink" href="#depth-stage" title="Permanent link">&para;</a></h3>
+<h3 id="depth-stage">depth が stage に与える影響</h3>
 <p>各 stage で、agent は有効な depth に応じて出力を調整します。</p>
 <ul>
 <li><strong>Minimal:</strong> 1〜2 ページの成果物、主要な決定のみ、任意のセクションは省略</li>
 <li><strong>Standard:</strong> 完全な成果物、必須のセクションすべて、簡潔な根拠</li>
 <li><strong>Comprehensive:</strong> 拡張した成果物、任意のセクションも含む、詳細な正当化、コンプライアンスの相互参照</li>
 </ul>
-<h3 id="depth">depth の上書き<a class="headerlink" href="#depth" title="Permanent link">&para;</a></h3>
+<h3 id="depth">depth の上書き</h3>
 <p>depth は 3 つの時点で変更できます。</p>
 <ol>
 <li><strong><code>--depth</code> CLI フラグで</strong> — 呼び出し時に depth を上書きします。
-   <div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>/aidlc --depth comprehensive
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>/aidlc --scope bugfix --depth standard
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>/aidlc --stage code-generation --depth minimal
-</span></code></pre></div></li>
+   <div class="highlight"><pre><span></span><code>/aidlc --depth comprehensive
+/aidlc --scope bugfix --depth standard
+/aidlc --stage code-generation --depth minimal
+</code></pre></div></li>
 <li><strong>scope の確認時</strong> - engine が提案した plan の確認を求めたら、単に確認する代わりに <code>--depth &lt;level&gt;</code> を返します</li>
 <li><strong>任意の承認ゲートで</strong> — フィードバックの一部として別の depth レベルを依頼します</li>
 </ol>
@@ -3644,36 +3644,36 @@ agent が依頼を読み、既製の plan を提案するか、合うものが�
 依頼できることを知らせるよう指示されています。いつでも、自分の言葉か
 <code>/aidlc --depth &lt;level&gt;</code> で依頼できます。</p>
 <hr />
-<h2 id="scope_2">scope を直接指定する<a class="headerlink" href="#scope_2" title="Permanent link">&para;</a></h2>
-<h3 id="scope_3">scope の明示<a class="headerlink" href="#scope_3" title="Permanent link">&para;</a></h3>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>/aidlc feature
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>/aidlc bugfix
-</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>/aidlc enterprise
-</span></code></pre></div>
-<h3 id="scope_4">説明を付けた scope<a class="headerlink" href="#scope_4" title="Permanent link">&para;</a></h3>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>/aidlc bugfix Fix the login timeout issue
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>/aidlc poc Build a quick prototype for the search feature
-</span></code></pre></div>
-<h3 id="scope_5">ユーティリティコマンドで scope を上書き<a class="headerlink" href="#scope_5" title="Permanent link">&para;</a></h3>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>/aidlc --scope bugfix
-</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>/aidlc --scope enterprise --stage code-generation
-</span></code></pre></div>
+<h2 id="scope_2">scope を直接指定する</h2>
+<h3 id="scope_3">scope の明示</h3>
+<div class="highlight"><pre><span></span><code>/aidlc feature
+/aidlc bugfix
+/aidlc enterprise
+</code></pre></div>
+<h3 id="scope_4">説明を付けた scope</h3>
+<div class="highlight"><pre><span></span><code>/aidlc bugfix Fix the login timeout issue
+/aidlc poc Build a quick prototype for the search feature
+</code></pre></div>
+<h3 id="scope_5">ユーティリティコマンドで scope を上書き</h3>
+<div class="highlight"><pre><span></span><code>/aidlc --scope bugfix
+/aidlc --scope enterprise --stage code-generation
+</code></pre></div>
 <p><code>--scope</code> フラグは、ジャンプ操作のために <code>--stage</code>、<code>--phase</code>、<code>--depth</code> と組み合わせられます。</p>
-<h3 id="depth_1">depth の上書き<a class="headerlink" href="#depth_1" title="Permanent link">&para;</a></h3>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>/aidlc --depth minimal
-</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>/aidlc --scope bugfix --depth comprehensive
-</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>/aidlc --scope enterprise --depth standard --stage code-generation
-</span></code></pre></div>
+<h3 id="depth_1">depth の上書き</h3>
+<div class="highlight"><pre><span></span><code>/aidlc --depth minimal
+/aidlc --scope bugfix --depth comprehensive
+/aidlc --scope enterprise --depth standard --stage code-generation
+</code></pre></div>
 <p><code>--depth</code> フラグは、scope の既定の depth レベルを上書きします。有効な値は <code>minimal</code>、<code>standard</code>、<code>comprehensive</code> です（大文字小文字は区別しません）。</p>
-<h3 id="test-strategy">test strategy の上書き<a class="headerlink" href="#test-strategy" title="Permanent link">&para;</a></h3>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>/aidlc --test-strategy minimal
-</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>/aidlc --depth standard --test-strategy minimal
-</span></code></pre></div>
+<h3 id="test-strategy">test strategy の上書き</h3>
+<div class="highlight"><pre><span></span><code>/aidlc --test-strategy minimal
+/aidlc --depth standard --test-strategy minimal
+</code></pre></div>
 <p><code>--test-strategy</code> フラグは、depth とは独立に test strategy を上書きします。詳しい説明は、下の <a href="#the-3-test-strategy-levels">3 つの test strategy レベル</a> を参照してください。</p>
 <hr />
-<h2 id="3-test-strategy">3 つの test strategy レベル<a id="the-3-test-strategy-levels"></a><a class="headerlink" href="#3-test-strategy" title="Permanent link">&para;</a></h2>
+<h2 id="3-test-strategy">3 つの test strategy レベル<a id="the-3-test-strategy-levels"></a></h2>
 <p>test strategy は、<strong>テストをいくつ</strong> 生成するかと <strong>どの種類のテスト</strong> を含めるかを制御します。depth とは独立しています。depth は成果物の詳しさ（文書、図、質問）を制御し、test strategy はテストの量だけを制御します。この分離により、テストの網羅性より速さが重要なときは、Standard の depth の完全な workflow を Minimal のテストで実行できます。</p>
-<h3 id="minimal-nyquist">Minimal — Nyquist モデル<a class="headerlink" href="#minimal-nyquist" title="Permanent link">&para;</a></h3>
+<h3 id="minimal-nyquist">Minimal — Nyquist モデル</h3>
 <p>信号処理の Nyquist レート（信号を復元するのに必要な最小の標本化周波数）に着想を得ています。Minimal の test strategy は、すべての要件を検証するのに必要な最小限のテストを、過不足なく生成します。</p>
 <ul>
 <li><strong>特定した要件ごとにテスト 1 件</strong>（コンポーネント駆動ではなく要件駆動）</li>
@@ -3685,7 +3685,7 @@ agent が依頼を読み、既製の plan を提案するか、合うものが�
 <li>緩い指針。安全上重要な文脈で必要なら agent は超えられる</li>
 </ul>
 <p><strong>適した場面:</strong> workshop、トレーニング、概念実証、手早い bugfix。完全なテストスイートに投資せずに正しさを確認したい場面全般。</p>
-<h3 id="standard">Standard — コンポーネントごとのモデル<a class="headerlink" href="#standard" title="Permanent link">&para;</a></h3>
+<h3 id="standard">Standard — コンポーネントごとのモデル</h3>
 <p>コンポーネント間の境界を検証する、バランスの取れたテスト網羅です。</p>
 <ul>
 <li><strong>コンポーネントごとに 5〜8 件</strong></li>
@@ -3695,7 +3695,7 @@ agent が依頼を読み、既製の plan を提案するか、合うものが�
 <li>緩い指針</li>
 </ul>
 <p><strong>適した場面:</strong> ほとんどの機能と MVP。テストに過剰投資せず、十分な網羅性を得られます。</p>
-<h3 id="comprehensive">Comprehensive — 完全網羅モデル<a class="headerlink" href="#comprehensive" title="Permanent link">&para;</a></h3>
+<h3 id="comprehensive">Comprehensive — 完全網羅モデル</h3>
 <p>すべてのテスト種類にわたる徹底した網羅です。</p>
 <ul>
 <li><strong>コンポーネントごとに 10〜15 件</strong></li>
@@ -3704,29 +3704,29 @@ agent が依頼を読み、既製の plan を提案するか、合うものが�
 <li>緩い指針</li>
 </ul>
 <p><strong>適した場面:</strong> enterprise 向け機能、規制対象のシステム、テスト網羅の監査証跡が必要な場面全般。</p>
-<h3 id="test-strategy_1">test strategy の既定値の仕組み<a class="headerlink" href="#test-strategy_1" title="Permanent link">&para;</a></h3>
+<h3 id="test-strategy_1">test strategy の既定値の仕組み</h3>
 <p>ほとんどの core scope は、test strategy を depth から引き継ぎます。そのため <code>classic</code> は
 本番向けの Standard のテスト下限を、<code>express</code> は要件駆動の Minimal の下限を使います。
 <code>workshop</code> は、教育セッション向けに、Standard の depth で Minimal を明示的に
 上書きした設定を保ちます。<code>--test-strategy</code> でいつでも上書きできます。</p>
-<h3 id="test-strategy_2">test strategy の上書き<a class="headerlink" href="#test-strategy_2" title="Permanent link">&para;</a></h3>
+<h3 id="test-strategy_2">test strategy の上書き</h3>
 <p>test strategy は 3 つの時点で変更できます。</p>
 <ol>
 <li><strong><code>--test-strategy</code> CLI フラグで</strong> — 呼び出し時に上書きします。
-   <div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>/aidlc --test-strategy minimal
-</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>/aidlc --depth standard --test-strategy minimal
-</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>/aidlc --scope bugfix --test-strategy comprehensive
-</span></code></pre></div></li>
+   <div class="highlight"><pre><span></span><code>/aidlc --test-strategy minimal
+/aidlc --depth standard --test-strategy minimal
+/aidlc --scope bugfix --test-strategy comprehensive
+</code></pre></div></li>
 <li><strong>workflow の途中で</strong> — 実行中の workflow の test strategy を変更します。
-   <div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>/aidlc --test-strategy comprehensive
-</span></code></pre></div></li>
+   <div class="highlight"><pre><span></span><code>/aidlc --test-strategy comprehensive
+</code></pre></div></li>
 <li><strong>任意の承認ゲートで</strong> — フィードバックの一部として別の test strategy を依頼します</li>
 </ol>
-<h3 id="depth-test-strategy">よく使う depth と test strategy の組み合わせ<a class="headerlink" href="#depth-test-strategy" title="Permanent link">&para;</a></h3>
+<h3 id="depth-test-strategy">よく使う depth と test strategy の組み合わせ</h3>
 <table>
 <thead>
 <tr>
-<th>Depth</th>
+<th><abbr title="各 stage がどれだけ詳しく出力するかを制御する 3 つの詳細度（Minimal、Standard、Comprehensive）の 1 つ。">Depth</abbr></th>
 <th>Test Strategy</th>
 <th>効果</th>
 <th>使う場面</th>
@@ -3772,7 +3772,7 @@ agent が依頼を読み、既製の plan を提案するか、合うものが�
 </tbody>
 </table>
 <hr />
-<h2 id="scope_6">適切な scope の選び方<a class="headerlink" href="#scope_6" title="Permanent link">&para;</a></h2>
+<h2 id="scope_6">適切な scope の選び方</h2>
 <table>
 <thead>
 <tr>
@@ -3830,9 +3830,9 @@ agent が依頼を読み、既製の plan を提案するか、合うものが�
 <p>迷ったら、変更の大きさで plan を選びます。小さくてよく理解された変更なら、
 すべての stage を実行する <code>feature</code> から始めるのではなく、<code>express</code>
 （既知のバグなら <code>bugfix</code>）から始めて、必要な stage を 1 つ追加します。</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>/aidlc express --add functional-design &lt;the change&gt;
-</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>/aidlc bugfix --add functional-design &lt;what is broken&gt;
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code>/aidlc express --add functional-design &lt;the change&gt;
+/aidlc bugfix --add functional-design &lt;what is broken&gt;
+</code></pre></div>
 <p><code>--add</code> は、この作業の plan にだけ stage を追加し、scope の残りはそのままにします。
 そのため Functional Design を加えた <code>express</code> は、引き続きレビュアー、sensor、
 learnings の質問、summary confirmation、plan の承認なしで実行されます。
@@ -3842,7 +3842,7 @@ learnings の質問、summary confirmation、plan の承認なしで実行され
 完全なライフサイクルが必要な本番向けの機能には <code>feature</code> を、Ideation や Operation のない
 v1 風の Inception と Construction の体験には <code>classic</code> を選びます。</p>
 <hr />
-<h2 id="_1">次のステップ<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<h2 id="_1">次のステップ</h2>
 <ul>
 <li><a href="../05-1-interactive-composer/">Interactive Composer</a> — 任意の scope、設定、stage の <code>/aidlc</code> コマンドを生成する</li>
 <li><a href="../04-phases-and-stages/">Phases and Stages</a> — 各 stage が行うこと</li>

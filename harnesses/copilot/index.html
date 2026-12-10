@@ -1961,7 +1961,7 @@
   
 
 
-<h1 id="github-copilotcli-vs-code-ai-dlc">GitHub Copilot（CLI + VS Code）での AI-DLC<a class="headerlink" href="#github-copilotcli-vs-code-ai-dlc" title="Permanent link">&para;</a></h1>
+<h1 id="github-copilotcli-vs-code-ai-dlc"><abbr title="GitHub Copilot の harness。">GitHub Copilot</abbr>（CLI + VS Code）での AI-DLC</h1>
 <p>Copilot runtime は、フレームワークの harness 配布物の 1 つで、<strong>GitHub
 Copilot</strong> 向けです。1 回のインストールで Copilot の両方の利用環境、つまり単体の
 Copilot CLI（<code>copilot</code>）と VS Code の agent mode の両方に対応します。GitHub は
@@ -1978,7 +1978,7 @@ gate はすべての配布物でバイト単位で同一で、異なるのはシ
 プロジェクトの手引きが続きます。Copilot の管理対象ルートブロックは専用のままで、
 harness 非依存部分のみのブロックを配布する harness とは共有しません。プロジェクトの
 指示をマージするときは、これらの import を残してください。</p>
-<h2 id="engine-github">レイアウト: engine ディレクトリと .github シェル<a class="headerlink" href="#engine-github" title="Permanent link">&para;</a></h2>
+<h2 id="engine-github">レイアウト: engine ディレクトリと .github シェル</h2>
 <ul>
 <li><strong><code>.aidlc/</code></strong> — AIDLC の engine ツリー（tools、hooks + Copilot adapter、
   agents、knowledge、scopes、sensors、aidlc-common、および Copilot CLI の
@@ -1996,7 +1996,7 @@ harness 非依存部分のみのブロックを配布する harness とは共有
   （<a href="#vs-code-request-cap">VS Code のリクエスト上限</a>を参照）。copy runtime は
   このファイルを含みません。</li>
 </ul>
-<h2 id="_1">前提条件<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<h2 id="_1">前提条件</h2>
 <ul>
 <li><strong>Copilot CLI ≥ 1.0.74 および／または VS Code ≥ 1.130</strong> — PascalCase の hook
   登録（両方の利用環境が同一の snake_case ペイロードを渡す）、ブロックできる
@@ -2019,12 +2019,12 @@ harness 非依存部分のみのブロックを配布する harness とは共有
     記録するには "Yes, and remember this folder for future sessions" を選びます。
     一覧がフォルダをカバーしていない場合は、<code>aidlc config</code> が知らせます。</li>
 <li>VS Code の agent mode はその一覧を一切読みません。hooks は、信頼された
-    workspace（VS Code の Workspace Trust）で <strong>Chat: Use Hooks</strong> 設定
+    workspace（VS Code の <abbr title="aidlc config がインストールする先のフォルダー（実行した場所、または --project-dir で指定した場所）。">Workspace</abbr> Trust）で <strong>Chat: Use Hooks</strong> 設定
     （<code>chat.useHooks</code>）がオンの場合にのみ実行されます。この設定は preview 機能で、
     組織がオフにすることもあります。<code>aidlc config</code> は、プロジェクトが設定して
     いない場合にフォルダの <code>.vscode/settings.json</code> でこれをオンにします。フォルダの
     値は、オフになっているユーザー設定より優先されます。スキップされた hook は
-    チャットに何もメッセージを残しません。Agent Debug Logs パネルで確認できます。</li>
+    チャットに何もメッセージを残しません。<abbr title="同梱される 14 の persona の 1 つ。">Agent</abbr> Debug Logs パネルで確認できます。</li>
 <li><code>/aidlc --doctor</code> は、CLI の一覧がフォルダをカバーしていない場合に警告します。
     VS Code 側のスイッチは参照できませんが、あなたのメッセージに対して hook が
     1 つも実行されなかった場合は、AI-DLC がチャットでそう伝えます（後述の
@@ -2041,20 +2041,20 @@ harness 非依存部分のみのブロックを配布する harness とは共有
   ください。<a href="../../18-install-and-lifecycle/#choosing-a-model-and-effort">Choosing a Model and Effort</a>
   を参照してください。</li>
 </ul>
-<h2 id="_2">インストール<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
-<h3 id="_3">ネイティブチャネル（推奨）<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nv">tmp</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>mktemp<span class="w"> </span>-d<span class="k">)</span><span class="s2">"</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>curl<span class="w"> </span>-fsSL<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span>https://github.com/awslabs/aidlc-workflows/releases/latest/download/install.sh<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">  </span>-o<span class="w"> </span><span class="s2">"</span><span class="nv">$tmp</span><span class="s2">/install.sh"</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>sh<span class="w"> </span><span class="s2">"</span><span class="nv">$tmp</span><span class="s2">/install.sh"</span>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>rm<span class="w"> </span>-rf<span class="w"> </span><span class="s2">"</span><span class="nv">$tmp</span><span class="s2">"</span>
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="nb">cd</span><span class="w"> </span>your-project
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>aidlc<span class="w"> </span>config<span class="w"> </span>--harness<span class="w"> </span>copilot
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>aidlc<span class="w"> </span>doctor
-</span></code></pre></div>
-<h3 id="_4">バージョン付き手動コピーという代替手段<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
-<p><a href="../../18-install-and-lifecycle/#copy-channel">Install and Lifecycle: Copy Channel</a>
+<h2 id="_2">インストール</h2>
+<h3 id="_3">ネイティブチャネル（推奨）</h3>
+<div class="highlight"><pre><span></span><code><span class="nv">tmp</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>mktemp<span class="w"> </span>-d<span class="k">)</span><span class="s2">"</span>
+curl<span class="w"> </span>-fsSL<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>https://github.com/awslabs/aidlc-workflows/releases/latest/download/install.sh<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-o<span class="w"> </span><span class="s2">"</span><span class="nv">$tmp</span><span class="s2">/install.sh"</span>
+sh<span class="w"> </span><span class="s2">"</span><span class="nv">$tmp</span><span class="s2">/install.sh"</span>
+rm<span class="w"> </span>-rf<span class="w"> </span><span class="s2">"</span><span class="nv">$tmp</span><span class="s2">"</span>
+<span class="nb">cd</span><span class="w"> </span>your-project
+aidlc<span class="w"> </span>config<span class="w"> </span>--harness<span class="w"> </span>copilot
+aidlc<span class="w"> </span>doctor
+</code></pre></div>
+<h3 id="_4">バージョン付き手動コピーという代替手段</h3>
+<p><a href="../../18-install-and-lifecycle/#copy-channel">Install and <abbr title="AI-DLC の方法論全体: AI-Driven Development Life Cycle。">Lifecycle</abbr>: Copy Channel</a>
 の説明に従って、特定のリリースの <code>aidlc-copy-runtime-X.Y.Z.tar.gz</code> をダウンロードして
 展開し、<code>RUNTIME_ROOT</code> に展開後の <code>runtime/</code> ディレクトリを設定します。</p>
 <p>手順 2 を AI-DLC 2.11.1 以降で実行したプロジェクトは、手順 1 を省略します。新しい
@@ -2065,11 +2065,11 @@ harness 非依存部分のみのブロックを配布する harness とは共有
 <ol>
 <li>配布物をプロジェクトにコピーします。</li>
 </ol>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>your-project/.aidlc<span class="w"> </span>your-project/aidlc<span class="w"> </span>your-project/.github
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>cp<span class="w"> </span>-R<span class="w"> </span><span class="s2">"</span><span class="nv">$RUNTIME_ROOT</span><span class="s2">/copilot/.aidlc/."</span><span class="w">  </span>your-project/.aidlc/
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>cp<span class="w"> </span>-R<span class="w"> </span><span class="s2">"</span><span class="nv">$RUNTIME_ROOT</span><span class="s2">/copilot/aidlc/."</span><span class="w">   </span>your-project/aidlc/<span class="w">    </span><span class="c1"># the workspace shell — a sibling of .aidlc/, not inside it</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>cp<span class="w"> </span>-R<span class="w"> </span><span class="s2">"</span><span class="nv">$RUNTIME_ROOT</span><span class="s2">/copilot/.github/."</span><span class="w"> </span>your-project/.github/<span class="w">  </span><span class="c1"># MERGE — everything is aidlc-prefixed, nothing of yours is overwritten</span>
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code>mkdir<span class="w"> </span>-p<span class="w"> </span>your-project/.aidlc<span class="w"> </span>your-project/aidlc<span class="w"> </span>your-project/.github
+cp<span class="w"> </span>-R<span class="w"> </span><span class="s2">"</span><span class="nv">$RUNTIME_ROOT</span><span class="s2">/copilot/.aidlc/."</span><span class="w">  </span>your-project/.aidlc/
+cp<span class="w"> </span>-R<span class="w"> </span><span class="s2">"</span><span class="nv">$RUNTIME_ROOT</span><span class="s2">/copilot/aidlc/."</span><span class="w">   </span>your-project/aidlc/<span class="w">    </span><span class="c1"># the workspace shell — a sibling of .aidlc/, not inside it</span>
+cp<span class="w"> </span>-R<span class="w"> </span><span class="s2">"</span><span class="nv">$RUNTIME_ROOT</span><span class="s2">/copilot/.github/."</span><span class="w"> </span>your-project/.github/<span class="w">  </span><span class="c1"># MERGE — everything is aidlc-prefixed, nothing of yours is overwritten</span>
+</code></pre></div>
 <ol>
 <li>
 <p>コピー版のセットアップを 1 回実行します。
@@ -2098,7 +2098,7 @@ harness 非依存部分のみのブロックを配布する harness とは共有
 <p>Bun 形式の投影が必要なフレームワーク開発者は、リポジトリをクローンして
 <code>bun install --frozen-lockfile</code> と <code>bun scripts/package.ts</code> を実行し、
 Git 管理外のローカル出力 <code>dist/copilot/</code> を使えます。</p>
-<h2 id="harness">この harness での違い<a class="headerlink" href="#harness" title="Permanent link">&para;</a></h2>
+<h2 id="harness">この harness での違い</h2>
 <ul>
 <li><strong>インストールは 1 つ、利用環境は 2 つ。</strong> skills、ペルソナ、指示、hooks は、
   CLI と VS Code の agent mode で同じように動作します。以下では相違点を明示
@@ -2233,7 +2233,7 @@ Git 管理外のローカル出力 <code>dist/copilot/</code> を使えます。
   - あなたの作業を破棄またはマージするコマンド: <code>engine worktree discard</code>、
     <code>purge</code>、<code>merge</code>、<code>unit land</code>、<code>engine intent archive</code>、
     <code>engine intent delete</code>、
-    <code>engine swarm finalize</code>、<code>engine bolt abort</code>（Bolt の中止にはあなたの同意が
+    <code>engine swarm finalize</code>、<code>engine bolt abort</code>（<abbr title="依存関係でつながった 1 つ以上の Unit にまたがる、計画された Construction の提供単位。">Bolt</abbr> の中止にはあなたの同意が
     必要なため、<code>--discard</code> の有無を問わない）。
   - どの stage、gate、レビューを目にするかを変えるコマンド:
     直前の質問以降あなたが返答していないときの <code>engine recompose</code>
@@ -2243,13 +2243,13 @@ Git 管理外のローカル出力 <code>dist/copilot/</code> を使えます。
     <code>engine intent remove-checkout</code>（レビューの対象からコードを外す）、
     <code>engine config set</code> と <code>next config set</code>、
     <code>engine bolt set-autonomy</code>、その作業で state-transition チェックがオフの間の
-    （あなた、または Guard Policy による）<code>engine state</code> のステータス変更
+    （あなた、または <abbr title="1 件の作業で guard がどこまで退くかを決める intent ごとの設定（strict、relaxed、off）。">Guard Policy</abbr> による）<code>engine state</code> のステータス変更
     （その場合は変更が実際に反映されるため）、および
     gate の設定コマンド（<code>set-unit-gate-rhythm</code>、<code>set-construction-checkpoints</code>、
     <code>set-skeleton-stance</code>、<code>set-status</code>）。このチェックがオンの間は、AI-DLC 自体が
     <code>engine state</code> のステータス変更を拒否するので、クリックするものはない。
     <code>set-construction-checkpoints</code> と、あなたのチェック（plan approval、summary
-    confirmation、fence、Guard Policy）に対する <code>engine config set</code> は、直前の
+    confirmation、fence、<abbr title="1 件の作業で guard がどこまで退くかを決める intent ごとの設定（strict、relaxed、off）。">Guard Policy</abbr>）に対する <code>engine config set</code> は、直前の
     決定以降にチャットでその変更を依頼していればクリックなしで実行される。
     チェックを再びオンにする場合は常にクリックなしである。
   - 進行中の作業を切り替えるコマンド: <code>engine intent switch</code>（または
@@ -2328,7 +2328,7 @@ Git 管理外のローカル出力 <code>dist/copilot/</code> を使えます。
   ごとに <code>COORDINATION_STOOD_ASIDE</code> の行を 1 つ残します。VS Code では、このように
   通過した定型コマンドも Allow のクリックなしで実行されます。
 - <strong>継続の再実行は、すべての harness で engine が所有します。</strong> Copilot は、
-  Claude、Codex、Cursor、Kiro、Kiro IDE、opencode と同じ、記録内のアトミックな
+  Claude、<abbr title="OpenAI Codex CLI の harness。">Codex</abbr>、<abbr title="Cursor の harness（cursor.com）。">Cursor</abbr>、<abbr title="Kiro の harness。">Kiro</abbr>、<abbr title="Kiro の harness。">Kiro</abbr> IDE、<abbr title="opencode の harness（opencode.ai）。">opencode</abbr> と同じ、記録内のアトミックな
   一回限りのカーソルを使います。まずネイティブのトークン検証を実行し、次に engine が
   完全なトークンの SHA-256 を比較して、active-directive ロックの下で、stdout より
   前に正確な後続を公開します。Copilot のセッション所有権と配信の証拠はそのマーカーを
@@ -2375,8 +2375,8 @@ Git 管理外のローカル出力 <code>dist/copilot/</code> を使えます。
   Approve...</strong> を選び、<code>chat.tools.terminal.autoApprove</code> 設定に
   <code>"aidlc engine orchestrate": true</code> を追加します。以後 VS Code は AI-DLC の
   workflow ステップを確認なしで実行し、他のコマンドは通常の確認を維持します。
-  ワンクリックの <strong>Allow <code>aidlc ...</code> in this Session</strong> や
-  <strong>Allow <code>aidlc ...</code> in this Workspace</strong> も使えますが、<code>aidlc config</code>、
+  ワンクリックの <strong>Allow <code>aidlc ...</code> in this <abbr title="/aidlc（Codex では $aidlc）を実行する、harness での 1 つの会話（Claude Code のセッション、Kiro IDE のチャット、Codex CLI のセッションなど）。">Session</abbr></strong> や
+  <strong>Allow <code>aidlc ...</code> in this <abbr title="aidlc config がインストールする先のフォルダー（実行した場所、または --project-dir で指定した場所）。">Workspace</abbr></strong> も使えますが、<code>aidlc config</code>、
   <code>aidlc update</code>、<code>aidlc uninstall</code> を含むすべての <code>aidlc</code> コマンドのクリックが
   省略されます。コピーした Bun runtime では各ステップが <code>bun .aidlc/tools/</code> で
   始まるため、そこでのワンクリックの選択肢はすべての <code>bun</code> コマンドを許可して
@@ -2417,7 +2417,7 @@ Git 管理外のローカル出力 <code>dist/copilot/</code> を使えます。
   注意してください。CLI は <code>~/.copilot/mcp-config.json</code> を、VS Code は
   <code>.vscode/mcp.json</code> を読みます。conductor はそれらを使えますが、委譲された worker
   ペルソナは使えません。</p>
-<h2 id="vs-code">VS Code のリクエスト上限<a id="vs-code-request-cap"></a><a class="headerlink" href="#vs-code" title="Permanent link">&para;</a></h2>
+<h2 id="vs-code">VS Code のリクエスト上限<a id="vs-code-request-cap"></a></h2>
 <p>VS Code の agent mode は、1 ターンで <code>chat.agent.maxRequests</code> 回（デフォルト 50）の
 リクエストに達すると停止し、"Continue to iterate?" と尋ねます。チャットは誰かが
 回答するまで黙って待つため、50 回を超える tool 呼び出しを簡単に行う無人の
@@ -2453,14 +2453,14 @@ settings にすでにあるキーと値はチームのもので、削除され�
 残ります。workspace-sync はファイルを書き直すため、中のコメントは保持されません。
 そのファイルが存在する場合、workspace を開くときに効力を持つのはそのファイルなので、
 doctor はそれも確認します。</p>
-<h2 id="_5">確認<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">cd</span><span class="w"> </span>your-project
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>copilot<span class="w"> </span>-p<span class="w"> </span><span class="s2">"/aidlc --doctor"</span><span class="w"> </span>-s<span class="w"> </span>--allow-all-tools<span class="w">   </span><span class="c1"># or run /aidlc --doctor in VS Code chat</span>
-</span></code></pre></div>
+<h2 id="_5">確認</h2>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>your-project
+copilot<span class="w"> </span>-p<span class="w"> </span><span class="s2">"/aidlc --doctor"</span><span class="w"> </span>-s<span class="w"> </span>--allow-all-tools<span class="w">   </span><span class="c1"># or run /aidlc --doctor in VS Code chat</span>
+</code></pre></div>
 <p>doctor は、engine ツリーとすべての adapter の依存、ルートの <code>AGENTS.md</code>、<code>.github</code> の
 配線ファイル、Copilot CLI のバージョン下限、フォルダの信頼を確認します。Copilot CLI は
 任意です。VS Code のみのインストールでは <code>Harness CLI: optional copilot is not installed</code>
-と報告して合格します。VS Code は、CLI がない場合に "Install GitHub Copilot CLI? (y/N)"
+と報告して合格します。VS Code は、CLI がない場合に "Install <abbr title="GitHub Copilot の harness。">GitHub Copilot</abbr> CLI? (y/N)"
 と尋ねる代役の <code>copilot</code> を、自身のターミナルの PATH に置きます。そのため doctor と
 初回セットアップはそれを決して実行せず、そのフォルダを飛ばして本物の CLI を探し、
 なければ未インストールと報告します。インストール済みの CLI が下限を下回る場合は

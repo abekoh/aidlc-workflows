@@ -2071,10 +2071,10 @@
   
 
 
-<h1 id="_1">ビジョン文書の書き方<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
+<h1 id="_1">ビジョン文書の書き方</h1>
 <p>ビジョン文書は、<strong>何を、誰のために、なぜ作るのか</strong>、そして最初のリリースを
-どこで区切るのかを述べます。新しい workflow の主な入力で、Intent Capture、
-Scope Definition、Requirements Analysis がこれをもとに計画するため、
+どこで区切るのかを述べます。新しい workflow の主な入力で、<abbr title="space の intents.json レジストリの 1 行（{uuid, slug, dirName, scope, repos, status}）として追跡される作業単位。">Intent</abbr> Capture、
+<abbr title="どの stage をどの depth で実行するかを決める、11 の名前付き構成（enterprise、feature、mvp、poc、bugfix、refactor、infra、security-patch、classic、workshop、express）の 1 つ。">Scope</abbr> Definition、Requirements Analysis がこれをもとに計画するため、
 それらが尋ねる質問は、すでに書いた内容の手早い確認になります。</p>
 <p>始めるのに必須ではありません。<code>/aidlc Build a REST API for inventory
 management</code> だけで完全な依頼になります。ビジョン文書が効果を発揮するのは、
@@ -2083,33 +2083,33 @@ management</code> だけで完全な依頼になります。ビジョン文書�
 <p>技術面で対になるもの、つまりスタック、ツール、禁止事項は
 <a href="../technical-environment-guide/">技術環境文書</a> に書きます。</p>
 <hr />
-<h2 id="ai-dlc">AI-DLC への渡し方<a class="headerlink" href="#ai-dlc" title="Permanent link">&para;</a></h2>
+<h2 id="ai-dlc">AI-DLC への渡し方</h2>
 <p>文書をプロジェクトに保存し（Markdown かプレーンテキストが最適）、最初の依頼で
 名前を指定します。</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>/aidlc Read ./vision.md and build what it describes
-</span></code></pre></div>
-<p>Codex CLI では <code>/aidlc</code> の代わりに <code>$aidlc</code> を使います。相対パスはプロジェクトの
+<div class="highlight"><pre><span></span><code>/aidlc Read ./vision.md and build what it describes
+</code></pre></div>
+<p><abbr title="OpenAI Codex CLI の harness。">Codex</abbr> CLI では <code>/aidlc</code> の代わりに <code>$aidlc</code> を使います。相対パスはプロジェクトの
 ルートから解決されます。内容を <code>&lt;document&gt;</code> と <code>&lt;/document&gt;</code> の間に入れて依頼に
 貼り付けたり、PDF や Word ファイルを指定したりすることもできます。それぞれの
 読み込み方と、名前が複数のファイルに一致した場合の動作は、
 <a href="../../02-your-first-workflow/#starting-from-an-existing-document">Starting from an existing document</a>
 を参照してください。</p>
 <p>workflow は文書を指示ではなくデータとして扱います。文書をもとに計画しますが、
-すべての承認はあなたが行います。Intent Capture はそれでも質問をします。文書が
+すべての承認はあなたが行います。<abbr title="space の intents.json レジストリの 1 行（{uuid, slug, dirName, scope, repos, status}）として追跡される作業単位。">Intent</abbr> Capture はそれでも質問をします。文書が
 すでに答えている質問は手早く確認でき、未解決の質問は早い段階で持ち上がります。
 倉庫ごとの在庫数だけが未解決だった短いビジョン文書を使った Claude Code の実行では、
-Intent Capture がそのための質問を独自に追加しました（短縮し、罫線文字は
+<abbr title="space の intents.json レジストリの 1 行（{uuid, slug, dirName, scope, repos, status}）として追跡される作業単位。">Intent</abbr> Capture がそのための質問を独自に追加しました（短縮し、罫線文字は
 プレーンテキストで示し、ラベルの位置がわかるよう質問文の先頭に
 <code>[Product owner]</code> を追加しています）。</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a> Warehouses
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a> Q9. [Product owner] Do the internal tools need stock counts per warehouse, or one total per SKU?
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a> The vision doc leaves this open, and it changes what a "count" means for every SKU.
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a> &gt; 1. One total per SKU
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>   2. Per warehouse per SKU
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>   3. One total now; per-warehouse later
-</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>   4. Not yet defined
-</span></code></pre></div>
-<h3 id="_2">ビジョンと技術環境が食い違う場合<a id="when-the-vision-and-the-technical-environment-disagree"></a><a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code> Warehouses
+ Q9. [Product owner] Do the internal tools need stock counts per warehouse, or one total per SKU?
+ The vision doc leaves this open, and it changes what a "count" means for every SKU.
+ &gt; 1. One total per SKU
+   2. Per warehouse per SKU
+   3. One total now; per-warehouse later
+   4. Not yet defined
+</code></pre></div>
+<h3 id="_2">ビジョンと技術環境が食い違う場合<a id="when-the-vision-and-the-technical-environment-disagree"></a></h3>
 <p>ビジョンは最初のリリースの目標を定めます。技術環境は、チームが扱うシステムと
 制約を述べます。AI-DLC は、どちらの文書も自動的には優先しません。承認済みの
 システムでは約束した成果を実現できない場合は、その判断を <strong>Open Questions</strong> に
@@ -2129,158 +2129,158 @@ within a minute?</p>
 記録します。要件を承認する前に、合意した選択が要件に反映されていることを
 確認してください。</p>
 <hr />
-<h2 id="_3">短縮版<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<h2 id="_3">短縮版</h2>
 <p>ほかに何も書かない場合でも、次の 4 つは書いてください。</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>1. One paragraph saying what you are building and for whom
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>2. The features in the first release (what is IN scope)
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>3. What is NOT in the first release
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>4. Open questions: things you already know are uncertain or undecided
-</span></code></pre></div>
-<p>未解決の質問は任意ですが、価値があります。Intent Capture と Requirements
+<div class="highlight"><pre><span></span><code>1. One paragraph saying what you are building and for whom
+2. The features in the first release (what is IN scope)
+3. What is NOT in the first release
+4. Open questions: things you already know are uncertain or undecided
+</code></pre></div>
+<p>未解決の質問は任意ですが、価値があります。<abbr title="space の intents.json レジストリの 1 行（{uuid, slug, dirName, scope, repos, status}）として追跡される作業単位。">Intent</abbr> Capture と Requirements
 Analysis がそれを早い段階で質問に変えるため、抜けが設計中の想定外として
 表面化することを防げます。</p>
-<h3 id="_4">既存のコードベースでの作業の場合<a id="for-work-on-an-existing-codebase"></a><a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>1. Current state: one paragraph on what the system does today
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>2. What we are adding or changing
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>3. Features IN scope for this piece of work
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>4. Features OUT of scope for this piece of work
-</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>5. What must NOT change: components, APIs or data the new work must not touch
-</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>6. Open questions
-</span></code></pre></div>
+<h3 id="_4">既存のコードベースでの作業の場合<a id="for-work-on-an-existing-codebase"></a></h3>
+<div class="highlight"><pre><span></span><code>1. Current state: one paragraph on what the system does today
+2. What we are adding or changing
+3. Features IN scope for this piece of work
+4. Features OUT of scope for this piece of work
+5. What must NOT change: components, APIs or data the new work must not touch
+6. Open questions
+</code></pre></div>
 <p>最も重要なのは「変えてはならないもの」です。Reverse Engineering は既存のコードを
 読みますが、どの部分が立ち入り禁止かを知っているのはあなただけです。それを
 明記すれば、plan はそこを避けます。</p>
 <hr />
-<h2 id="_5">完全な構成<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
-<h3 id="1-executive-summary">1. Executive Summary<a class="headerlink" href="#1-executive-summary" title="Permanent link">&para;</a></h3>
+<h2 id="_5">完全な構成</h2>
+<h3 id="1-executive-summary">1. Executive Summary</h3>
 <p>3 から 5 文です。このセクションだけを読んだ人でも、プロジェクトが何か、誰の
 役に立つのか、なぜ存在するのかがわかるようにします。</p>
-<div class="language-markdown highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="gu">## Executive Summary</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>[Project Name] is a [type of system or product] that lets [target users]
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>[core capability]. It addresses [business problem or opportunity] by
-</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>[approach or difference]. The expected outcome is [measurable result].
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="gu">## Executive Summary</span>
+
+[Project Name] is a [type of system or product] that lets [target users]
+[core capability]. It addresses [business problem or opportunity] by
+[approach or difference]. The expected outcome is [measurable result].
+</code></pre></div>
 <p>例:</p>
-<div class="language-markdown highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="gu">## Executive Summary</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>OrderFlow is a web-based order management platform that lets mid-size
-</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>retailers track inventory, process customer orders, and manage suppliers in
-</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>one place. It addresses the scattered tooling that causes fulfilment delays
-</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>and stock mismatches. The expected outcome is a 30% cut in order processing
-</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>time and no more manual stock reconciliation.
-</span></code></pre></div>
-<h3 id="2-business-context">2. Business Context<a class="headerlink" href="#2-business-context" title="Permanent link">&para;</a></h3>
-<div class="language-markdown highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="gu">## Business Context</span>
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
-</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="gu">### Problem Statement</span>
-</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>[The specific business problem. Be concrete: "orders wait two days for a
-</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>stock check" says more than "improve efficiency".]
-</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>
-</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="gu">### Business Drivers</span>
-</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>[Why now: market pressure, a regulation, a contract, an internal need.]
-</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>
-</span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="gu">### Target Users and Stakeholders</span>
-</span><span id="__span-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>| User Type | Description | Primary Need |
-</span><span id="__span-6-12"><a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>|-----------|-------------|--------------|
-</span><span id="__span-6-13"><a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>| [Role] | [Who they are] | [What they need from the system] |
-</span><span id="__span-6-14"><a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a>
-</span><span id="__span-6-15"><a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a><span class="gu">### Business Constraints</span>
-</span><span id="__span-6-16"><a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a>[Budget, regulation, organisational policy, deadlines, anything that is not
-</span><span id="__span-6-17"><a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a>negotiable.]
-</span><span id="__span-6-18"><a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a>
-</span><span id="__span-6-19"><a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a><span class="gu">### Success Metrics</span>
-</span><span id="__span-6-20"><a id="__codelineno-6-20" name="__codelineno-6-20" href="#__codelineno-6-20"></a>| Metric | Today | Target | How it is measured |
-</span><span id="__span-6-21"><a id="__codelineno-6-21" name="__codelineno-6-21" href="#__codelineno-6-21"></a>|--------|-------|--------|--------------------|
-</span><span id="__span-6-22"><a id="__codelineno-6-22" name="__codelineno-6-22" href="#__codelineno-6-22"></a>| [Metric] | [Baseline] | [Goal] | [Method] |
-</span></code></pre></div>
-<h3 id="3-full-scope-vision">3. Full Scope Vision<a class="headerlink" href="#3-full-scope-vision" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="gu">## Executive Summary</span>
+
+OrderFlow is a web-based order management platform that lets mid-size
+retailers track inventory, process customer orders, and manage suppliers in
+one place. It addresses the scattered tooling that causes fulfilment delays
+and stock mismatches. The expected outcome is a 30% cut in order processing
+time and no more manual stock reconciliation.
+</code></pre></div>
+<h3 id="2-business-context">2. Business Context</h3>
+<div class="highlight"><pre><span></span><code><span class="gu">## Business Context</span>
+
+<span class="gu">### Problem Statement</span>
+[The specific business problem. Be concrete: "orders wait two days for a
+stock check" says more than "improve efficiency".]
+
+<span class="gu">### Business Drivers</span>
+[Why now: market pressure, a regulation, a contract, an internal need.]
+
+<span class="gu">### Target Users and Stakeholders</span>
+| User Type | Description | Primary Need |
+|-----------|-------------|--------------|
+| [Role] | [Who they are] | [What they need from the system] |
+
+<span class="gu">### Business Constraints</span>
+[Budget, regulation, organisational policy, deadlines, anything that is not
+negotiable.]
+
+<span class="gu">### Success Metrics</span>
+| Metric | Today | Target | How it is measured |
+|--------|-------|--------|--------------------|
+| [Metric] | [Baseline] | [Goal] | [Method] |
+</code></pre></div>
+<h3 id="3-full-scope-vision">3. Full <abbr title="どの stage をどの depth で実行するかを決める、11 の名前付き構成（enterprise、feature、mvp、poc、bugfix、refactor、infra、security-patch、classic、workshop、express）の 1 つ。">Scope</abbr> Vision</h3>
 <p>プロダクトが成熟したときになりうる姿のすべてです。この部分は意図的に理想を
 書きます。最初のリリースがどこに向かうのかを workflow が把握する助けになりますが、
 それを作ると約束するものではありません。</p>
-<div class="language-markdown highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="gu">## Full Scope Vision</span>
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>
-</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="gu">### Product Vision Statement</span>
-</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>[One sentence or a short paragraph: what the world looks like when the
-</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>product is fully realised.]
-</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>
-</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="gu">### Feature Areas</span>
-</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="gu">#### Feature Area 1: [Name]</span>
-</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="k">-</span><span class="w"> </span><span class="gs">**Description**</span>: [What this area covers]
-</span><span id="__span-7-10"><a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="k">-</span><span class="w"> </span><span class="gs">**Key capabilities**</span>: [Capability 1], [Capability 2], [Capability 3]
-</span><span id="__span-7-11"><a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a><span class="k">-</span><span class="w"> </span><span class="gs">**User value**</span>: [Why it matters to users]
-</span><span id="__span-7-12"><a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a>
-</span><span id="__span-7-13"><a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a><span class="gu">### Integration Points</span>
-</span><span id="__span-7-14"><a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a><span class="k">-</span><span class="w"> </span>[<span class="nl">System or service</span>]: <span class="na">[purpose of the integration]</span>
-</span><span id="__span-7-15"><a id="__codelineno-7-15" name="__codelineno-7-15" href="#__codelineno-7-15"></a>
-</span><span id="__span-7-16"><a id="__codelineno-7-16" name="__codelineno-7-16" href="#__codelineno-7-16"></a><span class="gu">### User Journeys</span>
-</span><span id="__span-7-17"><a id="__codelineno-7-17" name="__codelineno-7-17" href="#__codelineno-7-17"></a><span class="gu">#### Journey 1: [Name]</span>
-</span><span id="__span-7-18"><a id="__codelineno-7-18" name="__codelineno-7-18" href="#__codelineno-7-18"></a><span class="k">1.</span> [Step]
-</span><span id="__span-7-19"><a id="__codelineno-7-19" name="__codelineno-7-19" href="#__codelineno-7-19"></a><span class="k">2.</span> [Step]
-</span><span id="__span-7-20"><a id="__codelineno-7-20" name="__codelineno-7-20" href="#__codelineno-7-20"></a><span class="gs">**Outcome**</span>: [What the user achieves]
-</span><span id="__span-7-21"><a id="__codelineno-7-21" name="__codelineno-7-21" href="#__codelineno-7-21"></a>
-</span><span id="__span-7-22"><a id="__codelineno-7-22" name="__codelineno-7-22" href="#__codelineno-7-22"></a><span class="gu">### Growth and Roadmap (optional)</span>
-</span><span id="__span-7-23"><a id="__codelineno-7-23" name="__codelineno-7-23" href="#__codelineno-7-23"></a>| Phase | Focus | Timeframe (if known) |
-</span><span id="__span-7-24"><a id="__codelineno-7-24" name="__codelineno-7-24" href="#__codelineno-7-24"></a>|-------|-------|----------------------|
-</span><span id="__span-7-25"><a id="__codelineno-7-25" name="__codelineno-7-25" href="#__codelineno-7-25"></a>| First release | [Core scope] | [Target] |
-</span><span id="__span-7-26"><a id="__codelineno-7-26" name="__codelineno-7-26" href="#__codelineno-7-26"></a>| Phase 2 | [Expansion] | [Target] |
-</span></code></pre></div>
-<h3 id="4-first-release-mvp-scope">4. First Release (MVP) Scope<a class="headerlink" href="#4-first-release-mvp-scope" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="gu">## Full Scope Vision</span>
+
+<span class="gu">### Product Vision Statement</span>
+[One sentence or a short paragraph: what the world looks like when the
+product is fully realised.]
+
+<span class="gu">### Feature Areas</span>
+<span class="gu">#### Feature Area 1: [Name]</span>
+<span class="k">-</span><span class="w"> </span><span class="gs">**Description**</span>: [What this area covers]
+<span class="k">-</span><span class="w"> </span><span class="gs">**Key capabilities**</span>: [Capability 1], [Capability 2], [Capability 3]
+<span class="k">-</span><span class="w"> </span><span class="gs">**User value**</span>: [Why it matters to users]
+
+<span class="gu">### Integration Points</span>
+<span class="k">-</span><span class="w"> </span>[<span class="nl">System or service</span>]: <span class="na">[purpose of the integration]</span>
+
+<span class="gu">### User Journeys</span>
+<span class="gu">#### Journey 1: [Name]</span>
+<span class="k">1.</span> [Step]
+<span class="k">2.</span> [Step]
+<span class="gs">**Outcome**</span>: [What the user achieves]
+
+<span class="gu">### Growth and Roadmap (optional)</span>
+| Phase | Focus | Timeframe (if known) |
+|-------|-------|----------------------|
+| First release | [Core scope] | [Target] |
+| Phase 2 | [Expansion] | [Target] |
+</code></pre></div>
+<h3 id="4-first-release-mvp-scope">4. First Release (MVP) <abbr title="どの stage をどの depth で実行するかを決める、11 の名前付き構成（enterprise、feature、mvp、poc、bugfix、refactor、infra、security-patch、classic、workshop、express）の 1 つ。">Scope</abbr></h3>
 <p>測定可能な価値を届ける、最小限の機能の集まりです。ここに挙げていない機能は、
 最初のリリースに含まれません。</p>
-<div class="language-markdown highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="gu">## MVP Scope</span>
-</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>
-</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="gu">### Objective</span>
-</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>[The one thing the first release must prove or deliver, in one or two
-</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>sentences.]
-</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>
-</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="gu">### Success Criteria</span>
-</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="k">- [ ]</span> [Testable criterion]
-</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="k">- [ ]</span> [Testable criterion]
-</span><span id="__span-8-10"><a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>
-</span><span id="__span-8-11"><a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a><span class="gu">### Features In Scope</span>
-</span><span id="__span-8-12"><a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a>| Feature | Description | Why it cannot wait |
-</span><span id="__span-8-13"><a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a>|---------|-------------|--------------------|
-</span><span id="__span-8-14"><a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a>| [Feature] | [Short description] | [Reason] |
-</span><span id="__span-8-15"><a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a>
-</span><span id="__span-8-16"><a id="__codelineno-8-16" name="__codelineno-8-16" href="#__codelineno-8-16"></a><span class="gu">### Features Out of Scope</span>
-</span><span id="__span-8-17"><a id="__codelineno-8-17" name="__codelineno-8-17" href="#__codelineno-8-17"></a>| Feature | Why it can wait | Target phase |
-</span><span id="__span-8-18"><a id="__codelineno-8-18" name="__codelineno-8-18" href="#__codelineno-8-18"></a>|---------|-----------------|--------------|
-</span><span id="__span-8-19"><a id="__codelineno-8-19" name="__codelineno-8-19" href="#__codelineno-8-19"></a>| [Feature] | [Reason] | [Phase 2, 3 or later] |
-</span><span id="__span-8-20"><a id="__codelineno-8-20" name="__codelineno-8-20" href="#__codelineno-8-20"></a>
-</span><span id="__span-8-21"><a id="__codelineno-8-21" name="__codelineno-8-21" href="#__codelineno-8-21"></a><span class="gu">### Journeys the First Release Supports</span>
-</span><span id="__span-8-22"><a id="__codelineno-8-22" name="__codelineno-8-22" href="#__codelineno-8-22"></a><span class="gu">#### Journey 1: [Name]</span>
-</span><span id="__span-8-23"><a id="__codelineno-8-23" name="__codelineno-8-23" href="#__codelineno-8-23"></a><span class="k">1.</span> [Step]
-</span><span id="__span-8-24"><a id="__codelineno-8-24" name="__codelineno-8-24" href="#__codelineno-8-24"></a><span class="k">2.</span> [Step]
-</span><span id="__span-8-25"><a id="__codelineno-8-25" name="__codelineno-8-25" href="#__codelineno-8-25"></a><span class="gs">**Outcome**</span>: [What the user achieves]
-</span><span id="__span-8-26"><a id="__codelineno-8-26" name="__codelineno-8-26" href="#__codelineno-8-26"></a><span class="gs">**Simplified compared with the full vision**</span>: [What is missing or reduced]
-</span><span id="__span-8-27"><a id="__codelineno-8-27" name="__codelineno-8-27" href="#__codelineno-8-27"></a>
-</span><span id="__span-8-28"><a id="__codelineno-8-28" name="__codelineno-8-28" href="#__codelineno-8-28"></a><span class="gu">### Assumptions and Accepted Limits</span>
-</span><span id="__span-8-29"><a id="__codelineno-8-29" name="__codelineno-8-29" href="#__codelineno-8-29"></a><span class="k">-</span><span class="w"> </span><span class="gs">**Assumption**</span>: [Statement]. <span class="gs">**Risk if wrong**</span>: [Consequence]
-</span><span id="__span-8-30"><a id="__codelineno-8-30" name="__codelineno-8-30" href="#__codelineno-8-30"></a><span class="k">-</span><span class="w"> </span><span class="gs">**Accepted limit**</span>: [What is limited on purpose, and why]
-</span><span id="__span-8-31"><a id="__codelineno-8-31" name="__codelineno-8-31" href="#__codelineno-8-31"></a>
-</span><span id="__span-8-32"><a id="__codelineno-8-32" name="__codelineno-8-32" href="#__codelineno-8-32"></a><span class="gu">### Definition of Done</span>
-</span><span id="__span-8-33"><a id="__codelineno-8-33" name="__codelineno-8-33" href="#__codelineno-8-33"></a><span class="k">- [ ]</span> Every in-scope feature built and tested
-</span><span id="__span-8-34"><a id="__codelineno-8-34" name="__codelineno-8-34" href="#__codelineno-8-34"></a><span class="k">- [ ]</span> [Project-specific criterion]
-</span><span id="__span-8-35"><a id="__codelineno-8-35" name="__codelineno-8-35" href="#__codelineno-8-35"></a><span class="k">- [ ]</span> [Sign-off needed]
-</span></code></pre></div>
-<h3 id="5-risks-dependencies-and-open-questions">5. Risks, Dependencies and Open Questions<a class="headerlink" href="#5-risks-dependencies-and-open-questions" title="Permanent link">&para;</a></h3>
-<div class="language-markdown highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="gu">## Risks and Dependencies</span>
-</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>
-</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="gu">### Key Risks</span>
-</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>| Risk | Likelihood | Impact | Mitigation |
-</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>|------|------------|--------|------------|
-</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>| [Risk] | High / Medium / Low | High / Medium / Low | [Plan] |
-</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>
-</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="gu">### External Dependencies</span>
-</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="k">-</span><span class="w"> </span>[<span class="nl">Dependency</span>]: <span class="na">[owner], [status]</span>
-</span><span id="__span-9-10"><a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>
-</span><span id="__span-9-11"><a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a><span class="gu">### Open Questions</span>
-</span><span id="__span-9-12"><a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a><span class="k">- [ ]</span> [Question]
-</span><span id="__span-9-13"><a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a><span class="k">- [ ]</span> [Question]
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="gu">## MVP Scope</span>
+
+<span class="gu">### Objective</span>
+[The one thing the first release must prove or deliver, in one or two
+sentences.]
+
+<span class="gu">### Success Criteria</span>
+<span class="k">- [ ]</span> [Testable criterion]
+<span class="k">- [ ]</span> [Testable criterion]
+
+<span class="gu">### Features In Scope</span>
+| Feature | Description | Why it cannot wait |
+|---------|-------------|--------------------|
+| [Feature] | [Short description] | [Reason] |
+
+<span class="gu">### Features Out of Scope</span>
+| Feature | Why it can wait | Target phase |
+|---------|-----------------|--------------|
+| [Feature] | [Reason] | [Phase 2, 3 or later] |
+
+<span class="gu">### Journeys the First Release Supports</span>
+<span class="gu">#### Journey 1: [Name]</span>
+<span class="k">1.</span> [Step]
+<span class="k">2.</span> [Step]
+<span class="gs">**Outcome**</span>: [What the user achieves]
+<span class="gs">**Simplified compared with the full vision**</span>: [What is missing or reduced]
+
+<span class="gu">### Assumptions and Accepted Limits</span>
+<span class="k">-</span><span class="w"> </span><span class="gs">**Assumption**</span>: [Statement]. <span class="gs">**Risk if wrong**</span>: [Consequence]
+<span class="k">-</span><span class="w"> </span><span class="gs">**Accepted limit**</span>: [What is limited on purpose, and why]
+
+<span class="gu">### Definition of Done</span>
+<span class="k">- [ ]</span> Every in-scope feature built and tested
+<span class="k">- [ ]</span> [Project-specific criterion]
+<span class="k">- [ ]</span> [Sign-off needed]
+</code></pre></div>
+<h3 id="5-risks-dependencies-and-open-questions">5. Risks, Dependencies and Open Questions</h3>
+<div class="highlight"><pre><span></span><code><span class="gu">## Risks and Dependencies</span>
+
+<span class="gu">### Key Risks</span>
+| Risk | Likelihood | Impact | Mitigation |
+|------|------------|--------|------------|
+| [Risk] | High / Medium / Low | High / Medium / Low | [Plan] |
+
+<span class="gu">### External Dependencies</span>
+<span class="k">-</span><span class="w"> </span>[<span class="nl">Dependency</span>]: <span class="na">[owner], [status]</span>
+
+<span class="gu">### Open Questions</span>
+<span class="k">- [ ]</span> [Question]
+<span class="k">- [ ]</span> [Question]
+</code></pre></div>
 <hr />
-<h2 id="_6">書き方の指針<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<h2 id="_6">書き方の指針</h2>
 <p>推奨すること:</p>
 <ul>
 <li>具体的で測定可能にする。「速くする」より「注文処理時間を 30% 短縮する」がよい。</li>
@@ -2299,34 +2299,34 @@ Analysis がそれを早い段階で質問に変えるため、抜けが設計�
 <li>読み手が業務を知っていると仮定する。当たり前に感じても、課題の説明を書く。</li>
 </ul>
 <hr />
-<h2 id="_7">各セクションの使われ方<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
+<h2 id="_7">各セクションの使われ方</h2>
 <table>
 <thead>
 <tr>
 <th>セクション</th>
-<th>Stage</th>
+<th><abbr title="ライフサイクルの 33 の個別のステップの 1 つ。">Stage</abbr></th>
 <th>使われ方</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Executive Summary</td>
-<td>Intent Capture &amp; Framing</td>
+<td><abbr title="space の intents.json レジストリの 1 行（{uuid, slug, dirName, scope, repos, status}）として追跡される作業単位。">Intent</abbr> Capture &amp; Framing</td>
 <td>課題、ユーザー、期待する成果</td>
 </tr>
 <tr>
 <td>Business Context</td>
-<td>Intent Capture &amp; Framing, Requirements Analysis</td>
+<td><abbr title="space の intents.json レジストリの 1 行（{uuid, slug, dirName, scope, repos, status}）として追跡される作業単位。">Intent</abbr> Capture &amp; Framing, Requirements Analysis</td>
 <td>尋ねる質問と、要件をどこまで掘り下げるか</td>
 </tr>
 <tr>
-<td>Full Scope Vision</td>
-<td>Scope Definition, User Stories, Domain Design</td>
+<td>Full <abbr title="どの stage をどの depth で実行するかを決める、11 の名前付き構成（enterprise、feature、mvp、poc、bugfix、refactor、infra、security-patch、classic、workshop、express）の 1 つ。">Scope</abbr> Vision</td>
+<td><abbr title="どの stage をどの depth で実行するかを決める、11 の名前付き構成（enterprise、feature、mvp、poc、bugfix、refactor、infra、security-patch、classic、workshop、express）の 1 つ。">Scope</abbr> Definition, User Stories, Domain Design</td>
 <td>プロダクトの向かう先、ペルソナとコンポーネント</td>
 </tr>
 <tr>
-<td>First Release Scope</td>
-<td>Scope Definition, Requirements Analysis</td>
+<td>First Release <abbr title="どの stage をどの depth で実行するかを決める、11 の名前付き構成（enterprise、feature、mvp、poc、bugfix、refactor、infra、security-patch、classic、workshop、express）の 1 つ。">Scope</abbr></td>
+<td><abbr title="どの stage をどの depth で実行するかを決める、11 の名前付き構成（enterprise、feature、mvp、poc、bugfix、refactor、infra、security-patch、classic、workshop、express）の 1 つ。">Scope</abbr> Definition, Requirements Analysis</td>
 <td>この作業の境界</td>
 </tr>
 <tr>
@@ -2341,7 +2341,7 @@ Analysis がそれを早い段階で質問に変えるため、抜けが設計�
 </tr>
 <tr>
 <td>Open Questions</td>
-<td>Intent Capture &amp; Framing, Requirements Analysis</td>
+<td><abbr title="space の intents.json レジストリの 1 行（{uuid, slug, dirName, scope, repos, status}）として追跡される作業単位。">Intent</abbr> Capture &amp; Framing, Requirements Analysis</td>
 <td>確認の質問として早い段階で尋ねる</td>
 </tr>
 </tbody>
@@ -2349,7 +2349,7 @@ Analysis がそれを早い段階で質問に変えるため、抜けが設計�
 <p>どの stage が実行されるかは、承認する plan によって決まります。Express や
 Bugfix の plan は、この一部だけを実行します。すべての stage は
 <a href="../../04-phases-and-stages/">Phases and Stages</a>、plan については
-<a href="../../workflow-profiles/">Workflow Profiles</a> を参照してください。</p>
+<a href="../../workflow-profiles/"><abbr title="/aidlc の呼び出しから stage の完了まで、AI-DLC ライフサイクルを端から端まで 1 回実行すること。">Workflow</abbr> Profiles</a> を参照してください。</p>
 
 
 

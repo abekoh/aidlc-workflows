@@ -1961,10 +1961,10 @@
   
 
 
-<h1 id="cursor-ai-dlc">Cursor での AI-DLC<a class="headerlink" href="#cursor-ai-dlc" title="Permanent link">&para;</a></h1>
-<p>Cursor runtime は、フレームワークの harness 配布物の 1 つで、
-<a href="https://cursor.com">Cursor</a> 向けです。1 つのツリーが <strong>Cursor IDE</strong> と
-<strong>Cursor CLI</strong>（<code>agent</code>）の両方に対応します。両者は同じ <code>.cursor/</code> の探索を
+<h1 id="cursor-ai-dlc"><abbr title="Cursor の harness（cursor.com）。">Cursor</abbr> での AI-DLC</h1>
+<p><abbr title="Cursor の harness（cursor.com）。">Cursor</abbr> runtime は、フレームワークの harness 配布物の 1 つで、
+<a href="https://cursor.com"><abbr title="Cursor の harness（cursor.com）。">Cursor</abbr></a> 向けです。1 つのツリーが <strong><abbr title="Cursor の harness（cursor.com）。">Cursor</abbr> IDE</strong> と
+<strong><abbr title="Cursor の harness（cursor.com）。">Cursor</abbr> CLI</strong>（<code>agent</code>）の両方に対応します。両者は同じ <code>.cursor/</code> の探索を
 共有します。1 つの決定論的な core、多数の harness という構成です。engine、
 state machine、audit log、graph、swarm referee、learnings gate はすべての
 配布物でバイト単位で同一で、異なるのはシェル部分だけです。ソース／開発用ツリーは、
@@ -1975,27 +1975,27 @@ Git 管理外のローカルな <code>dist/cursor/</code> に<strong>生成</str
 <code>alwaysApply: true</code> によって自動的に読み込まれます。ルートの <code>AGENTS.md</code> ブロックは
 harness に依存せず、engine ディレクトリが異なる、インストール済みの他の harness と
 共有されます。</p>
-<h2 id="_1">レイアウト<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
-<p>Cursor は、これまでで最も「ネイティブ」な移植です。標準の core 投影をそのまま
+<h2 id="_1">レイアウト</h2>
+<p><abbr title="Cursor の harness（cursor.com）。">Cursor</abbr> は、これまでで最も「ネイティブ」な移植です。標準の core 投影をそのまま
 利用します（<code>emit.ts</code> もドットディレクトリの分割もありません）。配布物は次の
 とおりです。</p>
 <ul>
-<li><strong><code>.cursor/</code></strong> - フレームワークのツリー。Cursor がネイティブな意味を持って読むのは
+<li><strong><code>.cursor/</code></strong> - フレームワークのツリー。<abbr title="Cursor の harness（cursor.com）。">Cursor</abbr> がネイティブな意味を持って読むのは
   一部のサブディレクトリだけです。<code>rules/</code>（常に適用されるオンボーディング、常設の
   メソッドポインタ 1 つと phase のメソッドポインタ 4 つ）、<code>agents/</code>（ネイティブの
   subagent としての 14 個のペルソナ）、<code>skills/</code>（orchestrator、ユーティリティの
   ショートカット、生成された stage の runner）、<code>hooks.json</code> + <code>hooks/</code>（hook の
   配線と adapter）、<code>cli.json</code>（権限）、<code>mcp.json</code>（追加する場合の MCP サーバー）
   です。その隣の engine ディレクトリ（<code>tools/</code>、<code>aidlc-common/</code>、<code>knowledge/</code>、
-  <code>sensors/</code>、<code>scopes/</code>）は Cursor にとって不活性なデータで、同じディレクトリを
+  <code>sensors/</code>、<code>scopes/</code>）は <abbr title="Cursor の harness（cursor.com）。">Cursor</abbr> にとって不活性なデータで、同じディレクトリを
   安全に共有します。</li>
 <li><strong><code>aidlc/</code></strong> - workspace のシェル（engine が読む構築済みの
   <code>aidlc/spaces/default/memory/</code> メソッドツリー）。<code>.cursor/</code> と同じ階層にあります。</li>
-<li><strong><code>AGENTS.md</code></strong> - Cursor が自動的に読む、プロジェクトルートの常時指示。</li>
+<li><strong><code>AGENTS.md</code></strong> - <abbr title="Cursor の harness（cursor.com）。">Cursor</abbr> が自動的に読む、プロジェクトルートの常時指示。</li>
 </ul>
-<h2 id="_2">前提条件<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h2 id="_2">前提条件</h2>
 <ul>
-<li><strong>Cursor</strong> - IDE、または Cursor CLI（
+<li><strong><abbr title="Cursor の harness（cursor.com）。">Cursor</abbr></strong> - IDE、または <abbr title="Cursor の harness（cursor.com）。">Cursor</abbr> CLI（
   <code>curl https://cursor.com/install -fsS | bash</code> でインストールし、<code>agent</code> で
   呼び出します）。どちらもこのインストールの <code>.cursor/</code> を読みます。cursor-agent
   2026.07 で確認しました。hooks（<code>.cursor/hooks.json</code>）と skills
@@ -2003,38 +2003,38 @@ harness に依存せず、engine ディレクトリが異なる、インスト�
 <li><strong>bun</strong> は、ソース開発、またはバージョン付きの手動コピー runtime とその
   <code>install.ts</code> ヘルパーにのみ必要です。ネイティブインストールは <code>aidlc</code> を
   呼び出します。</li>
-<li><strong>名前を指定したモデルには有料の Cursor プラン</strong> - 無料アカウントは <code>Auto</code> しか
-  使えません。tier 分けしたペルソナは<strong>モデルを固定せずに</strong>配布します（Cursor では
+<li><strong>名前を指定したモデルには有料の <abbr title="Cursor の harness（cursor.com）。">Cursor</abbr> プラン</strong> - 無料アカウントは <code>Auto</code> しか
+  使えません。tier 分けしたペルソナは<strong>モデルを固定せずに</strong>配布します（<abbr title="Cursor の harness（cursor.com）。">Cursor</abbr> では
   モデルの利用可否がプランに依存するため、すべての tier は null に投影されます）。
   そのため、すべての agent がセッションのモデルを継承します。<code>--model</code> を渡す
   ヘッドレスの CLI 実行には、それを許可するプランが必要です。Bedrock BYOK は IDE
-  のみです。Pro では静的キー、Teams では IAM ロールを使います（Cursor のモデル設定に
+  のみです。Pro では静的キー、Teams では IAM ロールを使います（<abbr title="Cursor の harness（cursor.com）。">Cursor</abbr> のモデル設定に
   関するドキュメントで確認したもので、ここでは実機確認していません）。CLI は
-  Cursor 自体のバックエンドを通じてモデルを呼び出します。</li>
+  <abbr title="Cursor の harness（cursor.com）。">Cursor</abbr> 自体のバックエンドを通じてモデルを呼び出します。</li>
 </ul>
-<h2 id="_3">インストール<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
-<h3 id="_4">ネイティブチャネル（推奨）<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
-<p><a href="../../18-install-and-lifecycle/">Install and Lifecycle</a> の説明に従ってネイティブの
+<h2 id="_3">インストール</h2>
+<h3 id="_4">ネイティブチャネル（推奨）</h3>
+<p><a href="../../18-install-and-lifecycle/">Install and <abbr title="AI-DLC の方法論全体: AI-Driven Development Life Cycle。">Lifecycle</abbr></a> の説明に従ってネイティブの
 コマンドをインストールしてから、次を実行します。</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">cd</span><span class="w"> </span>your-project
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>aidlc<span class="w"> </span>config<span class="w"> </span>--harness<span class="w"> </span>cursor
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>aidlc<span class="w"> </span>doctor
-</span></code></pre></div>
-<p>Cursor は、git リポジトリにないフォルダではプロジェクトの hooks を飛ばすことが
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>your-project
+aidlc<span class="w"> </span>config<span class="w"> </span>--harness<span class="w"> </span>cursor
+aidlc<span class="w"> </span>doctor
+</code></pre></div>
+<p><abbr title="Cursor の harness（cursor.com）。">Cursor</abbr> は、git リポジトリにないフォルダではプロジェクトの hooks を飛ばすことが
 あり、その場合あなたの承認はまったく記録されません。プロジェクトがまだ git
-リポジトリでない場合は、Cursor で開く前に <code>git init</code> を実行してください（すでに
-開いている場合は、Cursor を完全に再起動します）。<code>aidlc config</code>、コピー版の
+リポジトリでない場合は、<abbr title="Cursor の harness（cursor.com）。">Cursor</abbr> で開く前に <code>git init</code> を実行してください（すでに
+開いている場合は、<abbr title="Cursor の harness（cursor.com）。">Cursor</abbr> を完全に再起動します）。<code>aidlc config</code>、コピー版の
 インストーラー、<code>/aidlc --doctor</code> は、いずれも git リポジトリでない場合にそう
 伝えます。</p>
-<h3 id="_5">バージョン付き手動コピーという代替手段<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
-<p><a href="../../18-install-and-lifecycle/#copy-channel">Install and Lifecycle: Copy Channel</a>
+<h3 id="_5">バージョン付き手動コピーという代替手段</h3>
+<p><a href="../../18-install-and-lifecycle/#copy-channel">Install and <abbr title="AI-DLC の方法論全体: AI-Driven Development Life Cycle。">Lifecycle</abbr>: Copy Channel</a>
 の説明に従って、特定のリリースの <code>aidlc-copy-runtime-X.Y.Z.tar.gz</code> をダウンロードして
 展開し、そのバージョンの投影をインストールします。</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>bun<span class="w"> </span><span class="s2">"</span><span class="nv">$RUNTIME_ROOT</span><span class="s2">/cursor/install.ts"</span><span class="w"> </span>your-project
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code>bun<span class="w"> </span><span class="s2">"</span><span class="nv">$RUNTIME_ROOT</span><span class="s2">/cursor/install.ts"</span><span class="w"> </span>your-project
+</code></pre></div>
 <p>コピー版のインストーラーは単一 harness 向けです。ルートのセクションには専用の
 <code>AIDLC CURSOR</code> マーカーを使い、<code>aidlc config</code> の所有権ベースラインは書き込みません。
-複数 harness のプロジェクトでは、代わりに <code>aidlc config --harness cursor</code> で Cursor を
+複数 harness のプロジェクトでは、代わりに <code>aidlc config --harness cursor</code> で <abbr title="Cursor の harness（cursor.com）。">Cursor</abbr> を
 追加してください。コピー版のインストーラーは、<code>aidlc config</code> がすでに管理している
 ルートのブロックを拒否します。</p>
 <p>インストーラーはコピー全体を事前確認し、プロジェクト所有のファイルとの衝突を拒否し、
@@ -2052,16 +2052,16 @@ harness に依存せず、engine ディレクトリが異なる、インスト�
 シェルは、engine が読む構築済みの <code>aidlc/spaces/default/memory/</code> メソッドツリーを
 含みます。これがないと <code>/aidlc --doctor</code> の「workspace shell ready」チェックが
 失敗します。</p>
-<p>Cursor IDE でプロジェクトを開き（またはそこで <code>agent</code> を起動し）、
+<p><abbr title="Cursor の harness（cursor.com）。">Cursor</abbr> IDE でプロジェクトを開き（またはそこで <code>agent</code> を起動し）、
 <code>/aidlc --doctor</code> を実行してから、<code>/aidlc</code> に続けて作りたいものを入力します。
 ネイティブのユーティリティのショートカットは <code>/aidlc-status</code>、
 <code>/aidlc-jump --stage &lt;slug&gt;</code>（または <code>--phase &lt;name&gt;</code>）、<code>/aidlc-scope &lt;name&gt;</code> です。</p>
-<h2 id="harness">この harness での違い<a class="headerlink" href="#harness" title="Permanent link">&para;</a></h2>
+<h2 id="harness">この harness での違い</h2>
 <ul>
 <li><strong>質問は番号付きの文章の選択肢として表示されます</strong>（構造化質問のウィジェットは
   ありません）。<code>[Answer]:</code> タグを持つ質問ファイルが引き続き正の情報源です。</li>
 <li><strong>hooks は <code>.cursor/hooks.json</code> に載り</strong>、AIDLC の adapter
-  （<code>.cursor/hooks/aidlc-cursor-adapter.ts</code>）を経由します。adapter は Cursor の
+  （<code>.cursor/hooks/aidlc-cursor-adapter.ts</code>）を経由します。adapter は <abbr title="Cursor の harness（cursor.com）。">Cursor</abbr> の
   camelCase の hook イベント（<code>sessionStart</code>、<code>sessionEnd</code>、<code>beforeSubmitPrompt</code>、
   <code>preToolUse</code>、<code>postToolUse</code>、<code>postToolUseFailure</code>、<code>preCompact</code>、<code>stop</code>）を、
   バイト単位で共有する core の hook 本体に対応付けます（tool 呼び出し前の guard は
@@ -2069,50 +2069,50 @@ harness に依存せず、engine ディレクトリが異なる、インスト�
   human-turn の記録、tool の実行前の state-transition、reviewer の読み取り scope、
   review-freeze、plan-approval の各 guard、write/edit 時の audit + sensors、失敗した
   Task の帰属の後始末、シェル実行時の stage-graph の再構築、コンパクション前の state
-  の検証です。<strong>PreToolUse の guard</strong> は、Cursor の
+  の検証です。<strong>PreToolUse の guard</strong> は、<abbr title="Cursor の harness（cursor.com）。">Cursor</abbr> の
   <code>{"permission":"allow"|"deny"}</code> という stdout チャネルで応答し（<code>deny</code> には
   <code>agent_message</code> を追加できます）、<code>failClosed: true</code> で登録します。空の stdout は
   不正な JSON なので IDE は呼び出しをブロックし、不正な形式の入力でも操作を拒否
   します。guard が欠けているかクラッシュした場合は、他のすべての harness と同じく
-  何も拒否せず、<code>doctor</code> がその名前を示します。Cursor はシェル tool を <code>Shell</code> と
+  何も拒否せず、<code>doctor</code> がその名前を示します。<abbr title="Cursor の harness（cursor.com）。">Cursor</abbr> はシェル tool を <code>Shell</code> と
   呼び、adapter はこれを core の hooks の <code>Bash</code> に対応付けます。ファイルを <code>path</code> に
   持つ <code>StrReplace</code> として届く編集は <code>Edit</code> として扱うため、他の編集と同じように
-  記録、チェックされます。Cursor の第一級の <code>Delete</code> tool（この harness 固有で、
+  記録、チェックされます。<abbr title="Cursor の harness（cursor.com）。">Cursor</abbr> の第一級の <code>Delete</code> tool（この harness 固有で、
   他ではすべて削除はシェル経由）は、reviewer scope の guard には書き込みとして提示
   するため、Unit に限定された reviewer が兄弟の Unit の成果物を削除することは
   できません。シェルのペイロードに入れ子になった <code>cwd</code>/<code>working_directory</code>
-  フィールドは、共有の guard の契約に引き上げるため、相対パスの読み書きは Cursor が
+  フィールドは、共有の guard の契約に引き上げるため、相対パスの読み書きは <abbr title="Cursor の harness（cursor.com）。">Cursor</abbr> が
   実行する場所を基準にチェックされます。</li>
-<li><strong>転送ループの強制は助言にとどまります。</strong> Cursor の <code>stop</code> hook は停止を拒否できない
+<li><strong>転送ループの強制は助言にとどまります。</strong> <abbr title="Cursor の harness（cursor.com）。">Cursor</abbr> の <code>stop</code> hook は停止を拒否できない
   ため、core の stop hook が <code>block</code> と応答すると、adapter は代わりに後続を促す
-  メッセージを表示します（opencode と同じ姿勢です）。ホストの <code>loop_limit</code> は、
-  Cursor のデフォルトの 5 ではなく 10 です。これは core の自律実行で進捗がない場合の
+  メッセージを表示します（<abbr title="opencode の harness（opencode.ai）。">opencode</abbr> と同じ姿勢です）。ホストの <code>loop_limit</code> は、
+  <abbr title="Cursor の harness（cursor.com）。">Cursor</abbr> のデフォルトの 5 ではなく 10 です。これは core の自律実行で進捗がない場合の
   上限 8 をカバーします。実際の規律は conductor skill の転送ループです。</li>
 <li><strong>バックグラウンドの agent は脇役の worker です。</strong> フォアグラウンドのチャットで
-  workflow が動いている間にあなたが起動する Cursor のバックグラウンド agent
+  workflow が動いている間にあなたが起動する <abbr title="Cursor の harness（cursor.com）。">Cursor</abbr> のバックグラウンド agent
   （レビュー、テスト実行、コード変更）は、その workflow の対象外です。セッション開始時
   には workflow のコンテキストの代わりに短い注記を受け取ります。その内容は、workflow は
   フォアグラウンドのチャットのもので、<code>/aidlc</code> や AIDLC の workflow コマンドを実行せず、
   <code>aidlc/</code> や <code>.cursor/</code> 配下の AIDLC 自体のファイル（hooks、tools、skills、agents、
   <code>aidlc</code> の rules）も編集しない、というものです。<code>.cursor/mcp.json</code> のようなあなた
-  自身の Cursor の設定は構いません。読み取りと
+  自身の <abbr title="Cursor の harness（cursor.com）。">Cursor</abbr> の設定は構いません。読み取りと
   <code>bun .cursor/tools/aidlc.ts engine status</code> も構いません。その停止には転送の促しは
   なく、そのプロンプトは人のターンに数えず、そのセッション終了は記録しません。何も
   ブロックはしません。注記が唯一の guard なので、それを無視する agent は、どの harness
   で 2 つ目のセッションがそうできるのと同じように、workflow を進めることができます。
-  Cursor がバックグラウンド agent であると示すのは <code>sessionStart</code>、
+  <abbr title="Cursor の harness（cursor.com）。">Cursor</abbr> がバックグラウンド agent であると示すのは <code>sessionStart</code>、
   <code>beforeSubmitPrompt</code>、<code>sessionEnd</code> だけなので、adapter は会話のその後の停止のために
   このフラグを <code>aidlc/.aidlc-engine/sessions/cursor-subagents/</code> に記録し、<code>sessionEnd</code>
   で削除します。記録を書けない場合、agent は通常どおり動作し、その停止にはフォア
   グラウンド向けの促しが出ます。</li>
-<li><strong>本当のセッション終了の瞬間があります</strong>（Codex と異なります）。<code>sessionEnd</code> が
+<li><strong>本当のセッション終了の瞬間があります</strong>（<abbr title="OpenAI Codex CLI の harness。">Codex</abbr> と異なります）。<code>sessionEnd</code> が
   発火するため、<code>SESSION_ENDED</code> の audit イベントが出力されます。コンパクション前の
   検証も発火します（<code>preCompact</code>）。</li>
 <li><strong>ペルソナはネイティブの subagent です。</strong> <code>.cursor/agents/</code> の 14 個のペルソナの
   <code>.md</code> ファイルは、frontmatter の <code>name</code> で検出されます。conductor はほとんどの
   stage ではそれらをインラインで引き受け、<code>task</code> tool で委譲します。worker agent には
   <code>task</code> tool がないため、委譲先がさらに委譲することはできません。</li>
-<li><strong>subagent の識別は再構成します。</strong> Cursor は hook のペイロードに subagent ごとの
+<li><strong>subagent の識別は再構成します。</strong> <abbr title="Cursor の harness（cursor.com）。">Cursor</abbr> は hook のペイロードに subagent ごとの
   識別情報を出さない（<code>subagentStart</code>/<code>subagentStop</code> イベントは文書化されていますが、
   CLI では一度も発火しません）ため、adapter は
   <code>aidlc/.aidlc-engine/sessions/cursor-subagents/</code> 配下の保護されたプロジェクトローカルな
@@ -2122,29 +2122,29 @@ harness に依存せず、engine ディレクトリが異なる、インスト�
   （subagent の会話はどちらのイベントも受け取りません）、各 Task の起動はその agent を
   記録し、reviewer の読み取り scope の強制は、登録された最上位セッションではない
   会話からの呼び出しを帰属させます。親の次の同期 Task のディスパッチが、前の記録を
-  引退させてログに記録します（Cursor CLI は Task の <code>postToolUse</code> を出しません）。
+  引退させてログに記録します（<abbr title="Cursor の harness（cursor.com）。">Cursor</abbr> CLI は Task の <code>postToolUse</code> を出しません）。
   reviewer が稼働している間は、親をまたぐ本当の曖昧さは常に保守的に扱うため、
   reviewer scope の強制を無効にすることはできません。委譲された tool は、祖先の削除や
   引用符なしのシェルの glob／文字クラスのパスを通じた場合を含め、コマンドが指すパスで
   台帳やディスパッチ記録を書き込み、移動、削除することも、それらを直接名指しする
   こともできません。委譲の証人が 1 つでも稼働中なのに主台帳が欠けているか読めない
   場合、委譲先 agent の帰属を失わないように、操作はフェイルクローズします。委譲先は、
-  メインの会話と同じく、同じ AI-DLC のチェックと Cursor 自体の承認のもとで、ビルド、
+  メインの会話と同じく、同じ AI-DLC のチェックと <abbr title="Cursor の harness（cursor.com）。">Cursor</abbr> 自体の承認のもとで、ビルド、
   テスト、検索、与えられた AI-DLC コマンドを実行します。reviewer の読み取り scope か
   state-transition のチェックがその作業で有効な間は、指定したパスで台帳やディスパッチ
   記録を書き込み、移動、削除する Shell コマンドは拒否され、記録を書けない Task は
-  開始しません。両方のチェックが無効化されている場合（Guard Policy off でそうなります）、
+  開始しません。両方のチェックが無効化されている場合（<abbr title="1 件の作業で guard がどこまで退くかを決める intent ごとの設定（strict、relaxed、off）。">Guard Policy</abbr> off でそうなります）、
   これらの委譲先の制限はどれも適用されません。</li>
-<li><strong>生成される stage と scope の runner は、明示的な呼び出しのみです。</strong> Cursor は、
+<li><strong>生成される stage と scope の runner は、明示的な呼び出しのみです。</strong> <abbr title="Cursor の harness（cursor.com）。">Cursor</abbr> は、
   plugin の runner を含む生成された runner の skill に
   <code>disable-model-invocation: true</code> を受け取るため、通常のコーディングのプロンプトで
   state を変更する workflow のショートカットが自動的に有効になることはありません。</li>
 <li><strong>ユーティリティのショートカットはネイティブの skill です。</strong> <code>/aidlc-status</code>、
   <code>/aidlc-jump</code>、<code>/aidlc-scope</code> は、2 つ目の engine の経路を作らずに、スラッシュ
   メニューでの見つけやすさを高めます。すべて <code>disable-model-invocation: true</code> を持ち、
-  Cursor はユーザーが選んだ場合にのみ呼び出します。旧来の <code>.cursor/commands/</code> は
+  <abbr title="Cursor の harness（cursor.com）。">Cursor</abbr> はユーザーが選んだ場合にのみ呼び出します。旧来の <code>.cursor/commands/</code> は
   配布しません。</li>
-<li><strong>メソッドの rule は import ではなく、読むよう指示するものです。</strong> Cursor の rules は
+<li><strong>メソッドの rule は import ではなく、読むよう指示するものです。</strong> <abbr title="Cursor の harness（cursor.com）。">Cursor</abbr> の rules は
   <code>@</code> import の行を展開しません。<code>.cursor/rules/aidlc.mdc</code> は常に適用され、アクティブな
   space の org/team/project ファイルを指します。4 つの
   <code>.cursor/rules/aidlc-phase-*.mdc</code> rule は agent が判断するもので、関係がある場合に
@@ -2155,11 +2155,11 @@ harness に依存せず、engine ディレクトリが異なる、インスト�
   管理外にコピーした <code>aidlc/.aidlc-engine/active-memory/</code> を読みます。
   <code>/aidlc space &lt;name&gt;</code> はそのコピーを書き換え、rules は書き換えません。</li>
 <li><strong>Construction の swarm は task tool のファンアウトとしてのみ実行されます</strong>
-  （<code>AIDLC_USE_SWARM=1</code> は何もしないことを明示的に通知します。Workflow tool は
+  （<code>AIDLC_USE_SWARM=1</code> は何もしないことを明示的に通知します。<abbr title="/aidlc の呼び出しから stage の完了まで、AI-DLC ライフサイクルを端から端まで 1 回実行すること。">Workflow</abbr> tool は
   存在しません）。</li>
 <li><strong>ステータス行やウェルカムメッセージはありません</strong> - <code>/aidlc-status</code>（または
   <code>/aidlc --status</code>）と gate の進捗行を使ってください。</li>
-<li><strong>Tab 補完はこのインストールの影響を受けません</strong> - 設定にかかわらず、Cursor 自体の
+<li><strong>Tab 補完はこのインストールの影響を受けません</strong> - 設定にかかわらず、<abbr title="Cursor の harness（cursor.com）。">Cursor</abbr> 自体の
   モデルで動作します。</li>
 <li><strong>権限</strong>: <code>.cursor/cli.json</code> は AI-DLC 自体の workflow コマンドだけを事前承認します。
   engine コマンド、<code>doctor</code>、<code>version</code>、<code>status</code>（および <code>--doctor</code>、<code>--version</code>、
@@ -2169,51 +2169,51 @@ harness に依存せず、engine ディレクトリが異なる、インスト�
   （<code>config flags --clear-bypass &lt;switch&gt; --yes</code>）、および <code>aidlc-*.ts</code> の tool です
   （プロジェクトレベルの <code>cli.json</code> が持つのは権限だけです）。ネイティブインストールは、
   インストール済みの <code>aidlc</code> コマンドとして実行する同じコマンドと、<code>aidlc engine ...</code> を
-  事前承認します。その他のすべてのシェルコマンドは、あなたの Cursor の承認設定に
+  事前承認します。その他のすべてのシェルコマンドは、あなたの <abbr title="Cursor の harness（cursor.com）。">Cursor</abbr> の承認設定に
   従います。他のあらゆる <code>config</code> の変更（チェックをオフにすることも含む）、マシン上の
   AI-DLC インストールを変更するコマンド（<code>use</code>、<code>update</code>、<code>rollback</code>、<code>uninstall</code>、
   <code>system</code>）、その背後の tool スクリプトも含まれます。</li>
 <li><strong>MCP サーバー</strong>: 同梱はありません。必要な場合は <code>.cursor/mcp.json</code> に自分で設定して
   ください。</li>
 <li><strong>ヘッドレスの <code>agent -p</code> 実行は承認ゲートを通過できません。</strong> 人の在席の記録は
-  <code>beforeSubmitPrompt</code> に載っており、Cursor は対話的な送信に対してのみこれを発火します
+  <code>beforeSubmitPrompt</code> に載っており、<abbr title="Cursor の harness（cursor.com）。">Cursor</abbr> は対話的な送信に対してのみこれを発火します
   （cursor-agent 2026.07 で確認）。そのため print モードの実行は <code>HUMAN_TURN</code> を記録
   せず、gate のある stage は、無人のモデルが自分の作業を承認することを許すのではなく、
   設計どおり承認を拒否します。ヘッドレスモードは、読み取り専用のユーティリティ
   （<code>--status</code>、<code>--doctor</code>、<code>--version</code>）と、自律実行の Construction（gate に人がいない
-  ため対象外）に使ってください。gate のある workflow は対話型の Cursor セッションで
-  実行してください。これはフレームワークの在席 gate の性質であり、Cursor の制限では
+  ため対象外）に使ってください。gate のある workflow は対話型の <abbr title="Cursor の harness（cursor.com）。">Cursor</abbr> セッションで
+  実行してください。これはフレームワークの在席 gate の性質であり、<abbr title="Cursor の harness（cursor.com）。">Cursor</abbr> の制限では
   ありません。どの harness も、人のプロンプトのイベントから在席を記録します。</li>
-<li><strong>セッション内の設定は対話形式です。</strong> Cursor のチャットで <code>/aidlc --config [section]</code>
+<li><strong>セッション内の設定は対話形式です。</strong> <abbr title="Cursor の harness（cursor.com）。">Cursor</abbr> のチャットで <code>/aidlc --config [section]</code>
   を使うと、conductor が選択内容を集めてから、正確で決定論的な config フラグを適用
   します。</li>
 </ul>
-<h2 id="_6">インストールの確認<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>bun<span class="w"> </span>.cursor/tools/aidlc-utility.ts<span class="w"> </span>doctor<span class="w">        </span><span class="c1"># all checks pass on a fresh copy in a git repository</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>agent<span class="w"> </span>-p<span class="w"> </span><span class="s2">"/aidlc --status"</span><span class="w"> </span>--output-format<span class="w"> </span>text<span class="w"> </span>--trust<span class="w">   </span><span class="c1"># /aidlc --status through the CLI</span>
-</span></code></pre></div>
-<p>doctor の Cursor 固有のチェックは、<code>.cursor/hooks.json</code> の hook の配線、
+<h2 id="_6">インストールの確認</h2>
+<div class="highlight"><pre><span></span><code>bun<span class="w"> </span>.cursor/tools/aidlc-utility.ts<span class="w"> </span>doctor<span class="w">        </span><span class="c1"># all checks pass on a fresh copy in a git repository</span>
+agent<span class="w"> </span>-p<span class="w"> </span><span class="s2">"/aidlc --status"</span><span class="w"> </span>--output-format<span class="w"> </span>text<span class="w"> </span>--trust<span class="w">   </span><span class="c1"># /aidlc --status through the CLI</span>
+</code></pre></div>
+<p>doctor の <abbr title="Cursor の harness（cursor.com）。">Cursor</abbr> 固有のチェックは、<code>.cursor/hooks.json</code> の hook の配線、
 <code>.cursor/cli.json</code> の AI-DLC コマンドの事前承認、<code>.cursor/rules/aidlc.mdc</code> の常設の
 rule、4 つすべての phase rule のポインタ、そしてプロジェクトが git リポジトリに
 あるかどうかです。</p>
 <blockquote>
-<p><strong>スクリプトの落とし穴: Cursor CLI は常に 0 で終了します。</strong> ヘッドレスの
+<p><strong>スクリプトの落とし穴: <abbr title="Cursor の harness（cursor.com）。">Cursor</abbr> CLI は常に 0 で終了します。</strong> ヘッドレスの
 <code>agent -p "&lt;prompt&gt;"
 --output-format text --trust</code> は、実行がエラーになっても終了コード 0 を返すため、
 CI のチェックは終了ステータスではなく、出力されたテキストを検証してください。
 名前を指定したモデル（<code>--model</code>）には有料プランが必要です。ない場合は <code>Auto</code> を
 使ってください。</p>
 </blockquote>
-<h2 id="_7">次のステップ<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
+<h2 id="_7">次のステップ</h2>
 <p>インストールと確認は終わりましたか。方法論はどの harness でも同じです。
 harness に依存しない章を読み進めてください。</p>
 <ul>
-<li><a href="../../02-your-first-workflow/">Your First Workflow</a> - 注釈付きのエンドツーエンドの実行例。</li>
+<li><a href="../../02-your-first-workflow/">Your First <abbr title="/aidlc の呼び出しから stage の完了まで、AI-DLC ライフサイクルを端から端まで 1 回実行すること。">Workflow</abbr></a> - 注釈付きのエンドツーエンドの実行例。</li>
 <li><a href="../../04-phases-and-stages/">Phases and Stages</a> - 5 つの phase と 33 個の stage。</li>
-<li><a href="../../05-scopes-and-depth/">Scopes, Depth, and Test Strategy</a> - 実行を適切な規模にする。</li>
+<li><a href="../../05-scopes-and-depth/">Scopes, <abbr title="各 stage がどれだけ詳しく出力するかを制御する 3 つの詳細度（Minimal、Standard、Comprehensive）の 1 つ。">Depth</abbr>, and Test Strategy</a> - 実行を適切な規模にする。</li>
 <li><a href="../../glossary/">Glossary</a> - すべての用語の定義。</li>
 </ul>
-<p>その他の harness: <a href="../opencode/">opencode での AI-DLC</a> · <a href="../">harness ファミリーの索引</a>。</p>
+<p>その他の harness: <a href="../opencode/"><abbr title="opencode の harness（opencode.ai）。">opencode</abbr> での AI-DLC</a> · <a href="../">harness ファミリーの索引</a>。</p>
 
 
 

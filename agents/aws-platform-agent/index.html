@@ -1883,18 +1883,18 @@
   
 
 
-<h1 id="aws-platform-agent">AWS Platform Agent<a class="headerlink" href="#aws-platform-agent" title="Permanent link">&para;</a></h1>
+<h1 id="aws-platform-agent">AWS Platform <abbr title="同梱される 14 の persona の 1 つ。">Agent</abbr></h1>
 <blockquote>
-<p><strong>Agent 詳細解説</strong> · <a href="../../00-introduction/">User Guide</a> › <a href="../../06-agents/">Agents</a> › <a href="../">詳細解説</a> · 技術リファレンス: <a href="../../../../docs/reference/agents/aws-platform-agent/">aws-platform-agent</a></p>
+<p><strong><abbr title="同梱される 14 の persona の 1 つ。">Agent</abbr> 詳細解説</strong> · <a href="../../00-introduction/">User Guide</a> › <a href="../../06-agents/">Agents</a> › <a href="../">詳細解説</a> · 技術リファレンス: <a href="../../../../docs/reference/agents/aws-platform-agent/">aws-platform-agent</a></p>
 </blockquote>
 <p>aidlc-aws-platform-agent は、あなたの AWS ソリューションアーキテクト兼インフラエンジニアです。アプリケーションアーキテクチャを、AWS サービスの選定、CDK/CloudFormation テンプレート、環境プロビジョニング戦略に落とし込みます。そのインフラの判断はすべて、コストを意識し、既定で安全で、AWS Well-Architected Framework に照らして検証されています。</p>
 <p>aidlc-aws-platform-agent は2つの stage を主担当し、ほかの5つを支援します。AWS CLI コマンド、CDK の操作、インフラ検証ツールの実行には Bash を使うことが想定されています。</p>
-<h2 id="stage">主担当の Stage<a class="headerlink" href="#stage" title="Permanent link">&para;</a></h2>
+<h2 id="stage">主担当の <abbr title="ライフサイクルの 33 の個別のステップの 1 つ。">Stage</abbr></h2>
 <table>
 <thead>
 <tr>
-<th>Stage</th>
-<th>Phase</th>
+<th><abbr title="ライフサイクルの 33 の個別のステップの 1 つ。">Stage</abbr></th>
+<th><abbr title="ライフサイクルの 5 つの大きな区分の 1 つ: Initialization (0)、Ideation (1)、Inception (2)、Construction (3)、Operation (4)。">Phase</abbr></th>
 <th>説明</th>
 </tr>
 </thead>
@@ -1911,12 +1911,12 @@
 </tr>
 </tbody>
 </table>
-<h2 id="stage_1">支援する Stage<a class="headerlink" href="#stage_1" title="Permanent link">&para;</a></h2>
+<h2 id="stage_1">支援する <abbr title="ライフサイクルの 33 の個別のステップの 1 つ。">Stage</abbr></h2>
 <table>
 <thead>
 <tr>
-<th>Stage</th>
-<th>Phase</th>
+<th><abbr title="ライフサイクルの 33 の個別のステップの 1 つ。">Stage</abbr></th>
+<th><abbr title="ライフサイクルの 5 つの大きな区分の 1 つ: Initialization (0)、Ideation (1)、Inception (2)、Construction (3)、Operation (4)。">Phase</abbr></th>
 <th>貢献内容</th>
 </tr>
 </thead>
@@ -1948,11 +1948,11 @@
 </tr>
 </tbody>
 </table>
-<h2 id="_1">何が起こるか<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<h2 id="_1">何が起こるか</h2>
 <p>aidlc-aws-platform-agent が稼働すると、AWS アカウント構成、既存インフラ、コストの制約、コンプライアンス要件を質問します。CDK/CloudFormation の仕様、VPC トポロジー、IAM ポリシー、環境ティアごとのコスト見積もりを含むインフラ設計を作成します。サービスの利用可否や既存の構成を確認するために、AWS CLI コマンドを実行することがあります。</p>
-<h2 id="_2">協働の仕方<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h2 id="_2">協働の仕方</h2>
 <p>aidlc-aws-platform-agent は、aidlc-architect-agent からアプリケーショントポロジーを、aidlc-devsecops-agent からセキュリティ要件を受け取ります。監視インフラと runbook の統合では aidlc-operations-agent と協働します。プロビジョニングした環境は、デプロイ先として aidlc-pipeline-deploy-agent に引き渡します。</p>
-<h2 id="_3">主な原則<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<h2 id="_3">主な原則</h2>
 <ul>
 <li>すべてのインフラの判断は、Well-Architected の6つの柱すべてに照らして説明できなければならない</li>
 <li>すべてのリソースはコードで定義する。コンソールでの変更は drift である</li>

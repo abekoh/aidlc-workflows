@@ -2071,20 +2071,20 @@
   
 
 
-<h1 id="_1">セッション管理<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
+<h1 id="_1">セッション管理</h1>
 <p>1 つの workflow は、複数の harness セッションにまたがることがあります。AI-DLC は進捗をすべてディスクに保存するので、いつでも再開、やり直し、ジャンプ、新規開始ができます。</p>
 <blockquote>
 <p><strong>harness に関する注記。</strong> セッションの再開はすべての harness で動きます（状態は harness ではなく
 intent の record dir にあります）。セッションの<em>ライフサイクルイベント</em>は異なります。Claude Code は
-<code>SESSION_STARTED/RESUMED/ENDED</code> と <code>SESSION_COMPACTED</code> を発行します。Kiro CLI が発行するのは
-<code>SESSION_STARTED</code> だけです。Kiro IDE は <code>SESSION_STARTED</code> を発行し、プロンプトが以前のチャットに
-戻ったときには <code>SESSION_RESUMED</code> を発行します。Codex は <code>SESSION_ENDED</code> を推定し、その後
+<code>SESSION_STARTED/RESUMED/ENDED</code> と <code>SESSION_COMPACTED</code> を発行します。<abbr title="Kiro の harness。">Kiro</abbr> CLI が発行するのは
+<code>SESSION_STARTED</code> だけです。<abbr title="Kiro の harness。">Kiro</abbr> IDE は <code>SESSION_STARTED</code> を発行し、プロンプトが以前のチャットに
+戻ったときには <code>SESSION_RESUMED</code> を発行します。<abbr title="OpenAI Codex CLI の harness。">Codex</abbr> は <code>SESSION_ENDED</code> を推定し、その後
 compact-source の <code>SessionStart</code> を通じてミッションを再注入します。<a href="../harnesses/">他の harness で動かす</a>を参照してください。</p>
 </blockquote>
 <hr />
-<h2 id="_2">再開の流れ<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h2 id="_2">再開の流れ</h2>
 <p>新しいセッションで引数なしの <code>/aidlc</code> を実行し、アクティブな intent の <code>aidlc-state.md</code> が存在する場合、AI-DLC は <code>/aidlc --resume</code> と同じように、作業が止まった箇所から続けます。作業が止まった時点で回答待ちの質問があれば、AI-DLC は同じ文言でもう一度尋ね、回答を待ってから先に進みます。待っている質問がなければ、どこから再開したかを伝えます。チームメイトが未回答のまま残した質問も同じです。そのプロジェクトを clone して、AI-DLC が示す進行中の作業からそのチームメイトの作業を選ぶと、先に進む前にその質問が尋ねられます。別のことをしたい場合は、そう伝えてください。現在の stage のやり直し、stage へのジャンプ、新規開始ができます。</p>
-<pre class="mermaid"><code>flowchart TD
+<div class="highlight"><pre><span></span><code>flowchart TD
     START(["/aidlc invoked"])
     MODE{"Invocation"}
     STATE_EXISTS{"aidlc-state.md\nexists?"}
@@ -2113,11 +2113,12 @@ compact-source の <code>SessionStart</code> を通じてミッションを再�
     style START fill:#e1bee7,stroke:#7b1fa2,color:#000
     style OTHER fill:#bbdefb,stroke:#1565c0,color:#000
     style CONTINUE fill:#c8e6c9,stroke:#388e3c,color:#000
-    style NO_STATE fill:#ffcdd2,stroke:#c62828,color:#000</code></pre>
+    style NO_STATE fill:#ffcdd2,stroke:#c62828,color:#000
+</code></pre></div>
 <!-- Text fallback: bare /aidlc with state carries on like /aidlc --resume; you can ask to redo, jump, or start fresh at any time; without state it starts with a plan proposal. /aidlc --resume with state clears a park marker if needed and continues directly; without state it errors. /aidlc --resume --stage jumps to the named stage. -->
 
 <p>コマンドから park するには <code>/aidlc park</code> を使います。engine が park コマンドを指定し、conductor がどこで止まったかを報告します。<code>/aidlc --resume</code> で再び始められます。</p>
-<h3 id="_3">やり直し、ジャンプ、新規開始<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<h3 id="_3">やり直し、ジャンプ、新規開始</h3>
 <p>引数なしの <code>/aidlc</code> は、最後のチェックポイントから再開します。ほかの操作は、いつでも自分の言葉で依頼できます。</p>
 <table>
 <thead>
@@ -2179,9 +2180,9 @@ Redo、Request Changes、計画の再承認では、ステップは最初から�
 付けたチェックだけが有効です。ビルド開始後に計画を編集した場合も最初からになります。
 ビルド前に編集した計画は、ほかの計画と同じように途中から再開します。</p>
 <hr />
-<h2 id="compaction">コンテキストの compaction<a class="headerlink" href="#compaction" title="Permanent link">&para;</a></h2>
+<h2 id="compaction">コンテキストの compaction</h2>
 <p>Claude Code は、コンテキストウィンドウがいっぱいになると、以前の会話コンテキストを自動的に要約します。これを <strong>compaction</strong> と呼びます。この実装には、compaction が起きても workflow の状態を保つための保護策があります。</p>
-<h3 id="_4">保持されるものと失われるもの<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<h3 id="_4">保持されるものと失われるもの</h3>
 <table>
 <thead>
 <tr>
@@ -2208,14 +2209,14 @@ Redo、Request Changes、計画の再承認では、ステップは最初から�
 </tr>
 </tbody>
 </table>
-<h3 id="compaction_1">compaction の後に復旧する方法<a class="headerlink" href="#compaction_1" title="Permanent link">&para;</a></h3>
+<h3 id="compaction_1">compaction の後に復旧する方法</h3>
 <ol>
 <li><code>/aidlc</code> を実行します。AI-DLC は状態ファイルを読み、作業が止まった箇所から続けます</li>
 <li>進行中だった stage をもう一度実行させたい場合は、やり直しを依頼します。Construction が Unit を 1 つずつ進めている場合、再開時のコンテキストにはアクティブな Unit がいるステップ（例: <code>Current Step: code-generation for unit beta</code>）が示され、Redo はその Unit のステップだけをやり直します。ほかの Unit の完了済み作業は承認されたままです</li>
 </ol>
 <p>compaction は、長いセッションでは普通に起きることです。状態ファイルとディスク上の artifact があるので、完了した作業は失われません。</p>
 <hr />
-<h2 id="workflow">workflow の途中でモデルを変える<a id="changing-model-mid-workflow"></a><a class="headerlink" href="#workflow" title="Permanent link">&para;</a></h2>
+<h2 id="workflow">workflow の途中でモデルを変える<a id="changing-model-mid-workflow"></a></h2>
 <p>実行中のチャット内で別のモデルに切り替えると、時間がかかり、多くのトークンを消費します。
 新しいモデルは、回答する前に会話全体を読み直すためです。Claude モデルでは、会話の
 プロバイダー側キャッシュは 1 つのモデルに属するため、何も引き継がれません。同じチャットで
@@ -2227,44 +2228,44 @@ effort レベルを変えた場合も、通常はキャッシュが破棄され�
    park されます（<a href="../07-interaction-modes/">対話モード</a>を参照）。<code>/aidlc park</code> でも、
    現在の位置で park できます。</li>
 <li>新しいチャットまたはセッションを開き、そこで新しいモデルと effort を選びます。
-   Kiro IDE では、チャットパネルの agent picker で <strong>aidlc</strong> agent も選んでください。
-   新しいチャットは Kiro の Default agent で始まるためです
-   （<a href="../harnesses/kiro/#start-ai-dlc-in-a-kiro-ide-chat">Kiro IDE のチャットで AI-DLC を始める</a>を参照）。</li>
+   <abbr title="Kiro の harness。">Kiro</abbr> IDE では、チャットパネルの agent picker で <strong>aidlc</strong> agent も選んでください。
+   新しいチャットは <abbr title="Kiro の harness。">Kiro</abbr> の Default agent で始まるためです
+   （<a href="../harnesses/kiro/#start-ai-dlc-in-a-kiro-ide-chat"><abbr title="Kiro の harness。">Kiro</abbr> IDE のチャットで AI-DLC を始める</a>を参照）。</li>
 <li><code>/aidlc --resume</code> を実行します。新しいチャットは、古い会話ではなくディスクから、
    保存された状態、artifact、監査証跡を読み、workflow が止まった箇所から
    続けます。</li>
 </ol>
 <p>古いチャットで話し合ったがファイルに書かなかったことは、引き継がれません。そのため、
-stage の終わりが最適なタイミングです。Codex CLI では、<code>/aidlc</code> の代わりに
+stage の終わりが最適なタイミングです。<abbr title="OpenAI Codex CLI の harness。">Codex</abbr> CLI では、<code>/aidlc</code> の代わりに
 <code>$aidlc</code> と入力します。どのモデルと effort を選ぶかは、
 <a href="../18-install-and-lifecycle/#choosing-a-model-and-effort">モデルと effort の選び方</a>を参照してください。</p>
 <hr />
-<h2 id="stage">stage のジャンプ<a class="headerlink" href="#stage" title="Permanent link">&para;</a></h2>
+<h2 id="stage">stage のジャンプ</h2>
 <p>utility コマンドを使うと、workflow 内を前後にジャンプできます。</p>
-<h3 id="stage_1">特定の stage へジャンプする<a class="headerlink" href="#stage_1" title="Permanent link">&para;</a></h3>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>/aidlc --stage code-generation
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>/aidlc --stage 3.5
-</span></code></pre></div>
+<h3 id="stage_1">特定の stage へジャンプする</h3>
+<div class="highlight"><pre><span></span><code>/aidlc --stage code-generation
+/aidlc --stage 3.5
+</code></pre></div>
 <p>前方へジャンプすると、現在位置と目標の間の stage は <code>[S]</code>（skipped）になり、AI-DLC はどの stage を飛ばしたか、そして戻れることを 1 行で伝えます。例: "Moved to Code Generation; skipped User Stories. You can go back to Requirements Analysis any time."（Code Generation へ移動し、User Stories を飛ばした。Requirements Analysis にはいつでも戻れる）。後の stage は、飛ばした stage が書くはずだったファイルを前提にしている場合があります。</p>
 <p>Construction が Unit を 1 つずつ進めている場合（unit-major。新しい作業のデフォルト）、ジャンプは依頼した時点で実行されます。アクティブな Unit がいるステップへジャンプすると、単にそのステップを続けます。アクティブな Unit がすでに終えたステップへ戻る場合、たとえば unit beta が Code Generation にいるときの <code>/aidlc --stage nfr-design</code> は、そのステップと以降のステップをその Unit についてだけ再び開きます（再び開かれた各ステップは、以前のファイルが見つかると Keep、Modify、Redo を提示します）。アシスタントはそれを 1 行で伝えます: "Reopened NFR Design for unit beta. alpha keeps its finished work. You can redo it for alpha too."（unit beta の NFR Design を再び開いた。alpha の完了済み作業は残る。alpha についてもやり直せる）。すべての unit を指定したり、Unit を名指ししたりすると、代わりにそれらの Unit について再び開きます。stage の承認がより後の per-unit ステップへ進んだ後でも、すべての Unit がビルドされた後でも同じです。Build and Test の時点で "go back to Code Generation for Unit 2 only"（Unit 2 だけ Code Generation に戻る）と依頼すると、その Unit の Code Generation だけが再び開かれ、ほかの Unit の承認は保たれて何も尋ねられず、その後 Build and Test がもう一度実行されます。"go back to Code Generation" のように stage 全体へ戻るジャンプは、その stage と以降の stage をすべての Unit についてやり直し、それより前の stage は保ちます。beta がステップの途中にあるときに別の Unit を名指しすると、まず beta のステップが一時停止され、アシスタントはこう伝えます: "Paused unit beta at Code Generation and reopened NFR Design for unit alpha. You can pick beta up again any time."（unit beta を Code Generation で一時停止し、unit alpha の NFR Design を再び開いた。beta はいつでも再開できる）。何も失われません。alpha がステップをやり直した後、beta は止まった箇所から再開します。beta に戻るよう依頼すれば、それより早く再開します。すべての Unit を自分で作業しているチームの main checkout（まだ誰も Unit を引き受けていない状態）では、Unit を名指しするジャンプは同じように扱われます。それが適用できない箇所で Unit を名指しした場合（Unit ごとに行わないステップ、または Construction のチェックポイントが off で、すべての Unit についてすでに承認されたステップ）は、そのことが率直に伝えられ、何も変わらず、アシスタントは代わりにすべての Unit について再び開くかを尋ねます。yes と答えるとそうなります。後のステップへ先にジャンプする場合、たとえば unit beta が NFR Requirements にいるときの <code>/aidlc --stage code-generation</code>（「設計はやめて、ビルドして」）は、beta だけを先へ進めます。Code Generation までの beta のステップは beta について skip され（ファイルは残ります）、ほかのすべての Unit は完了済み作業と承認を保ち、まだ開始していない Unit は、そこに到達したときに自身のステップを実行します。これは、どの Unit も完了済み作業を持たない段階の最初の Unit でも、すべての Unit を自分で作業しているチームの main checkout でも同じです。<code>/aidlc --stage &lt;skipped step&gt; --unit beta</code> は、beta について skip されたものを再び開きます。さらに先へジャンプする場合、たとえば Build and Test へのジャンプや、Construction を早めに抜けるための <code>/aidlc --phase operation</code> は、Unit が終えていないステップを skip します（ファイルは残ります。チームが Unit をビルドしている場合、チームのものは何も skip されません。Workshop Mode を参照してください）。Unit を自分でビルドしている場合、AI-DLC は Unit ごとに 1 行でそれらを示します。例: "Moved to Build and Test. Skipped for unit beta: Code Generation. Their files stay. You can go back to Code Generation any time."（Build and Test へ移動。unit beta について Code Generation を skip。ファイルは残る。Code Generation にはいつでも戻れる）。<code>/aidlc --stage &lt;earliest skipped step&gt;</code> は、skip されたものを再び開きます。</p>
 <p>後方へジャンプすると、目標の stage と、計画内のそれ以降のすべての stage が <code>[ ]</code>（未開始）にリセットされ、順番に再び実行されます。AI-DLC は戻ってこられることを 1 行で伝えます。例: "Moved back to Requirements Analysis. You can return to Code Generation any time."（Requirements Analysis に戻った。Code Generation にはいつでも戻れる）。ジャンプがリセットするのは進捗の印で、ファイルではありません。artifact はディスクに残り、再び開かれた各 stage は、以前のファイルが見つかると、保持するか、修正するか、やり直すかを尋ねます。</p>
-<h3 id="phase">phase の先頭へジャンプする<a class="headerlink" href="#phase" title="Permanent link">&para;</a></h3>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>/aidlc --phase construction
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>/aidlc --phase 3
-</span></code></pre></div>
+<h3 id="phase">phase の先頭へジャンプする</h3>
+<div class="highlight"><pre><span></span><code>/aidlc --phase construction
+/aidlc --phase 3
+</code></pre></div>
 <p>これは、指定した phase の最初の stage へジャンプします。stage のジャンプと同じく、AI-DLC はどの stage を飛ばしたか、どう戻るかを伝えます。</p>
-<h3 id="scope">ジャンプと scope を組み合わせる<a class="headerlink" href="#scope" title="Permanent link">&para;</a></h3>
+<h3 id="scope">ジャンプと scope を組み合わせる</h3>
 <p><code>--stage</code> または <code>--phase</code> は、<code>--scope</code> と組み合わせられます。</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>/aidlc --stage code-generation --scope bugfix
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code>/aidlc --stage code-generation --scope bugfix
+</code></pre></div>
 <p>workflow がまだない場合は、指定した scope で新しい workflow を作成し、目標の stage へ直接ジャンプします。実行中の作業では、AI-DLC はまず scope を変更してから、新しい scope でジャンプします。一緒に入力した <code>--depth</code>、<code>--test-strategy</code>、<code>--guard-policy</code> の設定は、変更とともに適用されます。<code>--review</code> や <code>--sensors</code> などの ceremony のスイッチは、ジャンプの前に単独で設定してください。</p>
 <hr />
-<h2 id="skill">セッション skill<a id="session-skills"></a><a class="headerlink" href="#skill" title="Permanent link">&para;</a></h2>
+<h2 id="skill">セッション skill<a id="session-skills"></a></h2>
 <p>読み取り専用の 3 つの skill は、現在の workflow を変更せずに報告します。それぞれコマンドのように入力でき、<code>/</code> の skill picker に表示されます。</p>
 <table>
 <thead>
 <tr>
-<th>Skill</th>
+<th><abbr title="harness がコマンドとして提供する、YAML frontmatter 付きの Markdown ファイル。">Skill</abbr></th>
 <th>内容</th>
 <th>出力先</th>
 </tr>
@@ -2289,47 +2290,47 @@ stage の終わりが最適なタイミングです。Codex CLI では、<code>/
 </table>
 <p><strong>これらは読み取り専用です。</strong> どれも workflow の stage ポインターを進めず、監査イベントも発行しないので、stage の途中を含め、いつ実行しても安全です。<code>/aidlc-session-cost</code> と <code>/aidlc-replay</code> はターミナルに表示するだけで、何も書き込みません。ファイルを書くのは <code>/aidlc-outcomes-pack</code> だけです（workspace のルートの <code>OUTCOMES.md</code>）。</p>
 <p><strong>報告する数値はすべて data plane から直接取得されます。</strong> 各 skill は、<code>runtime-graph.json</code> のマテリアライズドビューである <code>aidlc engine runtime summary --json</code> から数値を読みます。skill が推定したり数え直したりすることはありません。監査証跡と artefact から合成されるのは、数値の周りの文章（経緯の説明、判断の根拠）だけです。トークンの推定は意図的に提供していません。以前あったファイルサイズからトークンを見積もるヒューリスティックは当て推量だったため、削除されました。</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>/aidlc-session-cost      # quick "where are we" snapshot, any time
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>/aidlc-replay            # narrate the session for async review
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>/aidlc-outcomes-pack     # at workflow close - write the handover doc
-</span></code></pre></div>
-<p>たとえば、次は <code>mvp</code> の計画で Intent Capture を終えた直後の Claude Code の実行で <code>/aidlc-session-cost</code> を使った例です（一部省略）。</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>  Scope:      mvp
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>  Duration:   17 min
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>  Stages
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>    Total:      5
-</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    Approved:   4
-</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    Failed:     0
-</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>    Pending:    1
-</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>  By phase
-</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>    initialization    3/3 approved
-</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>    ideation          1/2 approved, 1 pending
-</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>  Memory entries
-</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>    Total:            2
-</span><span id="__span-4-13"><a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>    Interpretations:  1
-</span><span id="__span-4-14"><a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>    Deviations:       1
-</span><span id="__span-4-15"><a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>    Trade-offs:       0
-</span><span id="__span-4-16"><a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>    Open questions:   0
-</span><span id="__span-4-17"><a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a>  Sensors
-</span><span id="__span-4-18"><a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a>    Fired:            9
-</span><span id="__span-4-19"><a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a>    Passed:           9
-</span><span id="__span-4-20"><a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a>    Failed:           0
-</span><span id="__span-4-21"><a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a>    Could not run:    0
-</span><span id="__span-4-22"><a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a>    Budget-override:  0
-</span><span id="__span-4-23"><a id="__codelineno-4-23" name="__codelineno-4-23" href="#__codelineno-4-23"></a>    Incomplete:       0
-</span><span id="__span-4-24"><a id="__codelineno-4-24" name="__codelineno-4-24" href="#__codelineno-4-24"></a>  Learnings captured
-</span><span id="__span-4-25"><a id="__codelineno-4-25" name="__codelineno-4-25" href="#__codelineno-4-25"></a>    From orchestrator:    1
-</span><span id="__span-4-26"><a id="__codelineno-4-26" name="__codelineno-4-26" href="#__codelineno-4-26"></a>    From user additions:  1
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code>/aidlc-session-cost      # quick "where are we" snapshot, any time
+/aidlc-replay            # narrate the session for async review
+/aidlc-outcomes-pack     # at workflow close - write the handover doc
+</code></pre></div>
+<p>たとえば、次は <code>mvp</code> の計画で <abbr title="space の intents.json レジストリの 1 行（{uuid, slug, dirName, scope, repos, status}）として追跡される作業単位。">Intent</abbr> Capture を終えた直後の Claude Code の実行で <code>/aidlc-session-cost</code> を使った例です（一部省略）。</p>
+<div class="highlight"><pre><span></span><code>  Scope:      mvp
+  Duration:   17 min
+  Stages
+    Total:      5
+    Approved:   4
+    Failed:     0
+    Pending:    1
+  By phase
+    initialization    3/3 approved
+    ideation          1/2 approved, 1 pending
+  Memory entries
+    Total:            2
+    Interpretations:  1
+    Deviations:       1
+    Trade-offs:       0
+    Open questions:   0
+  Sensors
+    Fired:            9
+    Passed:           9
+    Failed:           0
+    Could not run:    0
+    Budget-override:  0
+    Incomplete:       0
+  Learnings captured
+    From orchestrator:    1
+    From user additions:  1
+</code></pre></div>
 <p>agent はこの後に 1、2 文を添えます。この例では、9 件のチェックがすべて通ったことと、合計はこれまでに開始した stage だけを対象にしていることです。</p>
 <p>各 skill は、読み込むためのコンパイル済み <code>runtime-graph.json</code> を必要とします。workflow が最初の stage を開始する前に実行すると、"no session data yet"（セッションデータはまだない）という短いメッセージを表示して終了します。</p>
-<p><strong>harness がスラッシュコマンドを公開していない場合。</strong> <code>/aidlc-session-cost</code>、<code>/aidlc-replay</code>、<code>/aidlc-outcomes-pack</code> は skill なので、<code>/</code> の picker に skill を表示する harness（Claude Code、Kiro、Cursor など）でだけ、入力できるコマンドとして現れます。そうでない harness で <code>/aidlc-session-cost</code> と入力すると、無効なコマンドと報告されます。コストの一覧はそれでも利用できます。基になるコマンドを直接実行してください。これは skill が実行するものそのもので、すべての数値の出どころです。</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>aidlc<span class="w"> </span>engine<span class="w"> </span>runtime<span class="w"> </span>summary<span class="w">          </span><span class="c1"># human-readable cost view</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>aidlc<span class="w"> </span>engine<span class="w"> </span>runtime<span class="w"> </span>summary<span class="w"> </span>--json<span class="w">   </span><span class="c1"># machine-readable, same numbers</span>
-</span></code></pre></div>
+<p><strong>harness がスラッシュコマンドを公開していない場合。</strong> <code>/aidlc-session-cost</code>、<code>/aidlc-replay</code>、<code>/aidlc-outcomes-pack</code> は skill なので、<code>/</code> の picker に skill を表示する harness（Claude Code、<abbr title="Kiro の harness。">Kiro</abbr>、<abbr title="Cursor の harness（cursor.com）。">Cursor</abbr> など）でだけ、入力できるコマンドとして現れます。そうでない harness で <code>/aidlc-session-cost</code> と入力すると、無効なコマンドと報告されます。コストの一覧はそれでも利用できます。基になるコマンドを直接実行してください。これは skill が実行するものそのもので、すべての数値の出どころです。</p>
+<div class="highlight"><pre><span></span><code>aidlc<span class="w"> </span>engine<span class="w"> </span>runtime<span class="w"> </span>summary<span class="w">          </span><span class="c1"># human-readable cost view</span>
+aidlc<span class="w"> </span>engine<span class="w"> </span>runtime<span class="w"> </span>summary<span class="w"> </span>--json<span class="w">   </span><span class="c1"># machine-readable, same numbers</span>
+</code></pre></div>
 <p>これは読み取り専用で、workflow のどの時点でも安全に実行できます。skill と同じく、コンパイル済みの <code>runtime-graph.json</code> が必要です。最初の stage 遷移の前に実行すると、"run a workflow first"（先に workflow を実行する）というメッセージを出して非ゼロで終了します。</p>
 <hr />
-<h2 id="_5">次のステップ<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<h2 id="_5">次のステップ</h2>
 <ul>
 <li><a href="../10-state-and-audit/">状態の追跡と監査証跡</a> — 状態ファイルの構造とチェックポイントの表記</li>
 <li><a href="../17-skills/">skill と runner コマンド</a> — 読み取り専用のセッションビュー（<code>/aidlc-session-cost</code>、<code>/aidlc-replay</code>、<code>/aidlc-outcomes-pack</code>）と runner ファミリー</li>

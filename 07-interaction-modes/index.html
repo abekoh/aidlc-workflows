@@ -2193,33 +2193,33 @@
   
 
 
-<h1 id="_1">対話モード<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
+<h1 id="_1">対話モード</h1>
 <p>AI-DLC は、stage の中で agent とやり取りする 3 つの方法と、あらゆる意思決定の場面で主導権をあなたに保つ承認ゲートを提供します。</p>
 <blockquote>
 <p><strong>harness に関する注記。</strong> ゲートと質問の表示は harness ごとに異なります。Claude
-Code はネイティブの質問ピッカーを使い、Codex は有効な場合にそのピッカーを使います。
-Kiro、opencode、GitHub Copilot は番号付きの文章で選択肢を表示します（Copilot の
+Code はネイティブの質問ピッカーを使い、<abbr title="OpenAI Codex CLI の harness。">Codex</abbr> は有効な場合にそのピッカーを使います。
+<abbr title="Kiro の harness。">Kiro</abbr>、<abbr title="opencode の harness（opencode.ai）。">opencode</abbr>、<abbr title="GitHub Copilot の harness。">GitHub Copilot</abbr> は番号付きの文章で選択肢を表示します（Copilot の
 ピッカーの結果は、信頼できる human-presence イベントを発火しません）。質問
 ファイルが引き続き正とする情報源です。<em>意味</em>（いつゲートが発火し、何を尋ね、
 あなたが主導権を保つこと）は engine にあるため、同一です。
 <a href="../harnesses/">他の harness での実行</a> を参照してください。</p>
 </blockquote>
 <hr />
-<h2 id="3">3 モードの質問フロー<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
+<h2 id="3">3 モードの質問フロー</h2>
 <p>stage があなたの入力を集めるとき、agent は質問をファイルに書き、3 つの対話モードを提示します。自分に合うものを選んでください。後の stage はその選択を再利用します（<a href="#asked-once-then-reused">一度だけ尋ね、以降は再利用</a> を参照）。次は <a href="../01-getting-started/">Getting Started</a> の実行例です。</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a> Answer mode
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a> I've created 8 questions at
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a> aidlc/spaces/default/intents/261013-inventory-rest-api/ideation/intent-capture/intent-capture-questions.md.
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a> How would you like to answer them?
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a> &gt; 1. Guide me
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>      Walk through each question interactively here
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>   2. I'll edit the file
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>      Fill in the answers in the file directly
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>   3. Chat
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>      Discuss freely; I'll extract the decisions from the conversation
-</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>   4. Type something.
-</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>   5. Chat about this
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code> Answer mode
+ I've created 8 questions at
+ aidlc/spaces/default/intents/261013-inventory-rest-api/ideation/intent-capture/intent-capture-questions.md.
+ How would you like to answer them?
+ &gt; 1. Guide me
+      Walk through each question interactively here
+   2. I'll edit the file
+      Fill in the answers in the file directly
+   3. Chat
+      Discuss freely; I'll extract the decisions from the conversation
+   4. Type something.
+   5. Chat about this
+</code></pre></div>
 <p>agent が作る質問ファイルでは、通常の質問のそれぞれに、普段それに答える人が
 <code>[Product owner]</code> や <code>[Developer]</code> のように示されます。同じ人向けの質問は
 まとめて置かれます。ただし、ある質問が別の人の回答を待つ必要がある場合は別です。
@@ -2229,35 +2229,35 @@ Kiro、opencode、GitHub Copilot は番号付きの文章で選択肢を表示�
 後から追加される質問は、独自のラベルを付けて末尾に置かれます。確認、変更依頼、
 承認のセクションにはラベルがありません。すでに存在したファイルは質問をそのまま
 保ちます。ただし stage を最初からやり直すよう依頼した場合は、新しいものに置き換わります。</p>
-<h3 id="guide-me">Guide Me<a class="headerlink" href="#guide-me" title="Permanent link">&para;</a></h3>
+<h3 id="guide-me">Guide Me</h3>
 <p>agent が構造化されたプロンプトを使って、質問を 1 つずつ対話的に案内します。agent に会話を主導させ、漏れがないようにしたいときに最適です。</p>
 <ul>
 <li>agent が質問を 1 つずつ（またはまとめて）提示する</li>
 <li>各質問に直接答える</li>
 <li>回答は追跡可能性のために stage の質問ファイルに記録される</li>
 </ul>
-<h3 id="edit-file">Edit File<a class="headerlink" href="#edit-file" title="Permanent link">&para;</a></h3>
+<h3 id="edit-file">Edit File</h3>
 <p>agent が質問ファイルを作成（または開き）、あなたが直接編集します。望むことがすでに分かっていて、質問に答えるより書き出したいときに最適です。</p>
 <ul>
 <li>回答欄が空の質問ファイルが intent の record dir に現れる</li>
 <li>自分のペースで回答を記入する</li>
 <li>agent が記入済みのファイルを読んで先へ進む</li>
 </ul>
-<h3 id="chat">Chat<a class="headerlink" href="#chat" title="Permanent link">&para;</a></h3>
+<h3 id="chat">Chat</h3>
 <p>agent との自由な会話です。アイデアを探るときや、要件がまだ固まっていないときに最適です。</p>
 <ul>
 <li>agent と自由に議論する</li>
 <li>agent が会話から決定事項を抽出する</li>
 <li>抽出した決定事項は、正とする情報源である質問ファイルに書き戻される</li>
 </ul>
-<h3 id="stage">stage の途中でのモード切り替え<a class="headerlink" href="#stage" title="Permanent link">&para;</a></h3>
+<h3 id="stage">stage の途中でのモード切り替え</h3>
 <p>stage の途中のどの時点でも、モードを切り替えられます。3 つのモードはすべて、決定の正規の記録である質問ファイルに集約されます。切り替えても進捗は失われず、すでに取り込んだ回答はファイルに残ります。</p>
-<h3 id="_2">一度だけ尋ね、以降は再利用<a id="asked-once-then-reused"></a><a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<h3 id="_2">一度だけ尋ね、以降は再利用<a id="asked-once-then-reused"></a></h3>
 <p>モードは作業ごとに一度だけ選びます。質問のある最初の stage が尋ね、後の stage は
 再び尋ねずにその選択を再利用します。それらの各 stage も、どのモードを使うかを
 1 行で伝えます。</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Answering the way you chose earlier: Guide me. Say if you'd rather edit the file or chat.
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code>Answering the way you chose earlier: Guide me. Say if you'd rather edit the file or chat.
+</code></pre></div>
 <p>チームメイトから引き継いだ Unit の構築では、その行は誰の選択かを示します
 （「Answering the way Wes Web chose for this build: Guide me.」）。</p>
 <p>変更するには、そう言うだけです（「let me edit the file this time」）。agent は切り替え、
@@ -2269,19 +2269,19 @@ agent は推奨の回答を選び、何を選んだかを 1 行で伝えます�
 再び自分で答えたい場合は伝えてください。承認はあなたのままです。summary confirmation が
 on の場合、agent は引き続き、stage の文書を書く前に回答を読み返して確認を求めます。</p>
 <hr />
-<h2 id="_3">承認ゲート<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<h2 id="_3">承認ゲート</h2>
 <p>すべての stage（3 つの Initialization の stage を除く）は、承認ゲートで終わります。これは workflow が進む前に agent の作業をレビューするチェックポイントです。Construction では、ゲートが Unit ごとになることがあり、自動実行を選んだゲートは質問なしで記録されます（<a href="../04-phases-and-stages/#what-runs-in-order-and-what-runs-in-parallel">Phases and Stages</a> を参照）。</p>
-<h3 id="_4">標準ゲート<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<h3 id="_4">標準ゲート</h3>
 <p>既定の承認ゲートは 2 つの選択肢を提示します。同じ実行例から:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a> Approval
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a> Intent Capture &amp; Framing complete. How would you like to proceed?
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a> &gt; 1. Approve
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>      Continue to Feasibility &amp; Constraints
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>   2. Request Changes
-</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>      Provide revision feedback
-</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>   3. Type something.
-</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>   4. Chat about this
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code> Approval
+ Intent Capture &amp; Framing complete. How would you like to proceed?
+ &gt; 1. Approve
+      Continue to Feasibility &amp; Constraints
+   2. Request Changes
+      Provide revision feedback
+   3. Type something.
+   4. Chat about this
+</code></pre></div>
 <p>Approve の行は、workflow が次に実際に実行する stage の名前（たとえば「Continue to NFR Requirements」）か、最後の stage では「Complete workflow」を示します。engine が計算するため、推測ではなく常に正確です。</p>
 <ul>
 <li><strong>Approve</strong> は結果を報告します。engine は stage を完了にし、<code>aidlc-state.md</code> を
@@ -2346,8 +2346,8 @@ hook とその記録へのアクセスを拒否します。harness の権限モ�
 承認ゲートと質問のゲートは待ち続けます。人が引き継ぐときは、<code>AIDLC_UNATTENDED</code> を
 解除して新しい返答を送ってください。存在に関する拒否メッセージは、フラグがまだ
 設定されている場合、その名前を示します。</p>
-<h3 id="_5">承認ゲートの流れ<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
-<pre class="mermaid"><code>flowchart TD
+<h3 id="_5">承認ゲートの流れ</h3>
+<div class="highlight"><pre><span></span><code>flowchart TD
     COMPLETE["Stage work complete"]
     REPORT_AWAITING["Report awaiting-approval:\nengine opens gate + emits\nSTAGE_AWAITING_APPROVAL"]
     ASK["AskUserQuestion:\nApproval Gate"]
@@ -2395,15 +2395,16 @@ hook とその記録へのアクセスを拒否します。harness の権限モ�
     style REPORT_REVISED fill:#e3f2fd,stroke:#1565c0,color:#000
     style ACCEPT fill:#ffccbc,stroke:#bf360c,color:#000
     style ADD_STAGE fill:#e1bee7,stroke:#7b1fa2,color:#000
-    style NEXT_STAGE fill:#c8e6c9,stroke:#388e3c,color:#000</code></pre>
+    style NEXT_STAGE fill:#c8e6c9,stroke:#388e3c,color:#000
+</code></pre></div>
 <!-- Text fallback: Stage work completes, report awaiting-approval opens the gate (the engine records STAGE_AWAITING_APPROVAL), and AskUserQuestion presents the approval gate. Approve: report approved with the exact choice so the engine records GATE_APPROVED, completes, and routes; show progress; proceed. Request Changes: report rejected with the exact Request Changes choice and separate feedback (the engine records GATE_REJECTED), check revision count (if <3, note escape hatch coming, revise, report revised to re-open the gate, and re-present; if >=3, Accept-as-is becomes available). Accept as-is: report approved with that exact label. Approve, and add a skipped stage next (Ideation/Inception only): recompose the plan, report approved, and the added stage runs next. The report calls own the gate's audit trail; no separate log entries are added for the gate prompt or choice. -->
 
 <hr />
-<h2 id="3_1">3 ストライクの改訂エスケープハッチ<a class="headerlink" href="#3_1" title="Permanent link">&para;</a></h2>
+<h2 id="3_1">3 ストライクの改訂エスケープハッチ</h2>
 <p>同じ stage で 3 回以上変更を依頼すると、3 つ目の選択肢が現れます。</p>
 <p>同じ stage で <strong>Request Changes</strong> を 3 回行うと、質問は何回目の改訂サイクルかを示し、3 つ目の選択肢 <strong>Accept as-is</strong>（「Approve it as it is and move on」（このまま承認して先へ進む）と説明されます）を追加します。</p>
 <p><strong>Accept as-is</strong> は、文書をそのままで stage を承認し、workflow を進めます。完璧を求めて良いものを逃す場合の、無限の改訂ループを防ぎます。</p>
-<h3 id="_6">有効になる条件<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<h3 id="_6">有効になる条件</h3>
 <table>
 <thead>
 <tr>
@@ -2428,20 +2429,20 @@ hook とその記録へのアクセスを拒否します。harness の権限モ�
 </table>
 <p>改訂回数は、次の stage に移るとリセットされます。AI-DLC はこれをチャットではなく作業の記録に保持するため、停止して再開しても、新しいチャットで続けても保たれます。</p>
 <hr />
-<h2 id="stage_1">スキップした stage を追加する選択肢<a class="headerlink" href="#stage_1" title="Permanent link">&para;</a></h2>
+<h2 id="stage_1">スキップした stage を追加する選択肢</h2>
 <p><strong>Ideation</strong> と <strong>Inception</strong> の phase では、承認ゲートに、以前スキップした stage を workflow に戻す条件付きの選択肢が含まれることがあります。</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>▸ How would you like to proceed?
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>  (1) Approve - Continue to Scope Definition
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>  (2) Request Changes - Provide revision feedback
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>  (3) Approve, and add Market Research next - Include Market Research, which was skipped, and start it now
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code>▸ How would you like to proceed?
+  (1) Approve - Continue to Scope Definition
+  (2) Request Changes - Provide revision feedback
+  (3) Approve, and add Market Research next - Include Market Research, which was skipped, and start it now
+</code></pre></div>
 <p>この選択肢は次の場合にだけ現れます。
 - 現在の stage が Ideation か Inception にある
 - 先の stage が scope のルーティングでスキップされた
 - スキップされた stage が現在の文脈に関係する</p>
 <p>選ぶと、この stage を承認し、スキップした stage を plan に追加します。追加した stage は次に実行されます。</p>
 <hr />
-<h2 id="stage_2">stage のスキップと移動<a id="skipping-and-navigating-stages"></a><a class="headerlink" href="#stage_2" title="Permanent link">&para;</a></h2>
+<h2 id="stage_2">stage のスキップと移動<a id="skipping-and-navigating-stages"></a></h2>
 <p>承認ゲート以外にも、移動の手段があります。</p>
 <table>
 <thead>
@@ -2461,9 +2462,9 @@ hook とその記録へのアクセスを拒否します。harness の権限モ�
 </tr>
 </tbody>
 </table>
-<p>詳しくは <a href="../11-session-management/">Session Management</a> と <a href="../12-cli-commands/">CLI Commands</a> を参照してください。</p>
+<p>詳しくは <a href="../11-session-management/"><abbr title="/aidlc（Codex では $aidlc）を実行する、harness での 1 つの会話（Claude Code のセッション、Kiro IDE のチャット、Codex CLI のセッションなど）。">Session</abbr> Management</a> と <a href="../12-cli-commands/">CLI Commands</a> を参照してください。</p>
 <hr />
-<h2 id="_7">ファイルを自分で編集する<a id="editing-files-yourself"></a><a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
+<h2 id="_7">ファイルを自分で編集する<a id="editing-files-yourself"></a></h2>
 <p>どの成果物も手で編集できます。次に何が起こるかは、現在の位置によります。</p>
 <table>
 <thead>
@@ -2487,7 +2488,7 @@ hook とその記録へのアクセスを拒否します。harness の権限モ�
 <tr>
 <td>現在の stage で、ゲート前にすでにレビューされた成果物</td>
 <td>ファイルを編集して先へ進む</td>
-<td>Guard Policy が <code>relaxed</code> か <code>off</code>（ほとんどの scope）の場合、ファイルが変わったと 1 行で伝えられ、編集は監査証跡に <code>CHANGE_ACCEPTED</code> として一度記録され、実行は続く。<code>strict</code> の場合、古いレビューは編集後のファイルをカバーしないため、ゲートの前に現在の内容でもう一度だけレビューされる。この追加レビューは一度だけで、その後に再び編集すると agent は停止して伝え、あなたは <strong>Request Changes</strong> を選んでレビューをやり直す</td>
+<td><abbr title="1 件の作業で guard がどこまで退くかを決める intent ごとの設定（strict、relaxed、off）。">Guard Policy</abbr> が <code>relaxed</code> か <code>off</code>（ほとんどの scope）の場合、ファイルが変わったと 1 行で伝えられ、編集は監査証跡に <code>CHANGE_ACCEPTED</code> として一度記録され、実行は続く。<code>strict</code> の場合、古いレビューは編集後のファイルをカバーしないため、ゲートの前に現在の内容でもう一度だけレビューされる。この追加レビューは一度だけで、その後に再び編集すると agent は停止して伝え、あなたは <strong>Request Changes</strong> を選んでレビューをやり直す</td>
 </tr>
 <tr>
 <td>すでに完了した stage の成果物</td>
@@ -2501,30 +2502,30 @@ hook とその記録へのアクセスを拒否します。harness の権限モ�
 </tr>
 </tbody>
 </table>
-<p>ファイルが変わり実行が続くと伝えられた場合、それが記録のすべてです。手で記録するものはありません。<code>strict</code>、<code>relaxed</code>、<code>off</code> の働きは <a href="../13-customization/#guard-policy">Guard Policy</a> を、plan での停止そのものは <a href="../13-customization/#plan-approval">Plan approval</a> を参照してください。</p>
-<h3 id="stage_3">stage の完了後<a id="after-a-stage-is-finished"></a><a class="headerlink" href="#stage_3" title="Permanent link">&para;</a></h3>
+<p>ファイルが変わり実行が続くと伝えられた場合、それが記録のすべてです。手で記録するものはありません。<code>strict</code>、<code>relaxed</code>、<code>off</code> の働きは <a href="../13-customization/#guard-policy"><abbr title="1 件の作業で guard がどこまで退くかを決める intent ごとの設定（strict、relaxed、off）。">Guard Policy</abbr></a> を、plan での停止そのものは <a href="../13-customization/#plan-approval">Plan approval</a> を参照してください。</p>
+<h3 id="stage_3">stage の完了後<a id="after-a-stage-is-finished"></a></h3>
 <p>完了した stage のファイルへの編集は、依頼しない限り、再レビューも再承認もされません。</p>
 <ul>
-<li><strong>警告するもの。</strong> Guard Policy が <code>strict</code> の場合、完了した stage について AIDLC が追跡する stage の文書を編集すると、次のステップで、どの完了済み stage が遅れているか、やり直すには何と言えばよいかを一度だけ伝えます。<code>relaxed</code> と <code>off</code>（ほとんどの plan の既定）では、編集はあなたのものとして受け入れられます。次のステップはどの stage も遅れているとは指摘せず、編集したファイルがレビュー済みの文書か確認済みの質問ファイルだった場合にだけ、一度伝えます。追跡中の文書がなくなった場合は、どのポリシーでも指摘されます。<code>/aidlc --status</code> は、下流で影響を受ける stage を一覧表示します。プロジェクトフォルダの移動、名前変更、コピーは、それらの文書を何も変えないため、警告は出ません（それでも出る場合は <a href="../14-artifacts-reference/">Artifacts Reference</a> を参照）。警告は助言であり、停止ではありません。検証記録なしで完了した stage（たとえば古い AIDLC リリースによるもの）には警告が出ず、<code>/aidlc --status</code> にも載りません。</li>
+<li><strong>警告するもの。</strong> <abbr title="1 件の作業で guard がどこまで退くかを決める intent ごとの設定（strict、relaxed、off）。">Guard Policy</abbr> が <code>strict</code> の場合、完了した stage について AIDLC が追跡する stage の文書を編集すると、次のステップで、どの完了済み stage が遅れているか、やり直すには何と言えばよいかを一度だけ伝えます。<code>relaxed</code> と <code>off</code>（ほとんどの plan の既定）では、編集はあなたのものとして受け入れられます。次のステップはどの stage も遅れているとは指摘せず、編集したファイルがレビュー済みの文書か確認済みの質問ファイルだった場合にだけ、一度伝えます。追跡中の文書がなくなった場合は、どのポリシーでも指摘されます。<code>/aidlc --status</code> は、下流で影響を受ける stage を一覧表示します。プロジェクトフォルダの移動、名前変更、コピーは、それらの文書を何も変えないため、警告は出ません（それでも出る場合は <a href="../14-artifacts-reference/">Artifacts Reference</a> を参照）。警告は助言であり、停止ではありません。検証記録なしで完了した stage（たとえば古い AIDLC リリースによるもの）には警告が出ず、<code>/aidlc --status</code> にも載りません。</li>
 <li><strong>警告しないもの。</strong> アプリケーションコードはこの方法では追跡されないため、Code Generation の後に変更しても警告は出ません。</li>
 <li><strong>もう一度確認してもらうには。</strong> 影響を受ける最も早い stage（アプリケーションコードなら Code Generation）に <code>/aidlc --stage &lt;name&gt;</code> で戻ります。その stage と plan 内のそれ以降のすべての stage が再び開きます。ファイルは残るので、以前のファイルを見つけた再開 stage は、それぞれ <strong>Keep</strong>（保持）、<strong>Modify</strong>（修正）、<strong>Redo from scratch</strong>（最初からやり直し）のいずれかを尋ねます。Keep はファイルの再生成を省くだけで、チェックは省きません。stage に必要なレビューや承認は引き続き行われます。変更を反映させたい箇所では Modify か Redo を選んでください。Code Generation のレビューは、Unit の source manifest に載っているアプリケーションファイルだけを対象にするため、手で追加または移動したファイルは、そこに載るまでレビューされません。Modify を選ぶときは、追加または移動したファイルと、それが属する Unit を伝えてください。Unit のない作業（たとえば bugfix や refactor の scope）には source manifest がないため、承認する前に、アプリケーションコードの手編集は自分で確認してください。自動実行に設定した Construction のチェックポイントは、自動のままです。</li>
 </ul>
 <hr />
-<h2 id="_8">進捗の追跡<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
+<h2 id="_8">進捗の追跡</h2>
 <p>別の stage に進む承認の後、進捗の行が表示されます。同じ実行例から:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>Progress: 1 of 19 stages done. Next: Feasibility &amp; Constraints.
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code>Progress: 1 of 19 stages done. Next: Feasibility &amp; Constraints.
+</code></pre></div>
 <p>これは次を示します。
 - Initialization の後に plan が実行する stage 全体に対する進捗（作業開始時に
   表示された数）
 - 次の stage の名前</p>
 <p>短い plan では、数はその plan のものになります。</p>
 <hr />
-<h2 id="_9">次のステップ<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h2>
+<h2 id="_9">次のステップ</h2>
 <ul>
-<li><a href="../02-your-first-workflow/">Your First Workflow</a> — 実際の流れの中で対話モードを見る</li>
+<li><a href="../02-your-first-workflow/">Your First <abbr title="/aidlc の呼び出しから stage の完了まで、AI-DLC ライフサイクルを端から端まで 1 回実行すること。">Workflow</abbr></a> — 実際の流れの中で対話モードを見る</li>
 <li><a href="../10-state-and-audit/">State and Audit</a> — 決定の追跡方法</li>
-<li><a href="../11-session-management/">Session Management</a> — resume、redo、jump</li>
+<li><a href="../11-session-management/"><abbr title="/aidlc（Codex では $aidlc）を実行する、harness での 1 つの会話（Claude Code のセッション、Kiro IDE のチャット、Codex CLI のセッションなど）。">Session</abbr> Management</a> — resume、redo、jump</li>
 <li><a href="../glossary/">Glossary</a> — 用語のリファレンス</li>
 </ul>
 

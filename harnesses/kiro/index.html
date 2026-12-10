@@ -2561,13 +2561,13 @@
   
 
 
-<h1 id="kiro-ai-dlc">Kiro で AI-DLC を実行する<a id="running-ai-dlc-on-kiro"></a><a class="headerlink" href="#kiro-ai-dlc" title="Permanent link">&para;</a></h1>
-<p>このページは Kiro（<code>aidlc config --harness kiro</code>）を扱います。対象は Kiro IDE と、
-v3 engine で動かす Kiro CLI（<code>kiro-cli --v3</code>）です。Kiro CLI (V2)（<code>aidlc config --harness
+<h1 id="kiro-ai-dlc"><abbr title="Kiro の harness。">Kiro</abbr> で AI-DLC を実行する<a id="running-ai-dlc-on-kiro"></a></h1>
+<p>このページは <abbr title="Kiro の harness。">Kiro</abbr>（<code>aidlc config --harness kiro</code>）を扱います。対象は <abbr title="Kiro の harness。">Kiro</abbr> IDE と、
+v3 engine で動かす <abbr title="Kiro の harness。">Kiro</abbr> CLI（<code>kiro-cli --v3</code>）です。<abbr title="Kiro の harness。">Kiro</abbr> CLI (V2)（<code>aidlc config --harness
 kiro-v2</code> で設定し、<code>kiro-cli --v2</code> で起動する）については、このページの末尾に専用の
-セクション <a href="#kiro-cli-v2">Kiro CLI (V2)</a> があります。</p>
-<p>フレームワークの harness の 1 つとして、この Kiro runtime は同じ AI-DLC の
-方法論を <a href="https://kiro.dev/">Kiro</a> 内で実行します。Kiro IDE 1.x と Kiro CLI v3 は
+セクション <a href="#kiro-cli-v2"><abbr title="Kiro の harness。">Kiro</abbr> CLI (V2)</a> があります。</p>
+<p>フレームワークの harness の 1 つとして、この <abbr title="Kiro の harness。">Kiro</abbr> runtime は同じ AI-DLC の
+方法論を <a href="https://kiro.dev/"><abbr title="Kiro の harness。">Kiro</abbr></a> 内で実行します。<abbr title="Kiro の harness。">Kiro</abbr> IDE 1.x と <abbr title="Kiro の harness。">Kiro</abbr> CLI v3 は
 1 つの agent harness を動かし、同じ <code>.kiro/</code> ツリーを読みます。1 つの決定論的な core
 （tools、33 個の stage ファイル、protocols、knowledge、sensors、scopes、rules）が、
 すべての harness でバイト単位で共有されます。異なるのはシェル部分（skills、agent の
@@ -2575,15 +2575,15 @@ kiro-v2</code> で設定し、<code>kiro-cli --v2</code> で起動する）に�
 <p>harness 固有のオンボーディングは <code>.kiro/steering/aidlc-onboarding.md</code> にあり、
 その <code>inclusion: always</code> frontmatter によって自動的に読み込まれます。ルートの
 <code>AGENTS.md</code> ブロックは harness に依存せず、インストール済みの他の harness と共有されます。
-ただし engine ディレクトリは別々である必要があります（Kiro CLI (V2) と Kiro の配布物は <code>.kiro/</code> を共有できません。
-Kiro CLI (V2) を使っているプロジェクトで <code>aidlc config --harness kiro</code> を実行すると、<code>.kiro/</code> がその場でこの配布物に切り替わります。ターミナルでは
+ただし engine ディレクトリは別々である必要があります（<abbr title="Kiro の harness。">Kiro</abbr> CLI (V2) と <abbr title="Kiro の harness。">Kiro</abbr> の配布物は <code>.kiro/</code> を共有できません。
+<abbr title="Kiro の harness。">Kiro</abbr> CLI (V2) を使っているプロジェクトで <code>aidlc config --harness kiro</code> を実行すると、<code>.kiro/</code> がその場でこの配布物に切り替わります。ターミナルでは
 先に確認を求め、<code>--yes</code> を付ければ切り替え、ターミナルがない場合や <code>--quiet</code> または <code>--json</code> を指定した場合は、何も変更せずに
 <code>--yes</code> を付けたコマンドを出力します）。
-AI-DLC 2.11.3 以前と、2026-11-04 および 2026-11-05 の 2.11.4 プレビューは、2 つの Kiro の名前を逆に解釈します。Kiro は <code>--harness kiro-ide</code>、Kiro CLI (V2) は <code>--harness kiro</code> であり、<code>kiro-v2</code> は認識しません。<code>--harness kiro-ide</code> は、それらのリリースでも今回のリリースでも Kiro を指します
+AI-DLC 2.11.3 以前と、2026-11-04 および 2026-11-05 の 2.11.4 プレビューは、2 つの <abbr title="Kiro の harness。">Kiro</abbr> の名前を逆に解釈します。<abbr title="Kiro の harness。">Kiro</abbr> は <code>--harness kiro-ide</code>、<abbr title="Kiro の harness。">Kiro</abbr> CLI (V2) は <code>--harness kiro</code> であり、<code>kiro-v2</code> は認識しません。<code>--harness kiro-ide</code> は、それらのリリースでも今回のリリースでも <abbr title="Kiro の harness。">Kiro</abbr> を指します
 （<a href="../../18-install-and-lifecycle/#root-integrations-and-ownership">Root Integrations and Ownership</a>）。</p>
 <blockquote>
 <p>[!IMPORTANT]
-<strong>Kiro で AI-DLC を実行するときは Claude Opus 5.5 を使ってください。</strong> conductor は
+<strong><abbr title="Kiro の harness。">Kiro</abbr> で AI-DLC を実行するときは Claude Opus 5.5 を使ってください。</strong> conductor は
 stage ごとに複数ステップの手順を進めます。確認の質問、成果物の生成、
 reviewer のパス、learnings の手順、そして承認ゲートです。Opus 5.5 は
 この手順を最後まで守り、すべての gate で正しく停止します。能力の低いモデルは
@@ -2591,12 +2591,12 @@ reviewer のパス、learnings の手順、そして承認ゲートです。Opus
 急いで通過することがあります。workflow を始める前に、チャットのモデルを
 <strong>Claude Opus 5.5</strong> に設定してください。</p>
 </blockquote>
-<h2 id="_1">前提条件<a id="prerequisites"></a><a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<h2 id="_1">前提条件<a id="prerequisites"></a></h2>
 <ul>
-<li><strong>Kiro IDE 1.1.70 以降</strong>（サインイン済み）、または <strong>Kiro CLI 2.24.1 以降</strong>
+<li><strong><abbr title="Kiro の harness。">Kiro</abbr> IDE 1.1.70 以降</strong>（サインイン済み）、または <strong><abbr title="Kiro の harness。">Kiro</abbr> CLI 2.24.1 以降</strong>
   （<code>kiro-cli --version</code>、サインイン済み）。これらは、この配布物の動作を
   確認した中で最も古いビルドです。PATH 上の <code>kiro-cli</code> がこれより古い場合、
-  <code>/aidlc --doctor</code> が警告します。Kiro IDE のバージョンは読み取れません。</li>
+  <code>/aidlc --doctor</code> が警告します。<abbr title="Kiro の harness。">Kiro</abbr> IDE のバージョンは読み取れません。</li>
 <li>チャットのモデルとして <strong>Claude Opus 5.5</strong> を選択（上の注記を参照）</li>
 <li><strong>bun</strong> は、ソース／開発用の <code>dist/</code> 投影、またはバージョン付きの手動コピー
   runtime を生成または実行する場合にのみ必要です。ネイティブインストールは
@@ -2613,30 +2613,30 @@ IDE はそのターミナルの PATH を渡すため、そこで <code>bun --ver
 行に、追加すべきディレクトリと追加先が表示されます。その後 IDE を再起動して
 ください。それまでは、そのターミナルから IDE を開いてください。</p>
 </blockquote>
-<h2 id="_2">インストール<a id="install"></a><a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
-<h3 id="_3">ネイティブチャネル（推奨）<a id="native-channel-recommended"></a><a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
-<p>まだ信頼していないプロジェクトフォルダで、Kiro IDE 自体のターミナルから
-これらのコマンドを実行すると、Kiro は最初にそのフォルダを信頼するかを
+<h2 id="_2">インストール<a id="install"></a></h2>
+<h3 id="_3">ネイティブチャネル（推奨）<a id="native-channel-recommended"></a></h3>
+<p>まだ信頼していないプロジェクトフォルダで、<abbr title="Kiro の harness。">Kiro</abbr> IDE 自体のターミナルから
+これらのコマンドを実行すると、<abbr title="Kiro の harness。">Kiro</abbr> は最初にそのフォルダを信頼するかを
 尋ねます。<strong>Trust
 Folder &amp; Continue</strong> を選ぶのは、自分のプロジェクトか、中身を確認した
 プロジェクトだけにしてください。それ以外は <strong>Cancel</strong> を選びます
 （<a href="#first-run">初回実行</a>を参照）。</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nv">tmp</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>mktemp<span class="w"> </span>-d<span class="k">)</span><span class="s2">"</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>curl<span class="w"> </span>-fsSL<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span>https://github.com/awslabs/aidlc-workflows/releases/latest/download/install.sh<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">  </span>-o<span class="w"> </span><span class="s2">"</span><span class="nv">$tmp</span><span class="s2">/install.sh"</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>sh<span class="w"> </span><span class="s2">"</span><span class="nv">$tmp</span><span class="s2">/install.sh"</span>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>rm<span class="w"> </span>-rf<span class="w"> </span><span class="s2">"</span><span class="nv">$tmp</span><span class="s2">"</span>
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="nb">cd</span><span class="w"> </span>your-project
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>aidlc<span class="w"> </span>config<span class="w"> </span>--harness<span class="w"> </span>kiro
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>aidlc<span class="w"> </span>doctor
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="nv">tmp</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>mktemp<span class="w"> </span>-d<span class="k">)</span><span class="s2">"</span>
+curl<span class="w"> </span>-fsSL<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>https://github.com/awslabs/aidlc-workflows/releases/latest/download/install.sh<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-o<span class="w"> </span><span class="s2">"</span><span class="nv">$tmp</span><span class="s2">/install.sh"</span>
+sh<span class="w"> </span><span class="s2">"</span><span class="nv">$tmp</span><span class="s2">/install.sh"</span>
+rm<span class="w"> </span>-rf<span class="w"> </span><span class="s2">"</span><span class="nv">$tmp</span><span class="s2">"</span>
+<span class="nb">cd</span><span class="w"> </span>your-project
+aidlc<span class="w"> </span>config<span class="w"> </span>--harness<span class="w"> </span>kiro
+aidlc<span class="w"> </span>doctor
+</code></pre></div>
 <p>インストーラーは、リリースのメタデータ、実行ファイル、全 harness 分の runtime アーカイブを、公開されている SHA-256 チェックサムと照合して検証します。インストールされた runtime は Bun、Node.js、Git を必要としません。harness の選択は <code>aidlc config</code> で行います。</p>
 <p>Windows では <code>install.ps1</code> をダウンロードし、その PowerShell ウィンドウで
 <code>Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force</code> を実行して
-スクリプトを許可してから、<code>&amp; $installer</code> を実行します。インストール中に Kiro を
-開いていた場合（Kiro 自体のターミナルでインストーラーを実行した場合を含む）は、
-最初の <code>/aidlc</code> の前に Kiro を完全に終了して開き直してください。Kiro は起動時の
+スクリプトを許可してから、<code>&amp; $installer</code> を実行します。インストール中に <abbr title="Kiro の harness。">Kiro</abbr> を
+開いていた場合（<abbr title="Kiro の harness。">Kiro</abbr> 自体のターミナルでインストーラーを実行した場合を含む）は、
+最初の <code>/aidlc</code> の前に <abbr title="Kiro の harness。">Kiro</abbr> を完全に終了して開き直してください。<abbr title="Kiro の harness。">Kiro</abbr> は起動時の
 PATH を保持し続けるため、再起動するまで hooks も agent も他のターミナルも
 <code>aidlc</code> を見つけられません。<strong>Developer: Reload Window</strong> では不十分です。
 アカウントの適用範囲、User PATH への自動登録、<code>-NoModifyPath</code> については
@@ -2646,7 +2646,7 @@ PATH を保持し続けるため、再起動するまで hooks も agent も他�
 実行した後、Unix では <code>install.sh --from &lt;release-directory&gt; --offline</code>、
 Windows では <code>&amp; $installer -From &lt;release-directory&gt; -Offline</code> を
 使います。</p>
-<p><code>aidlc config</code> は、プロジェクトを開く前に Kiro のシェル部分を投影します。ネイティブの
+<p><code>aidlc config</code> は、プロジェクトを開く前に <abbr title="Kiro の harness。">Kiro</abbr> のシェル部分を投影します。ネイティブの
 <code>aidlc engine *</code> の信頼許可と、後述のコピーしたプロジェクト向けに挙げる
 読み取り専用コマンドおよびチェックを再び有効にするコマンドそのものは、conductor
 （<code>.kiro/agents/aidlc-aidlc.md</code>）の permissions に含まれて配布されます。conductor が
@@ -2655,53 +2655,53 @@ conductor にも許可していません。<code>aidlc engine config set *</code
 変更し、<code>aidlc engine adapter *</code> は IDE 自体の hooks が実行する入口です。また、
 <code>$</code>、バッククォート、<code>&gt;</code>、<code>&lt;</code>、<code>&amp;</code>、<code>@(</code>、<code>@{</code>、改行のいずれかを含む AI-DLC
 コマンドは、その 1 コマンド以上のものを実行、展開、リダイレクトできます。agent が
-これらを実行しようとすると、Kiro IDE はまずあなたに確認します。以前のリリースは
+これらを実行しようとすると、<abbr title="Kiro の harness。">Kiro</abbr> IDE はまずあなたに確認します。以前のリリースは
 これを <code>.vscode/settings.json</code> の <code>kiroAgent.trustedCommands</code> にもマージして
-いました。Kiro IDE 1.x はこのキーを読まなくなったため、そのエントリは削除できます。
-最初の workflow の前に<a href="#first-run">初回実行</a>の手順に従ってください。Kiro IDE で
+いました。<abbr title="Kiro の harness。">Kiro</abbr> IDE 1.x はこのキーを読まなくなったため、そのエントリは削除できます。
+最初の workflow の前に<a href="#first-run">初回実行</a>の手順に従ってください。<abbr title="Kiro の harness。">Kiro</abbr> IDE で
 <code>your-project/</code> を開き、フォルダを信頼してウィンドウを再読み込みし、チャットパネルの
-agent ピッカーで <strong>aidlc</strong> を選び、<code>/aidlc --doctor</code> を実行します。Kiro CLI の
+agent ピッカーで <strong>aidlc</strong> を選び、<code>/aidlc --doctor</code> を実行します。<abbr title="Kiro の harness。">Kiro</abbr> CLI の
 場合は、代わりにプロジェクト内で <code>kiro-cli --v3</code> を実行します。これは <code>aidlc</code>
-agent で開きます。初回は、Kiro CLI 2.33.0 以降がこの workspace を信頼するかを
+agent で開きます。初回は、<abbr title="Kiro の harness。">Kiro</abbr> CLI 2.33.0 以降がこの workspace を信頼するかを
 尋ねます。フォルダの中身を把握しているなら <strong>Trust, continue</strong> を選んでください。
-Kiro CLI はその場合にのみフォルダの hooks と agents を読み込みます
+<abbr title="Kiro の harness。">Kiro</abbr> CLI はその場合にのみフォルダの hooks と agents を読み込みます
 （<strong>Don't trust</strong> を選ぶと終了します）。</p>
-<h3 id="_4">バージョン付き手動コピーという代替手段<a id="versioned-manual-copy-alternative"></a><a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
-<p><a href="../../18-install-and-lifecycle/#copy-channel">Install and Lifecycle: Copy Channel</a>
+<h3 id="_4">バージョン付き手動コピーという代替手段<a id="versioned-manual-copy-alternative"></a></h3>
+<p><a href="../../18-install-and-lifecycle/#copy-channel">Install and <abbr title="AI-DLC の方法論全体: AI-Driven Development Life Cycle。">Lifecycle</abbr>: Copy Channel</a>
 の説明に従って、特定のリリースの <code>aidlc-copy-runtime-X.Y.Z.tar.gz</code> をダウンロードして
 展開し、<code>RUNTIME_ROOT</code> に展開後の <code>runtime/</code> ディレクトリを設定します。</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>your-project/.kiro<span class="w"> </span>your-project/aidlc
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="c1"># Safe on fresh installs; required over an install from v2.5.56 or earlier.</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">for</span><span class="w"> </span>retired_hook<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="se">\</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">  </span>audit-logger<span class="w"> </span>block<span class="w"> </span>mint<span class="w"> </span>runtime-compile<span class="w"> </span>stop<span class="w"> </span>sync-statusline<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">  </span>enforce-approval-gate<span class="w"> </span>plan-approval-guard<span class="w"> </span>review-freeze<span class="w"> </span>state-transition-guard<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">  </span>terminal-command-guard<span class="w"> </span>rebuild-stage-graph<span class="w"> </span>sync-workflow-state<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">  </span>after-shell<span class="w"> </span>write-audit-log<span class="w"> </span>terminal-command
-</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="k">do</span>
-</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">  </span>rm<span class="w"> </span>-f<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">    </span><span class="s2">"your-project/.kiro/hooks/aidlc-</span><span class="si">${</span><span class="nv">retired_hook</span><span class="si">}</span><span class="s2">.json"</span><span class="w"> </span><span class="se">\</span>
-</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">    </span><span class="s2">"your-project/.kiro/hooks/aidlc-</span><span class="si">${</span><span class="nv">retired_hook</span><span class="si">}</span><span class="s2">.kiro.hook"</span>
-</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="k">done</span>
-</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>rm<span class="w"> </span>-f<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="w">  </span>your-project/.kiro/agents/aidlc.json<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="w">  </span>your-project/.kiro/agents/aidlc-*-agent.json<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="w">  </span>your-project/.kiro/hooks/aidlc-*.kiro.hook
-</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="c1"># The copy replaces .kiro/settings/cli.json; keep the project's own first.</span>
-</span><span id="__span-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a><span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>-f<span class="w"> </span>your-project/.kiro/settings/cli.json<span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>!<span class="w"> </span>-f<span class="w"> </span>your-project/cli.json.before-aidlc<span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
-</span><span id="__span-1-19"><a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a><span class="w">  </span>cp<span class="w"> </span>your-project/.kiro/settings/cli.json<span class="w"> </span>your-project/cli.json.before-aidlc
-</span><span id="__span-1-20"><a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a><span class="k">fi</span>
-</span><span id="__span-1-21"><a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a>cp<span class="w"> </span>-R<span class="w"> </span><span class="s2">"</span><span class="nv">$RUNTIME_ROOT</span><span class="s2">/kiro-ide/.kiro/."</span><span class="w"> </span>your-project/.kiro/
-</span><span id="__span-1-22"><a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a>cp<span class="w"> </span>-R<span class="w"> </span><span class="s2">"</span><span class="nv">$RUNTIME_ROOT</span><span class="s2">/kiro-ide/aidlc/."</span><span class="w"> </span>your-project/aidlc/<span class="w">     </span><span class="c1"># the workspace shell (spaces/default/memory) — a sibling of .kiro/, not inside it</span>
-</span><span id="__span-1-23"><a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a><span class="nb">cd</span><span class="w"> </span>your-project<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>bun<span class="w"> </span>.kiro/tools/aidlc.ts<span class="w"> </span>config<span class="w"> </span>--from<span class="w"> </span><span class="s2">"</span><span class="nv">$RUNTIME_ROOT</span><span class="s2">"</span><span class="w"> </span>--harness<span class="w"> </span>kiro
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code>mkdir<span class="w"> </span>-p<span class="w"> </span>your-project/.kiro<span class="w"> </span>your-project/aidlc
+<span class="c1"># Safe on fresh installs; required over an install from v2.5.56 or earlier.</span>
+<span class="k">for</span><span class="w"> </span>retired_hook<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>audit-logger<span class="w"> </span>block<span class="w"> </span>mint<span class="w"> </span>runtime-compile<span class="w"> </span>stop<span class="w"> </span>sync-statusline<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>enforce-approval-gate<span class="w"> </span>plan-approval-guard<span class="w"> </span>review-freeze<span class="w"> </span>state-transition-guard<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>terminal-command-guard<span class="w"> </span>rebuild-stage-graph<span class="w"> </span>sync-workflow-state<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>after-shell<span class="w"> </span>write-audit-log<span class="w"> </span>terminal-command
+<span class="k">do</span>
+<span class="w">  </span>rm<span class="w"> </span>-f<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span><span class="s2">"your-project/.kiro/hooks/aidlc-</span><span class="si">${</span><span class="nv">retired_hook</span><span class="si">}</span><span class="s2">.json"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span><span class="s2">"your-project/.kiro/hooks/aidlc-</span><span class="si">${</span><span class="nv">retired_hook</span><span class="si">}</span><span class="s2">.kiro.hook"</span>
+<span class="k">done</span>
+rm<span class="w"> </span>-f<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>your-project/.kiro/agents/aidlc.json<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>your-project/.kiro/agents/aidlc-*-agent.json<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>your-project/.kiro/hooks/aidlc-*.kiro.hook
+<span class="c1"># The copy replaces .kiro/settings/cli.json; keep the project's own first.</span>
+<span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>-f<span class="w"> </span>your-project/.kiro/settings/cli.json<span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>!<span class="w"> </span>-f<span class="w"> </span>your-project/cli.json.before-aidlc<span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">  </span>cp<span class="w"> </span>your-project/.kiro/settings/cli.json<span class="w"> </span>your-project/cli.json.before-aidlc
+<span class="k">fi</span>
+cp<span class="w"> </span>-R<span class="w"> </span><span class="s2">"</span><span class="nv">$RUNTIME_ROOT</span><span class="s2">/kiro-ide/.kiro/."</span><span class="w"> </span>your-project/.kiro/
+cp<span class="w"> </span>-R<span class="w"> </span><span class="s2">"</span><span class="nv">$RUNTIME_ROOT</span><span class="s2">/kiro-ide/aidlc/."</span><span class="w"> </span>your-project/aidlc/<span class="w">     </span><span class="c1"># the workspace shell (spaces/default/memory) — a sibling of .kiro/, not inside it</span>
+<span class="nb">cd</span><span class="w"> </span>your-project<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>bun<span class="w"> </span>.kiro/tools/aidlc.ts<span class="w"> </span>config<span class="w"> </span>--from<span class="w"> </span><span class="s2">"</span><span class="nv">$RUNTIME_ROOT</span><span class="s2">"</span><span class="w"> </span>--harness<span class="w"> </span>kiro
+</code></pre></div>
 <p>この方法で設定したプロジェクトを新しいリリースに移行するときは、このブロックを
 再実行しないでください。コピーによって、プロジェクトが plugin の選択とセットアップの
 回答を保持している <code>.kiro/tools/data/harness.json</code> と、コピー対象ファイルに加えた
 変更が置き換えられ、しかもリセットしたことは通知されません。<code>RUNTIME_ROOT</code> に
 新しいリリースの展開後の <code>runtime/</code> ディレクトリを設定し、プロジェクトフォルダから
 セットアップコマンドだけを実行してください。</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>bun<span class="w"> </span>.kiro/tools/aidlc.ts<span class="w"> </span>config<span class="w"> </span>--from<span class="w"> </span><span class="s2">"</span><span class="nv">$RUNTIME_ROOT</span><span class="s2">"</span>
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code>bun<span class="w"> </span>.kiro/tools/aidlc.ts<span class="w"> </span>config<span class="w"> </span>--from<span class="w"> </span><span class="s2">"</span><span class="nv">$RUNTIME_ROOT</span><span class="s2">"</span>
+</code></pre></div>
 <p>このコマンドは、プロジェクトの AI-DLC ファイルをそのリリースに更新し、plugin の
 選択とセットアップの回答は保持します。そのリリースで配布されなくなった AI-DLC
 ファイルは削除してその名前を表示するため、コピーブロックにある削除処理は不要です。
@@ -2709,7 +2709,7 @@ AI-DLC ファイルに加えた変更が更新と競合する場合は、何も�
 表示します。<code>--harness</code> を指定しなければ、プロジェクトが持つ唯一の harness を
 更新します。Claude Code など別の harness も持つプロジェクトでは、何も変更せずに
 指定を求めます。<code>--harness kiro-ide</code> を追加してください。2.11.4 より前のリリースも
-これを Kiro と解釈します。この方法には、セットアップコマンドを AI-DLC 2.11.0 以降で
+これを <abbr title="Kiro の harness。">Kiro</abbr> と解釈します。この方法には、セットアップコマンドを AI-DLC 2.11.0 以降で
 実行したプロジェクトが必要です。2.11.0 の場合、プロジェクトを初期化するかと
 尋ねられたら <code>y</code> と答え、その後もう一度実行して、新しいリリース自体のツールに
 セットアップを確認させてください。それより前のリリースからコピーしたプロジェクトや、
@@ -2717,15 +2717,15 @@ AI-DLC ファイルに加えた変更が更新と競合する場合は、何も�
 このコピーはすべての plugin を有効に戻すので、無効にしていたものは改めて
 無効にしてください。</p>
 <p>コピーブロックの最初の削除ループは、v2.5.57 での hook 名の移行です。2 番目の削除は、
-古い配布物に含まれていた Kiro CLI 形式の agent JSON と、IDE 0.x の
-<code>.kiro.hook</code> 登録（Kiro IDE 1.x は決して実行しない）を取り除きます。上書きコピーでは
+古い配布物に含まれていた <abbr title="Kiro の harness。">Kiro</abbr> CLI 形式の agent JSON と、IDE 0.x の
+<code>.kiro.hook</code> 登録（<abbr title="Kiro の harness。">Kiro</abbr> IDE 1.x は決して実行しない）を取り除きます。上書きコピーでは
 廃止されたファイルを削除できないためです。コピーは <code>.kiro/settings/cli.json</code> も
-置き換えます。このファイルは Kiro CLI に v3 engine と <code>aidlc</code> agent を要求します
-（どの Kiro CLI リリースがここから engine を読むかは後述のリストを参照）。この
+置き換えます。このファイルは <abbr title="Kiro の harness。">Kiro</abbr> CLI に v3 engine と <code>aidlc</code> agent を要求します
+（どの <abbr title="Kiro の harness。">Kiro</abbr> CLI リリースがここから engine を読むかは後述のリストを参照）。この
 ファイルは <code>.kiro/</code> の他の部分と同様に AI-DLC が管理します。配布版と内容が異なる
 場合、<code>aidlc config</code> は上書きせずに競合として停止し、<code>--force</code> を指定すると
-置き換えます。自分の Kiro CLI 設定は、代わりにユーザーレベルの
-<code>~/.kiro/settings/cli.json</code> に置いてください。Kiro CLI はそのファイルも読み、
+置き換えます。自分の <abbr title="Kiro の harness。">Kiro</abbr> CLI 設定は、代わりにユーザーレベルの
+<code>~/.kiro/settings/cli.json</code> に置いてください。<abbr title="Kiro の harness。">Kiro</abbr> CLI はそのファイルも読み、
 プロジェクトのファイルが優先されるのはそこで設定しているキーだけです。
 プロジェクトが <code>.kiro/settings/cli.json</code> に設定を保持していた場合、コピーブロックは
 それを <code>cli.json.before-aidlc</code> として保存するので、そちらに移せます。以前の実行で
@@ -2753,7 +2753,7 @@ AI-DLC ファイルに加えた変更が更新と競合する場合は、何も�
 含む）、マシン上の AI-DLC インストールを変更するコマンド（<code>use</code>、
 <code>update</code>、<code>rollback</code>、<code>uninstall</code>、<code>system</code>）、および <code>$</code>、
 バッククォート、<code>&gt;</code>、<code>&lt;</code>、<code>&amp;</code>、<code>@(</code>、<code>@{</code>、改行のいずれかを含む AI-DLC コマンドは、
-先に Kiro のカードを表示します。AI-DLC に開始を依頼する作業や、計画への変更依頼に
+先に <abbr title="Kiro の harness。">Kiro</abbr> のカードを表示します。AI-DLC に開始を依頼する作業や、計画への変更依頼に
 これらの文字が含まれる場合、agent は代わりに
 <code>aidlc/.aidlc-engine/request-text/</code> に書き出すファイルを通じてあなたの言葉を
 渡すため、その言葉のせいでカードが表示されることはありません。</p>
@@ -2777,34 +2777,34 @@ rule が配置されます。</p>
   ファイルを読みません。</li>
 <li><code>.kiro/agents/aidlc-aidlc.md</code> — 同じ conductor を workspace の agent セレクターに
   公開したもの（専門家である <code>aidlc-*-agent.md</code> より前に並ぶ名前にしています。
-  Kiro は agent をファイル名順に一覧するため、ピッカーと <code>/</code> メニューで <code>aidlc</code> が
-  先頭になります）。<code>invoke_sub_agent</code>（Kiro IDE）または
-  <code>orchestrate_subagent</code>（Kiro CLI）を通じて委譲します。これらのディスパッチ用
+  <abbr title="Kiro の harness。">Kiro</abbr> は agent をファイル名順に一覧するため、ピッカーと <code>/</code> メニューで <code>aidlc</code> が
+  先頭になります）。<code>invoke_sub_agent</code>（<abbr title="Kiro の harness。">Kiro</abbr> IDE）または
+  <code>orchestrate_subagent</code>（<abbr title="Kiro の harness。">Kiro</abbr> CLI）を通じて委譲します。これらのディスパッチ用
   tool は、各ペルソナをそれ自身の tools と拒否ルールの下で実行します。</li>
 <li><code>.kiro/agents/aidlc-*-agent.md</code> — 14 個すべての委譲用ペルソナで、<code>tools:</code> の
-  許可と <code>permissions.rules</code> を持ちます。委譲された呼び出しでは、Kiro はペルソナの
+  許可と <code>permissions.rules</code> を持ちます。委譲された呼び出しでは、<abbr title="Kiro の harness。">Kiro</abbr> はペルソナの
   拒否ルールを適用する一方、コマンドは conductor の許可の下で実行します。そのため
   各ペルソナは、委譲先が実行してよい AI-DLC コマンドを除いて、その許可を拒否
   しています。委譲先は、コマンドをどのように引用符で囲んだり空白を入れたりしても、
   workflow を進めたり、stage の state を変更したり、intent や space を切り替えたり
-  作成したりすることはできません。Bolt の worktree を作成、マージ、破棄、復元
+  作成したりすることはできません。<abbr title="依存関係でつながった 1 つ以上の Unit にまたがる、計画された Construction の提供単位。">Bolt</abbr> の worktree を作成、マージ、破棄、復元
   するのは pipeline-deploy ペルソナだけです。agent-v1 の JSON は配布されません。
   これらのシェルルールは、AI-DLC 自体のコマンドと <code>bun --version</code> を確認なしで
   実行します。プロジェクト自体のテストやビルドのコマンドは引き続き確認を求めます。</li>
 <li><code>.kiro/settings/cli.json</code> — <code>"chat.agentEngine": "v3"</code> と
-  <code>"chat.defaultAgent": "aidlc"</code> を設定します。Kiro CLI の v2 engine は
+  <code>"chat.defaultAgent": "aidlc"</code> を設定します。<abbr title="Kiro の harness。">Kiro</abbr> CLI の v2 engine は
   <code>.kiro/hooks/</code> の登録を一切実行せず、hook は内側からそれを検出できないため、
-  Kiro CLI は <code>kiro-cli --v3</code> で起動してください。Kiro CLI 2.33.0 は engine を
-  コマンドラインか、あなた自身の Kiro CLI 設定からのみ受け付けます。プロジェクト
+  <abbr title="Kiro の harness。">Kiro</abbr> CLI は <code>kiro-cli --v3</code> で起動してください。<abbr title="Kiro の harness。">Kiro</abbr> CLI 2.33.0 は engine を
+  コマンドラインか、あなた自身の <abbr title="Kiro の harness。">Kiro</abbr> CLI 設定からのみ受け付けます。プロジェクト
   ファイルの engine の値は無視し、<code>kiro-cli settings --workspace
-  chat.agentEngine</code> は拒否します。Kiro CLI 2.24.1 から 2.32.x はこのファイルから
-  engine を読みます。Kiro IDE はこのファイルを読みません。<code>kiro-cli acp</code> は
+  chat.agentEngine</code> は拒否します。<abbr title="Kiro の harness。">Kiro</abbr> CLI 2.24.1 から 2.32.x はこのファイルから
+  engine を読みます。<abbr title="Kiro の harness。">Kiro</abbr> IDE はこのファイルを読みません。<code>kiro-cli acp</code> は
   このファイルの <code>chat.defaultAgent</code> は読みますが engine の値は読まないため、
   ACP クライアントは <code>kiro-cli acp --agent-engine v3</code> で起動し、
   <code>initialize</code> リクエストで
   <code>clientCapabilities._meta.kiro.hooks</code> を <code>{ enabled: true, v2: true }</code> として
   宣言する必要があります。そうしないとセッションは hooks を一切実行しません
-  （<a href="../../15-troubleshooting/#kiro-cli-hooks-not-running">Kiro CLI hooks not running</a>
+  （<a href="../../15-troubleshooting/#kiro-cli-hooks-not-running"><abbr title="Kiro の harness。">Kiro</abbr> CLI hooks not running</a>
   を参照）。</li>
 <li><code>.kiro/steering/aidlc-active-memory.md</code>: 常に読み込まれる steering で、
   conductor と委譲先 agent のために、アクティブな space の memory の本文を
@@ -2814,21 +2814,21 @@ rule が配置されます。</p>
   ください。チャットは開始時点のコピーを保持するため、memory を編集した後は、
   新しいチャットを始めるまで stage の rule が各ステップと一緒に届きます。</li>
 <li><code>.kiro/steering/aidlc-onboarding.md</code> — 常に読み込まれる harness のセットアップとコマンド。</li>
-<li><code>.kiro/hooks/aidlc-*.json</code> — Kiro の v2 hook 形式で書かれたフレームワークの hooks。
-  どちらの利用環境もセッション開始時にこれらを登録します。Kiro IDE では Agent Hooks
+<li><code>.kiro/hooks/aidlc-*.json</code> — <abbr title="Kiro の harness。">Kiro</abbr> の v2 hook 形式で書かれたフレームワークの hooks。
+  どちらの利用環境もセッション開始時にこれらを登録します。<abbr title="Kiro の harness。">Kiro</abbr> IDE では <abbr title="同梱される 14 の persona の 1 つ。">Agent</abbr> Hooks
   パネルに表示されます。そこで 1 つをオフにすると、そのファイルに <code>"enabled": false</code>
   が書き込まれます。その状態でコミットされたファイルは、そのようなパネルがない
-  Kiro CLI でもオフになります。<code>/aidlc --doctor</code> はこれを報告し、次の AI-DLC の
+  <abbr title="Kiro の harness。">Kiro</abbr> CLI でもオフになります。<code>/aidlc --doctor</code> はこれを報告し、次の AI-DLC の
   ステップが変更ごとに 1 回だけ知らせます。また <code>aidlc-record-human-turn</code> がオフの
-  間は、承認時に、フォルダを信頼するようにではなく、Kiro IDE では Agent Hooks で
-  再びオンにするように、Kiro CLI ではそのファイルの <code>"enabled": false</code> を <code>true</code> に
-  変更してから、Kiro を終了してそのフォルダで <code>kiro-cli --v3</code> を起動し直すように
+  間は、承認時に、フォルダを信頼するようにではなく、<abbr title="Kiro の harness。">Kiro</abbr> IDE では <abbr title="同梱される 14 の persona の 1 つ。">Agent</abbr> Hooks で
+  再びオンにするように、<abbr title="Kiro の harness。">Kiro</abbr> CLI ではそのファイルの <code>"enabled": false</code> を <code>true</code> に
+  変更してから、<abbr title="Kiro の harness。">Kiro</abbr> を終了してそのフォルダで <code>kiro-cli --v3</code> を起動し直すように
   伝えます（このファイルはセッション開始時に読まれるためです）。AI-DLC が代わりに
   hook を再びオンにすることはありません。IDE 0.x の <code>.kiro.hook</code> 形式は配布されなく
-  なりました。Kiro IDE 1.x はこれを決して実行しません。</li>
+  なりました。<abbr title="Kiro の harness。">Kiro</abbr> IDE 1.x はこれを決して実行しません。</li>
 </ul>
-<h2 id="_5">初回実行<a id="first-run"></a><a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
-<p>Kiro IDE は、フォルダを信頼してウィンドウを再読み込みした後にはじめて、その
+<h2 id="_5">初回実行<a id="first-run"></a></h2>
+<p><abbr title="Kiro の harness。">Kiro</abbr> IDE は、フォルダを信頼してウィンドウを再読み込みした後にはじめて、その
 フォルダの hooks を実行し、<code>aidlc</code> agent を読み込みます。信頼していないフォルダは
 Restricted Mode で開き、ウィンドウ上部にバナーが、ステータスバーに
 "Restricted Mode" が表示されます。それまでは AI-DLC の hooks は実行されず、
@@ -2838,54 +2838,54 @@ Restricted Mode で開き、ウィンドウ上部にバナーが、ステータ�
 中身を確認したプロジェクトです。信頼すると、そのフォルダの <code>.kiro</code> hooks が
 あなたのマシンでコマンドを実行できるようになるため、他人から受け取った
 プロジェクトは、レビューするまで Restricted Mode のままにしてください。</p>
-<p>Kiro はこの信頼をもっと早い段階で尋ねることがあります。信頼する前にそのフォルダで
-Kiro IDE のターミナルを開くと（たとえばそこで <code>aidlc config</code> を実行するため）、
-Kiro はまず "Do you trust the authors of the files in this folder?" と尋ねます。
+<p><abbr title="Kiro の harness。">Kiro</abbr> はこの信頼をもっと早い段階で尋ねることがあります。信頼する前にそのフォルダで
+<abbr title="Kiro の harness。">Kiro</abbr> IDE のターミナルを開くと（たとえばそこで <code>aidlc config</code> を実行するため）、
+<abbr title="Kiro の harness。">Kiro</abbr> はまず "Do you trust the authors of the files in this folder?" と尋ねます。
 把握しているフォルダなら <strong>Trust Folder &amp; Continue</strong> を選びます。これは手順 1 と
 同じ方法でフォルダを信頼するので、<code>aidlc config</code> が完了したら手順 2 に進んで
 ウィンドウを再読み込みしてください。それ以外は <strong>Cancel</strong> を選びます。</p>
 <ol>
-<li>Kiro IDE で <code>your-project/</code> を開きます。ウィンドウ上部に Restricted Mode の
+<li><abbr title="Kiro の harness。">Kiro</abbr> IDE で <code>your-project/</code> を開きます。ウィンドウ上部に Restricted Mode の
    バナーが表示され、フォルダの中身を把握している場合は、バナーの <strong>Manage</strong> を
-   選び、開いた Workspace Trust ページで <strong>Trust</strong> を選びます。</li>
-<li>Command Palette（Ctrl+Shift+P、macOS では Cmd+Shift+P）を開き、
+   選び、開いた <abbr title="aidlc config がインストールする先のフォルダー（実行した場所、または --project-dir で指定した場所）。">Workspace</abbr> Trust ページで <strong>Trust</strong> を選びます。</li>
+<li><abbr title="ユーザー向けの AI-DLC の呼び出し。">Command</abbr> Palette（Ctrl+Shift+P、macOS では Cmd+Shift+P）を開き、
    <strong>Developer: Reload Window</strong> を実行します。</li>
 <li>チャットパネルの agent ピッカーで <strong>aidlc</strong> agent を選びます
-   （<a href="#start-ai-dlc-in-a-kiro-ide-chat">Kiro IDE のチャットで AI-DLC を開始する</a>を参照）。</li>
+   （<a href="#start-ai-dlc-in-a-kiro-ide-chat"><abbr title="Kiro の harness。">Kiro</abbr> IDE のチャットで AI-DLC を開始する</a>を参照）。</li>
 <li>チャットで <code>/aidlc --doctor</code> を実行してセットアップを確認し、続いて
    <code>/aidlc &lt;description&gt;</code> で workflow を開始します。</li>
 </ol>
-<p>Kiro CLI では、<code>your-project/</code> で <code>kiro-cli --v3</code> を起動します。Kiro がこの
+<p><abbr title="Kiro の harness。">Kiro</abbr> CLI では、<code>your-project/</code> で <code>kiro-cli --v3</code> を起動します。<abbr title="Kiro の harness。">Kiro</abbr> がこの
 workspace を信頼するかを尋ね、フォルダの中身を把握している場合は <strong>Trust,
 continue</strong> を選びます。その後、手順 4 に進みます。</p>
-<p>Kiro CLI 2.24.1 以降が PATH にあり、セットアップを Kiro IDE の外（IDE の
-ターミナル以外）で実行すると、セットアップはこの Kiro CLI の手順を先に、
-Kiro IDE の手順をその後に表示します。doctor の "AIDLC hooks have not run in this project yet" に対する
+<p><abbr title="Kiro の harness。">Kiro</abbr> CLI 2.24.1 以降が PATH にあり、セットアップを <abbr title="Kiro の harness。">Kiro</abbr> IDE の外（IDE の
+ターミナル以外）で実行すると、セットアップはこの <abbr title="Kiro の harness。">Kiro</abbr> CLI の手順を先に、
+<abbr title="Kiro の harness。">Kiro</abbr> IDE の手順をその後に表示します。doctor の "AIDLC hooks have not run in this project yet" に対する
 修正案も同じです。</p>
-<p><code>kiro-cli</code> が PATH にある場合、セットアップは Kiro CLI のセッションモデルも
-提案し、個人の Kiro 設定（<code>~/.kiro/settings/cli.json</code>）に保存します。これは
-Kiro CLI の設定です。Kiro IDE は自身のモデルピッカーで選んだモデルを使います。
+<p><code>kiro-cli</code> が PATH にある場合、セットアップは <abbr title="Kiro の harness。">Kiro</abbr> CLI のセッションモデルも
+提案し、個人の <abbr title="Kiro の harness。">Kiro</abbr> 設定（<code>~/.kiro/settings/cli.json</code>）に保存します。これは
+<abbr title="Kiro の harness。">Kiro</abbr> CLI の設定です。<abbr title="Kiro の harness。">Kiro</abbr> IDE は自身のモデルピッカーで選んだモデルを使います。
 この行でセットアップが保存するのはモデルだけで、effort は保存しません。また
-Kiro auto より特定のモデルを推奨することはありません。Enter を押すと Kiro auto の
-ままになります。Kiro IDE 自体のターミナルでは、推奨セットアップはこれを尋ねず、
-Kiro auto の場合は各ホストがどこでモデルを選ぶかを表示します（Customize では
+<abbr title="Kiro の harness。">Kiro</abbr> auto より特定のモデルを推奨することはありません。Enter を押すと <abbr title="Kiro の harness。">Kiro</abbr> auto の
+ままになります。<abbr title="Kiro の harness。">Kiro</abbr> IDE 自体のターミナルでは、推奨セットアップはこれを尋ねず、
+<abbr title="Kiro の harness。">Kiro</abbr> auto の場合は各ホストがどこでモデルを選ぶかを表示します（Customize では
 手順 2 で引き続き尋ねます）。
 後から <code>aidlc config models --session-model &lt;id&gt;</code> で保存できます。</p>
 <p>チャットメッセージを送った後でも doctor が "AIDLC hooks have not run in this project yet" を
 報告する場合は、手順 1 から 3 を繰り返してください。
-<a href="../../15-troubleshooting/#kiro-ide-hooks-not-running">Troubleshooting: Kiro IDE hooks not running</a> を参照してください。</p>
-<h2 id="_6">使い方<a id="usage"></a><a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<a href="../../15-troubleshooting/#kiro-ide-hooks-not-running">Troubleshooting: <abbr title="Kiro の harness。">Kiro</abbr> IDE hooks not running</a> を参照してください。</p>
+<h2 id="_6">使い方<a id="usage"></a></h2>
 <p>Claude Code の harness と同一です。<code>/aidlc &lt;description&gt;</code> で workflow を開始し、
 <code>/aidlc --status</code> で現在位置を報告します。<code>/aidlc --doctor</code>、<code>--stage</code>、
 <code>--phase</code>、<code>--depth</code>、<code>--test-strategy</code>、<code>--config [section]</code> もすべて動作し、
 stage ごと（<code>/aidlc-domain-design</code>）と scope ごと（<code>/aidlc-feature</code>）の runner
 skill もインストールされます。配布されるシェル部分が workspace の骨組みを作り、
 AI-DLC は最初の <code>/aidlc</code> で自動的に最初の intent を作成します。</p>
-<h3 id="kiro-ide-ai-dlc">Kiro IDE のチャットで AI-DLC を開始する<a id="start-ai-dlc-in-a-kiro-ide-chat"></a><a class="headerlink" href="#kiro-ide-ai-dlc" title="Permanent link">&para;</a></h3>
-<p>Kiro IDE は、新しいチャットをすべて <code>aidlc</code> ではなく独自の <strong>Default</strong> agent で
+<h3 id="kiro-ide-ai-dlc"><abbr title="Kiro の harness。">Kiro</abbr> IDE のチャットで AI-DLC を開始する<a id="start-ai-dlc-in-a-kiro-ide-chat"></a></h3>
+<p><abbr title="Kiro の harness。">Kiro</abbr> IDE は、新しいチャットをすべて <code>aidlc</code> ではなく独自の <strong>Default</strong> agent で
 開始します。<code>.kiro/settings/cli.json</code> の <code>"chat.defaultAgent": "aidlc"</code> の行は
-Kiro CLI の設定です。<code>kiro-cli</code> のセッションに限って <code>aidlc</code> をデフォルト agent に
-するもので、Kiro IDE はそのファイルを読みません。そのため、Kiro IDE で新しい
+<abbr title="Kiro の harness。">Kiro</abbr> CLI の設定です。<code>kiro-cli</code> のセッションに限って <code>aidlc</code> をデフォルト agent に
+するもので、<abbr title="Kiro の harness。">Kiro</abbr> IDE はそのファイルを読みません。そのため、<abbr title="Kiro の harness。">Kiro</abbr> IDE で新しい
 チャットを開くたびに次のようにします。</p>
 <ol>
 <li>チャットパネルの agent ピッカーを開き、<strong>aidlc</strong> を選びます（そこに並ぶ
@@ -2900,11 +2900,11 @@ Kiro CLI の設定です。<code>kiro-cli</code> のセッションに限って 
    次の Enter で送信されます。</li>
 <li><code>/</code> メニューから <code>aidlc</code> を選んでも、チャットが使う agent は変わりません。
    チャットが <strong>Default</strong> のままだと、最初の依頼に対する AI-DLC の最初の動作は
-   自身のコマンドの実行で、Kiro はその承認を求めます。以後も、Kiro の
+   自身のコマンドの実行で、<abbr title="Kiro の harness。">Kiro</abbr> はその承認を求めます。以後も、<abbr title="Kiro の harness。">Kiro</abbr> の
    <strong>Approve for me</strong> モードがオンでない限り、実行するコマンドごとに確認されます。
    これを避けるには、先に agent ピッカーで <strong>aidlc</strong> を選んでください（手順 1）。
    <strong>Default</strong>（または <strong>Default v2</strong>）では、<code>/aidlc</code> の依頼を入力すると、AI-DLC が
-   チャットでこのことを 1 回だけ伝えます。ただし、Kiro の承認カードで AI-DLC の
+   チャットでこのことを 1 回だけ伝えます。ただし、<abbr title="Kiro の harness。">Kiro</abbr> の承認カードで AI-DLC の
    コマンドに対して既に <strong>Always allow</strong> を選んでいる場合や、Approve for me が
    オンの場合は伝えません。
    <code>/</code> メニューの <code>aidlc-...-agent</code> という項目は、AI-DLC が workflow 中に呼び込む
@@ -2912,58 +2912,58 @@ Kiro CLI の設定です。<code>kiro-cli</code> のセッションに限って 
 </ol>
 <p><code>aidlc</code> agent を選んでいれば、普通の言葉で依頼することもできます。たとえば
 "start an AI-DLC workflow for a to-do app" や "continue my AI-DLC workflow" です。
-Kiro のウェルカムパネル（Spec、Plan、Bug Fix、Quick Spec）は Kiro 独自の
+<abbr title="Kiro の harness。">Kiro</abbr> のウェルカムパネル（Spec、Plan、Bug Fix、Quick Spec）は <abbr title="Kiro の harness。">Kiro</abbr> 独自の
 workflow を一覧表示します。AI-DLC はそこに表示されないので、上記のように
 チャットから開始してください。</p>
-<h3 id="supervisedautopilotapprove-for-me">Supervised、Autopilot、Approve for me<a id="supervised-autopilot-or-approve-for-me"></a><a class="headerlink" href="#supervisedautopilotapprove-for-me" title="Permanent link">&para;</a></h3>
-<p>Kiro IDE では、チャット入力欄の右下にある <strong>Autopilot</strong> スイッチ
-（<strong>Settings &gt; Agent &gt; Agent Autonomy</strong> にもあります）で、agent の操作を Kiro
-自体がどのくらいの頻度で承認を求めるかを設定します。Kiro が <strong>Approve for
-me</strong> を提供するチャット（Kiro IDE 1.4.154 以降）では、このスイッチの代わりに
+<h3 id="supervisedautopilotapprove-for-me">Supervised、Autopilot、Approve for me<a id="supervised-autopilot-or-approve-for-me"></a></h3>
+<p><abbr title="Kiro の harness。">Kiro</abbr> IDE では、チャット入力欄の右下にある <strong>Autopilot</strong> スイッチ
+（<strong>Settings &gt; <abbr title="同梱される 14 の persona の 1 つ。">Agent</abbr> &gt; <abbr title="同梱される 14 の persona の 1 つ。">Agent</abbr> Autonomy</strong> にもあります）で、agent の操作を <abbr title="Kiro の harness。">Kiro</abbr>
+自体がどのくらいの頻度で承認を求めるかを設定します。<abbr title="Kiro の harness。">Kiro</abbr> が <strong>Approve for
+me</strong> を提供するチャット（<abbr title="Kiro の harness。">Kiro</abbr> IDE 1.4.154 以降）では、このスイッチの代わりに
 <strong>Supervised</strong>、<strong>Accept file changes</strong>（旧 Autopilot）、<strong>Approve for me</strong> の
 3 モードのメニューになります。モードは workflow の途中でも、いつでも変更
 できます。どの AI-DLC のチェックポイントであなたを待つかは変わりません。</p>
 <ul>
-<li><strong>Supervised</strong>（スイッチはオフ）: ファイルを変更したターンの後に毎回、Kiro が
+<li><strong>Supervised</strong>（スイッチはオフ）: ファイルを変更したターンの後に毎回、<abbr title="Kiro の harness。">Kiro</abbr> が
   <strong>Review changes</strong> カードを表示し、<strong>Accept</strong> か <strong>Reject</strong> を選ぶまで待ちます。
   AI-DLC は質問、stage の文書、計画をファイルに保持するため、workflow では
   AI-DLC 自体の質問に加えて、このカードが何度も表示されます。</li>
-<li><strong>Accept file changes</strong>、またはスイッチが表示される Kiro では <strong>Autopilot</strong>
+<li><strong>Accept file changes</strong>、またはスイッチが表示される <abbr title="Kiro の harness。">Kiro</abbr> では <strong>Autopilot</strong>
   （スイッチはオン）: ファイルの変更はカードなしで反映されます。何が変わったかは、
   チャットの <strong>View changes</strong> を選んで確認します。</li>
 <li><strong>Approve for me</strong>: ファイルの変更はこちらもカードなしで反映されます。コマンドや
   その他の操作については、まずあなたの deny、ask、allow ルールと、AI-DLC が
   インストールするルールが判定します。したがって AI-DLC のルールが止めるものや
   確認するものは、他のモードと同じように止められるか確認されます。どのルールでも
-  決まらない操作は、あなたに尋ねる代わりに Kiro のモデルが判断します。安全と
+  決まらない操作は、あなたに尋ねる代わりに <abbr title="Kiro の harness。">Kiro</abbr> のモデルが判断します。安全と
   判断すれば承認し、安全でないと判断すればブロックし、確信がなければあなたに
   尋ねます。</li>
-<li>Kiro CLI 2.36 以降（v3 engine）では、Kiro が提供する場合、同じ選択肢が
-  <code>/permissions</code> → <strong>Policies</strong> にあります。<strong>approve for me</strong> は Kiro IDE と同じ
-  ように動作し、Kiro はこの選択をこのプロジェクトで保持し、オンの間は
+<li><abbr title="Kiro の harness。">Kiro</abbr> CLI 2.36 以降（v3 engine）では、<abbr title="Kiro の harness。">Kiro</abbr> が提供する場合、同じ選択肢が
+  <code>/permissions</code> → <strong>Policies</strong> にあります。<strong>approve for me</strong> は <abbr title="Kiro の harness。">Kiro</abbr> IDE と同じ
+  ように動作し、<abbr title="Kiro の harness。">Kiro</abbr> はこの選択をこのプロジェクトで保持し、オンの間は
   ステータス行に <strong>approve for me</strong> と表示されます。</li>
 <li>Supervised と Accept file changes（Autopilot）では、<code>aidlc</code> agent がまだ許可して
   いないコマンド（プロジェクトのテストコマンド、<code>git push</code>、再帰削除など）に
-  ついて、Kiro が <strong>Allow</strong> を求めます。あなた自身のコマンドには AI-DLC のルールが
-  適用されないため、一度 <strong>Always allow</strong> を選ぶと、Kiro はリダイレクトや連結を
+  ついて、<abbr title="Kiro の harness。">Kiro</abbr> が <strong>Allow</strong> を求めます。あなた自身のコマンドには AI-DLC のルールが
+  適用されないため、一度 <strong>Always allow</strong> を選ぶと、<abbr title="Kiro の harness。">Kiro</abbr> はリダイレクトや連結を
   含めてそれを記憶します。</li>
 <li>どのモードでも、AI-DLC 自体のコマンドにリダイレクト、連結、置換（<code>&gt;</code>、<code>&amp;&amp;</code>、
   <code>$(...)</code>）が含まれる場合は確認されます。そのため、許可された AI-DLC コマンドを
   別のコマンドへ拡張することはできません。また、意図的に許可していない 2 つの
-  AI-DLC コマンドについても、Kiro は事前に確認します
+  AI-DLC コマンドについても、<abbr title="Kiro の harness。">Kiro</abbr> は事前に確認します
   （<a href="#native-channel-recommended">ネイティブチャネル</a>を参照）。</li>
-<li>Kiro CLI（v3 engine）では、並列ビルドの worker や reviewer が確認を求めると、
-  Kiro はそれらの要求を "tool approval pending" のボックスにまとめます。
+<li><abbr title="Kiro の harness。">Kiro</abbr> CLI（v3 engine）では、並列ビルドの worker や reviewer が確認を求めると、
+  <abbr title="Kiro の harness。">Kiro</abbr> はそれらの要求を "tool approval pending" のボックスにまとめます。
   (f) <strong>Approve all pending and auto-approve future subagent requests</strong> を選ぶと、
   後から開始する reviewer を含め、要求されたものをあなたに尋ねずに実行します。
-  ただし Kiro CLI 3.1.0 では、同じチャットの後のほうで（たとえば AI-DLC の質問に
+  ただし <abbr title="Kiro の harness。">Kiro</abbr> CLI 3.1.0 では、同じチャットの後のほうで（たとえば AI-DLC の質問に
   答えた後に）このボックスが再び表示されることがあります。再び表示された場合は、
-  もう一度 (f) を選べます。メインのチャットからの要求は引き続き確認され、Kiro は
+  もう一度 (f) を選べます。メインのチャットからの要求は引き続き確認され、<abbr title="Kiro の harness。">Kiro</abbr> は
   (f) について設定を一切書き込みません。</li>
-<li>Kiro CLI 3.1.0（v3 engine）では、あなた自身のコマンドに対するメインチャットの
+<li><abbr title="Kiro の harness。">Kiro</abbr> CLI 3.1.0（v3 engine）では、あなた自身のコマンドに対するメインチャットの
   承認カードに <strong>Always allow</strong> の項目はありません。<strong>Allow
   once</strong> と <strong>Create allow rule to approve future similar actions</strong> があります。
-  Kiro が最初に提示するルールは、そのコマンドに対する <strong>exact match · session</strong>
+  <abbr title="Kiro の harness。">Kiro</abbr> が最初に提示するルールは、そのコマンドに対する <strong>exact match · session</strong>
   です。これを選ぶと同じコマンドはカードなしで再実行できますが、別のテスト
   ファイルのように引数が異なるコマンドは、そのルールの対象外です。</li>
 </ul>
@@ -2971,28 +2971,28 @@ me</strong> を提供するチャット（Kiro IDE 1.4.154 以降）では、こ
 オンの場合の Code Generation の <strong>Approve Plan</strong>（express と poc を除くすべての
 配布 scope でデフォルトでオンで、切り替えはあなた次第。
 <a href="../../13-customization/#plan-approval">Plan approval</a> を参照）で停止し、あなたの
-入力した返答を待ちます。Kiro のモードでこれらを省略することはできません。
+入力した返答を待ちます。<abbr title="Kiro の harness。">Kiro</abbr> のモードでこれらを省略することはできません。
 AI-DLC の hooks はすべてのモードで実行されます。ある hook は、計画が承認される
 まで、または plan approval がオフの場合は確認なしで計画を実装することを AI-DLC が
 記録するまで、コードの変更を拒否します。また AI-DLC は、あなたが質問への返答を
 入力した後にのみ、回答や承認を受け付けます。定型の承認を省略する AI-DLC の
 設定は、Construction での独自の選択肢 <strong>Continue automatically</strong> です
-（<a href="../../02-your-first-workflow/#construction-phase">Your First Workflow</a> を参照）。
-Kiro の Accept file changes や Approve for me ではありません。</p>
+（<a href="../../02-your-first-workflow/#construction-phase">Your First <abbr title="/aidlc の呼び出しから stage の完了まで、AI-DLC ライフサイクルを端から端まで 1 回実行すること。">Workflow</abbr></a> を参照）。
+<abbr title="Kiro の harness。">Kiro</abbr> の Accept file changes や Approve for me ではありません。</p>
 <p>ファイルの変更を起きるたびにすべて読みたい場合（初めての workflow や、あらゆる
 変更が重要なコードなど）は Supervised を使います。クリックを大幅に減らしたい
 場合は Accept file changes（Autopilot）を使います。AI-DLC のチェックポイントには
 引き続きすべてチャットで答え、変更は後から確認できます。Approve for me では、
-コマンドの承認も Kiro のモデルが代わりに答えることがあります。モデルに確信が
+コマンドの承認も <abbr title="Kiro の harness。">Kiro</abbr> のモデルが代わりに答えることがあります。モデルに確信が
 ないものと、あなたのルールや AI-DLC のルールが確認するものは、引き続きあなたに
 届きます。</p>
-<h3 id="_7">チャットがいっぱいになったとき<a id="when-the-chat-fills-up"></a><a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
-<p>Kiro はチャットがどのくらい埋まっているかをあなたに表示しますが、作業中の AI-DLC
-には数値を渡しません。Kiro IDE と Kiro CLI の v3 engine は、チャットが 80% に
+<h3 id="_7">チャットがいっぱいになったとき<a id="when-the-chat-fills-up"></a></h3>
+<p><abbr title="Kiro の harness。">Kiro</abbr> はチャットがどのくらい埋まっているかをあなたに表示しますが、作業中の AI-DLC
+には数値を渡しません。<abbr title="Kiro の harness。">Kiro</abbr> IDE と <abbr title="Kiro の harness。">Kiro</abbr> CLI の v3 engine は、チャットが 80% に
 達すると自動的に要約し、以後 agent はその要約をもとに作業します。AI-DLC は
-Kiro 自体のチャット記録（<code>~/.kiro/sessions/</code>、読み取り専用）を読み、Kiro が
+<abbr title="Kiro の harness。">Kiro</abbr> 自体のチャット記録（<code>~/.kiro/sessions/</code>、読み取り専用）を読み、<abbr title="Kiro の harness。">Kiro</abbr> が
 チャットを要約した後の最初の承認の質問または Unit のチェックポイントで、そのことを
-1 行で伝え、一時停止して新しいチャットで続けることを提案します。Kiro の自動
+1 行で伝え、一時停止して新しいチャットで続けることを提案します。<abbr title="Kiro の harness。">Kiro</abbr> の自動
 コンパクションをオフにしている場合は、チャットが 80% 埋まった時点で同じ提案を
 します。作業の最初のターンの時点でチャットが半分以上埋まっていて、かつ埋めた
 ときと同じモデルで動き続けている場合、そのモデルで新しいチャットを始めても
@@ -3000,8 +3000,8 @@ Kiro 自体のチャット記録（<code>~/.kiro/sessions/</code>、読み取り
 あなたの回答です。勝手に一時停止することはなく、この行はチャットごとに 1 回だけ
 表示されます。</p>
 <p>この行は stage の途中には現れません（もともと尋ねられる質問と一緒にだけ表示
-されます）。このマシンに記録がないチャットや、Kiro の更新でチャットの記録方法が
-変わった場合も表示されません。Kiro IDE で 1 つのウィンドウに AI-DLC のチャットを
+されます）。このマシンに記録がないチャットや、<abbr title="Kiro の harness。">Kiro</abbr> の更新でチャットの記録方法が
+変わった場合も表示されません。<abbr title="Kiro の harness。">Kiro</abbr> IDE で 1 つのウィンドウに AI-DLC のチャットを
 2 つ開いている場合は、最後に開始したチャットについての内容になることがあります。
 同じことはいつでも手動で行えます。</p>
 <ol>
@@ -3009,27 +3009,27 @@ Kiro 自体のチャット記録（<code>~/.kiro/sessions/</code>、読み取り
    伝えるか、<code>/aidlc park</code> と入力します。<code>/aidlc --status</code> には
    <code>Paused at &lt;stage&gt; (you stopped it); pick it back up with /aidlc --resume</code> と
    表示されるようになります。</li>
-<li>新しいチャットを開始します。Kiro IDE では新しいチャットを開き、agent ピッカーで
-   <strong>aidlc</strong> を選びます（新しいチャットは Kiro の Default agent で始まります。
-   <a href="#start-ai-dlc-in-a-kiro-ide-chat">Kiro IDE のチャットで AI-DLC を開始する</a>を参照）。
-   Kiro CLI では <code>/chat new</code> と入力します。</li>
+<li>新しいチャットを開始します。<abbr title="Kiro の harness。">Kiro</abbr> IDE では新しいチャットを開き、agent ピッカーで
+   <strong>aidlc</strong> を選びます（新しいチャットは <abbr title="Kiro の harness。">Kiro</abbr> の Default agent で始まります。
+   <a href="#start-ai-dlc-in-a-kiro-ide-chat"><abbr title="Kiro の harness。">Kiro</abbr> IDE のチャットで AI-DLC を開始する</a>を参照）。
+   <abbr title="Kiro の harness。">Kiro</abbr> CLI では <code>/chat new</code> と入力します。</li>
 <li><code>/aidlc --resume</code> と入力します。<code>/aidlc --status</code> は Paused と表示しなくなります。</li>
 </ol>
 <p>古いチャットで話し合ってもファイルに書かなかった内容は引き継がれません。そのため
 stage の終わりが最適なタイミングです
-（<a href="../../11-session-management/#changing-model-mid-workflow">Changing Model Mid-Workflow</a> を参照）。</p>
-<h2 id="kiro-hooks">Kiro での hooks の仕組み<a id="how-hooks-work-on-kiro"></a><a class="headerlink" href="#kiro-hooks" title="Permanent link">&para;</a></h2>
-<p>Kiro IDE と Kiro CLI v3 は、<code>.kiro/hooks/</code> 配下の v2 hook JSON ファイル
+（<a href="../../11-session-management/#changing-model-mid-workflow">Changing Model Mid-<abbr title="/aidlc の呼び出しから stage の完了まで、AI-DLC ライフサイクルを端から端まで 1 回実行すること。">Workflow</abbr></a> を参照）。</p>
+<h2 id="kiro-hooks"><abbr title="Kiro の harness。">Kiro</abbr> での hooks の仕組み<a id="how-hooks-work-on-kiro"></a></h2>
+<p><abbr title="Kiro の harness。">Kiro</abbr> IDE と <abbr title="Kiro の harness。">Kiro</abbr> CLI v3 は、<code>.kiro/hooks/</code> 配下の v2 hook JSON ファイル
 （<code>{"version":"v1","hooks":[{name,trigger,matcher,action}]}</code>、PascalCase の
 trigger）を通じて hooks を登録します（agent JSON 内に <code>hooks</code> ブロックを持つ
-Kiro CLI (V2) の配布物とは異なる仕組みです）。ネイティブの hook コマンドは
+<abbr title="Kiro の harness。">Kiro</abbr> CLI (V2) の配布物とは異なる仕組みです）。ネイティブの hook コマンドは
 <code>aidlc engine adapter kiro-ide</code> を経由し、ソース／開発用コピーは投影された
 <code>aidlc-kiro-adapter.ts</code> shim を経由します。どちらも IDE のイベントを、共有の
-core hooks が期待する形に正規化します。どの Kiro tool が書き込み、シェル、委譲、
+core hooks が期待する形に正規化します。どの <abbr title="Kiro の harness。">Kiro</abbr> tool が書き込み、シェル、委譲、
 読み取りに当たるかは、adapter の隣にある <code>aidlc-kiro-tool-names.ts</code> の 1 つの表で
 定義しています。adapter はこれを読みます。hook の登録は手書きの JSON で、
 matcher には同じシェル、委譲、監査対象の書き込みの名前を列挙しています。</p>
-<p>Kiro IDE 1.x と Kiro CLI v3 は hook のコンテキストを <strong>stdin の JSON</strong> として
+<p><abbr title="Kiro の harness。">Kiro</abbr> IDE 1.x と <abbr title="Kiro の harness。">Kiro</abbr> CLI v3 は hook のコンテキストを <strong>stdin の JSON</strong> として
 渡します（snake_case:
 <code>{ session_id, tool_name, tool_input, tool_response }</code>。古い 0.12 ビルドは代わりに
 同等の camelCase の内容を <code>USER_PROMPT</code> 環境変数に設定し、adapter は両方を
@@ -3063,7 +3063,7 @@ PreToolUse コマンドにフォールバックします。ユーティリティ
 現行の <code>session_id</code> のための <code>session-start</code> と <code>continue-workflow</code>、正確な承認の
 応答のための <code>record-human-turn</code> が対象です。空でない <code>USER_PROMPT</code> は 0.12
 ビルドでは直ちに消費されます（このビルドは stdin を開くものの何も書き込みません）。
-それ以外の場合、adapter は Kiro が閉じるまで 1.x の stdin チャネルを読むため、
+それ以外の場合、adapter は <abbr title="Kiro の harness。">Kiro</abbr> が閉じるまで 1.x の stdin チャネルを読むため、
 負荷の高いマシンで遅れて渡されたメッセージも全体が記録されます。閉じない
 チャネルに備えて 60 s の安全上限があります。何も届かなかった場合、あなたの
 ターンは記録されず（何も入力しなかったとはみなしません）、agent には、この
@@ -3073,7 +3073,7 @@ PreToolUse コマンドにフォールバックします。ユーティリティ
 <table>
 <thead>
 <tr>
-<th>Hook</th>
+<th><abbr title="Claude Code がイベントに応じて自動的に実行する TypeScript スクリプト。">Hook</abbr></th>
 <th>Trigger（matcher）</th>
 <th>目的</th>
 </tr>
@@ -3082,12 +3082,12 @@ PreToolUse コマンドにフォールバックします。ユーティリティ
 <tr>
 <td><code>aidlc-session-start</code></td>
 <td><code>SessionStart</code></td>
-<td>新しいセッションが最初のプロンプトを受け取ったときに、workflow 再開のコンテキストを注入する（両方の利用環境。既存セッションの再開では発火しない）。Kiro IDE 1.1.14 は新しいチャットで SessionStart hook を実行しないため、代わりに <code>aidlc-record-human-turn</code> がこの処理を行う</td>
+<td>新しいセッションが最初のプロンプトを受け取ったときに、workflow 再開のコンテキストを注入する（両方の利用環境。既存セッションの再開では発火しない）。<abbr title="Kiro の harness。">Kiro</abbr> IDE 1.1.14 は新しいチャットで SessionStart hook を実行しないため、代わりに <code>aidlc-record-human-turn</code> がこの処理を行う</td>
 </tr>
 <tr>
 <td><code>aidlc-record-human-turn</code></td>
 <td><code>UserPromptSubmit</code></td>
-<td>メッセージごとに 1 枚のカード。まず直前の書き込みやコマンドが残した処理を完了し（下の "after a write" と "after a command" の 2 行）、次にすべてのプロンプトで human-turn イベントを記録し（人の在席を確認する gate）、その後、プロンプトテキストが利用できる場合は、コマンドを入力したチャットのために status、doctor、help、ナビゲーションなどのターミナルユーティリティをモデルより先に実行する。直前に確認したチャットとは別のチャット、またはまだ開始していないチャットからのプロンプトでは、<code>aidlc-session-start</code> と同様に、まずそのチャットのセッションを開始するため、チャットは <code>AIDLC Runtime Session:</code> の行または再開コンテキストを受け取る。Kiro 自身が作るプロンプト（Workflows のステップの指示、workflow が完了した通知）はあなたのターンに数えない。<code>HOST_TURN</code> として記録し、セッションを開始せず、どの質問にも回答しない</td>
+<td>メッセージごとに 1 枚のカード。まず直前の書き込みやコマンドが残した処理を完了し（下の "after a write" と "after a command" の 2 行）、次にすべてのプロンプトで human-turn イベントを記録し（人の在席を確認する gate）、その後、プロンプトテキストが利用できる場合は、コマンドを入力したチャットのために status、doctor、help、ナビゲーションなどのターミナルユーティリティをモデルより先に実行する。直前に確認したチャットとは別のチャット、またはまだ開始していないチャットからのプロンプトでは、<code>aidlc-session-start</code> と同様に、まずそのチャットのセッションを開始するため、チャットは <code>AIDLC Runtime Session:</code> の行または再開コンテキストを受け取る。<abbr title="Kiro の harness。">Kiro</abbr> 自身が作るプロンプト（Workflows のステップの指示、workflow が完了した通知）はあなたのターンに数えない。<code>HOST_TURN</code> として記録し、セッションを開始せず、どの質問にも回答しない</td>
 </tr>
 <tr>
 <td><code>aidlc-continue-workflow</code></td>
@@ -3107,17 +3107,17 @@ PreToolUse コマンドにフォールバックします。ユーティリティ
 <tr>
 <td><code>review-freeze</code></td>
 <td><code>aidlc-guard-tool-call</code> 内（書き込みとシェル）</td>
-<td>新しい終端レビュー receipt が対象にしている間、gate の前に、stage のレビュー済み出力への書き込みやシェルによる変更を拒否する。書き込み tool は対象パス付きの Write/Edit として、シェル tool は Bash として、チャットのセッションとともに共有 hook に届く。委譲された agent 自身の書き込みも同じように判定する。<code>execute_pwsh</code> のコマンドは、ここと <code>state-transition-guard</code> では PowerShell として読む（バックスラッシュのパス、<code>Set-Location</code>）。入力を読み取れない呼び出し（Kiro IDE 1.1.70 または Kiro CLI 2.24.1 より古いビルドは引数なしの呼び出しを送ることがある）は、workflow の内外を問わず、また <code>AIDLC_DISABLE_REVIEW_FREEZE_HOOK=1</code> でも、hook を実行する前に拒否し、サポート対象ビルドを示す行を表示する。</td>
+<td>新しい終端レビュー receipt が対象にしている間、gate の前に、stage のレビュー済み出力への書き込みやシェルによる変更を拒否する。書き込み tool は対象パス付きの Write/Edit として、シェル tool は Bash として、チャットのセッションとともに共有 hook に届く。委譲された agent 自身の書き込みも同じように判定する。<code>execute_pwsh</code> のコマンドは、ここと <code>state-transition-guard</code> では PowerShell として読む（バックスラッシュのパス、<code>Set-Location</code>）。入力を読み取れない呼び出し（<abbr title="Kiro の harness。">Kiro</abbr> IDE 1.1.70 または <abbr title="Kiro の harness。">Kiro</abbr> CLI 2.24.1 より古いビルドは引数なしの呼び出しを送ることがある）は、workflow の内外を問わず、また <code>AIDLC_DISABLE_REVIEW_FREEZE_HOOK=1</code> でも、hook を実行する前に拒否し、サポート対象ビルドを示す行を表示する。</td>
 </tr>
 <tr>
 <td><code>state-transition-guard</code></td>
 <td><code>aidlc-guard-tool-call</code> 内（書き込みとシェル）</td>
-<td>AIDLC の hooks、セッション制御、runtime の記録、audit trail への tool 呼び出しによる書き込みを拒否する。state tool は、<code>aidlc-state.ts</code> のライフサイクル操作を直接呼ぶことを自ら拒否し、<code>aidlc-orchestrate.ts report</code> を案内する。Kiro IDE は呼び出しに委譲先 agent の名前を含めないため、委譲先の呼び出しには conductor の rule が適用される。入力を読み取れない呼び出しは、<code>review-freeze</code> と同じように拒否する。</td>
+<td>AIDLC の hooks、セッション制御、runtime の記録、audit trail への tool 呼び出しによる書き込みを拒否する。state tool は、<code>aidlc-state.ts</code> のライフサイクル操作を直接呼ぶことを自ら拒否し、<code>aidlc-orchestrate.ts report</code> を案内する。<abbr title="Kiro の harness。">Kiro</abbr> IDE は呼び出しに委譲先 agent の名前を含めないため、委譲先の呼び出しには conductor の rule が適用される。入力を読み取れない呼び出しは、<code>review-freeze</code> と同じように拒否する。</td>
 </tr>
 <tr>
 <td><code>terminal-command-guard</code></td>
 <td><code>aidlc-guard-tool-call</code> 内（<code>execute_bash\|execute_pwsh\|shell</code>）</td>
-<td>プロンプトが空になる IDE バージョン向けのフォールバック。分類したユーティリティを 1 回実行し、重複する Windows のシェル呼び出しを拒否する。チャットのターンでターミナルコマンドを実行した後は、同じターン内のそのチャットの他のシェル呼び出しも、内容にかかわらず拒否する（ペイロードがチャットを指定する場合）。これにより <code>/aidlc --status</code> のターンが次の stage を渡すことはない。Windows では、cmd.exe が分割してしまう値を持つ <code>aidlc</code> コマンドも拒否する（下の Windows の引用符の行を参照）。すべてのシェルで、応答をファイルに送る AI-DLC engine コマンド（<code>&gt;</code>、<code>&gt;&gt;</code>、または <code>Out-File</code>、<code>Set-Content</code>、<code>Add-Content</code>、<code>Tee-Object</code>、<code>tee</code> へのパイプ）を拒否するため、agent はコマンドを単独で実行し、Kiro が全体を返す結果から応答を読む。agent が応答を結果以外の場所へパイプしたり取り込んだりするステップコマンド（<code>orchestrate next</code> または <code>continue</code>。任意のプログラムへのパイプ、<code>$(...)</code>、<code>$x = ...</code>、ストリームの破棄）は拒否しない。次のカードが、そのステップの rule をチャットに渡したことを忘れるため、agent の次のステップに rule が再び含まれる</td>
+<td>プロンプトが空になる IDE バージョン向けのフォールバック。分類したユーティリティを 1 回実行し、重複する Windows のシェル呼び出しを拒否する。チャットのターンでターミナルコマンドを実行した後は、同じターン内のそのチャットの他のシェル呼び出しも、内容にかかわらず拒否する（ペイロードがチャットを指定する場合）。これにより <code>/aidlc --status</code> のターンが次の stage を渡すことはない。Windows では、cmd.exe が分割してしまう値を持つ <code>aidlc</code> コマンドも拒否する（下の Windows の引用符の行を参照）。すべてのシェルで、応答をファイルに送る AI-DLC engine コマンド（<code>&gt;</code>、<code>&gt;&gt;</code>、または <code>Out-File</code>、<code>Set-Content</code>、<code>Add-Content</code>、<code>Tee-Object</code>、<code>tee</code> へのパイプ）を拒否するため、agent はコマンドを単独で実行し、<abbr title="Kiro の harness。">Kiro</abbr> が全体を返す結果から応答を読む。agent が応答を結果以外の場所へパイプしたり取り込んだりするステップコマンド（<code>orchestrate next</code> または <code>continue</code>。任意のプログラムへのパイプ、<code>$(...)</code>、<code>$x = ...</code>、ストリームの破棄）は拒否しない。次のカードが、そのステップの rule をチャットに渡したことを忘れるため、agent の次のステップに rule が再び含まれる</td>
 </tr>
 <tr>
 <td>after a write（<code>fs_write\|str_replace\|fs_append</code>）</td>
@@ -3146,20 +3146,20 @@ PreToolUse コマンドにフォールバックします。ユーティリティ
 </tr>
 </tbody>
 </table>
-<p><code>aidlc-session-end</code> には<strong>登録がありません</strong>。どちらの利用環境でも、Kiro の
+<p><code>aidlc-session-end</code> には<strong>登録がありません</strong>。どちらの利用環境でも、<abbr title="Kiro の harness。">Kiro</abbr> の
 <code>Stop</code> trigger は会話の終了時ではなく、アシスタントの各ターンの終わりに発火する
 ため、登録すると同じセッション内のプロンプトの合間に誤った <code>SESSION_ENDED</code> が
-追記されてしまいます。Kiro が本当のセッション終了イベントを公開するまで、
+追記されてしまいます。<abbr title="Kiro の harness。">Kiro</abbr> が本当のセッション終了イベントを公開するまで、
 <code>SESSION_ENDED</code> は記録されません。</p>
-<p>Kiro は、これらの登録が実行されるたびに "Run Command Hook" カードを表示します。ファイル変更、コマンド、別の agent への引き渡しの前に 1 枚、その後はなし、読み取りや helper が回答を返す場合もなし、あなたが送るメッセージごとに 1 枚、各ターンの終わりに 1 枚（ターン最後の書き込みやコマンドの後処理も行う）、helper が完了したときに 1 枚です。hook ファイルが古いプロジェクトでは、<code>config</code> で更新するまで、書き込み後のカード、コマンド後のカード、メッセージごとの 2 枚目のカードが残ります。更新すると <code>aidlc-write-audit-log.json</code>、<code>aidlc-after-shell.json</code>、<code>aidlc-terminal-command.json</code> が削除されます。</p>
-<h3 id="hooks">hooks のデバッグ<a id="debugging-hooks"></a><a class="headerlink" href="#hooks" title="Permanent link">&para;</a></h3>
+<p><abbr title="Kiro の harness。">Kiro</abbr> は、これらの登録が実行されるたびに "Run <abbr title="ユーザー向けの AI-DLC の呼び出し。">Command</abbr> <abbr title="Claude Code がイベントに応じて自動的に実行する TypeScript スクリプト。">Hook</abbr>" カードを表示します。ファイル変更、コマンド、別の agent への引き渡しの前に 1 枚、その後はなし、読み取りや helper が回答を返す場合もなし、あなたが送るメッセージごとに 1 枚、各ターンの終わりに 1 枚（ターン最後の書き込みやコマンドの後処理も行う）、helper が完了したときに 1 枚です。hook ファイルが古いプロジェクトでは、<code>config</code> で更新するまで、書き込み後のカード、コマンド後のカード、メッセージごとの 2 枚目のカードが残ります。更新すると <code>aidlc-write-audit-log.json</code>、<code>aidlc-after-shell.json</code>、<code>aidlc-terminal-command.json</code> が削除されます。</p>
+<h3 id="hooks">hooks のデバッグ<a id="debugging-hooks"></a></h3>
 <p>hook が期待どおりに動かない場合はデバッグログを有効にすると、各 hook が判断の
 経路（どの gate を通ったか、解決されたパス、終了した理由）を
 <code>&lt;record&gt;/.aidlc-engine/hooks-health/hook-debug.log</code> に追記します。<strong>デフォルトは
 オフ</strong>で、通常の実行ではログは書かれず、オーバーヘッドもありません。有効化の
 方法は 2 つあり、どちらでも構いません。</p>
 <ul>
-<li><strong>ファイルシステムのマーカー（Kiro IDE では最も簡単）:</strong> プロジェクトで
+<li><strong>ファイルシステムのマーカー（<abbr title="Kiro の harness。">Kiro</abbr> IDE では最も簡単）:</strong> プロジェクトで
   <code>touch aidlc/.aidlc-hook-debug</code>
   （PowerShell では <code>New-Item -ItemType File aidlc/.aidlc-hook-debug</code>）を実行します。
   次の hook 発火からすぐに有効になり、IDE の再起動は不要です。
@@ -3171,20 +3171,20 @@ PreToolUse コマンドにフォールバックします。ユーティリティ
   IDE を終了して開き直します（オフにするには、<code>"1"</code> の代わりに <code>$null</code> を指定して
   もう一度実行します）。</li>
 </ul>
-<h2 id="kiro">Kiro での違い<a id="whats-different-on-kiro"></a><a class="headerlink" href="#kiro" title="Permanent link">&para;</a></h2>
+<h2 id="kiro"><abbr title="Kiro の harness。">Kiro</abbr> での違い<a id="whats-different-on-kiro"></a></h2>
 <table>
 <thead>
 <tr>
 <th>領域</th>
 <th>Claude Code</th>
-<th>Kiro IDE と Kiro CLI</th>
+<th><abbr title="Kiro の harness。">Kiro</abbr> IDE と <abbr title="Kiro の harness。">Kiro</abbr> CLI</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>hook の登録</td>
 <td><code>settings.json</code> の <code>hooks</code> ブロック</td>
-<td><code>.kiro/hooks/aidlc-*.json</code> の v2 hook ファイル（Kiro IDE 1.x、Kiro CLI v3 engine）</td>
+<td><code>.kiro/hooks/aidlc-*.json</code> の v2 hook ファイル（<abbr title="Kiro の harness。">Kiro</abbr> IDE 1.x、<abbr title="Kiro の harness。">Kiro</abbr> CLI v3 engine）</td>
 </tr>
 <tr>
 <td>gate と質問</td>
@@ -3199,32 +3199,32 @@ PreToolUse コマンドにフォールバックします。ユーティリティ
 <tr>
 <td>ディスパッチする stage（2.1 pipeline、2.2 subagent、2.4 mob、3.5 subagent）</td>
 <td><code>Task</code> tool</td>
-<td><code>invoke_sub_agent</code>（Kiro IDE）または <code>orchestrate_subagent</code>（Kiro CLI）→ 14 個すべての Markdown ペルソナ。それぞれ自身の frontmatter の <code>tools:</code> と拒否ルール、および conductor のコマンド許可の下で実行</td>
+<td><code>invoke_sub_agent</code>（<abbr title="Kiro の harness。">Kiro</abbr> IDE）または <code>orchestrate_subagent</code>（<abbr title="Kiro の harness。">Kiro</abbr> CLI）→ 14 個すべての Markdown ペルソナ。それぞれ自身の frontmatter の <code>tools:</code> と拒否ルール、および conductor のコマンド許可の下で実行</td>
 </tr>
 <tr>
 <td>Construction の swarm</td>
-<td>並列 <code>Task</code> を最低限とし、任意で ultracode Workflow</td>
+<td>並列 <code>Task</code> を最低限とし、任意で ultracode <abbr title="/aidlc の呼び出しから stage の完了まで、AI-DLC ライフサイクルを端から端まで 1 回実行すること。">Workflow</abbr></td>
 <td>subagent のファンアウトのみ。<code>AIDLC_USE_SWARM=1</code> は何もしないと通知される</td>
 </tr>
 <tr>
 <td>セッションの audit イベント</td>
 <td><code>SESSION_STARTED/RESUMED/ENDED</code>、<code>SESSION_COMPACTED</code></td>
-<td>新しいセッションが最初のプロンプトを受け取ると <code>SESSION_STARTED</code>。Kiro IDE では、プロンプトが以前のチャットに戻ると <code>SESSION_RESUMED</code>（本当のセッション終了 trigger がないため <code>SESSION_ENDED</code> はなし。コンパクション前イベントもなし）</td>
+<td>新しいセッションが最初のプロンプトを受け取ると <code>SESSION_STARTED</code>。<abbr title="Kiro の harness。">Kiro</abbr> IDE では、プロンプトが以前のチャットに戻ると <code>SESSION_RESUMED</code>（本当のセッション終了 trigger がないため <code>SESSION_ENDED</code> はなし。コンパクション前イベントもなし）</td>
 </tr>
 <tr>
 <td>MCP サーバー</td>
 <td>5 つを同梱（<code>.mcp.json</code>: <code>context7</code> + AWS サーバー 4 つ）</td>
-<td>同梱なし。AI-DLC 自体のチャット、14 個の委譲用ペルソナ、plugin が追加する agent は、workspace とユーザーの <code>.kiro/settings/mcp.json</code> にあるすべてのサーバーを利用でき、呼び出しごとにまずあなたに確認する（Kiro CLI ではペルソナの 2 ステップ目から）。</td>
+<td>同梱なし。AI-DLC 自体のチャット、14 個の委譲用ペルソナ、plugin が追加する agent は、workspace とユーザーの <code>.kiro/settings/mcp.json</code> にあるすべてのサーバーを利用でき、呼び出しごとにまずあなたに確認する（<abbr title="Kiro の harness。">Kiro</abbr> CLI ではペルソナの 2 ステップ目から）。</td>
 </tr>
 <tr>
 <td>Windows で記録されるテキストの引用符</td>
 <td>入力どおりに記録</td>
-<td>Kiro IDE は agent のコマンドを Windows PowerShell 5.1 で実行する。これは空の引数を落とし、値の中の二重引用符は <code>\"</code> と書かないと取り除く。agent は引用符をそのように書くため、回答やフィードバックは引用符付きで記録される。値に <code>&amp;</code>、<code>&lt;</code>、<code>&gt;</code>、<code>^</code>、パイプ記号も含まれる場合は、代わりに内側を単一引用符にする。<code>aidlc</code> コマンドは cmd.exe を経由し、cmd.exe がこれらの文字に反応するためである。引用符の外でこれらが cmd.exe に届くコマンドは hook が拒否する。それでも質問や回答が 2 つに分割されて届いた場合、AI-DLC は記録を拒否して渡し方を示すため、audit trail に一部だけが残ることはない</td>
+<td><abbr title="Kiro の harness。">Kiro</abbr> IDE は agent のコマンドを Windows PowerShell 5.1 で実行する。これは空の引数を落とし、値の中の二重引用符は <code>\"</code> と書かないと取り除く。agent は引用符をそのように書くため、回答やフィードバックは引用符付きで記録される。値に <code>&amp;</code>、<code>&lt;</code>、<code>&gt;</code>、<code>^</code>、パイプ記号も含まれる場合は、代わりに内側を単一引用符にする。<code>aidlc</code> コマンドは cmd.exe を経由し、cmd.exe がこれらの文字に反応するためである。引用符の外でこれらが cmd.exe に届くコマンドは hook が拒否する。それでも質問や回答が 2 つに分割されて届いた場合、AI-DLC は記録を拒否して渡し方を示すため、audit trail に一部だけが残ることはない</td>
 </tr>
 <tr>
 <td>workflow の途中で guard、summary confirmation、plan approval をオフにする</td>
 <td>自分の言葉で依頼して agent に設定コマンドを実行してもらうか、チャットで切り替えを入力する（例: <code>/aidlc config set summary-confirmation off</code>）</td>
-<td>同じ。ただし、hooks に空のメッセージを渡す Kiro IDE ビルド（1.0.242 など）は例外で、設定コマンドも拒否される。その場合、summary confirmation や plan approval については、拒否メッセージが示すターミナルコマンドを実行して、実行中の作業を含むすべての作業で今すぐオフにする（ネイティブインストールでは <code>aidlc config flags --bypass AIDLC_DISABLE_SUMMARY_CONFIRMATION --local --yes</code> または <code>--bypass AIDLC_DISABLE_PLAN_APPROVAL_GUARD</code>。<code>--clear-bypass</code> で再びオン）。他の guard については、Kiro IDE を更新して切り替えを入力する</td>
+<td>同じ。ただし、hooks に空のメッセージを渡す <abbr title="Kiro の harness。">Kiro</abbr> IDE ビルド（1.0.242 など）は例外で、設定コマンドも拒否される。その場合、summary confirmation や plan approval については、拒否メッセージが示すターミナルコマンドを実行して、実行中の作業を含むすべての作業で今すぐオフにする（ネイティブインストールでは <code>aidlc config flags --bypass AIDLC_DISABLE_SUMMARY_CONFIRMATION --local --yes</code> または <code>--bypass AIDLC_DISABLE_PLAN_APPROVAL_GUARD</code>。<code>--clear-bypass</code> で再びオン）。他の guard については、<abbr title="Kiro の harness。">Kiro</abbr> IDE を更新して切り替えを入力する</td>
 </tr>
 </tbody>
 </table>
@@ -3237,19 +3237,19 @@ PreToolUse コマンドにフォールバックします。ユーティリティ
 プロジェクトを移すこと（または両方を併用すること）はサポートされていますが
 未テストです。アクティブな workflow がある状態で競合する harness の設定を
 検出すると、<code>/aidlc --doctor</code> が警告します。</p>
-<h3 id="unit-reviewer-unit">Unit の reviewer はその Unit だけを読む<a id="a-units-reviewer-reads-only-that-unit"></a><a class="headerlink" href="#unit-reviewer-unit" title="Permanent link">&para;</a></h3>
+<h3 id="unit-reviewer-unit">Unit の reviewer はその Unit だけを読む<a id="a-units-reviewer-reads-only-that-unit"></a></h3>
 <p>Unit のレビュー中、reviewer はその Unit のファイルと、渡された共有の契約だけを
 読むことになっています。Claude Code や他の harness では hook がそれを守らせ
-ますが、Kiro では hook が reviewer の読み取りを区別できないため、代わりに Kiro が
+ますが、<abbr title="Kiro の harness。">Kiro</abbr> では hook が reviewer の読み取りを区別できないため、代わりに <abbr title="Kiro の harness。">Kiro</abbr> が
 reviewer に守らせます。Unit のレビューごとに、AI-DLC は reviewer のコピー
 <code>.kiro/agents/aidlc-scoped-review-&lt;id&gt;.md</code> を書き出します。このコピーの
 permissions は、他のすべての Unit の <code>construction/</code> フォルダ（別の作業にある
 同名の Unit を含む）の読み取りを拒否します。AI-DLC はこのコピーをディスパッチ
-します。Kiro はそのような読み取りを拒否し、該当ファイルを検索結果から除外します。
+します。<abbr title="Kiro の harness。">Kiro</abbr> はそのような読み取りを拒否し、該当ファイルを検索結果から除外します。
 <code>cat</code> のようなシェルでの読み取りは対象外ですが、まずあなたに確認します。このコピーは
 他の Unit のファイルを一切開きません。Unit の設計が統合点として名前を挙げている
 ものでも同じで、reviewer はその点を指摘事項として記録します。レビューの実行中、
-コピーは Kiro の agent 一覧と <code>/</code> メニューに表示されます。ディスパッチするのは
+コピーは <abbr title="Kiro の harness。">Kiro</abbr> の agent 一覧と <code>/</code> メニューに表示されます。ディスパッチするのは
 AI-DLC なので、選ぶ必要はありません。判定が記録されるとコピーは削除されます。
 判定なしでレビューが終わったコピー（分離した <code>--single</code> 実行の外で、判定を
 待たずにあなたが Unit や stage を承認した場合）は後で削除されます。その作業が
@@ -3259,16 +3259,16 @@ AI-DLC なので、選ぶ必要はありません。判定が記録されると�
 まで残ることがあります。閉じたチャットが残し、その後何も行われていないコピーは
 残ります。AI-DLC は別のチャットで実行中のレビューと区別できないためで、あなたが
 削除して構いません。AI-DLC の <code>.gitignore</code> ブロックにより、コピーはコミットされ
-ません。書くべきコピーを AI-DLC が書けない場合や、Kiro にコピーの名前の agent が
-ない場合（古い Kiro ビルドは読み込まないことがあります）、AI-DLC はコピーがない
+ません。書くべきコピーを AI-DLC が書けない場合や、<abbr title="Kiro の harness。">Kiro</abbr> にコピーの名前の agent が
+ない場合（古い <abbr title="Kiro の harness。">Kiro</abbr> ビルドは読み込まないことがあります）、AI-DLC はコピーがない
 ときと同じように reviewer 本体をディスパッチし、このレビューはチェックなしで
 実行されることを 1 行で伝えます。その場合 doctor は hook drop を数えます。
-AI-DLC が書けなかったコピーは <code>reviewer-scope</code> の下に原因を示し、Kiro が読み
+AI-DLC が書けなかったコピーは <code>reviewer-scope</code> の下に原因を示し、<abbr title="Kiro の harness。">Kiro</abbr> が読み
 込まなかったコピーは <code>kiro-adapter</code> の下に数え、そのファイル
 （<code>&lt;record&gt;/.aidlc-engine/hooks-health/kiro-adapter.drops</code>）にコピー名が記載
-されます。Kiro CLI 2.31.0 と Kiro IDE 1.3.0、および Kiro CLI 2.31.1 での
+されます。<abbr title="Kiro の harness。">Kiro</abbr> CLI 2.31.0 と <abbr title="Kiro の harness。">Kiro</abbr> IDE 1.3.0、および <abbr title="Kiro の harness。">Kiro</abbr> CLI 2.31.1 での
 workflow 全体で測定しました。Unit を並列ビルドする場合や、reviewer の読み取り
-scope チェックがオフの場合は、コピーを作りません。オフになるのは、Guard Policy
+scope チェックがオフの場合は、コピーを作りません。オフになるのは、<abbr title="1 件の作業で guard がどこまで退くかを決める intent ごとの設定（strict、relaxed、off）。">Guard Policy</abbr>
 <code>off</code>（enterprise 以外のすべての plan のデフォルト）、<code>guard.reviewer-scope off</code>、
 または <code>AIDLC_DISABLE_REVIEWER_SCOPE_HOOK=1</code> の場合です。その場合、reviewer は
 指示だけによって自分の Unit に限定されます。そのような plan でコピーを使うには、
@@ -3276,22 +3276,22 @@ scope チェックがオフの場合は、コピーを作りません。オフ�
 ください（または <code>/aidlc config set guard.reviewer-scope on</code> と入力します）。
 コピーは書き出された時点の permissions を保持するため、チェックをオフにした
 場合は次の Unit レビューから適用されます。</p>
-<h3 id="agent-effort">特定の agent に専用のモデルと effort を割り当てる<a id="one-agent-on-its-own-model-and-effort"></a><a class="headerlink" href="#agent-effort" title="Permanent link">&para;</a></h3>
-<p>Kiro では、agent にモデルや effort を設定しない限り、すべての AI-DLC agent が
-チャットのモデルと effort（Kiro IDE で選んだモデル、または Kiro CLI のセッション
-モデル）で動作します。Kiro は委譲された agent を専用のモデルと effort で実行
+<h3 id="agent-effort">特定の agent に専用のモデルと effort を割り当てる<a id="one-agent-on-its-own-model-and-effort"></a></h3>
+<p><abbr title="Kiro の harness。">Kiro</abbr> では、agent にモデルや effort を設定しない限り、すべての AI-DLC agent が
+チャットのモデルと effort（<abbr title="Kiro の harness。">Kiro</abbr> IDE で選んだモデル、または <abbr title="Kiro の harness。">Kiro</abbr> CLI のセッション
+モデル）で動作します。<abbr title="Kiro の harness。">Kiro</abbr> は委譲された agent を専用のモデルと effort で実行
 できます。たとえば reviewer を別のモデルファミリーで実行します。</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>aidlc<span class="w"> </span>config<span class="w"> </span>models<span class="w"> </span>--agent<span class="w"> </span>architecture-reviewer<span class="w"> </span>--model<span class="w"> </span>gpt-5.6-terra<span class="w"> </span>--effort<span class="w"> </span>high<span class="w"> </span>--project<span class="w"> </span>--yes
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code>aidlc<span class="w"> </span>config<span class="w"> </span>models<span class="w"> </span>--agent<span class="w"> </span>architecture-reviewer<span class="w"> </span>--model<span class="w"> </span>gpt-5.6-terra<span class="w"> </span>--effort<span class="w"> </span>high<span class="w"> </span>--project<span class="w"> </span>--yes
+</code></pre></div>
 <p>AI-DLC はモデルと effort を <code>aidlc.settings.json</code> に記録し、その agent の
 <code>.kiro/agents/aidlc-architecture-reviewer-agent.md</code> に <code>model:</code>（引用符付き
 文字列）と <code>effortLevel:</code> を書き込みます。Unit の reviewer コピーもこれらを
-保持します。Kiro は次にその agent をディスパッチするときに読むため、既に開いて
-いるチャットにも反映されます。モデルは、あなたの Kiro が提供するもの
-（<code>kiro-cli chat --list-models</code>、または Kiro IDE のモデルピッカー）で
-なければなりません。Kiro は、提供していないモデルを指定した agent を、チャットの
-モデルとその agent の effort で実行し、警告を表示しません（Kiro CLI 3.3.0 と
-Kiro IDE 1.4.178 で測定）。<code>aidlc config models</code>、<code>aidlc config models --check</code>、
+保持します。<abbr title="Kiro の harness。">Kiro</abbr> は次にその agent をディスパッチするときに読むため、既に開いて
+いるチャットにも反映されます。モデルは、あなたの <abbr title="Kiro の harness。">Kiro</abbr> が提供するもの
+（<code>kiro-cli chat --list-models</code>、または <abbr title="Kiro の harness。">Kiro</abbr> IDE のモデルピッカー）で
+なければなりません。<abbr title="Kiro の harness。">Kiro</abbr> は、提供していないモデルを指定した agent を、チャットの
+モデルとその agent の effort で実行し、警告を表示しません（<abbr title="Kiro の harness。">Kiro</abbr> CLI 3.3.0 と
+<abbr title="Kiro の harness。">Kiro</abbr> IDE 1.4.178 で測定）。<code>aidlc config models</code>、<code>aidlc config models --check</code>、
 <code>aidlc doctor</code> は、agent のモデルを <code>kiro-cli</code> がサインインしているアカウントの
 一覧と照合し、一覧にないものを名指しします。一覧を読めない場合（<code>kiro-cli</code> が
 見つからない、サインインしていない、オフラインである）、<code>config models</code> は
@@ -3304,7 +3304,7 @@ Kiro IDE 1.4.178 で測定）。<code>aidlc config models</code>、<code>aidlc c
 指定して effort を指定しない agent は、チャットの effort ではなく、そのモデルの
 デフォルト effort で実行されます。<code>--model default</code> と <code>--effort default</code> で
 指定を取り除けます。プリセットやグループの effort（<code>--preset</code>、
-<code>--reviewing-effort</code>）は、Kiro では引き続き何も変更しません。セットアップは
+<code>--reviewing-effort</code>）は、<abbr title="Kiro の harness。">Kiro</abbr> では引き続き何も変更しません。セットアップは
 プリセットを記録せず、conductor はチャットのモデルを使い続けます。</p>
 <p>AI-DLC は、Claude Code の場合と同じく、配布する agent ファイルのモデルと effort の
 行（<code>model:</code>、<code>effortLevel:</code>、および他の tool が使う <code>effort:</code>、<code>variant:</code>、
@@ -3314,233 +3314,233 @@ Kiro IDE 1.4.178 で測定）。<code>aidlc config models</code>、<code>aidlc c
 <code>model:</code> や <code>effortLevel:</code> の行を報告します。あなた自身が追加した agent ファイルは
 変更されません。</p>
 <p>agent の effort はすべての tool で共有され、モデルは tool ごとに記録されます。
-そのため、別の tool 向けにある agent に記録した effort は Kiro にも適用されます。
-<code>aidlc config</code> の実行が、Kiro の agent ファイルに元の内容と異なるモデルや effort の
+そのため、別の tool 向けにある agent に記録した effort は <abbr title="Kiro の harness。">Kiro</abbr> にも適用されます。
+<code>aidlc config</code> の実行が、<abbr title="Kiro の harness。">Kiro</abbr> の agent ファイルに元の内容と異なるモデルや effort の
 値を書き込む場合（その実行自体が変更する値を除く）、1 行でそのことを伝え、
 各値がどこで設定されているかを表示する <code>aidlc config models --show --harness kiro</code>
 を案内します。その agent に <code>--effort default</code>（または <code>--model default</code>）を、
 値があるファイルに応じて <code>--project</code>、<code>--local</code>、<code>--global</code>（マシン設定）とともに
 指定し、プロジェクトに別の harness がある場合は <code>--harness kiro</code> も付けると、
 値が取り除かれます（この方法で取り除いた effort は、すべての tool から消えます）。
-<code>effortLevel</code> は Kiro のドキュメントにありません。Kiro CLI 2.31.1 の v3 engine と
-Kiro IDE 1.3.0 で測定しました。</p>
-<h3 id="kiro-workflows-ai-dlc-helper">Kiro の Workflows 機能は AI-DLC のレビューと helper を止める<a id="kiros-workflows-feature-stops-ai-dlcs-reviews-and-helpers"></a><a class="headerlink" href="#kiro-workflows-ai-dlc-helper" title="Permanent link">&para;</a></h3>
-<p>Kiro IDE の <strong>Workflows</strong> 機能（Settings &gt; <strong>Kiro Agent &gt; Workflows:
+<code>effortLevel</code> は <abbr title="Kiro の harness。">Kiro</abbr> のドキュメントにありません。<abbr title="Kiro の harness。">Kiro</abbr> CLI 2.31.1 の v3 engine と
+<abbr title="Kiro の harness。">Kiro</abbr> IDE 1.3.0 で測定しました。</p>
+<h3 id="kiro-workflows-ai-dlc-helper"><abbr title="Kiro の harness。">Kiro</abbr> の Workflows 機能は AI-DLC のレビューと helper を止める<a id="kiros-workflows-feature-stops-ai-dlcs-reviews-and-helpers"></a></h3>
+<p><abbr title="Kiro の harness。">Kiro</abbr> IDE の <strong>Workflows</strong> 機能（Settings &gt; <strong><abbr title="Kiro の harness。">Kiro</abbr> <abbr title="同梱される 14 の persona の 1 つ。">Agent</abbr> &gt; Workflows:
 Enabled</strong>、または <strong>Enable Workflows</strong> コマンド）は、作業をバックグラウンドの
 workflow として実行します。これがオンの間、チャットは AI-DLC がレビューと helper に
 使う subagent tool を失います。<code>aidlc</code> agent では、それらは一切実行されず、
 メインチャットが代わりに作業します。Default agent では、バックグラウンドで実行され、
 完了する前にチャットのターンが終わり、実行するすべてのコマンドが <strong>Approval
-needed in agent-aidlc-...</strong> パネルで確認を求めます。また Kiro は <code>/aidlc</code> の依頼を
+needed in agent-aidlc-...</strong> パネルで確認を求めます。また <abbr title="Kiro の harness。">Kiro</abbr> は <code>/aidlc</code> の依頼を
 AI-DLC ではなく独自の workflow に渡すことがあります。Workflows は、自分でオンに
 しない限りオフです。</p>
-<p>このスイッチは、すべてのプロジェクトに適用される Kiro の設定です。Kiro はユーザー
+<p>このスイッチは、すべてのプロジェクトに適用される <abbr title="Kiro の harness。">Kiro</abbr> の設定です。<abbr title="Kiro の harness。">Kiro</abbr> はユーザー
 設定からのみ読むため、workspace の <code>.vscode/settings.json</code> の値は効果がありません。
 オンになっていて、このコンピューターでまだ回答していない場合、AI-DLC は
-オフにするかを 1 回だけ尋ねます（<code>aidlc config</code> の実行中、または最初の Kiro IDE
+オフにするかを 1 回だけ尋ねます（<code>aidlc config</code> の実行中、または最初の <abbr title="Kiro の harness。">Kiro</abbr> IDE
 チャット）。<code>aidlc config --yes</code> は推奨の回答を採用してオフにします。
 「はい」と答えると、AI-DLC はその 1 つの設定だけを変更します。その後、開いている
-チャットに反映するため、Command Palette（Ctrl+Shift+P）から <strong>Developer: Reload
+チャットに反映するため、<abbr title="ユーザー向けの AI-DLC の呼び出し。">Command</abbr> Palette（Ctrl+Shift+P）から <strong>Developer: Reload
 Window</strong> を実行してください。「いいえ」と答えるとオンのままになり、AI-DLC は
 再び尋ねません。</p>
-<p>後で変更するには、Kiro Workflows をオフにする、または再びオンにするよう agent に
+<p>後で変更するには、<abbr title="Kiro の harness。">Kiro</abbr> Workflows をオフにする、または再びオンにするよう agent に
 依頼するか、次を実行します。</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>aidlc<span class="w"> </span>config<span class="w"> </span>trust<span class="w"> </span>--kiro-workflows<span class="w"> </span>off<span class="w"> </span>--yes<span class="w">   </span><span class="c1"># or: on</span>
-</span></code></pre></div>
-<p>Kiro 自体の <strong>Disable Workflows</strong> と <strong>Enable Workflows</strong> コマンドでも同じことが
-できます。<code>/aidlc --doctor</code> は、Workflows がオンの間、および Kiro の設定ファイルに
-AI-DLC が読み飛ばせないエラーがある間、警告を表示します（Kiro はそのファイルから
+<div class="highlight"><pre><span></span><code>aidlc<span class="w"> </span>config<span class="w"> </span>trust<span class="w"> </span>--kiro-workflows<span class="w"> </span>off<span class="w"> </span>--yes<span class="w">   </span><span class="c1"># or: on</span>
+</code></pre></div>
+<p><abbr title="Kiro の harness。">Kiro</abbr> 自体の <strong>Disable Workflows</strong> と <strong>Enable Workflows</strong> コマンドでも同じことが
+できます。<code>/aidlc --doctor</code> は、Workflows がオンの間、および <abbr title="Kiro の harness。">Kiro</abbr> の設定ファイルに
+AI-DLC が読み飛ばせないエラーがある間、警告を表示します（<abbr title="Kiro の harness。">Kiro</abbr> はそのファイルから
 Workflows をオンと読み取る可能性があります。次のチャットで 1 回だけ伝えます。
 修正方法は、そのファイルのエラーを直すことです）。</p>
-<p>Kiro CLI には独自の Workflows スイッチがあります（<code>/settings</code> &gt; Features &gt;
-<strong>Workflows</strong>、Kiro CLI 設定 <code>~/.kiro/settings/cli.json</code> の
-<code>chat.enableWorkflows</code>）。これがオンの間、Kiro CLI は <code>aidlc</code> agent から両方の
-subagent tool を取り上げるため、Kiro CLI のチャットでは AI-DLC のレビューと
+<p><abbr title="Kiro の harness。">Kiro</abbr> CLI には独自の Workflows スイッチがあります（<code>/settings</code> &gt; Features &gt;
+<strong>Workflows</strong>、<abbr title="Kiro の harness。">Kiro</abbr> CLI 設定 <code>~/.kiro/settings/cli.json</code> の
+<code>chat.enableWorkflows</code>）。これがオンの間、<abbr title="Kiro の harness。">Kiro</abbr> CLI は <code>aidlc</code> agent から両方の
+subagent tool を取り上げるため、<abbr title="Kiro の harness。">Kiro</abbr> CLI のチャットでは AI-DLC のレビューと
 helper が実行されません。"Workflows: sub-agent tool" の設定では復活しません
-（Kiro CLI 2.31.1 と 2.32.0 で測定）。Kiro CLI のチャットはこのスイッチをあなた
-自身の Kiro CLI 設定からのみ読むため、プロジェクトの <code>.kiro/settings/cli.json</code> の
+（<abbr title="Kiro の harness。">Kiro</abbr> CLI 2.31.1 と 2.32.0 で測定）。<abbr title="Kiro の harness。">Kiro</abbr> CLI のチャットはこのスイッチをあなた
+自身の <abbr title="Kiro の harness。">Kiro</abbr> CLI 設定からのみ読むため、プロジェクトの <code>.kiro/settings/cli.json</code> の
 値ではオフになりません。AI-DLC はこれについても同じ方法で尋ね、回答は別に
-保持します。尋ねるのは <code>aidlc config</code> の実行中、または最初の Kiro CLI チャットで
+保持します。尋ねるのは <code>aidlc config</code> の実行中、または最初の <abbr title="Kiro の harness。">Kiro</abbr> CLI チャットで
 1 回だけです。<code>aidlc config --yes</code> は推奨の回答を採用してオフにします。AI-DLC は
-Kiro CLI 自体の <code>kiro-cli settings</code> コマンドで変更します。その後 Kiro CLI を
+<abbr title="Kiro の harness。">Kiro</abbr> CLI 自体の <code>kiro-cli settings</code> コマンドで変更します。その後 <abbr title="Kiro の harness。">Kiro</abbr> CLI を
 終了して <code>kiro-cli --v3</code> を起動し直してください。後で変更するには、agent に
 依頼するか、次を実行します。</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>aidlc<span class="w"> </span>config<span class="w"> </span>trust<span class="w"> </span>--kiro-cli-workflows<span class="w"> </span>off<span class="w"> </span>--yes<span class="w">   </span><span class="c1"># or: on</span>
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code>aidlc<span class="w"> </span>config<span class="w"> </span>trust<span class="w"> </span>--kiro-cli-workflows<span class="w"> </span>off<span class="w"> </span>--yes<span class="w">   </span><span class="c1"># or: on</span>
+</code></pre></div>
 <p>オンの間は <code>/aidlc --doctor</code> が警告を表示します。</p>
-<h3 id="windows-kiro-command-prompt">Windows で Kiro のターミナルが Command Prompt の場合<a id="command-prompt-as-kiros-terminal-on-windows"></a><a class="headerlink" href="#windows-kiro-command-prompt" title="Permanent link">&para;</a></h3>
-<p>Kiro IDE は、agent のコマンドをデフォルトのターミナルプロファイルで実行します。
-それが <strong>Command Prompt</strong> の場合、Kiro は、コマンドが 1 秒以内に終了したときに
-だけコマンドの応答を AI-DLC に渡します（Command Prompt にはシェル統合がないため、
-Kiro はコマンドを送ってから 1 秒後に結果を読み、すべての実行で終了コード -1 を
+<h3 id="windows-kiro-command-prompt">Windows で <abbr title="Kiro の harness。">Kiro</abbr> のターミナルが <abbr title="ユーザー向けの AI-DLC の呼び出し。">Command</abbr> Prompt の場合<a id="command-prompt-as-kiros-terminal-on-windows"></a></h3>
+<p><abbr title="Kiro の harness。">Kiro</abbr> IDE は、agent のコマンドをデフォルトのターミナルプロファイルで実行します。
+それが <strong><abbr title="ユーザー向けの AI-DLC の呼び出し。">Command</abbr> Prompt</strong> の場合、<abbr title="Kiro の harness。">Kiro</abbr> は、コマンドが 1 秒以内に終了したときに
+だけコマンドの応答を AI-DLC に渡します（<abbr title="ユーザー向けの AI-DLC の呼び出し。">Command</abbr> Prompt にはシェル統合がないため、
+<abbr title="Kiro の harness。">Kiro</abbr> はコマンドを送ってから 1 秒後に結果を読み、すべての実行で終了コード -1 を
 表示します）。AI-DLC のステップの大半はそれより時間がかかります。そのため
-Command Prompt では、すべての AI-DLC コマンドが最初に 1 行
+<abbr title="ユーザー向けの AI-DLC の呼び出し。">Command</abbr> Prompt では、すべての AI-DLC コマンドが最初に 1 行
 <code>AI-DLC reply: aidlc/.aidlc-engine/sessions/replies/&lt;id&gt;.txt</code> を出力し、応答を
-ターミナルに加えてそのファイルにも書き込みます。Kiro がその行または応答の途中で
+ターミナルに加えてそのファイルにも書き込みます。<abbr title="Kiro の harness。">Kiro</abbr> がその行または応答の途中で
 結果を打ち切った場合、agent はコマンドを再実行せず、ファイルをもとに先へ進みます
 （git が無視するフォルダに、最新 20 件の応答を保持します）。時間のかかるコマンドが
-終わっていない場合、agent はそのことと、Kiro のターミナルパネルであなたの回答を
+終わっていない場合、agent はそのことと、<abbr title="Kiro の harness。">Kiro</abbr> のターミナルパネルであなたの回答を
 待っている可能性があることを伝えます。次のターンになっても応答が届かない場合、
 agent はそのことを伝え、コマンドが変更するはずだったものを確認します。agent が
-PowerShell 流に単一引用符で書いた値は、Command Prompt からは引用符が付いたままの
+PowerShell 流に単一引用符で書いた値は、<abbr title="ユーザー向けの AI-DLC の呼び出し。">Command</abbr> Prompt からは引用符が付いたままの
 複数の単語として届きます。AI-DLC はそれらを 1 つの値に結合し直します。それでも
-ステップには余分なターンがかかるため、Kiro 自体も PowerShell を推奨しています。</p>
-<p>Kiro のターミナルが Command Prompt で、このコンピューターでまだ回答していない
+ステップには余分なターンがかかるため、<abbr title="Kiro の harness。">Kiro</abbr> 自体も PowerShell を推奨しています。</p>
+<p><abbr title="Kiro の harness。">Kiro</abbr> のターミナルが <abbr title="ユーザー向けの AI-DLC の呼び出し。">Command</abbr> Prompt で、このコンピューターでまだ回答していない
 場合、AI-DLC は PowerShell に設定するかを 1 回だけ尋ねます（<code>aidlc config</code> の
-実行中、または最初の Kiro IDE チャット）。<code>aidlc config --yes</code> は推奨の回答を
-採用して設定します。「はい」と答えると、AI-DLC は Kiro の 1 つの設定
+実行中、または最初の <abbr title="Kiro の harness。">Kiro</abbr> IDE チャット）。<code>aidlc config --yes</code> は推奨の回答を
+採用して設定します。「はい」と答えると、AI-DLC は <abbr title="Kiro の harness。">Kiro</abbr> の 1 つの設定
 （<code>terminal.integrated.defaultProfile.windows</code>、すべてのプロジェクトに適用）だけを
-変更します。チャットに反映するため、その後 Kiro を再起動してください。「いいえ」と
+変更します。チャットに反映するため、その後 <abbr title="Kiro の harness。">Kiro</abbr> を再起動してください。「いいえ」と
 答えるとそのままになり、AI-DLC は再び尋ねません。</p>
 <p>後で設定するには、agent に依頼するか、次を実行します。</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>aidlc<span class="w"> </span>config<span class="w"> </span>trust<span class="w"> </span>--kiro-terminal<span class="w"> </span>powershell<span class="w"> </span>--yes
-</span></code></pre></div>
-<p>Kiro 自体の <strong>Terminal: Select Default Profile</strong> コマンドでも同じことができます。
-Kiro のターミナルが Command Prompt の間、<code>/aidlc --doctor</code> は警告を表示します。</p>
-<p>ターミナルが Command Prompt の間は、すべての Kiro IDE チャットに、そのターミナルの
+<div class="highlight"><pre><span></span><code>aidlc<span class="w"> </span>config<span class="w"> </span>trust<span class="w"> </span>--kiro-terminal<span class="w"> </span>powershell<span class="w"> </span>--yes
+</code></pre></div>
+<p><abbr title="Kiro の harness。">Kiro</abbr> 自体の <strong>Terminal: Select Default Profile</strong> コマンドでも同じことができます。
+<abbr title="Kiro の harness。">Kiro</abbr> のターミナルが <abbr title="ユーザー向けの AI-DLC の呼び出し。">Command</abbr> Prompt の間、<code>/aidlc --doctor</code> は警告を表示します。</p>
+<p>ターミナルが <abbr title="ユーザー向けの AI-DLC の呼び出し。">Command</abbr> Prompt の間は、すべての <abbr title="Kiro の harness。">Kiro</abbr> IDE チャットに、そのターミナルの
 挙動と、依頼されたときに PowerShell に設定する方法が伝えられるため、どのチャットでも
-"set Kiro's terminal to PowerShell" を実行できます。Command Prompt のままにした
+"set <abbr title="Kiro の harness。">Kiro</abbr>'s terminal to PowerShell" を実行できます。<abbr title="ユーザー向けの AI-DLC の呼び出し。">Command</abbr> Prompt のままにした
 場合、ステップの応答が初めて失われたときに、agent は何が起きたかと PowerShell なら
 避けられることを 1 回だけ伝えます。再び尋ねることはありません。</p>
-<h3 id="windows-kiro-powershell">Windows で Kiro のシェル統合がない PowerShell<a id="powershell-without-kiros-shell-integration-on-windows"></a><a class="headerlink" href="#windows-kiro-powershell" title="Permanent link">&para;</a></h3>
-<p>Kiro の PowerShell ターミナルは、Kiro のシェル統合（ターミナル起動時に Kiro が
-読み込むスクリプト）を通じて、コマンドの終了を Kiro に伝えます。このスクリプトが
-読み込まれないと、ターミナルは Command Prompt のように振る舞います。すべての
-コマンドが、成功した場合でも終了コード -1 を表示し、Kiro はコマンドが約 1 秒以内に
+<h3 id="windows-kiro-powershell">Windows で <abbr title="Kiro の harness。">Kiro</abbr> のシェル統合がない PowerShell<a id="powershell-without-kiros-shell-integration-on-windows"></a></h3>
+<p><abbr title="Kiro の harness。">Kiro</abbr> の PowerShell ターミナルは、<abbr title="Kiro の harness。">Kiro</abbr> のシェル統合（ターミナル起動時に <abbr title="Kiro の harness。">Kiro</abbr> が
+読み込むスクリプト）を通じて、コマンドの終了を <abbr title="Kiro の harness。">Kiro</abbr> に伝えます。このスクリプトが
+読み込まれないと、ターミナルは <abbr title="ユーザー向けの AI-DLC の呼び出し。">Command</abbr> Prompt のように振る舞います。すべての
+コマンドが、成功した場合でも終了コード -1 を表示し、<abbr title="Kiro の harness。">Kiro</abbr> はコマンドが約 1 秒以内に
 出力した内容だけを渡します。原因の 1 つは PowerShell の実行ポリシーです。
-<code>Restricted</code> や <code>AllSigned</code> は、Kiro の未署名スクリプトをメッセージなしで止めます。
-Kiro の設定 <code>terminal.integrated.shellIntegration.enabled</code> をオフにしても同じ
+<code>Restricted</code> や <code>AllSigned</code> は、<abbr title="Kiro の harness。">Kiro</abbr> の未署名スクリプトをメッセージなしで止めます。
+<abbr title="Kiro の harness。">Kiro</abbr> の設定 <code>terminal.integrated.shellIntegration.enabled</code> をオフにしても同じ
 結果になります。</p>
 <p>AI-DLC は自身のコマンドからこの状態に気付きます。そのようなターミナルでは、
 <code>aidlc/</code> フォルダを持つプロジェクトで agent が実行するすべての AI-DLC コマンドが、
-Command Prompt の場合と同じく、最初に <code>AI-DLC reply:</code> の行を出力し、応答をその
+<abbr title="ユーザー向けの AI-DLC の呼び出し。">Command</abbr> Prompt の場合と同じく、最初に <code>AI-DLC reply:</code> の行を出力し、応答をその
 ファイルに保持します（パイプへ送る出力にはこの行は付きません）。結果がその行で
 止まったり、その後の応答が途切れたりした場合、agent はコマンドを再実行せず、
 そのファイルをもとに先へ進みます。チャットで初めて起きたときに、agent は
 ターミナルがシェル統合なしで動いていることを 1 行で伝え、依頼の作業を続けます。
-Kiro のターミナルで実行した <code>aidlc doctor</code> は、変更すべき内容を示す
+<abbr title="Kiro の harness。">Kiro</abbr> のターミナルで実行した <code>aidlc doctor</code> は、変更すべき内容を示す
 <code>Kiro terminal</code> の警告を表示します。チャットに入力した <code>/aidlc --doctor</code> は
 ターミナルの外で実行されるため、これを検出できません。</p>
-<p>確認するには、Kiro の PowerShell ターミナルで次を実行します（Windows PowerShell と
+<p>確認するには、<abbr title="Kiro の harness。">Kiro</abbr> の PowerShell ターミナルで次を実行します（Windows PowerShell と
 PowerShell 7 は別々のポリシーを持ちます）。</p>
-<div class="language-powershell highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nb">Get-ExecutionPolicy</span> <span class="n">-List</span>
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="nv">$ExecutionContext</span><span class="p">.</span><span class="n">SessionState</span><span class="p">.</span><span class="n">LanguageMode</span>
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="nb">Get-ExecutionPolicy</span> <span class="n">-List</span>
+<span class="nv">$ExecutionContext</span><span class="p">.</span><span class="n">SessionState</span><span class="p">.</span><span class="n">LanguageMode</span>
+</code></pre></div>
 <p><code>MachinePolicy</code> や <code>UserPolicy</code> が設定されている場合、または言語モードが
 <code>FullLanguage</code> でない場合（組織のアプリケーション制御）は、組織が管理しています。
-IT チームに相談してください。<code>Process</code> が設定されている場合、Kiro は起動元から
-それを引き継いでいます。代わりにスタートメニューから Kiro を起動してください。
+IT チームに相談してください。<code>Process</code> が設定されている場合、<abbr title="Kiro の harness。">Kiro</abbr> は起動元から
+それを引き継いでいます。代わりにスタートメニューから <abbr title="Kiro の harness。">Kiro</abbr> を起動してください。
 有効なポリシーが <code>CurrentUser</code> または <code>LocalMachine</code> に由来し、<code>Restricted</code> か
-<code>AllSigned</code> の場合は、自分のアカウントで Kiro のスクリプトの読み込みを許可してから
-Kiro を再起動できます。</p>
-<div class="language-powershell highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="nb">Set-ExecutionPolicy</span> <span class="n">-Scope</span> <span class="n">CurrentUser</span> <span class="n">-ExecutionPolicy</span> <span class="n">RemoteSigned</span>
-</span></code></pre></div>
+<code>AllSigned</code> の場合は、自分のアカウントで <abbr title="Kiro の harness。">Kiro</abbr> のスクリプトの読み込みを許可してから
+<abbr title="Kiro の harness。">Kiro</abbr> を再起動できます。</p>
+<div class="highlight"><pre><span></span><code><span class="nb">Set-ExecutionPolicy</span> <span class="n">-Scope</span> <span class="n">CurrentUser</span> <span class="n">-ExecutionPolicy</span> <span class="n">RemoteSigned</span>
+</code></pre></div>
 <p>AI-DLC がポリシーを変更することはありません。これはあなたのコンピューターの
 セキュリティ設定だからです。</p>
-<h3 id="windows-dministrator-powershellexe">Windows でコマンドカードの末尾に "dministrator: ...powershell.exe" が表示される<a id="command-cards-end-with-dministrator-powershellexe-on-windows"></a><a class="headerlink" href="#windows-dministrator-powershellexe" title="Permanent link">&para;</a></h3>
-<p>Windows では、Kiro IDE のコマンドカードの末尾に
+<h3 id="windows-dministrator-powershellexe">Windows でコマンドカードの末尾に "dministrator: ...powershell.exe" が表示される<a id="command-cards-end-with-dministrator-powershellexe-on-windows"></a></h3>
+<p>Windows では、<abbr title="Kiro の harness。">Kiro</abbr> IDE のコマンドカードの末尾に
 <code>dministrator: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe</code> のような
 行が 1 回か 2 回表示されることがあります。これはターミナルウィンドウのタイトルで、
-Kiro が出力を表示するときに切り詰めたものです。コマンドの実行内容や AI-DLC の
+<abbr title="Kiro の harness。">Kiro</abbr> が出力を表示するときに切り詰めたものです。コマンドの実行内容や AI-DLC の
 記録には影響しません。</p>
-<p>Kiro の設定に <code>"terminal.integrated.windowsUseConptyDll": false</code> を追加している
-場合は、削除して Kiro を再起動してください。この設定があると Kiro がコマンド出力を
+<p><abbr title="Kiro の harness。">Kiro</abbr> の設定に <code>"terminal.integrated.windowsUseConptyDll": false</code> を追加している
+場合は、削除して <abbr title="Kiro の harness。">Kiro</abbr> を再起動してください。この設定があると <abbr title="Kiro の harness。">Kiro</abbr> がコマンド出力を
 折り返すようになり、Code Generation が止まることがあります。</p>
-<h3 id="kiro-memories-ai-dlc">Kiro の memories が古い AI-DLC の助言を保持している<a id="kiro-memories-carry-old-ai-dlc-advice"></a><a class="headerlink" href="#kiro-memories-ai-dlc" title="Permanent link">&para;</a></h3>
-<p>Kiro IDE は、プロジェクトの外にあるホームフォルダの <code>.kiro/memories/memories.db</code>
+<h3 id="kiro-memories-ai-dlc"><abbr title="Kiro の harness。">Kiro</abbr> の memories が古い AI-DLC の助言を保持している<a id="kiro-memories-carry-old-ai-dlc-advice"></a></h3>
+<p><abbr title="Kiro の harness。">Kiro</abbr> IDE は、プロジェクトの外にあるホームフォルダの <code>.kiro/memories/memories.db</code>
 （Windows では <code>%USERPROFILE%\.kiro\memories\memories.db</code>）に memories を保持し、
 開くすべての workspace に読み込むことがあります。以前の AI-DLC の実行中に agent が
 保存した memory には、そのプロジェクトとバージョンにしか当てはまらず、他では
 誤りや危険となる診断や回避策が含まれていることがあります。たとえば、
 <code>record-human-turn</code> のような hook コマンドを手で実行する、
 <code>AIDLC_SKIP_HUMAN_PRESENCE_GUARD=1</code> を設定する、summary confirmation をオフに
-する、Kiro IDE を "sessionless" な harness と呼ぶ、といったものです。AI-DLC は、
+する、<abbr title="Kiro の harness。">Kiro</abbr> IDE を "sessionless" な harness と呼ぶ、といったものです。AI-DLC は、
 そのような助言を保存せず、それに従わないよう agent に指示していますが、それ以前に
 保存された memory は引き続き読み込まれます。</p>
-<p>agent が "per my memory" と言ってこれらのどれかを提案したり、すでに Kiro IDE に
-いるのに「Kiro IDE から」再開するよう指示したりした場合は、次のようにしてください。</p>
+<p>agent が "per my memory" と言ってこれらのどれかを提案したり、すでに <abbr title="Kiro の harness。">Kiro</abbr> IDE に
+いるのに「<abbr title="Kiro の harness。">Kiro</abbr> IDE から」再開するよう指示したりした場合は、次のようにしてください。</p>
 <ol>
 <li>その memory を無視して、今の <code>/aidlc</code> が示す内容に従うように伝えます。guard と
    チェックポイントを切り替えるのはあなたです。agent がコマンドを示し、あなたが
    入力します。</li>
 <li>次のような助言をする memory だけを削除します。AI-DLC の hook コマンドを手で
    実行する、guard を省略する変数を設定する、チェックポイントをオフにする、
-   Kiro IDE を "sessionless" と呼ぶ、すでに Kiro IDE にいるのに Kiro IDE から
+   <abbr title="Kiro の harness。">Kiro</abbr> IDE を "sessionless" と呼ぶ、すでに <abbr title="Kiro の harness。">Kiro</abbr> IDE にいるのに <abbr title="Kiro の harness。">Kiro</abbr> IDE から
    再開するよう指示する、といったものです。残りは保持してください。正確な
-   Kiro IDE のメモ（たとえばステータス行がないこと）、他の AI-DLC のメモ、
+   <abbr title="Kiro の harness。">Kiro</abbr> IDE のメモ（たとえばステータス行がないこと）、他の AI-DLC のメモ、
    <code>AIDLC_HOOK_DEBUG</code> のようなデバッグのヒントも含みます（memories の管理方法は
-   Kiro のドキュメントを確認してください）。</li>
+   <abbr title="Kiro の harness。">Kiro</abbr> のドキュメントを確認してください）。</li>
 <li>何かを削除する前に <code>memories.db</code> のコピーを保管し、ファイルを直接編集する場合は
-   先に Kiro IDE を閉じてください。このファイルには AI-DLC のものだけでなく、
-   Kiro のすべての memories が入っています。</li>
+   先に <abbr title="Kiro の harness。">Kiro</abbr> IDE を閉じてください。このファイルには AI-DLC のものだけでなく、
+   <abbr title="Kiro の harness。">Kiro</abbr> のすべての memories が入っています。</li>
 </ol>
-<h2 id="_8">フレームワーク開発者向け<a id="for-framework-developers"></a><a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
+<h2 id="_8">フレームワーク開発者向け<a id="for-framework-developers"></a></h2>
 <p><code>dist/kiro-ide</code> は、<code>bun scripts/package.ts kiro-ide</code> によって <code>core/</code> +
 <code>harness/kiro-ide/</code> から<strong>生成</strong>されます（<code>{{HARNESS_DIR}}</code> トークンを <code>.kiro</code> に
 置換し、<code>rules/</code> → <code>steering/</code> にリネームした core のコピー）。出力は Git 管理外の
 ローカルなものです。<code>bun scripts/package.ts --check</code> は、独立した一時ルートで
 2 回ビルドし、結果をバイト比較することで、CI の決定性ガードとします。手書きの
-Kiro IDE 向けの要素は <code>harness/kiro-ide/</code> にあります。orchestrator skill
+<abbr title="Kiro の harness。">Kiro</abbr> IDE 向けの要素は <code>harness/kiro-ide/</code> にあります。orchestrator skill
 （<code>skills/aidlc/</code>）、常に読み込まれる active-memory の steering（<code>steering/</code>）、
 conductor の Markdown（<code>agents/aidlc-aidlc.md</code>）、hook adapter と v2 hook JSON
 ファイル（<code>hooks/</code>）、ペルソナの委譲先シェル拒否（<code>delegate-shell-deny.ts</code>）、
 オンボーディングの fills です。これら（または <code>core/</code>）を編集し、生成された
 <code>dist/kiro-ide</code> は決して手で編集しないでください。</p>
-<p>この harness は、Kiro CLI (V2) の harness（<code>harness/kiro/</code>）と 4 つの点で異なります。
+<p>この harness は、<abbr title="Kiro の harness。">Kiro</abbr> CLI (V2) の harness（<code>harness/kiro/</code>）と 4 つの点で異なります。
 <code>/aidlc</code> skill と Markdown の <code>agents/aidlc-aidlc.md</code> が conductor の提示面である
-こと（<code>settings/cli.json</code> もこの agent を Kiro CLI のデフォルトにします）。v2 hook
-JSON ファイルを配布すること（Kiro CLI (V2) の harness は agent JSON の <code>hooks</code>
+こと（<code>settings/cli.json</code> もこの agent を <abbr title="Kiro の harness。">Kiro</abbr> CLI のデフォルトにします）。v2 hook
+JSON ファイルを配布すること（<abbr title="Kiro の harness。">Kiro</abbr> CLI (V2) の harness は agent JSON の <code>hooks</code>
 ブロックに依存します）。常設の rule を CLI agent の resources ではなく、常に
-読み込まれる steering で事前読み込みすること。共有の Kiro 投影が core ペルソナの
+読み込まれる steering で事前読み込みすること。共有の <abbr title="Kiro の harness。">Kiro</abbr> 投影が core ペルソナの
 Claude 専用の <code>disallowedTools</code> キーを削除し、その manifest が、両 harness が追加する
 <code>tools:</code> 行に加えて、すべてのペルソナに <code>permissions.rules</code> の frontmatter を
 追加することです（stage がインラインで読む各ペルソナは、これらを除いた形でも
 <code>.kiro/aidlc-common/personas/&lt;agent&gt;.md</code> として配布され、lead は自身のチャットで
-このファイルを読みます）。Kiro CLI (V2) の harness の agent-v1 JSON は配布しません。
-<a href="../../../../docs/harness-engineering/09-porting-to-a-new-harness/">Porting to a New Harness</a> を参照してください。</p>
-<h2 id="kiro-cli-v2">Kiro CLI (V2)<a class="headerlink" href="#kiro-cli-v2" title="Permanent link">&para;</a></h2>
+このファイルを読みます）。<abbr title="Kiro の harness。">Kiro</abbr> CLI (V2) の harness の agent-v1 JSON は配布しません。
+<a href="../../../../docs/harness-engineering/09-porting-to-a-new-harness/">Porting to a New <abbr title="AI-DLC core の CLI 配布物。">Harness</abbr></a> を参照してください。</p>
+<h2 id="kiro-cli-v2"><abbr title="Kiro の harness。">Kiro</abbr> CLI (V2)</h2>
 <blockquote>
 <p>[!NOTE]
-Kiro CLI 上の AI-DLC は <strong>Claude Opus 5.5</strong> で最もよく動作します。これには
-<strong>有料の Kiro プラン</strong>が必要です。能力の低いモデルでは、conductor が stage の
+<abbr title="Kiro の harness。">Kiro</abbr> CLI 上の AI-DLC は <strong>Claude Opus 5.5</strong> で最もよく動作します。これには
+<strong>有料の <abbr title="Kiro の harness。">Kiro</abbr> プラン</strong>が必要です。能力の低いモデルでは、conductor が stage の
 任意のステップ（reviewer のパス、learnings の手順）を飛ばしたり、承認ゲートを
-急いで通過したりすることがあります。Kiro の配布物については
+急いで通過したりすることがあります。<abbr title="Kiro の harness。">Kiro</abbr> の配布物については
 <a href="#running-ai-dlc-on-kiro">このページの前半</a>で説明しています。</p>
 <p>[!IMPORTANT]
-このセクションは Kiro CLI (V2) の harness（<code>aidlc config --harness
-kiro-v2</code>）を扱います。この harness は Kiro の engine を固定しないので、
-<code>kiro-cli --v2</code> で起動してください（Kiro CLI 2.21.4 以降。それより古い場合は
-<a href="#kiro-cli-v2-prerequisites">Kiro CLI (V2) の前提条件</a>を参照）。
-対話形式の <code>aidlc config</code> は、これを Kiro CLI (V2) として一覧表示します。
-Kiro CLI 2.24.1 以降を検出した場合は Kiro をこれより優先するデフォルトにし、
-Kiro CLI (V2) は番号で選びます。Kiro CLI 2.24.1 以降の Kiro の v3 engine には、
-Kiro として一覧される Kiro harness（<code>--harness kiro</code>）を使ってください。
-これは Kiro IDE に加えて Kiro CLI（<code>kiro-cli --v3</code> で起動）でも動作します。
-既存の Kiro CLI (V2) プロジェクトで <code>aidlc config --harness kiro</code> を実行すると、
+このセクションは <abbr title="Kiro の harness。">Kiro</abbr> CLI (V2) の harness（<code>aidlc config --harness
+kiro-v2</code>）を扱います。この harness は <abbr title="Kiro の harness。">Kiro</abbr> の engine を固定しないので、
+<code>kiro-cli --v2</code> で起動してください（<abbr title="Kiro の harness。">Kiro</abbr> CLI 2.21.4 以降。それより古い場合は
+<a href="#kiro-cli-v2-prerequisites"><abbr title="Kiro の harness。">Kiro</abbr> CLI (V2) の前提条件</a>を参照）。
+対話形式の <code>aidlc config</code> は、これを <abbr title="Kiro の harness。">Kiro</abbr> CLI (V2) として一覧表示します。
+<abbr title="Kiro の harness。">Kiro</abbr> CLI 2.24.1 以降を検出した場合は <abbr title="Kiro の harness。">Kiro</abbr> をこれより優先するデフォルトにし、
+<abbr title="Kiro の harness。">Kiro</abbr> CLI (V2) は番号で選びます。<abbr title="Kiro の harness。">Kiro</abbr> CLI 2.24.1 以降の <abbr title="Kiro の harness。">Kiro</abbr> の v3 engine には、
+<abbr title="Kiro の harness。">Kiro</abbr> として一覧される <abbr title="Kiro の harness。">Kiro</abbr> harness（<code>--harness kiro</code>）を使ってください。
+これは <abbr title="Kiro の harness。">Kiro</abbr> IDE に加えて <abbr title="Kiro の harness。">Kiro</abbr> CLI（<code>kiro-cli --v3</code> で起動）でも動作します。
+既存の <abbr title="Kiro の harness。">Kiro</abbr> CLI (V2) プロジェクトで <code>aidlc config --harness kiro</code> を実行すると、
 <code>aidlc/</code> を保持したまま <code>.kiro/</code> がその場で切り替わります（ターミナルでは先に
 確認を求め、<code>--yes</code> を付ければ切り替え、ターミナルがない場合や <code>--quiet</code> または
 <code>--json</code> を指定した場合は、何も変更せずに <code>--yes</code> を付けたコマンドを出力します）。
-単なる <code>aidlc config</code> の更新や <code>--harness kiro-v2</code> では Kiro CLI (V2) のままです。
+単なる <code>aidlc config</code> の更新や <code>--harness kiro-v2</code> では <abbr title="Kiro の harness。">Kiro</abbr> CLI (V2) のままです。
 AI-DLC 2.11.3 以前と、2026-11-04 および 2026-11-05 の 2.11.4 プレビューは、
-2 つの Kiro の名前を逆に解釈します。そこでは Kiro CLI (V2) が <code>--harness kiro</code>、
-Kiro が <code>--harness kiro-ide</code> で、<code>kiro-v2</code> は認識しません。<code>--harness kiro-ide</code> は、
-それらのリリースでも今回のリリースでも Kiro を指します。</p>
+2 つの <abbr title="Kiro の harness。">Kiro</abbr> の名前を逆に解釈します。そこでは <abbr title="Kiro の harness。">Kiro</abbr> CLI (V2) が <code>--harness kiro</code>、
+<abbr title="Kiro の harness。">Kiro</abbr> が <code>--harness kiro-ide</code> で、<code>kiro-v2</code> は認識しません。<code>--harness kiro-ide</code> は、
+それらのリリースでも今回のリリースでも <abbr title="Kiro の harness。">Kiro</abbr> を指します。</p>
 </blockquote>
-<p>フレームワークの harness の 1 つとして、Kiro CLI (V2) runtime は同じ AI-DLC の
-方法論を <a href="https://kiro.dev/docs/cli/">Kiro CLI</a> 上で実行します。1 つの決定論的な
+<p>フレームワークの harness の 1 つとして、<abbr title="Kiro の harness。">Kiro</abbr> CLI (V2) runtime は同じ AI-DLC の
+方法論を <a href="https://kiro.dev/docs/cli/"><abbr title="Kiro の harness。">Kiro</abbr> CLI</a> 上で実行します。1 つの決定論的な
 core（tools、33 個の stage ファイル、protocols、knowledge、sensors、scopes、rules）が、
 すべての harness でバイト単位で共有されます。異なるのはシェル部分（skills、
 agent の設定、hook の配線、有効化方法）だけです。</p>
 <p>harness 固有のオンボーディングは <code>.kiro/steering/aidlc-onboarding.md</code> にあり、
 conductor agent の <code>resources</code> を通じて読み込まれます。ルートの <code>AGENTS.md</code>
 ブロックは harness に依存せず、インストール済みの他の harness と共有されます。
-ただし engine ディレクトリは別々である必要があります（Kiro CLI (V2) と Kiro の
+ただし engine ディレクトリは別々である必要があります（<abbr title="Kiro の harness。">Kiro</abbr> CLI (V2) と <abbr title="Kiro の harness。">Kiro</abbr> の
 行は、1 つの <code>.kiro/</code> インストールを共有できません）。</p>
-<h3 id="kiro-cli-v2_1">Kiro CLI (V2) の前提条件<a id="kiro-cli-v2-prerequisites"></a><a class="headerlink" href="#kiro-cli-v2_1" title="Permanent link">&para;</a></h3>
+<h3 id="kiro-cli-v2_1"><abbr title="Kiro の harness。">Kiro</abbr> CLI (V2) の前提条件<a id="kiro-cli-v2-prerequisites"></a></h3>
 <ul>
-<li><strong>Kiro CLI ≥ 2.6</strong>（<code>kiro-cli --version</code>）、ログイン済み（<code>kiro-cli login</code>）。この
-  セクションのコマンドは <code>--v2</code> で Kiro CLI を V2 engine で起動します。これには
-  Kiro CLI 2.21.4 以降が必要です。それより古い場合は、<code>kiro-cli chat --help</code> の
+<li><strong><abbr title="Kiro の harness。">Kiro</abbr> CLI ≥ 2.6</strong>（<code>kiro-cli --version</code>）、ログイン済み（<code>kiro-cli login</code>）。この
+  セクションのコマンドは <code>--v2</code> で <abbr title="Kiro の harness。">Kiro</abbr> CLI を V2 engine で起動します。これには
+  <abbr title="Kiro の harness。">Kiro</abbr> CLI 2.21.4 以降が必要です。それより古い場合は、<code>kiro-cli chat --help</code> の
   内容を確認してください。</li>
 <li><code>--agent-engine</code> がある場合（2.19.2 にはあります）、<code>--v2</code> の代わりに
     <code>chat --agent-engine v2</code> を指定します。<code>kiro-cli --v2 --agent aidlc</code> は
@@ -3552,18 +3552,18 @@ conductor agent の <code>resources</code> を通じて読み込まれます。�
   runtime を生成または実行する場合にのみ必要です。ネイティブインストールは
   自己完結しています。</li>
 </ul>
-<h3 id="kiro-cli-v2_2">Kiro CLI (V2) のインストール<a id="kiro-cli-v2-install"></a><a class="headerlink" href="#kiro-cli-v2_2" title="Permanent link">&para;</a></h3>
-<h4 id="kiro-cli-v2_3">Kiro CLI (V2) のネイティブチャネル（推奨）<a id="kiro-cli-v2-native-channel-recommended"></a><a class="headerlink" href="#kiro-cli-v2_3" title="Permanent link">&para;</a></h4>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="nv">tmp</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>mktemp<span class="w"> </span>-d<span class="k">)</span><span class="s2">"</span>
-</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>curl<span class="w"> </span>-fsSL<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">  </span>https://github.com/awslabs/aidlc-workflows/releases/latest/download/install.sh<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="w">  </span>-o<span class="w"> </span><span class="s2">"</span><span class="nv">$tmp</span><span class="s2">/install.sh"</span>
-</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>sh<span class="w"> </span><span class="s2">"</span><span class="nv">$tmp</span><span class="s2">/install.sh"</span>
-</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>rm<span class="w"> </span>-rf<span class="w"> </span><span class="s2">"</span><span class="nv">$tmp</span><span class="s2">"</span>
-</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="nb">cd</span><span class="w"> </span>your-project
-</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>aidlc<span class="w"> </span>config
-</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>aidlc<span class="w"> </span>doctor
-</span></code></pre></div>
+<h3 id="kiro-cli-v2_2"><abbr title="Kiro の harness。">Kiro</abbr> CLI (V2) のインストール<a id="kiro-cli-v2-install"></a></h3>
+<h4 id="kiro-cli-v2_3"><abbr title="Kiro の harness。">Kiro</abbr> CLI (V2) のネイティブチャネル（推奨）<a id="kiro-cli-v2-native-channel-recommended"></a></h4>
+<div class="highlight"><pre><span></span><code><span class="nv">tmp</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>mktemp<span class="w"> </span>-d<span class="k">)</span><span class="s2">"</span>
+curl<span class="w"> </span>-fsSL<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>https://github.com/awslabs/aidlc-workflows/releases/latest/download/install.sh<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-o<span class="w"> </span><span class="s2">"</span><span class="nv">$tmp</span><span class="s2">/install.sh"</span>
+sh<span class="w"> </span><span class="s2">"</span><span class="nv">$tmp</span><span class="s2">/install.sh"</span>
+rm<span class="w"> </span>-rf<span class="w"> </span><span class="s2">"</span><span class="nv">$tmp</span><span class="s2">"</span>
+<span class="nb">cd</span><span class="w"> </span>your-project
+aidlc<span class="w"> </span>config
+aidlc<span class="w"> </span>doctor
+</code></pre></div>
 <p>インストーラーは、リリースのメタデータ、実行ファイル、全 harness 分の runtime アーカイブを、公開されている SHA-256 チェックサムと照合して検証します。インストールされた runtime は Bun、Node.js、Git を必要としません。harness の選択は <code>aidlc config</code> で行います。</p>
 <p>Windows では <code>install.ps1</code> をダウンロードし、その PowerShell ウィンドウで
 <code>Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force</code> を実行して
@@ -3575,10 +3575,10 @@ User PATH への自動登録、<code>-NoModifyPath</code> については
 実行した後、Unix では <code>install.sh --from &lt;release-directory&gt; --offline</code>、
 Windows では <code>&amp; $installer -From &lt;release-directory&gt; -Offline</code> を
 使います。</p>
-<p><code>aidlc config</code> は、最初のチャットセッションの前に Kiro のシェル部分を投影します。
-その後、プロジェクトルートから Kiro を起動します。</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>kiro-cli<span class="w"> </span>--v2
-</span></code></pre></div>
+<p><code>aidlc config</code> は、最初のチャットセッションの前に <abbr title="Kiro の harness。">Kiro</abbr> のシェル部分を投影します。
+その後、プロジェクトルートから <abbr title="Kiro の harness。">Kiro</abbr> を起動します。</p>
+<div class="highlight"><pre><span></span><code>kiro-cli<span class="w"> </span>--v2
+</code></pre></div>
 <p>ネイティブの投影は、<code>aidlc engine *</code> の engine コマンドと、読み取り専用コマンドおよび
 チェックを再び有効にするコマンドそのもの（<code>aidlc doctor</code>、
 <code>aidlc config &lt;section&gt; --show --json</code>、および後述のセッション開始の項に挙げる
@@ -3586,25 +3586,25 @@ Windows では <code>&amp; $installer -From &lt;release-directory&gt; -Offline</
 <code>.kiro/settings/cli.json</code> も配布するため、agent のフラグなしで <code>/aidlc</code> が
 有効になります。最初の workflow の前に、チャットで <code>/aidlc --doctor</code> を実行して
 ください。</p>
-<h4 id="kiro-cli-v2_4">Kiro CLI (V2) のバージョン付き手動コピーという代替手段<a id="kiro-cli-v2-versioned-manual-copy-alternative"></a><a class="headerlink" href="#kiro-cli-v2_4" title="Permanent link">&para;</a></h4>
-<p><a href="../../18-install-and-lifecycle/#copy-channel">Install and Lifecycle: Copy Channel</a>
+<h4 id="kiro-cli-v2_4"><abbr title="Kiro の harness。">Kiro</abbr> CLI (V2) のバージョン付き手動コピーという代替手段<a id="kiro-cli-v2-versioned-manual-copy-alternative"></a></h4>
+<p><a href="../../18-install-and-lifecycle/#copy-channel">Install and <abbr title="AI-DLC の方法論全体: AI-Driven Development Life Cycle。">Lifecycle</abbr>: Copy Channel</a>
 の説明に従って、特定のリリースの <code>aidlc-copy-runtime-X.Y.Z.tar.gz</code> をダウンロードして
 展開し、<code>RUNTIME_ROOT</code> に展開後の <code>runtime/</code> ディレクトリを設定します。</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>your-project/.kiro<span class="w"> </span>your-project/aidlc
-</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="c1"># The copy replaces .kiro/settings/cli.json; keep the project's own first.</span>
-</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>-f<span class="w"> </span>your-project/.kiro/settings/cli.json<span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>!<span class="w"> </span>-f<span class="w"> </span>your-project/cli.json.before-aidlc<span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
-</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="w">  </span>cp<span class="w"> </span>your-project/.kiro/settings/cli.json<span class="w"> </span>your-project/cli.json.before-aidlc
-</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="k">fi</span>
-</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="c1"># Leave .kiro/settings/mcp.json to config, which merges it.</span>
-</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="k">if</span><span class="w"> </span><span class="nv">kiro_copy</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>mktemp<span class="w"> </span>-d<span class="k">)</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
-</span><span id="__span-11-8"><a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a><span class="w">  </span>cp<span class="w"> </span>-R<span class="w"> </span><span class="s2">"</span><span class="nv">$RUNTIME_ROOT</span><span class="s2">/kiro/.kiro/."</span><span class="w"> </span><span class="s2">"</span><span class="nv">$kiro_copy</span><span class="s2">/"</span>
-</span><span id="__span-11-9"><a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a><span class="w">  </span>rm<span class="w"> </span>-f<span class="w"> </span><span class="s2">"</span><span class="nv">$kiro_copy</span><span class="s2">/settings/mcp.json"</span>
-</span><span id="__span-11-10"><a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a><span class="w">  </span>cp<span class="w"> </span>-R<span class="w"> </span><span class="s2">"</span><span class="nv">$kiro_copy</span><span class="s2">/."</span><span class="w"> </span>your-project/.kiro/
-</span><span id="__span-11-11"><a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a><span class="w">  </span>rm<span class="w"> </span>-rf<span class="w"> </span><span class="s2">"</span><span class="nv">$kiro_copy</span><span class="s2">"</span>
-</span><span id="__span-11-12"><a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a><span class="k">fi</span>
-</span><span id="__span-11-13"><a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a>cp<span class="w"> </span>-R<span class="w"> </span><span class="s2">"</span><span class="nv">$RUNTIME_ROOT</span><span class="s2">/kiro/aidlc/."</span><span class="w"> </span>your-project/aidlc/<span class="w">    </span><span class="c1"># the workspace shell (spaces/default/memory) — a sibling of .kiro/, not inside it</span>
-</span><span id="__span-11-14"><a id="__codelineno-11-14" name="__codelineno-11-14" href="#__codelineno-11-14"></a><span class="nb">cd</span><span class="w"> </span>your-project<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>bun<span class="w"> </span>.kiro/tools/aidlc.ts<span class="w"> </span>config<span class="w"> </span>--from<span class="w"> </span><span class="s2">"</span><span class="nv">$RUNTIME_ROOT</span><span class="s2">"</span><span class="w"> </span>--harness<span class="w"> </span>kiro-v2
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code>mkdir<span class="w"> </span>-p<span class="w"> </span>your-project/.kiro<span class="w"> </span>your-project/aidlc
+<span class="c1"># The copy replaces .kiro/settings/cli.json; keep the project's own first.</span>
+<span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>-f<span class="w"> </span>your-project/.kiro/settings/cli.json<span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>!<span class="w"> </span>-f<span class="w"> </span>your-project/cli.json.before-aidlc<span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">  </span>cp<span class="w"> </span>your-project/.kiro/settings/cli.json<span class="w"> </span>your-project/cli.json.before-aidlc
+<span class="k">fi</span>
+<span class="c1"># Leave .kiro/settings/mcp.json to config, which merges it.</span>
+<span class="k">if</span><span class="w"> </span><span class="nv">kiro_copy</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>mktemp<span class="w"> </span>-d<span class="k">)</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">  </span>cp<span class="w"> </span>-R<span class="w"> </span><span class="s2">"</span><span class="nv">$RUNTIME_ROOT</span><span class="s2">/kiro/.kiro/."</span><span class="w"> </span><span class="s2">"</span><span class="nv">$kiro_copy</span><span class="s2">/"</span>
+<span class="w">  </span>rm<span class="w"> </span>-f<span class="w"> </span><span class="s2">"</span><span class="nv">$kiro_copy</span><span class="s2">/settings/mcp.json"</span>
+<span class="w">  </span>cp<span class="w"> </span>-R<span class="w"> </span><span class="s2">"</span><span class="nv">$kiro_copy</span><span class="s2">/."</span><span class="w"> </span>your-project/.kiro/
+<span class="w">  </span>rm<span class="w"> </span>-rf<span class="w"> </span><span class="s2">"</span><span class="nv">$kiro_copy</span><span class="s2">"</span>
+<span class="k">fi</span>
+cp<span class="w"> </span>-R<span class="w"> </span><span class="s2">"</span><span class="nv">$RUNTIME_ROOT</span><span class="s2">/kiro/aidlc/."</span><span class="w"> </span>your-project/aidlc/<span class="w">    </span><span class="c1"># the workspace shell (spaces/default/memory) — a sibling of .kiro/, not inside it</span>
+<span class="nb">cd</span><span class="w"> </span>your-project<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>bun<span class="w"> </span>.kiro/tools/aidlc.ts<span class="w"> </span>config<span class="w"> </span>--from<span class="w"> </span><span class="s2">"</span><span class="nv">$RUNTIME_ROOT</span><span class="s2">"</span><span class="w"> </span>--harness<span class="w"> </span>kiro-v2
+</code></pre></div>
 <p>この方法で設定したプロジェクトを新しいリリースに移行するときは、このブロックを
 再実行しないでください。コピーによって、プロジェクトが plugin の選択とセットアップの
 回答を保持している <code>.kiro/tools/data/harness.json</code> と、コピー対象ファイルに加えた
@@ -3612,8 +3612,8 @@ Windows では <code>&amp; $installer -From &lt;release-directory&gt; -Offline</
 セットアップが Models の質問をもう一度尋ねます。<code>RUNTIME_ROOT</code> に新しいリリースの
 展開後の <code>runtime/</code> ディレクトリを設定し、プロジェクトフォルダからセットアップ
 コマンドだけを実行してください。</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>bun<span class="w"> </span>.kiro/tools/aidlc.ts<span class="w"> </span>config<span class="w"> </span>--from<span class="w"> </span><span class="s2">"</span><span class="nv">$RUNTIME_ROOT</span><span class="s2">"</span>
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code>bun<span class="w"> </span>.kiro/tools/aidlc.ts<span class="w"> </span>config<span class="w"> </span>--from<span class="w"> </span><span class="s2">"</span><span class="nv">$RUNTIME_ROOT</span><span class="s2">"</span>
+</code></pre></div>
 <p>このコマンドは、プロジェクトの AI-DLC ファイルをそのリリースに更新し、plugin の
 選択とセットアップの回答は保持します。そのリリースで配布されなくなった AI-DLC
 ファイルは削除してその名前を表示します。AI-DLC ファイルに加えた変更が更新と
@@ -3630,8 +3630,8 @@ AI-DLC 2.11.4 以降なら <code>--harness kiro-v2</code> を、2.11.3 以前、
 有効に戻すので、無効にしていたものは改めて無効にしてください。</p>
 <p>コピーブロックは <code>chat.defaultAgent</code> を <code>aidlc</code> に設定する
 <code>.kiro/settings/cli.json</code> を置き換え、ブロックを実行するたびに AI-DLC のファイルが
-書き戻されます。自分の Kiro CLI 設定は、代わりにユーザーレベルの
-<code>~/.kiro/settings/cli.json</code> に置いてください。Kiro CLI はそのファイルも読み、
+書き戻されます。自分の <abbr title="Kiro の harness。">Kiro</abbr> CLI 設定は、代わりにユーザーレベルの
+<code>~/.kiro/settings/cli.json</code> に置いてください。<abbr title="Kiro の harness。">Kiro</abbr> CLI はそのファイルも読み、
 プロジェクトのファイルが優先されるのはそこで設定しているキーだけです。
 プロジェクトが <code>.kiro/settings/cli.json</code> に設定を保持していた場合、コピーブロックは
 それを <code>cli.json.before-aidlc</code> として保存するので、そちらに移せます。以前の実行で
@@ -3659,46 +3659,46 @@ AI-DLC 部分を、あなたのファイルにある既存の内容すべての�
 プロジェクトにファイルがなければ作成するので、最初の workflow の前に AI-DLC の
 rule が配置されます。</p>
 <p>次に、プロジェクトでセッションを開始します。</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="nb">cd</span><span class="w"> </span>your-project<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>kiro-cli<span class="w"> </span>--v2
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>your-project<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>kiro-cli<span class="w"> </span>--v2
+</code></pre></div>
 <p>インストールには <code>chat.defaultAgent: "aidlc"</code> を持つ <code>.kiro/settings/cli.json</code> が
 含まれるため、AI-DLC の conductor agent がデフォルトで有効になり、<code>/aidlc</code> が
 そのまま使えます。<strong>この workspace 設定は、あなたが設定しているかもしれない
 グローバルのデフォルト agent より優先されます。</strong> 自分のデフォルトを使いたい
 場合は、この設定を削除して、代わりに <code>kiro-cli --v2 --agent aidlc</code> を使って
 ください。</p>
-<p>Kiro CLI は、<code>api.subagentTimeout</code> 秒の間進捗を示さない helper（reviewer、
+<p><abbr title="Kiro の harness。">Kiro</abbr> CLI は、<code>api.subagentTimeout</code> 秒の間進捗を示さない helper（reviewer、
 ペルソナ、Unit のビルダー）をキャンセルします。そのデフォルトは 3600 で、AI-DLC は
 この値を設定しません。起動しない helper が stage を 1 時間止めてしまう場合は、
-自分の Kiro CLI 設定（<code>~/.kiro/settings/cli.json</code>。<code>900</code> は 15 分）で値を下げられます。
+自分の <abbr title="Kiro の harness。">Kiro</abbr> CLI 設定（<code>~/.kiro/settings/cli.json</code>。<code>900</code> は 15 分）で値を下げられます。
 出力は進捗とみなされますが、無音は進捗とみなされません。コマンドがそれより長く
 何も出力しない helper もキャンセルされ、コマンド自体は単独で動き続けます。
 そのため、期限は最も長く無出力になるコマンド（デプロイや、最後にだけ出力する
 テスト実行）より長くしてください。</p>
-<p>配布される agent はモデルを固定しません。固定した ID は、ユーザーの Kiro
+<p>配布される agent はモデルを固定しません。固定した ID は、ユーザーの <abbr title="Kiro の harness。">Kiro</abbr>
 インストールでそのモデルが有効な場合にしか解決できないためです。チャットと、
-conductor がディスパッチする 14 個の各ペルソナは、セッションモデル、つまり Kiro
-設定に保存されたモデル（保存していない場合は Kiro auto）で開始します。<code>/model</code> は
+conductor がディスパッチする 14 個の各ペルソナは、セッションモデル、つまり <abbr title="Kiro の harness。">Kiro</abbr>
+設定に保存されたモデル（保存していない場合は <abbr title="Kiro の harness。">Kiro</abbr> auto）で開始します。<code>/model</code> は
 現在のチャットだけを変更するため、conductor はそれに従いますが、ペルソナは引き続き
 保存されたモデルで開始します。ペルソナも切り替えるには、
 <code>/model set-current-as-default</code> で切り替えを保存するか、
 <code>aidlc config models --session-model &lt;id&gt;</code> でモデルを選んでください。</p>
-<h4 id="kiro-cli-v2-effort">Kiro CLI (V2) のセッションモデルと effort<a id="kiro-cli-v2-session-model-and-effort"></a><a class="headerlink" href="#kiro-cli-v2-effort" title="Permanent link">&para;</a></h4>
-<p>Kiro CLI は各 AI-DLC セッションを 1 つのモデルで実行し、agent ごとの effort の
+<h4 id="kiro-cli-v2-effort"><abbr title="Kiro の harness。">Kiro</abbr> CLI (V2) のセッションモデルと effort<a id="kiro-cli-v2-session-model-and-effort"></a></h4>
+<p><abbr title="Kiro の harness。">Kiro</abbr> CLI は各 AI-DLC セッションを 1 つのモデルで実行し、agent ごとの effort の
 設定手段がありません。そのため AI-DLC は、セッションのモデルと effort を
-あなたの<strong>個人の</strong> Kiro 設定（<code>~/.kiro/settings/cli.json</code>。Kiro 自体の
+あなたの<strong>個人の</strong> <abbr title="Kiro の harness。">Kiro</abbr> 設定（<code>~/.kiro/settings/cli.json</code>。<abbr title="Kiro の harness。">Kiro</abbr> 自体の
 <code>/model set-current-as-default</code> が書き込むファイル）に保持し、プロジェクトには
-決して置きません。モデルの一覧は Kiro アカウントごとに異なり、チームメイトの
+決して置きません。モデルの一覧は <abbr title="Kiro の harness。">Kiro</abbr> アカウントごとに異なり、チームメイトの
 アカウントにないモデルをプロジェクトで指定すると、その人が送るすべての
 プロンプトが失敗します。また、プロジェクトの <code>chat.modelDefaults</code> は、プロジェクト
 内で個人のマップ全体を置き換えてしまうため、配布する <code>cli.json</code> には含めて
 いません。</p>
-<p>初回セットアップの手順 2「Session model」は、あなたの Kiro アカウントが提供する
-モデルを Kiro の順序で一覧し、各モデルのクレジット倍率と <code>preview</code> または
-<code>internal</code> のタグを表示します。Kiro auto（Kiro 自体のデフォルトで、Kiro が
+<p>初回セットアップの手順 2「<abbr title="/aidlc（Codex では $aidlc）を実行する、harness での 1 つの会話（Claude Code のセッション、Kiro IDE のチャット、Codex CLI のセッションなど）。">Session</abbr> model」は、あなたの <abbr title="Kiro の harness。">Kiro</abbr> アカウントが提供する
+モデルを <abbr title="Kiro の harness。">Kiro</abbr> の順序で一覧し、各モデルのクレジット倍率と <code>preview</code> または
+<code>internal</code> のタグを表示します。<abbr title="Kiro の harness。">Kiro</abbr> auto（<abbr title="Kiro の harness。">Kiro</abbr> 自体のデフォルトで、<abbr title="Kiro の harness。">Kiro</abbr> が
 タスクごとにモデルを選ぶ）の場合、AI-DLC はモデルを選ぶことを推奨します。そうすれば
 effort プリセットがそのモデルに適用されます。プリセットは対話セッション全体に
-1 つの effort を設定します（Kiro CLI 2.28.0 は、保存した effort を
+1 つの effort を設定します（<abbr title="Kiro の harness。">Kiro</abbr> CLI 2.28.0 は、保存した effort を
 <code>kiro-cli chat --v2 --no-interactive</code> の実行には適用しません。そこでは <code>--effort</code>
 を渡してください）。</p>
 <table>
@@ -3734,11 +3734,11 @@ effort プリセットがそのモデルに適用されます。プリセット�
 <code>aidlc config models --session-model &lt;id&gt;</code> は、アカウントの一覧にあるモデルを
 確認なしで保存します。アカウントが提供しなくなった保存済みモデルはすべての
 プロンプトを失敗させるため、セットアップはそれを保持せず別のモデルを尋ねます。
-<code>--dry-run</code> は個人の Kiro 設定の変更も表示し、何も書き込みません。Kiro が書き込みを
+<code>--dry-run</code> は個人の <abbr title="Kiro の harness。">Kiro</abbr> 設定の変更も表示し、何も書き込みません。<abbr title="Kiro の harness。">Kiro</abbr> が書き込みを
 拒否した場合、AI-DLC は何が保存されたかを正確に伝え、<code>config models</code> は終了コード
 5（対応が必要）で終了します。<code>aidlc doctor</code> は現在の設定を確認します。モデルが
 まだ提供されていること、保存された effort がそのモデルの提供するものであること
-（プリセットが記録され、Kiro がモデルの effort レベルを一覧する場合）、そして
+（プリセットが記録され、<abbr title="Kiro の harness。">Kiro</abbr> がモデルの effort レベルを一覧する場合）、そして
 どのプロジェクトファイルも上書きしていないことです。プリセットと異なる、あなたが
 保存した effort はあなたのものです。doctor はプリセットのレベルとそれを適用する
 コマンドを示すだけで、警告はしません。以前のリリースで設定したプロジェクトを
@@ -3747,19 +3747,19 @@ effort プリセットがそのモデルに適用されます。プリセット�
 <code>aidlc config models</code> を実行してください。
 1 つのセッションだけを上書きするには、チャットで <code>/effort &lt;level&gt;</code> を使うか、
 <code>kiro-cli chat --v2
---effort &lt;level&gt;</code>（low|medium|high|xhigh|max。古い Kiro CLI の場合は <a href="#kiro-cli-v2-prerequisites">Kiro CLI (V2) の前提条件</a>を参照）を使います。Kiro IDE は <code>cli.json</code> を読みません。</p>
-<h3 id="kiro-cli-v2_5">Kiro CLI (V2) の更新とバージョンのずれ<a id="kiro-cli-v2-refresh-and-version-skew"></a><a class="headerlink" href="#kiro-cli-v2_5" title="Permanent link">&para;</a></h3>
+--effort &lt;level&gt;</code>（low|medium|high|xhigh|max。古い <abbr title="Kiro の harness。">Kiro</abbr> CLI の場合は <a href="#kiro-cli-v2-prerequisites"><abbr title="Kiro の harness。">Kiro</abbr> CLI (V2) の前提条件</a>を参照）を使います。<abbr title="Kiro の harness。">Kiro</abbr> IDE は <code>cli.json</code> を読みません。</p>
+<h3 id="kiro-cli-v2_5"><abbr title="Kiro の harness。">Kiro</abbr> CLI (V2) の更新とバージョンのずれ<a id="kiro-cli-v2-refresh-and-version-skew"></a></h3>
 <p><code>aidlc update</code> はマシンの runtime を更新しますが、プロジェクトのファイルは
 変更しません。<code>aidlc doctor</code> は、選択中の engine と異なるプロジェクトの
 スタンプを報告します。workflow の合間に、次で更新をプレビューして適用します。</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>aidlc<span class="w"> </span>config<span class="w"> </span>--dry-run
-</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>aidlc<span class="w"> </span>config
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code>aidlc<span class="w"> </span>config<span class="w"> </span>--dry-run
+aidlc<span class="w"> </span>config
+</code></pre></div>
 <p>config はユーザー所有の内容を保持し、フレームワークへのローカル編集を競合として
 報告します。workflow が開いている間の更新も実行され、開いている作業がそのまま
 続くことを伝えます。アップグレードとロールバックはプロジェクトを変更しないため、
 workflow の実行中でも安全です。</p>
-<h3 id="kiro-cli-v2_6">Kiro CLI (V2) の使い方<a id="kiro-cli-v2-usage"></a><a class="headerlink" href="#kiro-cli-v2_6" title="Permanent link">&para;</a></h3>
+<h3 id="kiro-cli-v2_6"><abbr title="Kiro の harness。">Kiro</abbr> CLI (V2) の使い方<a id="kiro-cli-v2-usage"></a></h3>
 <p>プロジェクトで <code>kiro-cli --v2</code> を起動し、<code>/aidlc &lt;description&gt;</code> で conductor を
 呼び出します。<code>/aidlc --status</code> は現在位置を報告します。
 <code>/aidlc --config [section]</code> はプロジェクト設定の変更をセッション内で収集します。
@@ -3767,7 +3767,7 @@ workflow の実行中でも安全です。</p>
 workspace のナビゲーションには <code>/aidlc intent [name]</code>、<code>/aidlc space [name]</code>、
 <code>/aidlc space-create &lt;name&gt;</code> を使います。stage ごと（<code>/aidlc-domain-design</code>）と
 scope ごと（<code>/aidlc-feature</code>）の runner skill もインストールされます。</p>
-<p><strong>依頼に対して Kiro が加える変更。</strong> Kiro CLI 3.2.0（Linux で測定）では、
+<p><strong>依頼に対して <abbr title="Kiro の harness。">Kiro</abbr> が加える変更。</strong> <abbr title="Kiro の harness。">Kiro</abbr> CLI 3.2.0（Linux で測定）では、
 v2 engine が、<code>/aidlc</code> の後に入力または貼り付けた内容を、AI-DLC が受け取る前に
 変更します。改行、タブ、連続する空白は 1 つの空白になり、<code>""</code> や <code>"open"</code> のように
 二重引用符で囲まれた語句は引用符を失います。これは短い依頼でも起こります。
@@ -3779,7 +3779,7 @@ v2 engine が、<code>/aidlc</code> の後に入力または貼り付けた内�
 同じ測定で、後からチャットにスラッシュコマンドなしで入力した返答は、改行と
 引用符を保っていました。</p>
 <p>status、doctor、help、version、workspace ナビゲーションのコマンドは、モデルが
-workflow の作業に変えてしまう前に、Kiro の hook がディスパッチします。子プロセスの
+workflow の作業に変えてしまう前に、<abbr title="Kiro の harness。">Kiro</abbr> の hook がディスパッチします。子プロセスの
 出力は UTF-8 としてデコードされ、ターミナルのプロトコル／制御バイトは、その
 プレーンテキストの中継境界でのみ除去されます。通常の Unicode、パス、タブ、改行、
 エスケープのように見える文字列そのものは変更されません。</p>
@@ -3805,7 +3805,7 @@ AI-DLC の tool スクリプト（<code>bun .kiro/tools/aidlc-&lt;tool&gt;.ts</c
 書き込みます。並列ビルドでは、worker が Unit のチェックアウト
 （<code>.aidlc/worktrees/&lt;unit&gt;/</code>）に同じように書き込みます。そこでのコードと記録は
 確認なしで通り、チェックアウト自体の <code>.git</code>、<code>.gitignore</code> などのドット項目は確認を
-求めます。Kiro CLI の v2 engine では、チェックアウトのドットフォルダ（その <code>.kiro/</code>、
+求めます。<abbr title="Kiro の harness。">Kiro</abbr> CLI の v2 engine では、チェックアウトのドットフォルダ（その <code>.kiro/</code>、
 <code>.github/</code>）も確認なしで通り、Unit が取り込まれるまでそのチェックアウト内に
 留まります。<code>.kiro/</code>（<code>aidlc</code> agent 自身の <code>.kiro/sensors/</code> ファイルを除く）、
 <code>.git/</code>、その他の最上位のドット項目への書き込みと、プロジェクト外のものは、
@@ -3813,78 +3813,78 @@ AI-DLC の tool スクリプト（<code>bun .kiro/tools/aidlc-&lt;tool&gt;.ts</c
 <code>npm test</code>、<code>pytest</code> など）、<code>git push</code>、再帰削除も引き続き確認されるため、実行前に
 それぞれを確認できます。並列ビルドでは、worker と reviewer は、あなたが承認した
 テストコマンドを AI-DLC 自体の <code>swarm check</code> を通じて実行し、これは確認を求めません。
-並列ビルドの worker や reviewer が確認を求めると、Kiro はそれらの要求を
+並列ビルドの worker や reviewer が確認を求めると、<abbr title="Kiro の harness。">Kiro</abbr> はそれらの要求を
 "tool approval pending" のボックスにまとめます。そこで (f) <strong>Approve all pending and
 auto-approve future subagent requests</strong> を選ぶと、後から開始する reviewer を含め、
-要求されたものをあなたに尋ねずに実行します。ただし Kiro CLI 3.1.0 では、同じ
+要求されたものをあなたに尋ねずに実行します。ただし <abbr title="Kiro の harness。">Kiro</abbr> CLI 3.1.0 では、同じ
 チャットの後のほうで（たとえば AI-DLC の質問に答えた後に）このボックスが再び
 表示されることがあります。再び表示された場合は、もう一度 (f) を選べます。メインの
-チャットからの要求は引き続き確認され、Kiro は (f) について設定を一切書き込みません。</p>
+チャットからの要求は引き続き確認され、<abbr title="Kiro の harness。">Kiro</abbr> は (f) について設定を一切書き込みません。</p>
 <p><strong>承認者のいないセッションは、確認を出すのではなく停滞します。</strong> 事前承認された
 範囲外のものには、対話での回答が必要です。<code>kiro-cli chat
---v2 --no-interactive</code> では尋ねる相手がいないため、Kiro は
+--v2 --no-interactive</code> では尋ねる相手がいないため、<abbr title="Kiro の harness。">Kiro</abbr> は
 <code>non-interactive mode (no user to approve)</code> として即座にコマンドを拒否します。
 ACP 経由では、クライアントが <code>session/request_permission</code> に応答する必要があります。
 これらの要求を無視するクライアントは、権限エラーとまったく同じように見えます。
 <code>--trust-all-tools</code> は、<code>git push</code> や再帰削除を含むすべてのコマンドを確認なしで
 実行します。無制限のシェルアクセスが許容できる使い捨てのサンドボックス内でのみ
 使用してください。</p>
-<p><strong>どの Kiro CLI engine が hooks を実行するか。</strong> この配布物は hooks を
-<code>.kiro/agents/aidlc.json</code> に登録します。Kiro CLI は、<code>aidlc</code> agent がアクティブな
+<p><strong>どの <abbr title="Kiro の harness。">Kiro</abbr> CLI engine が hooks を実行するか。</strong> この配布物は hooks を
+<code>.kiro/agents/aidlc.json</code> に登録します。<abbr title="Kiro の harness。">Kiro</abbr> CLI は、<code>aidlc</code> agent がアクティブな
 間、このブロックを v2 engine で実行します。ACP 経由でも同様です。<code>kiro-cli acp</code> は
-<code>kiro-cli --v2</code> と同じように <code>chat.defaultAgent</code> から agent を選びます。Kiro CLI の
-v3 engine は、AI-DLC が配布したままのファイルは実行しません。Kiro が v3 向けに
+<code>kiro-cli --v2</code> と同じように <code>chat.defaultAgent</code> から agent を選びます。<abbr title="Kiro の harness。">Kiro</abbr> CLI の
+v3 engine は、AI-DLC が配布したままのファイルは実行しません。<abbr title="Kiro の harness。">Kiro</abbr> が v3 向けに
 アップグレードした後に実行するようになり、v2 engine はアップグレード後の
 ファイルも引き続き実行します。</p>
-<p>Kiro CLI 2.37 以降、自分の Kiro CLI 設定で <code>chat.enableAutoAgentUpgrade</code> が
-<code>false</code> でない限り、Kiro は v3 で起動するとき（<code>kiro-cli --v3</code>、または V3 を
+<p><abbr title="Kiro の harness。">Kiro</abbr> CLI 2.37 以降、自分の <abbr title="Kiro の harness。">Kiro</abbr> CLI 設定で <code>chat.enableAutoAgentUpgrade</code> が
+<code>false</code> でない限り、<abbr title="Kiro の harness。">Kiro</abbr> は v3 で起動するとき（<code>kiro-cli --v3</code>、または V3 を
 選んだ後の単なる <code>kiro-cli</code>）に、このアップグレードを自動で行います。
 <code>.kiro/agents/</code> 内のすべての agent JSON ファイルを書き換え（隣の <code>.md</code> プロンプトは
 そのまま）、各原本を隣に <code>&lt;name&gt;.json.bak</code>（既にある場合は <code>.json.bak.1</code> 以降）として
 保持します。そのため <code>git status</code> には、そこにある各 agent JSON ファイルの変更と、
 隣の新しいバックアップ（AI-DLC が書いたものではないファイル）が表示されます。
-Kiro CLI 3.1.0 では、Kiro がフォルダを信頼するかをまだ尋ねている間にファイルが
-変更され、信頼しないと回答しても変更されたままでした。Kiro はこれについて画面に
+<abbr title="Kiro の harness。">Kiro</abbr> CLI 3.1.0 では、<abbr title="Kiro の harness。">Kiro</abbr> がフォルダを信頼するかをまだ尋ねている間にファイルが
+変更され、信頼しないと回答しても変更されたままでした。<abbr title="Kiro の harness。">Kiro</abbr> はこれについて画面に
 何も表示しませんでした。それ以降、hooks は v3 でも実行されます。
 <code>aidlc doctor --verbose</code> は、これらの agent JSON ファイルをあなたの変更ではなく
-Kiro によるアップグレードとして数えます。更新は、
+<abbr title="Kiro の harness。">Kiro</abbr> によるアップグレードとして数えます。更新は、
 <a href="../../18-install-and-lifecycle/#refresh-safety">Refresh Safety</a> で別途定める場合を
-除き、Kiro が残したままの状態を保持します。AI-DLC は、隣のバックアップによって、
-Kiro による agent ファイルのアップグレードとあなた自身の編集を区別します。
+除き、<abbr title="Kiro の harness。">Kiro</abbr> が残したままの状態を保持します。AI-DLC は、隣のバックアップによって、
+<abbr title="Kiro の harness。">Kiro</abbr> による agent ファイルのアップグレードとあなた自身の編集を区別します。
 バックアップは保持し、プロジェクトのすべてのクローンに行き渡るように、
 アップグレード後の agent ファイルと一緒にコミットしてください。隣にバックアップの
 ないアップグレード済みファイルはあなた自身の変更とみなされ、<code>aidlc config</code> は
 置き換えずに停止します。アップグレードを取り消すには、まず <code>kiro-cli settings
-chat.enableAutoAgentUpgrade false</code> を実行します（そうしないと、Kiro は次に v3 で
+chat.enableAutoAgentUpgrade false</code> を実行します（そうしないと、<abbr title="Kiro の harness。">Kiro</abbr> は次に v3 で
 起動するときに再びアップグレードします）。次に、各 agent JSON ファイルの最新の
 バックアップ（番号が最大の <code>.json.bak.N</code>、他になければ <code>.json.bak</code>）の名前を
-<code>.json</code> に戻し、<code>kiro-cli --v2</code> で Kiro CLI を起動します。v3 は、自身が
+<code>.json</code> に戻し、<code>kiro-cli --v2</code> で <abbr title="Kiro の harness。">Kiro</abbr> CLI を起動します。v3 は、自身が
 アップグレードしていないファイルの hooks を一切実行しません。</p>
-<p>その設定が <code>false</code> の間、Kiro はファイルをアップグレードしません。また Kiro CLI
+<p>その設定が <code>false</code> の間、<abbr title="Kiro の harness。">Kiro</abbr> はファイルをアップグレードしません。また <abbr title="Kiro の harness。">Kiro</abbr> CLI
 3.1.0 では、<code>kiro-cli acp --agent-engine v3</code> は何もアップグレードしませんでした。
 ファイルがアップグレードされていない v3 のセッションは、これらの hooks を一切
 実行しません。別の agent に切り替えたセッションも同様です。hooks がなければ
 <code>HUMAN_TURN</code> の receipt が記録されないため、すべての承認と確認が拒否されます。
 書き込みイベントも記録されないため、レビューも拒否されます。</p>
-<p>Kiro 自身が作るプロンプト（たとえば、新しい kiro-cli が subagent の返却後に送る
+<p><abbr title="Kiro の harness。">Kiro</abbr> 自身が作るプロンプト（たとえば、新しい kiro-cli が subagent の返却後に送る
 <code>[SYSTEM] Sub-agent synthesis:</code> メッセージ）は、あなたのターンに数えません。
 <code>HOST_TURN</code> として記録し、どの質問にも回答しません。あなた自身のメッセージは、
-どんな言葉でもカウントされます。どちらであるかは Kiro のチャット記録が示し、
+どんな言葉でもカウントされます。どちらであるかは <abbr title="Kiro の harness。">Kiro</abbr> のチャット記録が示し、
 不明なものはあなたのものとみなします。
 最初の workflow の stage の後、<code>/aidlc --doctor</code> はこれを "Hooks have
 never executed" と報告します。それより前は、doctor は AI-DLC の hooks がこの
 プロジェクトでまだ実行されていないと警告し、同じ手順を示します。別の agent を
 選んでいる場合は、<code>/agent</code> と入力して <code>aidlc</code> を選び、同じチャットで続けます。
-<code>aidlc</code> がその一覧にない場合、Kiro はファイルがアップグレードされていない状態の
-v3 で動いており（Kiro は開始画面に <code>agent
+<code>aidlc</code> がその一覧にない場合、<abbr title="Kiro の harness。">Kiro</abbr> はファイルがアップグレードされていない状態の
+v3 で動いており（<abbr title="Kiro の harness。">Kiro</abbr> は開始画面に <code>agent
 "aidlc" needs upgrading for this agent engine</code> と表示します）、v3 を再起動する
 だけでは直りません。この場合、AI-DLC の行は次の方法を示します。どれか 1 つを
 選んでください。</p>
 <ul>
-<li><code>/upgrade-agent</code> と入力して workspace の agent を選び、Kiro を終了して、この
-  フォルダで <code>kiro-cli --v3</code> を起動し直します。入力したチャットは Kiro の
+<li><code>/upgrade-agent</code> と入力して workspace の agent を選び、<abbr title="Kiro の harness。">Kiro</abbr> を終了して、この
+  フォルダで <code>kiro-cli --v3</code> を起動し直します。入力したチャットは <abbr title="Kiro の harness。">Kiro</abbr> の
   デフォルト agent のままです。</li>
-<li>Kiro CLI の v3 engine 向けに作られた <a href="#running-ai-dlc-on-kiro">Kiro</a> の配布物に
+<li><abbr title="Kiro の harness。">Kiro</abbr> CLI の v3 engine 向けに作られた <a href="#running-ai-dlc-on-kiro"><abbr title="Kiro の harness。">Kiro</abbr></a> の配布物に
   切り替えます。<code>aidlc config --harness kiro</code> は、<code>aidlc/</code> を保持したまま <code>.kiro/</code> を
   その場で切り替えます（ターミナルでは先に確認を求め、<code>--yes</code> を付ければ切り替え、
   ターミナルがない場合や <code>--quiet</code> または <code>--json</code> を指定した場合は、何も変更せずに
@@ -3893,14 +3893,14 @@ v3 で動いており（Kiro は開始画面に <code>agent
   を選びます）。</li>
 <li>終了して、このフォルダで <code>kiro-cli --v2 --agent aidlc</code> を起動します。</li>
 </ul>
-<p>ACP クライアントは <code>kiro-cli acp --agent-engine v2</code> を起動するか、Kiro に
-切り替えた後は、<a href="#install">Kiro のインストール</a>の <code>.kiro/settings/cli.json</code> の
+<p>ACP クライアントは <code>kiro-cli acp --agent-engine v2</code> を起動するか、<abbr title="Kiro の harness。">Kiro</abbr> に
+切り替えた後は、<a href="#install"><abbr title="Kiro の harness。">Kiro</abbr> のインストール</a>の <code>.kiro/settings/cli.json</code> の
 項目で示しているものを起動します。
-<a href="../../15-troubleshooting/#kiro-cli-hooks-not-running">Kiro CLI hooks not running</a>
+<a href="../../15-troubleshooting/#kiro-cli-hooks-not-running"><abbr title="Kiro の harness。">Kiro</abbr> CLI hooks not running</a>
 を参照してください。</p>
-<h4 id="kiro-cli-v2_7">Kiro CLI (V2) のチャットがいっぱいになったとき<a id="when-a-kiro-cli-v2-chat-fills-up"></a><a class="headerlink" href="#kiro-cli-v2_7" title="Permanent link">&para;</a></h4>
-<p>Kiro はチャットがどのくらい埋まっているかをあなたに表示しますが、作業中の AI-DLC
-には数値を渡しません。そこで AI-DLC は、各ターンの終わりに Kiro がチャット用に
+<h4 id="kiro-cli-v2_7"><abbr title="Kiro の harness。">Kiro</abbr> CLI (V2) のチャットがいっぱいになったとき<a id="when-a-kiro-cli-v2-chat-fills-up"></a></h4>
+<p><abbr title="Kiro の harness。">Kiro</abbr> はチャットがどのくらい埋まっているかをあなたに表示しますが、作業中の AI-DLC
+には数値を渡しません。そこで AI-DLC は、各ターンの終わりに <abbr title="Kiro の harness。">Kiro</abbr> がチャット用に
 保存する数値（<code>~/.kiro/sessions/cli/&lt;chat id&gt;.json</code>、読み取り専用）を読みます。
 それが 80% 以上になると、次の承認の質問または Unit のチェックポイントに、
 チャットの埋まり具合を示す 1 行と、一時停止して新しいチャットで続ける提案が
@@ -3910,29 +3910,29 @@ v3 で動いており（Kiro は開始画面に <code>agent
 あなたの回答です。勝手に一時停止することはなく、この行はチャットごとに 1 回だけ
 表示されます。</p>
 <p>この行は stage の途中には現れません（もともと尋ねられる質問と一緒にだけ表示
-されます）。Kiro がチャットの最初のターンを保存する前、このマシンに記録がない
-チャット、Kiro の更新で数値の保存方法が変わった場合も表示されません。Kiro 自体の
+されます）。<abbr title="Kiro の harness。">Kiro</abbr> がチャットの最初のターンを保存する前、このマシンに記録がない
+チャット、<abbr title="Kiro の harness。">Kiro</abbr> の更新で数値の保存方法が変わった場合も表示されません。<abbr title="Kiro の harness。">Kiro</abbr> 自体の
 数値が上がってきたら、同じことを手動で行えます。</p>
 <ol>
 <li>stage の区切りで停止します。承認すると同時に今はここで止めたいと同じ返答で
    伝えるか、<code>/aidlc park</code> と入力します。<code>/aidlc --status</code> には
    <code>Paused at &lt;stage&gt; (you stopped it); pick it back up with /aidlc --resume</code> と
    表示されるようになります。</li>
-<li><code>/chat new</code> と入力して新しいチャットを開きます。Kiro は古いチャットを保持し、
+<li><code>/chat new</code> と入力して新しいチャットを開きます。<abbr title="Kiro の harness。">Kiro</abbr> は古いチャットを保持し、
    <code>/chat resume</code> で戻せます。現在のチャットをリセットする <code>/clear</code> ではなく、
    こちらを使ってください。</li>
 <li><code>/aidlc --resume</code> と入力します。<code>/aidlc --status</code> は Paused と表示しなくなります。</li>
 </ol>
 <p>古いチャットで話し合ってもファイルに書かなかった内容は引き継がれません。そのため
 stage の終わりが最適なタイミングです
-（<a href="../../11-session-management/#changing-model-mid-workflow">Changing Model Mid-Workflow</a> を参照）。</p>
-<h3 id="kiro-cli-v2_8">Kiro CLI (V2) での違い<a id="whats-different-on-kiro-cli-v2"></a><a class="headerlink" href="#kiro-cli-v2_8" title="Permanent link">&para;</a></h3>
+（<a href="../../11-session-management/#changing-model-mid-workflow">Changing Model Mid-<abbr title="/aidlc の呼び出しから stage の完了まで、AI-DLC ライフサイクルを端から端まで 1 回実行すること。">Workflow</abbr></a> を参照）。</p>
+<h3 id="kiro-cli-v2_8"><abbr title="Kiro の harness。">Kiro</abbr> CLI (V2) での違い<a id="whats-different-on-kiro-cli-v2"></a></h3>
 <table>
 <thead>
 <tr>
 <th>領域</th>
 <th>Claude Code</th>
-<th>Kiro CLI (V2)</th>
+<th><abbr title="Kiro の harness。">Kiro</abbr> CLI (V2)</th>
 </tr>
 </thead>
 <tbody>
@@ -3944,22 +3944,22 @@ stage の終わりが最適なタイミングです
 <tr>
 <td>ステータス行</td>
 <td>現在の stage + モデル + コンテキスト %</td>
-<td>利用不可。<code>/aidlc --status</code> と各 gate の進捗行を使う。チャットが埋まってきた場合は <a href="#when-a-kiro-cli-v2-chat-fills-up">Kiro CLI (V2) のチャットがいっぱいになったとき</a>を参照</td>
+<td>利用不可。<code>/aidlc --status</code> と各 gate の進捗行を使う。チャットが埋まってきた場合は <a href="#when-a-kiro-cli-v2-chat-fills-up"><abbr title="Kiro の harness。">Kiro</abbr> CLI (V2) のチャットがいっぱいになったとき</a>を参照</td>
 </tr>
 <tr>
 <td>ディスパッチする stage（2.1 pipeline、2.2 subagent、2.4 mob、3.5 subagent）</td>
 <td><code>Task</code> tool</td>
-<td>Kiro の <code>subagent</code> tool → agent の設定（14 個すべてのペルソナに設定を同梱）</td>
+<td><abbr title="Kiro の harness。">Kiro</abbr> の <code>subagent</code> tool → agent の設定（14 個すべてのペルソナに設定を同梱）</td>
 </tr>
 <tr>
 <td>Construction の swarm</td>
-<td>並列 <code>Task</code> を最低限とし、任意で ultracode Workflow</td>
+<td>並列 <code>Task</code> を最低限とし、任意で ultracode <abbr title="/aidlc の呼び出しから stage の完了まで、AI-DLC ライフサイクルを端から端まで 1 回実行すること。">Workflow</abbr></td>
 <td>subagent のファンアウトのみ。<code>AIDLC_USE_SWARM=1</code> は何もしないと通知される</td>
 </tr>
 <tr>
 <td>セッションの audit イベント</td>
 <td><code>SESSION_STARTED/RESUMED/ENDED</code>、<code>SESSION_COMPACTED</code></td>
-<td><code>SESSION_STARTED</code> のみ（Kiro にはセッション終了／コンパクション前の hook がない）</td>
+<td><code>SESSION_STARTED</code> のみ（<abbr title="Kiro の harness。">Kiro</abbr> にはセッション終了／コンパクション前の hook がない）</td>
 </tr>
 <tr>
 <td>転送ループの強制（Stop hook）</td>
@@ -3974,12 +3974,12 @@ stage の終わりが最適なタイミングです
 <tr>
 <td>ウェルカムメッセージ</td>
 <td>セッション開始時に <code>settings.json</code> の <code>companyAnnouncements</code> から描画</td>
-<td>なし。Kiro にはウェルカム描画に相当する機能がなく、session-start hook は再開コンテキストのみを注入する</td>
+<td>なし。<abbr title="Kiro の harness。">Kiro</abbr> にはウェルカム描画に相当する機能がなく、session-start hook は再開コンテキストのみを注入する</td>
 </tr>
 <tr>
 <td>MCP サーバー</td>
 <td>5 つを同梱（<code>.mcp.json</code>: <code>context7</code> + AWS サーバー 4 つ）</td>
-<td>同じ 5 つを <code>.kiro/settings/mcp.json</code> に同梱し、すべてデフォルトで無効。サーバーごとに <code>"disabled": false</code> に切り替えて有効化する。Kiro は設定した HTTP ヘッダー値を環境変数のプレースホルダー展開なしでそのまま送るため、Kiro では Context7 はキーなし。AI-DLC 自体のチャットと 14 個の委譲用ペルソナは、このファイルと <code>~/.kiro/settings/mcp.json</code> にある、最後に config を実行した時点のすべてのサーバーを利用でき、呼び出しごとにまずあなたに確認する。後で追加したサーバーは、config を再実行すると利用できる。Kiro CLI の v3 engine では、config を実行しなくても、ペルソナは 2 ステップ目からこれらのファイルのすべてのサーバーを利用できる。</td>
+<td>同じ 5 つを <code>.kiro/settings/mcp.json</code> に同梱し、すべてデフォルトで無効。サーバーごとに <code>"disabled": false</code> に切り替えて有効化する。<abbr title="Kiro の harness。">Kiro</abbr> は設定した HTTP ヘッダー値を環境変数のプレースホルダー展開なしでそのまま送るため、<abbr title="Kiro の harness。">Kiro</abbr> では Context7 はキーなし。AI-DLC 自体のチャットと 14 個の委譲用ペルソナは、このファイルと <code>~/.kiro/settings/mcp.json</code> にある、最後に config を実行した時点のすべてのサーバーを利用でき、呼び出しごとにまずあなたに確認する。後で追加したサーバーは、config を再実行すると利用できる。<abbr title="Kiro の harness。">Kiro</abbr> CLI の v3 engine では、config を実行しなくても、ペルソナは 2 ステップ目からこれらのファイルのすべてのサーバーを利用できる。</td>
 </tr>
 </tbody>
 </table>
@@ -3992,37 +3992,37 @@ stage の終わりが最適なタイミングです
 プロジェクトを移すこと（または両方を併用すること）はサポートされていますが
 未テストです。アクティブな workflow がある状態で競合する harness の設定を
 検出すると、<code>/aidlc --doctor</code> が警告します。</p>
-<h3 id="kiro-cli-v2_9">Kiro CLI (V2) のフレームワーク開発者向け<a id="kiro-cli-v2-for-framework-developers"></a><a class="headerlink" href="#kiro-cli-v2_9" title="Permanent link">&para;</a></h3>
+<h3 id="kiro-cli-v2_9"><abbr title="Kiro の harness。">Kiro</abbr> CLI (V2) のフレームワーク開発者向け<a id="kiro-cli-v2-for-framework-developers"></a></h3>
 <p><code>dist/kiro</code> は、<code>bun scripts/package.ts kiro</code> によって <code>core/</code> + <code>harness/kiro/</code> から
 <strong>生成</strong>されます（<code>{{HARNESS_DIR}}</code> トークンを <code>.kiro</code> に置換し、<code>rules/</code> →
 <code>steering/</code> にリネームした core のコピー）。出力は Git 管理外のローカルなものです。
 <code>bun scripts/package.ts --check</code> は、独立した一時ルートで 2 回ビルドし、結果を
-バイト比較することで、CI の決定性ガードとします。手書きの Kiro 向けの要素は
+バイト比較することで、CI の決定性ガードとします。手書きの <abbr title="Kiro の harness。">Kiro</abbr> 向けの要素は
 <code>harness/kiro/</code> にあります。orchestrator skill（<code>skills/aidlc/</code>）、agent の JSON
 （<code>agents/</code>）、hook adapter（<code>hooks/aidlc-kiro-adapter.ts</code>）、<code>settings/cli.json</code>、
 <code>settings/mcp.json</code>、<code>onboarding.fills.ts</code> です。これら（または <code>core/</code>）を編集し、
 生成された <code>dist/kiro</code> は決して手で編集しないでください。
-<a href="../../../../docs/harness-engineering/09-porting-to-a-new-harness/">Porting to a New Harness</a> を参照してください。
+<a href="../../../../docs/harness-engineering/09-porting-to-a-new-harness/">Porting to a New <abbr title="AI-DLC core の CLI 配布物。">Harness</abbr></a> を参照してください。
 ビルドは、これらの agent JSON のすべての hook コマンドに <code>; exit $LASTEXITCODE</code> を
-追加します（manifest の <code>hookCommandSuffix</code>）。Kiro CLI は、Windows では PowerShell
+追加します（manifest の <code>hookCommandSuffix</code>）。<abbr title="Kiro の harness。">Kiro</abbr> CLI は、Windows では PowerShell
 で、それ以外では bash で hook を起動しますが、この形ならどちらでも hook の終了
-コード 2 が Kiro に返るため、Windows でも拒否が tool 呼び出しを止めます。</p>
+コード 2 が <abbr title="Kiro の harness。">Kiro</abbr> に返るため、Windows でも拒否が tool 呼び出しを止めます。</p>
 <p>Claude 版の対となるテストと並んで、実際の TUI を使うジャーニーテストがあります。
 <code>tests/e2e/t-tui-kiro-intent-capture.serial.test.ts</code> は、配布ツリーに対してキー入力で
 <code>kiro-cli chat</code> を操作します（番号付き文章の gate には "1" = 推奨の選択肢で回答し、
 ディスク上の状態で終了を判定します）。<code>AIDLC_KIRO_TUI_LIVE=1</code> で有効にします。
-tmux、<code>kiro-cli</code>、ログイン済みの Kiro セッションがない場合は、理由を示して
+tmux、<code>kiro-cli</code>、ログイン済みの <abbr title="Kiro の harness。">Kiro</abbr> セッションがない場合は、理由を示して
 スキップします。</p>
-<h2 id="_9">次のステップ<a id="next-steps"></a><a class="headerlink" href="#_9" title="Permanent link">&para;</a></h2>
+<h2 id="_9">次のステップ<a id="next-steps"></a></h2>
 <p>インストールと有効化は終わりましたか。方法論はどの harness でも同じです。
 harness に依存しない章を読み進めてください。</p>
 <ul>
-<li><a href="../../02-your-first-workflow/">Your First Workflow</a> — 注釈付きのエンドツーエンドの実行例。</li>
+<li><a href="../../02-your-first-workflow/">Your First <abbr title="/aidlc の呼び出しから stage の完了まで、AI-DLC ライフサイクルを端から端まで 1 回実行すること。">Workflow</abbr></a> — 注釈付きのエンドツーエンドの実行例。</li>
 <li><a href="../../04-phases-and-stages/">Phases and Stages</a> — 5 つの phase と 33 個の stage。</li>
-<li><a href="../../05-scopes-and-depth/">Scopes, Depth, and Test Strategy</a> — 実行を適切な規模にする。</li>
+<li><a href="../../05-scopes-and-depth/">Scopes, <abbr title="各 stage がどれだけ詳しく出力するかを制御する 3 つの詳細度（Minimal、Standard、Comprehensive）の 1 つ。">Depth</abbr>, and Test Strategy</a> — 実行を適切な規模にする。</li>
 <li><a href="../../glossary/">Glossary</a> — すべての用語の定義。</li>
 </ul>
-<p>その他の harness: <a href="../codex-cli/">Codex CLI での AI-DLC</a> · <a href="../cursor/">Cursor での AI-DLC</a> · <a href="../">harness ファミリーの索引</a>。</p>
+<p>その他の harness: <a href="../codex-cli/"><abbr title="OpenAI Codex CLI の harness。">Codex</abbr> CLI での AI-DLC</a> · <a href="../cursor/"><abbr title="Cursor の harness（cursor.com）。">Cursor</abbr> での AI-DLC</a> · <a href="../">harness ファミリーの索引</a>。</p>
 
 
 

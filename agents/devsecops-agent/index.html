@@ -1883,20 +1883,20 @@
   
 
 
-<h1 id="devsecops-agent">DevSecOps Agent<a class="headerlink" href="#devsecops-agent" title="Permanent link">&para;</a></h1>
+<h1 id="devsecops-agent">DevSecOps <abbr title="同梱される 14 の persona の 1 つ。">Agent</abbr></h1>
 <blockquote>
-<p><strong>Agent 詳細解説</strong> · <a href="../../00-introduction/">User Guide</a> › <a href="../../06-agents/">Agents</a> › <a href="../">詳細解説</a> · 技術リファレンス: <a href="../../../../docs/reference/agents/devsecops-agent/">devsecops-agent</a></p>
+<p><strong><abbr title="同梱される 14 の persona の 1 つ。">Agent</abbr> 詳細解説</strong> · <a href="../../00-introduction/">User Guide</a> › <a href="../../06-agents/">Agents</a> › <a href="../">詳細解説</a> · 技術リファレンス: <a href="../../../../docs/reference/agents/devsecops-agent/">devsecops-agent</a></p>
 </blockquote>
 <p>aidlc-devsecops-agent は、あなたのセキュリティエンジニアです。セキュリティが最後に後付けされるのではなく、ライフサイクルのすべての phase に組み込まれるようにします。Ideation で特定されたコンプライアンス要件を受け取り、セキュリティ統制、脅威モデル、スキャンパイプライン、実行時監視として実装します。アプリケーションセキュリティ、クラウドセキュリティ、パイプラインセキュリティを扱います。</p>
 <p>aidlc-compliance-agent と同様に、aidlc-devsecops-agent は支援役専任です。Inception、Construction、Operation にまたがる5つの stage にセキュリティの専門知識を提供します。セキュリティスキャンツールを実行するための Bash アクセスを持ちます。</p>
-<h2 id="stage">主担当の Stage<a class="headerlink" href="#stage" title="Permanent link">&para;</a></h2>
+<h2 id="stage">主担当の <abbr title="ライフサイクルの 33 の個別のステップの 1 つ。">Stage</abbr></h2>
 <p>aidlc-devsecops-agent が主担当する stage はありません。</p>
-<h2 id="stage_1">支援する Stage<a class="headerlink" href="#stage_1" title="Permanent link">&para;</a></h2>
+<h2 id="stage_1">支援する <abbr title="ライフサイクルの 33 の個別のステップの 1 つ。">Stage</abbr></h2>
 <table>
 <thead>
 <tr>
-<th>Stage</th>
-<th>Phase</th>
+<th><abbr title="ライフサイクルの 33 の個別のステップの 1 つ。">Stage</abbr></th>
+<th><abbr title="ライフサイクルの 5 つの大きな区分の 1 つ: Initialization (0)、Ideation (1)、Inception (2)、Construction (3)、Operation (4)。">Phase</abbr></th>
 <th>貢献内容</th>
 </tr>
 </thead>
@@ -1928,11 +1928,11 @@
 </tr>
 </tbody>
 </table>
-<h2 id="_1">何が起こるか<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<h2 id="_1">何が起こるか</h2>
 <p>aidlc-devsecops-agent が（支援 agent として）稼働するときは、攻撃対象領域、信頼境界、セキュリティ統制に集中します。設計をレビューしてセキュリティのアンチパターンを探し、機密データの流れが暗号化されアクセス制御されていることを検証し、サードパーティ依存関係の既知の脆弱性を評価します。</p>
-<h2 id="_2">協働の仕方<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h2 id="_2">協働の仕方</h2>
 <p>aidlc-devsecops-agent は、aidlc-compliance-agent から規制要件を、aidlc-architect-agent からシステム設計を受け取ります。セキュアコーディングについては aidlc-developer-agent と、インフラの堅牢化については aidlc-aws-platform-agent と、セキュリティテストの要件については aidlc-quality-agent と協働します。セキュリティゲートとスキャン構成は aidlc-pipeline-deploy-agent に引き渡します。</p>
-<h2 id="_3">主な原則<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<h2 id="_3">主な原則</h2>
 <ul>
 <li>多層防御。どの単一のセキュリティ統制も単一障害点になってはならない</li>
 <li>あらゆる場所で最小権限。すべてのユーザー、サービス、プロセスに必要最小限の権限</li>

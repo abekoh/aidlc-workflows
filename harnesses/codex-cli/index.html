@@ -2005,49 +2005,49 @@
   
 
 
-<h1 id="codex-cli-ai-dlc">Codex CLI での AI-DLC<a class="headerlink" href="#codex-cli-ai-dlc" title="Permanent link">&para;</a></h1>
-<p>Codex runtime は、フレームワークの harness 配布物の 1 つで、OpenAI の
-<strong>Codex CLI</strong> harness 向けです。1 つの決定論的な core、多数の harness という
+<h1 id="codex-cli-ai-dlc"><abbr title="OpenAI Codex CLI の harness。">Codex</abbr> CLI での AI-DLC</h1>
+<p><abbr title="OpenAI Codex CLI の harness。">Codex</abbr> runtime は、フレームワークの harness 配布物の 1 つで、OpenAI の
+<strong><abbr title="OpenAI Codex CLI の harness。">Codex</abbr> CLI</strong> harness 向けです。1 つの決定論的な core、多数の harness という
 構成です。engine、state machine、audit log、graph、swarm referee、learnings
 gate はすべての配布物でバイト単位で同一で、異なるのはシェル部分だけです。
 ソース／開発用ツリーは、<code>bun scripts/package.ts codex</code> によって <code>core/</code> +
 <code>harness/codex/</code> から Git 管理外のローカルな <code>dist/codex/</code> に<strong>生成</strong>されます。
 決して手で編集しないでください。</p>
 <p>プロジェクトの <code>.codex/config.toml</code> は、
-<a href="https://developers.openai.com/codex/config-reference/">Codex configuration reference</a>
-に記載のとおり、<code>developer_instructions</code> に Codex 向けのオンボーディングを設定します。
-信頼されたプロジェクトの Codex セッションは、ファイルを読まなくてもこの
+<a href="https://developers.openai.com/codex/config-reference/"><abbr title="OpenAI Codex CLI の harness。">Codex</abbr> configuration reference</a>
+に記載のとおり、<code>developer_instructions</code> に <abbr title="OpenAI Codex CLI の harness。">Codex</abbr> 向けのオンボーディングを設定します。
+信頼されたプロジェクトの <abbr title="OpenAI Codex CLI の harness。">Codex</abbr> セッションは、ファイルを読まなくてもこの
 オンボーディングを受け取ります。<code>.codex/onboarding.md</code> は同じ内容を人が読める
 コピーとして保持します。harness に依存しないルートの <code>AGENTS.md</code> ブロックは
 そのコピーを案内し、engine ディレクトリが異なる、インストール済みの他の harness と
 共有されます。</p>
-<p>新しい Codex セッションで、この harness の AI-DLC コマンドを尋ねてください。回答は
+<p>新しい <abbr title="OpenAI Codex CLI の harness。">Codex</abbr> セッションで、この harness の AI-DLC コマンドを尋ねてください。回答は
 <code>.codex/onboarding.md</code> を読まずに <code>$aidlc</code> と <code>.agents/skills/</code> を挙げるはずです。
 <code>$aidlc --doctor</code> は読める形のコピーを検証します。</p>
-<h3 id="_1">ルート指示の上書き<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
-<p>Codex は各ディレクトリで <code>AGENTS.md</code> より先に <code>AGENTS.override.md</code> を確認し、
+<h3 id="_1">ルート指示の上書き</h3>
+<p><abbr title="OpenAI Codex CLI の harness。">Codex</abbr> は各ディレクトリで <code>AGENTS.md</code> より先に <code>AGENTS.override.md</code> を確認し、
 最初に存在するファイルを選びます
-（<a href="https://github.com/openai/codex/blob/rust-v0.163.0/codex-rs/core/src/agents_md.rs">Codex のファイル選択</a>を参照）。
+（<a href="https://github.com/openai/codex/blob/rust-v0.163.0/codex-rs/core/src/agents_md.rs"><abbr title="OpenAI Codex CLI の harness。">Codex</abbr> のファイル選択</a>を参照）。
 空、または空白のみの上書きファイルは何の指示も与えず、<code>AGENTS.md</code> にも
 フォールバックしません。<code>AGENTS.override.md</code> という名前のディレクトリは選ばれず、
 指示ファイルへのシンボリックリンクは選ばれます。</p>
-<p>doctor は Codex が選ぶルートファイルを確認し、上書きファイルが優先される場合は
+<p>doctor は <abbr title="OpenAI Codex CLI の harness。">Codex</abbr> が選ぶルートファイルを確認し、上書きファイルが優先される場合は
 その名前を示します。AI-DLC ブロックが欠けているか変更されている場合は、助言の
-警告を出します。Codex が上書きファイルを読み込む場合でも、config や更新を止める
+警告を出します。<abbr title="OpenAI Codex CLI の harness。">Codex</abbr> が上書きファイルを読み込む場合でも、config や更新を止める
 原因となる <code>AGENTS.md</code> 内の壊れたブロックを報告します。doctor はどちらのファイルも
 編集しません。</p>
 <p><code>AGENTS.override.md</code> はあなたのものです。AI-DLC は決して書き込まず、config と
 セッション開始は AI-DLC のブロックを <code>AGENTS.md</code> に保ちます。そのブロックを
-上書きファイルにコピーするかは任意です。どちらの場合も Codex は
-<code>.codex/config.toml</code> から AI-DLC 自体の指示を受け取るためです。Codex にブロックも
+上書きファイルにコピーするかは任意です。どちらの場合も <abbr title="OpenAI Codex CLI の harness。">Codex</abbr> は
+<code>.codex/config.toml</code> から AI-DLC 自体の指示を受け取るためです。<abbr title="OpenAI Codex CLI の harness。">Codex</abbr> にブロックも
 読ませたい場合は、<code>AGENTS.md</code> の <code>&lt;!-- BEGIN AI-DLC:agents --&gt;</code> から
 <code>&lt;!-- END AI-DLC:agents --&gt;</code> までのブロックを、あなた自身の文章を残したまま
 上書きファイルにコピーし、更新で内容が変わったら再びコピーしてください。ブロックが
 壊れていたり重複していたりする場合は、コピーを追加するのではなく、そのブロックと
 壊れたマーカー行を置き換えてください。</p>
-<h2 id="_2">前提条件<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h2 id="_2">前提条件</h2>
 <ul>
-<li><strong>Codex CLI &gt;= 0.145.0</strong> - これより前のリリースは、ターン途中の自動コンパクション後の
+<li><strong><abbr title="OpenAI Codex CLI の harness。">Codex</abbr> CLI &gt;= 0.145.0</strong> - これより前のリリースは、ターン途中の自動コンパクション後の
   compact ソースの <code>SessionStart</code> を後回しにするため、モデルの継続が 1 回、復元された
   workflow の使命なしで実行されることがあります。0.139.0 より前のリリースには、
   信頼できる subagent の役割の帰属と、ハイフン付きの agent TOML の解決もありません。
@@ -2056,33 +2056,33 @@ gate はすべての配布物でバイト単位で同一で、異なるのはシ
 <li><strong>bun</strong> は、ソース／開発用の <code>dist/</code> 投影、またはバージョン付きの手動コピー
   runtime を生成または実行する場合にのみ必要です。ネイティブインストールは
   自己完結しています。</li>
-<li><strong>対象プロジェクトの Git リポジトリ</strong> — Codex はプロジェクトの
+<li><strong>対象プロジェクトの Git リポジトリ</strong> — <abbr title="OpenAI Codex CLI の harness。">Codex</abbr> はプロジェクトの
   <code>.codex/hooks.json</code> を Git リポジトリ内でのみ検出します。ネイティブインストーラーと
   AI-DLC runtime 自体は Git に依存しません。</li>
 <li><strong>モデルプロバイダー</strong> — 配布するプロジェクトの <code>config.toml</code> はプロバイダーを
-  選びません。Codex はプロバイダー、認証情報、モデル、コンテキストウィンドウ、
+  選びません。<abbr title="OpenAI Codex CLI の harness。">Codex</abbr> はプロバイダー、認証情報、モデル、コンテキストウィンドウ、
   reasoning effort を <code>~/.codex/config.toml</code> から継承します。agent の役割は
   選択されたモデルを継承します。balanced の reviewer は、中程度の reasoning effort
   の上限だけを保持します。
-  モデルプロバイダーはそのユーザーレベルのファイルで設定してください。Codex は
+  モデルプロバイダーはそのユーザーレベルのファイルで設定してください。<abbr title="OpenAI Codex CLI の harness。">Codex</abbr> は
   プロジェクトレベルの <code>model_provider</code> と <code>model_providers</code> を無視します。信頼
   されたプロジェクトの <code>.codex/config.toml</code> にある <code>model</code> などの他の設定は
   ユーザー設定より優先されるため、プロジェクトレベルのモデルのキーは、意図して
   共有で上書きする場合にのみ追加してください。</li>
 </ul>
-<h2 id="_3">インストール<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
-<h3 id="_4">ネイティブチャネル（推奨）<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nv">tmp</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>mktemp<span class="w"> </span>-d<span class="k">)</span><span class="s2">"</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>curl<span class="w"> </span>-fsSL<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span>https://github.com/awslabs/aidlc-workflows/releases/latest/download/install.sh<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">  </span>-o<span class="w"> </span><span class="s2">"</span><span class="nv">$tmp</span><span class="s2">/install.sh"</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>sh<span class="w"> </span><span class="s2">"</span><span class="nv">$tmp</span><span class="s2">/install.sh"</span>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>rm<span class="w"> </span>-rf<span class="w"> </span><span class="s2">"</span><span class="nv">$tmp</span><span class="s2">"</span>
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="nb">cd</span><span class="w"> </span>your-project
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>aidlc<span class="w"> </span>config
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>aidlc<span class="w"> </span>doctor
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>codex
-</span></code></pre></div>
+<h2 id="_3">インストール</h2>
+<h3 id="_4">ネイティブチャネル（推奨）</h3>
+<div class="highlight"><pre><span></span><code><span class="nv">tmp</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>mktemp<span class="w"> </span>-d<span class="k">)</span><span class="s2">"</span>
+curl<span class="w"> </span>-fsSL<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>https://github.com/awslabs/aidlc-workflows/releases/latest/download/install.sh<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-o<span class="w"> </span><span class="s2">"</span><span class="nv">$tmp</span><span class="s2">/install.sh"</span>
+sh<span class="w"> </span><span class="s2">"</span><span class="nv">$tmp</span><span class="s2">/install.sh"</span>
+rm<span class="w"> </span>-rf<span class="w"> </span><span class="s2">"</span><span class="nv">$tmp</span><span class="s2">"</span>
+<span class="nb">cd</span><span class="w"> </span>your-project
+aidlc<span class="w"> </span>config
+aidlc<span class="w"> </span>doctor
+codex
+</code></pre></div>
 <p>インストーラーは、リリースのメタデータ、実行ファイル、全 harness 分の runtime アーカイブを、公開されている SHA-256 チェックサムと照合して検証します。インストールされた runtime は Bun、Node.js、Git を必要としません。harness の選択は <code>aidlc config</code> で行います。</p>
 <p>Windows では <code>install.ps1</code> をダウンロードし、その PowerShell ウィンドウで
 <code>Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force</code> を実行して
@@ -2094,13 +2094,13 @@ User PATH への自動登録、<code>-NoModifyPath</code> については
 実行した後、Unix では <code>install.sh --from &lt;release-directory&gt; --offline</code>、
 Windows では <code>&amp; $installer -From &lt;release-directory&gt; -Offline</code> を
 使います。</p>
-<p><code>aidlc config</code> は Codex のシェル部分を投影し、<code>.gitignore</code> と <code>AGENTS.md</code> の
+<p><code>aidlc config</code> は <abbr title="OpenAI Codex CLI の harness。">Codex</abbr> のシェル部分を投影し、<code>.gitignore</code> と <code>AGENTS.md</code> の
 AI-DLC ブロックをマージして、<code>.codex/config.toml</code>、hooks、権限ルール、対応する
-<code>.codex/trust-seed.toml</code> を書き込みます。Codex では、これらの hooks が実行される前に、
+<code>.codex/trust-seed.toml</code> を書き込みます。<abbr title="OpenAI Codex CLI の harness。">Codex</abbr> では、これらの hooks が実行される前に、
 プロジェクトごとの hook の信頼操作が 1 回必要です。</p>
 <ul>
 <li><code>codex</code> を起動し、hooks のダイアログで <strong>Trust all and continue</strong> を選びます
-  （ダイアログを通り過ぎた場合は、Codex で <code>/hooks</code> と入力し、<code>t</code> を押してすべて
+  （ダイアログを通り過ぎた場合は、<abbr title="OpenAI Codex CLI の harness。">Codex</abbr> で <code>/hooks</code> と入力し、<code>t</code> を押してすべて
   信頼してから Esc を押します。同じチャットの次のメッセージから有効になります）。
   または、</li>
 <li><code>.codex/trust-seed.toml</code> の <code>&lt;PROJECT_DIR&gt;</code> をプロジェクトの絶対パスに置き換え、
@@ -2111,7 +2111,7 @@ AI-DLC ブロックをマージして、<code>.codex/config.toml</code>、hooks�
 <p>生成された <code>.codex/config.toml</code> はプロジェクト単位のままにしてください。
 <code>developer_instructions</code> がこのプロジェクトの AI-DLC オンボーディングを持つため、
 <code>~/.codex/config.toml</code> にマージしないでください。プロバイダーとモデルの設定は
-ユーザー設定に置きます。その後、Codex で <code>$aidlc --doctor</code> を実行します。</p>
+ユーザー設定に置きます。その後、<abbr title="OpenAI Codex CLI の harness。">Codex</abbr> で <code>$aidlc --doctor</code> を実行します。</p>
 <p>生成される <code>sandbox_mode = "workspace-write"</code> は最上位の TOML 設定で、
 <code>[shell_environment_policy]</code> のメンバーではありません。AI-DLC は、これを
 <code>developer_instructions</code> とともに自身のエントリの 1 つとして追跡します。
@@ -2120,8 +2120,8 @@ AI-DLC ブロックをマージして、<code>.codex/config.toml</code>、hooks�
 配布値を戻します。ファイルの残りはあなたのものです。現在のプロバイダーを選択
 すると、由来を特定できるレガシーの Bedrock デフォルトだけが削除されます。
 サンドボックスのポリシーは変わりません。</p>
-<h3 id="_5">バージョン付き手動コピーという代替手段<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
-<p><a href="../../18-install-and-lifecycle/#copy-channel">Install and Lifecycle: Copy Channel</a>
+<h3 id="_5">バージョン付き手動コピーという代替手段</h3>
+<p><a href="../../18-install-and-lifecycle/#copy-channel">Install and <abbr title="AI-DLC の方法論全体: AI-Driven Development Life Cycle。">Lifecycle</abbr>: Copy Channel</a>
 の説明に従って、特定のリリースの <code>aidlc-copy-runtime-X.Y.Z.tar.gz</code> をダウンロードして
 展開し、<code>RUNTIME_ROOT</code> に展開後の <code>runtime/</code> ディレクトリを設定します。</p>
 <p>手順 2 を AI-DLC 2.11.1 以降で実行したプロジェクトは、手順 1 を省略します。新しい
@@ -2132,36 +2132,36 @@ AI-DLC ブロックをマージして、<code>.codex/config.toml</code>、hooks�
 <a href="../../18-install-and-lifecycle/#copy-channel">Copy Channel</a> に従ってください。</p>
 <ol>
 <li>配布物をプロジェクトにコピーします（プロジェクトは <strong>git リポジトリ</strong>である
-   必要があります。Codex はプロジェクトの <code>.codex/hooks.json</code> を git リポジトリ内で
+   必要があります。<abbr title="OpenAI Codex CLI の harness。">Codex</abbr> はプロジェクトの <code>.codex/hooks.json</code> を git リポジトリ内で
    のみ検出します）。</li>
 </ol>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>your-project/.codex/before-aidlc
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="c1"># The copy replaces .codex/config.toml, hooks.json and rules/default.rules; keep the project's own first.</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>-f<span class="w"> </span>your-project/.codex/config.toml<span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">  </span>cp<span class="w"> </span>your-project/.codex/config.toml<span class="w"> </span>your-project/.codex/before-aidlc/config.toml
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="k">fi</span>
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="k">for</span><span class="w"> </span>f<span class="w"> </span><span class="k">in</span><span class="w"> </span>hooks.json<span class="w"> </span>rules/default.rules<span class="p">;</span><span class="w"> </span><span class="k">do</span>
-</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>-f<span class="w"> </span><span class="s2">"your-project/.codex/</span><span class="nv">$f</span><span class="s2">"</span><span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>!<span class="w"> </span>-f<span class="w"> </span><span class="s2">"your-project/.codex/before-aidlc/</span><span class="k">$(</span>basename<span class="w"> </span><span class="s2">"</span><span class="nv">$f</span><span class="s2">"</span><span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
-</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">    </span>cp<span class="w"> </span><span class="s2">"your-project/.codex/</span><span class="nv">$f</span><span class="s2">"</span><span class="w"> </span><span class="s2">"your-project/.codex/before-aidlc/</span><span class="k">$(</span>basename<span class="w"> </span><span class="s2">"</span><span class="nv">$f</span><span class="s2">"</span><span class="k">)</span><span class="s2">"</span>
-</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">  </span><span class="k">fi</span>
-</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="k">done</span>
-</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>cp<span class="w"> </span>-R<span class="w"> </span><span class="s2">"</span><span class="nv">$RUNTIME_ROOT</span><span class="s2">/codex/.codex/."</span><span class="w"> </span>your-project/.codex/
-</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>-f<span class="w"> </span>your-project/.codex/before-aidlc/config.toml<span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
-</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="w">  </span>cp<span class="w"> </span>your-project/.codex/before-aidlc/config.toml<span class="w"> </span>your-project/.codex/config.toml
-</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="k">fi</span>
-</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>cp<span class="w"> </span>-R<span class="w"> </span><span class="s2">"</span><span class="nv">$RUNTIME_ROOT</span><span class="s2">/codex/.agents/."</span><span class="w"> </span>your-project/.agents/
-</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>cp<span class="w"> </span>-r<span class="w"> </span><span class="s2">"</span><span class="nv">$RUNTIME_ROOT</span><span class="s2">/codex/aidlc/"</span><span class="w">   </span>your-project/aidlc/<span class="w">      </span><span class="c1"># the workspace shell (spaces/default/memory) — a sibling of .codex/, not inside it</span>
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code>mkdir<span class="w"> </span>-p<span class="w"> </span>your-project/.codex/before-aidlc
+<span class="c1"># The copy replaces .codex/config.toml, hooks.json and rules/default.rules; keep the project's own first.</span>
+<span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>-f<span class="w"> </span>your-project/.codex/config.toml<span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">  </span>cp<span class="w"> </span>your-project/.codex/config.toml<span class="w"> </span>your-project/.codex/before-aidlc/config.toml
+<span class="k">fi</span>
+<span class="k">for</span><span class="w"> </span>f<span class="w"> </span><span class="k">in</span><span class="w"> </span>hooks.json<span class="w"> </span>rules/default.rules<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>-f<span class="w"> </span><span class="s2">"your-project/.codex/</span><span class="nv">$f</span><span class="s2">"</span><span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>!<span class="w"> </span>-f<span class="w"> </span><span class="s2">"your-project/.codex/before-aidlc/</span><span class="k">$(</span>basename<span class="w"> </span><span class="s2">"</span><span class="nv">$f</span><span class="s2">"</span><span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">    </span>cp<span class="w"> </span><span class="s2">"your-project/.codex/</span><span class="nv">$f</span><span class="s2">"</span><span class="w"> </span><span class="s2">"your-project/.codex/before-aidlc/</span><span class="k">$(</span>basename<span class="w"> </span><span class="s2">"</span><span class="nv">$f</span><span class="s2">"</span><span class="k">)</span><span class="s2">"</span>
+<span class="w">  </span><span class="k">fi</span>
+<span class="k">done</span>
+cp<span class="w"> </span>-R<span class="w"> </span><span class="s2">"</span><span class="nv">$RUNTIME_ROOT</span><span class="s2">/codex/.codex/."</span><span class="w"> </span>your-project/.codex/
+<span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>-f<span class="w"> </span>your-project/.codex/before-aidlc/config.toml<span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">  </span>cp<span class="w"> </span>your-project/.codex/before-aidlc/config.toml<span class="w"> </span>your-project/.codex/config.toml
+<span class="k">fi</span>
+cp<span class="w"> </span>-R<span class="w"> </span><span class="s2">"</span><span class="nv">$RUNTIME_ROOT</span><span class="s2">/codex/.agents/."</span><span class="w"> </span>your-project/.agents/
+cp<span class="w"> </span>-r<span class="w"> </span><span class="s2">"</span><span class="nv">$RUNTIME_ROOT</span><span class="s2">/codex/aidlc/"</span><span class="w">   </span>your-project/aidlc/<span class="w">      </span><span class="c1"># the workspace shell (spaces/default/memory) — a sibling of .codex/, not inside it</span>
+</code></pre></div>
 <p>コピーは <code>.codex/config.toml</code>、<code>.codex/hooks.json</code>、
    <code>.codex/rules/default.rules</code> を置き換えるため、このブロックはまずプロジェクト独自の
    ものを <code>.codex/before-aidlc/</code> に保存します（<code>.codex/</code> の中なので、<code>.codex/</code> を git の
    管理外にしているプロジェクトではコピーも管理外になります。以前の実行で保存された
    <code>hooks.json</code> や <code>default.rules</code> は保持されるため、再コピーで上書きされることは
    ありません）。次に <code>config.toml</code> を元に戻します。手順 2 がそこに AI-DLC の設定を
-   追加し、あなたの設定は保持します。<code>hooks.json</code> と <code>default.rules</code> は Codex
+   追加し、あなたの設定は保持します。<code>hooks.json</code> と <code>default.rules</code> は <abbr title="OpenAI Codex CLI の harness。">Codex</abbr>
    プロジェクトでは AI-DLC のものです（どちらかが配布版と異なる間、手順 2 は競合として
    停止します）。そのため、保存したコピーに独自の hooks や rules が含まれていた場合は
-   移してください。Codex は <code>~/.codex/hooks.json</code> と <code>.codex/config.toml</code> の <code>[hooks]</code>
+   移してください。<abbr title="OpenAI Codex CLI の harness。">Codex</abbr> は <code>~/.codex/hooks.json</code> と <code>.codex/config.toml</code> の <code>[hooks]</code>
    テーブルにある hooks も実行し（1 つのフォルダに両方あると起動時に警告します）、
    <code>.codex/rules/</code> と <code>~/.codex/rules/</code> の rules を読むため、<code>.codex/rules/project.rules</code>
    のように別の名前のファイルにすれば、あなたのものは保たれます。新規インストールでは
@@ -2176,8 +2176,8 @@ AI-DLC ブロックをマージして、<code>.codex/config.toml</code>、hooks�
 <ol>
 <li>プロジェクトから、コピー版のセットアップを 1 回実行します。</li>
 </ol>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>bun<span class="w"> </span>.codex/tools/aidlc.ts<span class="w"> </span>config<span class="w"> </span>--from<span class="w"> </span><span class="s2">"</span><span class="nv">$RUNTIME_ROOT</span><span class="s2">"</span><span class="w"> </span>--harness<span class="w"> </span>codex
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code>bun<span class="w"> </span>.codex/tools/aidlc.ts<span class="w"> </span>config<span class="w"> </span>--from<span class="w"> </span><span class="s2">"</span><span class="nv">$RUNTIME_ROOT</span><span class="s2">"</span><span class="w"> </span>--harness<span class="w"> </span>codex
+</code></pre></div>
 <p>これは、最初の workflow の前に、AI-DLC の行を <code>AGENTS.md</code> と <code>.gitignore</code> の
    既存の内容すべての後ろと、<code>.gitattributes</code> の先頭に追加します（なければ作成
    します）。各 intent の <code>audit/</code> にあるクローンごとの audit シャードは意図的に
@@ -2185,28 +2185,28 @@ AI-DLC ブロックをマージして、<code>.codex/config.toml</code>、hooks�
    git の競合を起こすことはありません）、ユーザーごとのカーソルとマシンローカルの
    runtime の state は無視したままにします。</p>
 <ol>
-<li>プロジェクトを信頼し、hook の信頼を事前に登録します。Codex は信頼されていない
+<li>プロジェクトを信頼し、hook の信頼を事前に登録します。<abbr title="OpenAI Codex CLI の harness。">Codex</abbr> は信頼されていない
    hooks を決して実行しません（<code>--dangerously-bypass-hook-trust</code> フラグでも
    実行されません）。対話型の TUI セッションを 1 回実行して、hooks のダイアログで
    "Trust all and continue" を選ぶか、AI-DLC のソースのチェックアウトから
    決定論的に事前登録します。固定バージョンの開発依存関係を一度インストールしてから、
    エントリを生成します。</li>
 </ol>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>bun<span class="w"> </span>install<span class="w"> </span>--frozen-lockfile
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>bun<span class="w"> </span>scripts/package.ts<span class="w"> </span>codex<span class="w"> </span>trust<span class="w"> </span>--project<span class="w"> </span><span class="s2">"/abs/path/to/your project"</span>
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code>bun<span class="w"> </span>install<span class="w"> </span>--frozen-lockfile
+bun<span class="w"> </span>scripts/package.ts<span class="w"> </span>codex<span class="w"> </span>trust<span class="w"> </span>--project<span class="w"> </span><span class="s2">"/abs/path/to/your project"</span>
+</code></pre></div>
 <p>このコマンドは、<code>$CODEX_HOME/config.toml</code> にそのまま貼り付けられる
-   <code>[hooks.state]</code> のエントリを出力します（各ハッシュは、Codex のハッシュ方法と
+   <code>[hooks.state]</code> のエントリを出力します（各ハッシュは、<abbr title="OpenAI Codex CLI の harness。">Codex</abbr> のハッシュ方法と
    同じく、hook のイベント、matcher、コマンド、タイムアウトを対象とし、パスは
    含みません。出力されるエントリは、コピーした <code>hooks.json</code> と正確に一致します）。
    このコマンドは出力全体を TOML としてシリアライズするため、引用符付きのパス、
    空白、Windows のバックスラッシュは保持されます。hook の manifest が
    <code>&lt;project&gt;/.codex/hooks.json</code> にない場合は、正確なパスを明示して渡します。</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>bun<span class="w"> </span>scripts/package.ts<span class="w"> </span>codex<span class="w"> </span>trust<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">  </span>--project<span class="w"> </span><span class="s2">"/abs/path/to/your project"</span><span class="w"> </span><span class="se">\</span>
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">  </span>--hooks-json<span class="w"> </span><span class="s2">"/abs/custom path/hooks.json"</span>
-</span></code></pre></div>
-<p>両方の引数はシェルで引用符で囲んでください。<code>--hooks-json</code> はそのまま Codex の
+<div class="highlight"><pre><span></span><code>bun<span class="w"> </span>scripts/package.ts<span class="w"> </span>codex<span class="w"> </span>trust<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--project<span class="w"> </span><span class="s2">"/abs/path/to/your project"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--hooks-json<span class="w"> </span><span class="s2">"/abs/custom path/hooks.json"</span>
+</code></pre></div>
+<p>両方の引数はシェルで引用符で囲んでください。<code>--hooks-json</code> はそのまま <abbr title="OpenAI Codex CLI の harness。">Codex</abbr> の
    信頼の識別子として使われます。エントリを生成した後で正規化したり置き換えたり
    しないでください。コマンドの stdout 全体をユーザー設定に貼り付けます。同じ
    <code>hooks.json</code> パスのエントリが既にある場合は、その一式全体を置き換えてください。
@@ -2214,8 +2214,8 @@ AI-DLC ブロックをマージして、<code>.codex/config.toml</code>、hooks�
    ください。</p>
 <p>AI-DLC のアップグレードで <code>.codex/hooks.json</code> が変わったとき（新しい matcher を
    追加するアップグレードを含む）は、この信頼コマンドを再実行してください。新しい
-   Codex セッションを開く前に古いテーブルを置き換えます。そうしないと、Codex は
-   起動時に、変更された hooks について改めて尋ねます（Codex 0.160.0 で確認）。</p>
+   <abbr title="OpenAI Codex CLI の harness。">Codex</abbr> セッションを開く前に古いテーブルを置き換えます。そうしないと、<abbr title="OpenAI Codex CLI の harness。">Codex</abbr> は
+   起動時に、変更された hooks について改めて尋ねます（<abbr title="OpenAI Codex CLI の harness。">Codex</abbr> 0.160.0 で確認）。</p>
 <ol>
 <li><code>your-project/</code> に戻り（手順 3 は AI-DLC のソースのチェックアウトから実行しました）、
    配布された設定は、信頼されたプロジェクトの <code>.codex/config.toml</code> に置いたままに
@@ -2223,51 +2223,51 @@ AI-DLC ブロックをマージして、<code>.codex/config.toml</code>、hooks�
    <code>developer_instructions</code> はこのプロジェクトの AI-DLC オンボーディングを持って
    います。次で確認します。</li>
 </ol>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nb">cd</span><span class="w"> </span>your-project
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>bun<span class="w"> </span>.codex/tools/aidlc-utility.ts<span class="w"> </span>doctor
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>your-project
+bun<span class="w"> </span>.codex/tools/aidlc-utility.ts<span class="w"> </span>doctor
+</code></pre></div>
 <p>Bun 形式の投影が必要なフレームワーク開発者は、リポジトリをクローンして
 <code>bun install --frozen-lockfile</code> と <code>bun scripts/package.ts</code> を実行し、
 Git 管理外のローカル出力 <code>dist/codex/</code> を使えます。ソースのチェックアウトの
 信頼生成ツールは、その Bun 形式の hook コマンド専用で、ネイティブの runtime では
 使いません。</p>
-<h2 id="_6">更新とバージョンのずれ<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<h2 id="_6">更新とバージョンのずれ</h2>
 <p><code>aidlc update</code> はマシンの runtime を更新しますが、プロジェクトは書き換えません。
 <code>aidlc doctor</code> はプロジェクトの runtime スタンプを選択中の engine と比較します。
 workflow の合間に、プロジェクトの更新をプレビューして適用します。</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>aidlc<span class="w"> </span>config<span class="w"> </span>--dry-run
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>aidlc<span class="w"> </span>config
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code>aidlc<span class="w"> </span>config<span class="w"> </span>--dry-run
+aidlc<span class="w"> </span>config
+</code></pre></div>
 <p>config はユーザー所有の内容を保持し、フレームワークへのローカル編集を競合として
 報告します。workflow が開いている間の更新も実行され、開いている作業がそのまま
 続くことを伝えます。アップグレードとロールバックはプロジェクトのファイルに
-触れないため、workflow の実行中でも安全です。更新によって Codex の hook の識別子が
-変わることがあるため、config の後に Codex が求めた場合は、新しい信頼ダイアログを
+触れないため、workflow の実行中でも安全です。更新によって <abbr title="OpenAI Codex CLI の harness。">Codex</abbr> の hook の識別子が
+変わることがあるため、config の後に <abbr title="OpenAI Codex CLI の harness。">Codex</abbr> が求めた場合は、新しい信頼ダイアログを
 承認するか、対応する trust-seed のエントリを置き換えてください。</p>
-<h2 id="_7">使い方<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
+<h2 id="_7">使い方</h2>
 <p><code>$aidlc</code>（または <code>/skills</code> → aidlc）に続けて scope か説明を入力して、orchestrator を
 呼び出します。コマンドは Claude の harness と同じです（<code>$aidlc --status</code>、
 <code>$aidlc --config [section]</code>、<code>$aidlc --help</code> などの形式）。stage の runner は明示的な
 呼び出しのみです。<code>$aidlc-domain-design</code>、<code>$aidlc-bugfix</code> などです（37 個の runner の
 説明が索引を汚さないように、暗黙の skill マッチングから除外しています）。</p>
-<h2 id="claude-code-harness">Claude Code との harness の違い<a class="headerlink" href="#claude-code-harness" title="Permanent link">&para;</a></h2>
+<h2 id="claude-code-harness">Claude Code との harness の違い</h2>
 <ul>
 <li><strong>gate</strong> は、配布する設定フラグが有効にしている場合は <code>request_user_input</code> tool で
   表示し、それ以外は番号付きの文章にフォールバックします（番号か自由記述で回答）。
-  どちらの場合も gate の意味論は engine にあります。Codex はこのピッカーをまだ開発中と
+  どちらの場合も gate の意味論は engine にあります。<abbr title="OpenAI Codex CLI の harness。">Codex</abbr> はこのピッカーをまだ開発中と
   位置付けているため、配布する <code>.codex/config.toml</code> はこれをオンにし、これに関する
-  Codex の起動時警告をオフにします。このプロジェクトで作業する間は、他の開発中機能の
+  <abbr title="OpenAI Codex CLI の harness。">Codex</abbr> の起動時警告をオフにします。このプロジェクトで作業する間は、他の開発中機能の
   警告も非表示になります。1 つのセッションで番号付き文章の gate を使うには、
-  <code>codex -c features.default_mode_request_user_input=false</code> で Codex を起動します。</li>
+  <code>codex -c features.default_mode_request_user_input=false</code> で <abbr title="OpenAI Codex CLI の harness。">Codex</abbr> を起動します。</li>
 <li><strong>ステータス行はプロジェクトの選択</strong>: workflow の現在位置は <code>update_plan</code> tool
   （<code>task-progress</code> ステータス行項目）と <code>$aidlc --status</code> で示します。AI-DLC の
   ステータス行は、誰かが選ぶまでオフです。セットアップが一度尋ね、
   <code>$aidlc --statusline on|off</code>（または <code>aidlc config --statusline
   on|off</code>）が、共有の <code>.codex/config.toml</code> の AI-DLC の <code>[tui]</code> <code>status_line</code> 行を
-  追加または削除します。これはプロジェクトで作業する全員に適用されます。Codex には
-  プロジェクト内の個人別設定ファイルがないため、各自は代わりに Codex の
+  追加または削除します。これはプロジェクトで作業する全員に適用されます。<abbr title="OpenAI Codex CLI の harness。">Codex</abbr> には
+  プロジェクト内の個人別設定ファイルがないため、各自は代わりに <abbr title="OpenAI Codex CLI の harness。">Codex</abbr> の
   <code>/statusline</code> で自分のステータス行にタスクの進捗を追加できます。</li>
-<li><strong>時間切れになる質問ボックス</strong>: Codex は、回答がないまま約 2 分経つと質問ボックスを
+<li><strong>時間切れになる質問ボックス</strong>: <abbr title="OpenAI Codex CLI の harness。">Codex</abbr> は、回答がないまま約 2 分経つと質問ボックスを
   閉じます。代わりに何かが回答されることはありません。戻ってくると、同じ質問が
   チャットで待っています。</li>
 <li><strong>サンドボックス下の Git</strong>: <code>workspace-write</code> は、設計上サンドボックス内で <code>.git</code> を
@@ -2279,29 +2279,29 @@ workflow の合間に、プロジェクトの更新をプレビューして適�
   解決されるため、メインリポジトリの <code>.git</code> でなければなりません）。</li>
 <li><strong>サンドボックス下のネットワーク</strong>: 配布する <code>.codex/config.toml</code> は
   <code>[sandbox_workspace_write]</code> の下で <code>network_access = true</code> を設定するため、この
-  プロジェクトで Codex がサンドボックス内で実行するコマンドは、あなた自身の Codex の
+  プロジェクトで <abbr title="OpenAI Codex CLI の harness。">Codex</abbr> がサンドボックス内で実行するコマンドは、あなた自身の <abbr title="OpenAI Codex CLI の harness。">Codex</abbr> の
   デフォルトにかかわらず、ネットワークに到達できます（パッケージのインストールや
   依存関係の取得のため）。このプロジェクトで閉じたままにするには、そこで
   <code>network_access = false</code> を設定してください。更新はあなたが設定した値を保持します。
   1 つのセッションだけの場合は、
-  <code>codex -c sandbox_workspace_write.network_access=false</code> で Codex を起動します。</li>
-<li><strong>workspace の隣のリポジトリ</strong>: <code>workspace-write</code> では、Codex は起動したフォルダの
+  <code>codex -c sandbox_workspace_write.network_access=false</code> で <abbr title="OpenAI Codex CLI の harness。">Codex</abbr> を起動します。</li>
+<li><strong>workspace の隣のリポジトリ</strong>: <code>workspace-write</code> では、<abbr title="OpenAI Codex CLI の harness。">Codex</abbr> は起動したフォルダの
   内側にしか書き込めません。引き受ける Unit が、<code>repos.json</code>（または
   <code>repos.local.json</code>）で workspace の外に置いたリポジトリを変更する場合、take は
-  Codex 側の手順を一度だけ伝えます。workspace で
-  <code>codex --add-dir ../checkout-api --add-dir ../billing</code> のように Codex を起動して
-  ください（フォルダごとに 1 つの <code>--add-dir</code>。Codex CLI 0.166.0 の <code>--help</code> で確認）。
-  AI-DLC はそのためのサンドボックス設定を書きません。Codex が書き込めるフォルダは
+  <abbr title="OpenAI Codex CLI の harness。">Codex</abbr> 側の手順を一度だけ伝えます。workspace で
+  <code>codex --add-dir ../checkout-api --add-dir ../billing</code> のように <abbr title="OpenAI Codex CLI の harness。">Codex</abbr> を起動して
+  ください（フォルダごとに 1 つの <code>--add-dir</code>。<abbr title="OpenAI Codex CLI の harness。">Codex</abbr> CLI 0.166.0 の <code>--help</code> で確認）。
+  AI-DLC はそのためのサンドボックス設定を書きません。<abbr title="OpenAI Codex CLI の harness。">Codex</abbr> が書き込めるフォルダは
   あなたが選びます。</li>
 <li><strong>swarm の最低限の形 = developer の subagent</strong>: 出力された Construction の Unit ごとに
   1 つの <code>aidlc-developer-agent</code> subagent を並行して実行し、それぞれがその Unit の
-  Bolt 用の分離された worktree で作業します。決定論的な referee は同じです。これらは
+  <abbr title="依存関係でつながった 1 つ以上の Unit にまたがる、計画された Construction の提供単位。">Bolt</abbr> 用の分離された worktree で作業します。決定論的な referee は同じです。これらは
   あなたの承認設定のもと、サンドボックス内で実行されます。あなたが承認したテスト
   コマンドは AI-DLC 自体の <code>swarm check</code> を通じて実行し、配布するルールがこれを許可する
   ため、確認なしでサンドボックスの外で実行されます。<code>AIDLC_USE_SWARM=1</code> には対応する
-  Workflow tool がここにないため、明示的に縮退します（<code>SWARM_DEGRADED</code> が audit に
+  <abbr title="/aidlc の呼び出しから stage の完了まで、AI-DLC ライフサイクルを端から端まで 1 回実行すること。">Workflow</abbr> tool がここにないため、明示的に縮退します（<code>SWARM_DEGRADED</code> が audit に
   記録されます）。</li>
-<li><strong>あなたの返答として数えるのは、メインチャットで入力したものだけです。</strong> Codex は、
+<li><strong>あなたの返答として数えるのは、メインチャットで入力したものだけです。</strong> <abbr title="OpenAI Codex CLI の harness。">Codex</abbr> は、
   subagent への指示と agent が送るすべての追加指示を、あなたのメッセージと同じ
   プロンプト hook を通して送ります。独自の reviewer（<code>/review</code>、auto-review）にも同様で、
   subagent の ID か自身のスレッドのトランスクリプトで印が付きます。AI-DLC はそれらを
@@ -2309,11 +2309,11 @@ workflow の合間に、プロジェクトの更新をプレビューして適�
   読まれることもありません。subagent 自体のスレッドに切り替えて（<code>/subagents</code>）そこで
   入力した場合、そのメッセージは worker 向けなので、メインチャットの質問にも回答
   しません。</li>
-<li><strong>セッションのライフサイクル</strong>: Codex には SessionEnd イベントがありません。閉じられて
+<li><strong>セッションのライフサイクル</strong>: <abbr title="OpenAI Codex CLI の harness。">Codex</abbr> には SessionEnd イベントがありません。閉じられて
   いないセッションは、次のセッション開始時に、推定の <code>SESSION_ENDED</code> の audit 行として
-  整合させます。コンパクション後、Codex は <code>source=compact</code> の SessionStart を発行
+  整合させます。コンパクション後、<abbr title="OpenAI Codex CLI の harness。">Codex</abbr> は <code>source=compact</code> の SessionStart を発行
   します。このサポートされたイベントが、コンパクション後の最初の継続の前に workflow の
-  使命を再注入します。この即時の処理があるため、AI-DLC は Codex &gt;= 0.145.0 を
+  使命を再注入します。この即時の処理があるため、AI-DLC は <abbr title="OpenAI Codex CLI の harness。">Codex</abbr> &gt;= 0.145.0 を
   要求します。</li>
 <li><strong>成果物の audit の忠実度</strong>: ヘッドレスの <code>codex exec</code> 実行では、モデルがシェルの
   ヒアドキュメントでファイルを書くことが多く、<code>apply_patch</code> の hook matcher を
@@ -2321,43 +2321,43 @@ workflow の合間に、プロジェクトの更新をプレビューして適�
   audit のモードは、対話型の TUI セッション（システムプロンプトが <code>apply_patch</code> を
   必須とする）です。</li>
 <li><strong>AIDLC の rule の層</strong>は、workspace ルートの <code>aidlc/spaces/&lt;active-space&gt;/memory/</code> に
-  あります（手で編集できる 1 つの情報源で、すべての harness で同一）。Codex には
+  あります（手で編集できる 1 つの情報源で、すべての harness で同一）。<abbr title="OpenAI Codex CLI の harness。">Codex</abbr> には
   これらを常時取り込む仕組みがありません。engine がアクティブな space のファイルを
   読み、各ステップにその rule を渡します（<code>config.toml</code> は <code>AIDLC_RULES_DIR</code> を空で
   配布し、engine はこれをなしと解釈するため、2.11.0 からコピーしたプロジェクトは自身の
   tool で更新できます。以前のリリースの行が指定する space は、次の <code>aidlc config</code> で
-  空になります）。Codex ネイティブの <code>.codex/rules/</code> ディレクトリは Starlark の権限
+  空になります）。<abbr title="OpenAI Codex CLI の harness。">Codex</abbr> ネイティブの <code>.codex/rules/</code> ディレクトリは Starlark の権限
   ルールを保持するもので、AIDLC のメソッドとは別物です。</li>
 <li><strong>ウェルカムメッセージなし</strong>: Claude の harness は、セッション開始時に
   <code>settings.json</code> の <code>companyAnnouncements</code> から Phases/Stages/Scopes の
-  オンボーディングバナーを表示します。Codex には相当する機能がありません。
+  オンボーディングバナーを表示します。<abbr title="OpenAI Codex CLI の harness。">Codex</abbr> には相当する機能がありません。
   session-start の経路は workflow のコンテキストだけを注入します。</li>
-<li><strong>MCP サーバー</strong>: Codex は MCP の定義を <code>config.toml</code>（プロジェクトの
+<li><strong>MCP サーバー</strong>: <abbr title="OpenAI Codex CLI の harness。">Codex</abbr> は MCP の定義を <code>config.toml</code>（プロジェクトの
   <code>.codex/config.toml</code> または <code>~/.codex/config.toml</code>）の <code>[mcp_servers.&lt;name&gt;]</code>
   テーブルから読みます。必要なサーバーはそこに追加してください。配布する設定は
   <strong>何も</strong>宣言しません（Claude の harness は <code>.mcp.json</code> で 5 つを配布しますが、
-  Codex のデフォルトはゼロです）。</li>
+  <abbr title="OpenAI Codex CLI の harness。">Codex</abbr> のデフォルトはゼロです）。</li>
 </ul>
-<h2 id="_8">再生成<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>bun<span class="w"> </span>scripts/package.ts<span class="w"> </span>codex<span class="w">          </span><span class="c1"># regenerate dist/codex from core/ + harness/codex/</span>
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>bun<span class="w"> </span>scripts/package.ts<span class="w"> </span>--check<span class="w">        </span><span class="c1"># build twice and byte-compare (every harness)</span>
-</span></code></pre></div>
+<h2 id="_8">再生成</h2>
+<div class="highlight"><pre><span></span><code>bun<span class="w"> </span>scripts/package.ts<span class="w"> </span>codex<span class="w">          </span><span class="c1"># regenerate dist/codex from core/ + harness/codex/</span>
+bun<span class="w"> </span>scripts/package.ts<span class="w"> </span>--check<span class="w">        </span><span class="c1"># build twice and byte-compare (every harness)</span>
+</code></pre></div>
 <p>core の <code>.ts</code> ファイルは、<code>core/tools/</code> と <code>core/hooks/</code> のソースとバイト単位で
 同一です（<code>tests/unit/t150-codex-packaging.test.ts</code> で固定）。文章は、packager が
 <code>.codex</code> に置換する <code>{{HARNESS_DIR}}</code> トークンを持ちます（加えて <code>rules/</code> →
 <code>aidlc-rules/</code> のリネーム）。これは許可された唯一の変換の種類です。実機の
 エンドツーエンドのジャーニーテストは <code>tests/e2e/t-exec-codex-status.serial.test.ts</code>
 です（有効化条件: <code>AIDLC_CODEX_EXEC_LIVE=1</code>）。</p>
-<h2 id="_9">次のステップ<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h2>
+<h2 id="_9">次のステップ</h2>
 <p>インストールと信頼の設定は終わりましたか。方法論はどの harness でも同じです。
 harness に依存しない章を読み進めてください。</p>
 <ul>
-<li><a href="../../02-your-first-workflow/">Your First Workflow</a> — 注釈付きのエンドツーエンドの実行例。</li>
+<li><a href="../../02-your-first-workflow/">Your First <abbr title="/aidlc の呼び出しから stage の完了まで、AI-DLC ライフサイクルを端から端まで 1 回実行すること。">Workflow</abbr></a> — 注釈付きのエンドツーエンドの実行例。</li>
 <li><a href="../../04-phases-and-stages/">Phases and Stages</a> — 5 つの phase と 33 個の stage。</li>
-<li><a href="../../05-scopes-and-depth/">Scopes, Depth, and Test Strategy</a> — 実行を適切な規模にする。</li>
+<li><a href="../../05-scopes-and-depth/">Scopes, <abbr title="各 stage がどれだけ詳しく出力するかを制御する 3 つの詳細度（Minimal、Standard、Comprehensive）の 1 つ。">Depth</abbr>, and Test Strategy</a> — 実行を適切な規模にする。</li>
 <li><a href="../../glossary/">Glossary</a> — すべての用語の定義。</li>
 </ul>
-<p>その他の harness: <a href="../kiro/">Kiro で AI-DLC を実行する</a> · <a href="../cursor/">Cursor での AI-DLC</a> · <a href="../">harness ファミリーの索引</a>。</p>
+<p>その他の harness: <a href="../kiro/"><abbr title="Kiro の harness。">Kiro</abbr> で AI-DLC を実行する</a> · <a href="../cursor/"><abbr title="Cursor の harness（cursor.com）。">Cursor</abbr> での AI-DLC</a> · <a href="../">harness ファミリーの索引</a>。</p>
 
 
 

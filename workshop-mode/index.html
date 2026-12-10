@@ -2549,7 +2549,7 @@
   
 
 
-<h1 id="construction-workshop-mode">マルチチーム Construction と Workshop Mode<a class="headerlink" href="#construction-workshop-mode" title="Permanent link">&para;</a></h1>
+<h1 id="construction-workshop-mode">マルチチーム Construction と Workshop Mode</h1>
 <p>複数のチームや人が、承認済みの 1 つの作業の Unit を分担して構築できます。
 各 Unit は、個人やチームが引き受けられる状態になります。lead のプロジェクトは、
 その作業の Inception を実行した場所です。チームの構築方法は次のとおりです。</p>
@@ -2593,9 +2593,9 @@ Workshop mode はこの使い方の 1 つで、plan が作業を Unit に分割�
 workspace が git 管理である必要があると 1 行で伝え、
 <code>set-unit-ownership team</code> は状態を変更する前に同じ行を示して拒否します。</p>
 <p>Workshop scope の stage 構成と Minimal のテスト下限については、
-<a href="../05-scopes-and-depth/#workshop">Scopes and Depth</a> を参照してください。</p>
+<a href="../05-scopes-and-depth/#workshop">Scopes and <abbr title="各 stage がどれだけ詳しく出力するかを制御する 3 つの詳細度（Minimal、Standard、Comprehensive）の 1 つ。">Depth</abbr></a> を参照してください。</p>
 <hr />
-<h2 id="construction">Construction の準備<a class="headerlink" href="#construction" title="Permanent link">&para;</a></h2>
+<h2 id="construction">Construction の準備</h2>
 <p>統合担当の lead は、次を含めて Inception を完了します。</p>
 <ol>
 <li>正となる Unit DAG</li>
@@ -2722,7 +2722,7 @@ Unit を尋ねると、AI-DLC を今更新して続けるかという質問が�
 ことは、すべての Unit が claim 可能という意味ではありません。Unit は、すべての
 <code>depends_on</code> の行がマージされるまでブロックされたままです。</p>
 <hr />
-<h2 id="workspace">workspace 自身のリポジトリを使うチーム<a id="teams-on-the-workspaces-own-repo"></a><a class="headerlink" href="#workspace" title="Permanent link">&para;</a></h2>
+<h2 id="workspace">workspace 自身のリポジトリを使うチーム<a id="teams-on-the-workspaces-own-repo"></a></h2>
 <p>AI-DLC が <code>Home Location</code> を記録する前に始まったチーム作業と、コードが remote の
 ない 1 台のマシン上の workspace 自身のリポジトリである作業では、統合担当の lead は
 scope していない main で作業し、各デリバリーチームは claim した 1 つの Unit に
@@ -2731,7 +2731,7 @@ Construction の連鎖（stage 3.1 から 3.5）を graph の順に実行し、m
 pin、gate、land します。チームのキー付き receipt が audit シャードと一緒に届くため、
 main はマージ後にそれらの stage を再実行しません。チームは 1 つの git 名前空間を
 共有するか、兄弟 worktree が 1 つのローカル ref データベースを共有します。</p>
-<h3 id="_1">役割と構成<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
+<h3 id="_1">役割と構成</h3>
 <table>
 <thead>
 <tr>
@@ -2758,35 +2758,35 @@ main はマージ後にそれらの stage を再実行しません。チーム�
 <p>コマンド例は、harness に依存しない公開の文法を使います。インストールした
 harness の <code>/aidlc</code> コマンド、または同梱の <code>aidlc</code> dispatcher から実行して
 ください。どの例も <code>.claude/</code>、<code>.kiro/</code>、<code>.codex/</code> のツールパスを前提にしません。</p>
-<h4 id="_2">チームごとのクローン<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h4>
+<h4 id="_2">チームごとのクローン</h4>
 <p>各チームは共有 remote をクローンします。claim の調整と候補の publish には
 <code>refs/heads/claim/&lt;intent-id8&gt;/&lt;unit&gt;</code> を使います。</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>git<span class="w"> </span>clone<span class="w"> </span>&lt;shared-remote&gt;<span class="w"> </span>payments-team
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">cd</span><span class="w"> </span>payments-team
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>git<span class="w"> </span>fetch<span class="w"> </span>--all
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>aidlc<span class="w"> </span>unit<span class="w"> </span>claim<span class="w"> </span>payments<span class="w"> </span>--team<span class="w"> </span><span class="s2">"Payments team"</span>
-</span></code></pre></div>
-<h4 id="worktree">兄弟 worktree<a class="headerlink" href="#worktree" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>&lt;shared-remote&gt;<span class="w"> </span>payments-team
+<span class="nb">cd</span><span class="w"> </span>payments-team
+git<span class="w"> </span>fetch<span class="w"> </span>--all
+aidlc<span class="w"> </span>unit<span class="w"> </span>claim<span class="w"> </span>payments<span class="w"> </span>--team<span class="w"> </span><span class="s2">"Payments team"</span>
+</code></pre></div>
+<h4 id="worktree">兄弟 worktree</h4>
 <p>1 つのリポジトリが兄弟 worktree を作成します。remote が設定されていない場合に
 限り、claim はアトミックな <code>git update-ref</code> を通じて共有のローカルブランチ名前空間を
 使います。<code>origin</code> があれば、兄弟 worktree は別々のクローンと同じ remote ベースの
 claim を使います。この構成は、1 台のマシンと決定論的なテストに便利です。
 演習全体を意図的にローカル / オフラインにする場合にのみ remote を削除してください。</p>
-<p>Bolt のディレクトリとブランチは <code>bolt-&lt;id8&gt;_&lt;slug&gt;</code> を使います。<code>&lt;id8&gt;</code> は選択中の
+<p><abbr title="依存関係でつながった 1 つ以上の Unit にまたがる、計画された Construction の提供単位。">Bolt</abbr> のディレクトリとブランチは <code>bolt-&lt;id8&gt;_&lt;slug&gt;</code> を使います。<code>&lt;id8&gt;</code> は選択中の
 intent のレジストリ UUID の接尾辞で、<code>refs/heads/claim/&lt;id8&gt;/&lt;unit&gt;</code> の Unit claim
 でも使われます。そのため、並行する intent は、1 つのチェックアウトでも、1 つの
 クローンの複数の worktree にまたがっても、同じ Unit slug を衝突せずに使えます
 （<a href="https://github.com/awslabs/aidlc-workflows/issues/1252">#1252</a>）。命名とレガシー
 互換性については
-<a href="../../../core/knowledge/aidlc-shared/worktree-info-schema/#bolt-identity">Bolt identity</a>
+<a href="../../../core/knowledge/aidlc-shared/worktree-info-schema/#bolt-identity"><abbr title="依存関係でつながった 1 つ以上の Unit にまたがる、計画された Construction の提供単位。">Bolt</abbr> identity</a>
 を参照してください。<code>create</code> が返すパスを使ってください。この例は intent の
 識別子が <code>7c31e9a0</code> であることを前提とします。</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># From unscoped main:</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="c1"># Optional local-only mode: git remote remove origin</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>aidlc<span class="w"> </span>engine<span class="w"> </span>worktree<span class="w"> </span>create<span class="w"> </span>--slug<span class="w"> </span>payments<span class="w"> </span>--base<span class="w"> </span>main
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="nb">cd</span><span class="w"> </span>.aidlc/worktrees/bolt-7c31e9a0_payments
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>aidlc<span class="w"> </span>unit<span class="w"> </span>claim<span class="w"> </span>payments<span class="w"> </span>--team<span class="w"> </span><span class="s2">"Payments team"</span>
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="c1"># From unscoped main:</span>
+<span class="c1"># Optional local-only mode: git remote remove origin</span>
+aidlc<span class="w"> </span>engine<span class="w"> </span>worktree<span class="w"> </span>create<span class="w"> </span>--slug<span class="w"> </span>payments<span class="w"> </span>--base<span class="w"> </span>main
+<span class="nb">cd</span><span class="w"> </span>.aidlc/worktrees/bolt-7c31e9a0_payments
+aidlc<span class="w"> </span>unit<span class="w"> </span>claim<span class="w"> </span>payments<span class="w"> </span>--team<span class="w"> </span><span class="s2">"Payments team"</span>
+</code></pre></div>
 <p>以下と同じ scope された構築と <code>publish</code> のコマンドを、その worktree から実行
 します。main が候補を取り込んで push した後、main に戻り、
 <code>aidlc engine worktree discard --slug payments</code> で完了したローカル worktree を
@@ -2824,11 +2824,11 @@ engine ルートを呼び出し、シェルコマンドに結合することは�
 フラグは <a href="../12-cli-commands/#aidlc-engine-worktree-purge-remove-recovery-refs">CLI Commands</a>
 を参照してください。</p>
 <p>作成は、レジストリ UUID のない intent を拒否します。Construction の前に、その
-intent を adopt するか作り直してください。クリーンアップも、Bolt ブランチが別の
+intent を adopt するか作り直してください。クリーンアップも、<abbr title="依存関係でつながった 1 つ以上の Unit にまたがる、計画された Construction の提供単位。">Bolt</abbr> ブランチが別の
 worktree パスでチェックアウトされている場合は拒否し、ブランチや保持 / 退避された
 ref を削除する代わりに、その所有者を示します。アップグレード前のレガシーな
-<code>bolt-&lt;slug&gt;</code> の Bolt は、intent の由来が一致する場合にのみ、merge、discard、
-purge を完了まで実行できます。新しい Bolt がその形式を使うことはありません。
+<code>bolt-&lt;slug&gt;</code> の <abbr title="依存関係でつながった 1 つ以上の Unit にまたがる、計画された Construction の提供単位。">Bolt</abbr> は、intent の由来が一致する場合にのみ、merge、discard、
+purge を完了まで実行できます。新しい <abbr title="依存関係でつながった 1 つ以上の Unit にまたがる、計画された Construction の提供単位。">Bolt</abbr> がその形式を使うことはありません。
 <code>doctor</code> は両方の形式を報告します。</p>
 <p>通常の scope された <code>next</code>、ライフサイクル、レビュー、gate の作業はオフライン
 優先です。ネットワークアクセスは、明示的な claim、share、publish、status、pin、
@@ -2837,8 +2837,8 @@ merge ref の検証操作と、Unit の claim を持たないチェックアウ�
 remote からチームの claim ref だけを取得します（ベストエフォート、最長でも数秒、
 プロンプトなし。remote が応答しない場合、ボードはこのクローンが最後に確認した
 内容を表示していると一度だけ伝えます）。</p>
-<h3 id="claimpublish">claim、構築、publish<a class="headerlink" href="#claimpublish" title="Permanent link">&para;</a></h3>
-<h4 id="1-claim">1. claim<a class="headerlink" href="#1-claim" title="Permanent link">&para;</a></h4>
+<h3 id="claimpublish">claim、構築、publish</h3>
+<h4 id="1-claim">1. claim</h4>
 <p>共有 remote のチーム自身のクローンでは、<code>/aidlc</code> が、開放されている Unit の
 組み合わせごとに一度、引き受けられる Unit を提示します: "2 Units are open to take:
 payments and refunds; billing is with Billing team. Take one? I'd label your
@@ -2849,8 +2849,8 @@ team "Alice"; say another name to use it instead."。各選択肢は、その Un
 したクローン（lead 自身のチェックアウト）には尋ねません。participant マーカーは、
 引き続きクローンを手動で選択対象にする印を付け（<code>aidlc unit participate</code>）、
 claim は直接入力することもできます。</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>aidlc<span class="w"> </span>unit<span class="w"> </span>claim<span class="w"> </span>payments<span class="w"> </span>--team<span class="w"> </span><span class="s2">"Payments team"</span>
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code>aidlc<span class="w"> </span>unit<span class="w"> </span>claim<span class="w"> </span>payments<span class="w"> </span>--team<span class="w"> </span><span class="s2">"Payments team"</span>
+</code></pre></div>
 <p>同時に claim した場合、勝つのは正確に 1 人だけです。このコマンドは、チェックアウトに
 space、intent、Unit、世代、nonce、gate の間隔をスタンプします。自身の audit
 シャードがすでに main にあるチェックアウト（lead 自身のチェックアウトや、その
@@ -2859,11 +2859,11 @@ space、intent、Unit、世代、nonce、gate の間隔をスタンプします�
 <p>同じ試行を別のマシンのチームメイトに引き渡すには、claim ref を push します。
 チームメイトは取得して、正確に対応するローカルの <code>claim/&lt;intent-id8&gt;/&lt;unit&gt;</code>
 ブランチをチェックアウトし、次を実行します。</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>aidlc<span class="w"> </span>unit<span class="w"> </span>adopt<span class="w"> </span>payments
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code>aidlc<span class="w"> </span>unit<span class="w"> </span>adopt<span class="w"> </span>payments
+</code></pre></div>
 <p>adopt は、チェックアウトした内容を稼働中の ref と照合し、claim に紐付いた audit
 シャードを保つので、チームメイトは後続の試行を作らずに再開して publish できます。</p>
-<h4 id="2">2. 構築<a class="headerlink" href="#2" title="Permanent link">&para;</a></h4>
+<h4 id="2">2. 構築</h4>
 <p>claim したチェックアウトで <code>/aidlc</code> を実行します。engine はスタンプされた Unit
 だけをルーティングします。</p>
 <ol>
@@ -2894,10 +2894,10 @@ publish するかを一度尋ねます。<strong>Commit and publish</strong> は
 publish には、追跡ファイルに変更がないチェックアウトが必要です。新しいクローンで
 セッションが始まるときに AI-DLC が書く、<code>.gitignore</code>、<code>.gitattributes</code>、
 <code>AGENTS.md</code>、<code>opencode.json</code> の AI-DLC 自身の部分は数えません。手動で行う場合:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>git<span class="w"> </span>add<span class="w"> </span>-A
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Complete payments Unit"</span>
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>aidlc<span class="w"> </span>unit<span class="w"> </span>publish<span class="w"> </span>payments
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>add<span class="w"> </span>-A
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Complete payments Unit"</span>
+aidlc<span class="w"> </span>unit<span class="w"> </span>publish<span class="w"> </span>payments
+</code></pre></div>
 <p><code>publish</code> は候補コミットを作成します。そのツリーはチームがコミットした作業で、
 親は claim の履歴と実装の履歴の両方を結び付けます。claim ref は CAS で更新
 されます。publish は統合ではありません。候補には、pin が受け付ける行を含む claim の
@@ -2909,18 +2909,18 @@ audit シャードと、その receipt が指すレビュー記録（AI-DLC は�
 拒否するため、publish はそのファイル名を示します。ブランチから外し、main で変更して、
 もう一度 publish してください。pin と land もこれを拒否し、Unit を claim している
 チェックアウトでそうするよう伝えます。</p>
-<h3 id="pingateland">pin、gate、land<a class="headerlink" href="#pingateland" title="Permanent link">&para;</a></h3>
+<h3 id="pingateland">pin、gate、land</h3>
 <p>すべてのマージ系コマンドは、scope していない main か、Unit の claim を持たない
 プロジェクトの任意のチェックアウトから実行します。</p>
-<h4 id="1-pin">1. 候補を pin する<a class="headerlink" href="#1-pin" title="Permanent link">&para;</a></h4>
+<h4 id="1-pin">1. 候補を pin する</h4>
 <p>そのようなチェックアウトでは、<code>/aidlc</code> が共有 remote からチームの claim を読み取る
 ので（上記）、チームが Unit を publish すると、次の <code>/aidlc</code> は、publish された
 コミットごとに一度尋ねます: "payments is ready from Payments team: review and merge
 it?"。<strong>Review and merge payments</strong> は <code>aidlc unit pin payments</code> を実行し、必要な
 ものは自分で取得します。下記の merge gate は同じターンで続きます。<strong>Not
 now</strong> はボードに 1 行を残します。入力する場合:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>aidlc<span class="w"> </span>unit<span class="w"> </span>pin<span class="w"> </span>payments
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code>aidlc<span class="w"> </span>unit<span class="w"> </span>pin<span class="w"> </span>payments
+</code></pre></div>
 <p>pin は、正確な 1 つの候補 OID と試行の世代を記録します。証拠はマージや worktree の
 作成ではなく、git のオブジェクト操作（plumbing）で読み取ります。</p>
 <ul>
@@ -2964,7 +2964,7 @@ publish し、再び pin してください。</p>
 コマンドは拒否します。<code>pin</code> を再実行し、新しい OID を明示的にレビューしてください。
 レジストリに到達できない場合、gate と land は pin が tombstone されていないことを
 証明できないため、安全側に失敗します（fail closed）。</p>
-<h4 id="2-merge-gate">2. merge gate を提示する<a class="headerlink" href="#2-merge-gate" title="Permanent link">&para;</a></h4>
+<h4 id="2-merge-gate">2. merge gate を提示する</h4>
 <p>pin の出力は merge gate（<code>merge_gate</code>）を持ちます。質問、そのマージ戦略と対象、
 各回答を記録するコマンドです。agent は pin 自体のターンでそれを一度尋ねます。
 pin した Unit は、pin が取得した統合ブランチへの通常のマージ（戦略は <code>merge</code>）で
@@ -2974,16 +2974,16 @@ pin した Unit は、pin が取得した統合ブランチへの通常のマー
 <p>統合担当の lead は、証拠の要約と pin した OID を人に提示し、回答を記録します。
 返信は pin の gate コマンドが指定するファイルに、シェルが読まないように agent の
 ファイルツールで書き込まれ、gate はそこから読み取ります。</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>aidlc<span class="w"> </span>unit<span class="w"> </span>gate<span class="w"> </span>payments<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">  </span>--decision<span class="w"> </span>approve<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">  </span>--request-file<span class="w"> </span>aidlc/.aidlc-engine/request-text/gate-payments.txt
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code>aidlc<span class="w"> </span>unit<span class="w"> </span>gate<span class="w"> </span>payments<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--decision<span class="w"> </span>approve<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--request-file<span class="w"> </span>aidlc/.aidlc-engine/request-text/gate-payments.txt
+</code></pre></div>
 <p>承認の出力は land コマンドを示し、追加の質問なしで同じターンに実行されます。却下
 すると候補はマージされずに残ります。<code>Merge-Held: true</code> を持つ候補は、チームが
 HOLD-MERGE の手順を解決して再び publish し、main が再 pin するまで拒否されます。</p>
-<h4 id="3-land">3. land<a class="headerlink" href="#3-land" title="Permanent link">&para;</a></h4>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>aidlc<span class="w"> </span>unit<span class="w"> </span>land<span class="w"> </span>payments<span class="w"> </span>--target<span class="w"> </span>main
-</span></code></pre></div>
+<h4 id="3-land">3. land</h4>
+<div class="highlight"><pre><span></span><code>aidlc<span class="w"> </span>unit<span class="w"> </span>land<span class="w"> </span>payments<span class="w"> </span>--target<span class="w"> </span>main
+</code></pre></div>
 <p>取り込み（landing）は順序があり、再開できます。</p>
 <ol>
 <li><strong>まず git の内容。</strong> 統合ブランチを再取得し、承認された Unit の Unit DAG の
@@ -3009,21 +3009,21 @@ HOLD-MERGE の手順を解決して再び publish し、main が再 pin する�
 済みの claim を保持するので、<code>/aidlc</code>、pin、次の claim は、そこでも main と同じ
 ように動作します。</p>
 <p>復旧のために、ステップを個別に実行することもできます。</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>aidlc<span class="w"> </span>unit<span class="w"> </span>land<span class="w"> </span>payments<span class="w"> </span>--step<span class="w"> </span>git
-</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>aidlc<span class="w"> </span>unit<span class="w"> </span>land<span class="w"> </span>payments<span class="w"> </span>--step<span class="w"> </span>state
-</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>aidlc<span class="w"> </span>unit<span class="w"> </span>land<span class="w"> </span>payments<span class="w"> </span>--step<span class="w"> </span>audit
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code>aidlc<span class="w"> </span>unit<span class="w"> </span>land<span class="w"> </span>payments<span class="w"> </span>--step<span class="w"> </span>git
+aidlc<span class="w"> </span>unit<span class="w"> </span>land<span class="w"> </span>payments<span class="w"> </span>--step<span class="w"> </span>state
+aidlc<span class="w"> </span>unit<span class="w"> </span>land<span class="w"> </span>payments<span class="w"> </span>--step<span class="w"> </span>audit
+</code></pre></div>
 <p>各ステップは冪等です。<code>merge-status</code> はローカルのトランザクションを表示します。</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>aidlc<span class="w"> </span>unit<span class="w"> </span>merge-status<span class="w"> </span>payments
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code>aidlc<span class="w"> </span>unit<span class="w"> </span>merge-status<span class="w"> </span>payments
+</code></pre></div>
 <p>他のチームと今後の claim チェックは、取り込んだ対象ブランチが push されると、
 新しい統合状態を認識します。remote にまだ取り込みコミットがない場合、land の
 出力は次の手順を示し、そのステップは一度尋ねます: "Push main
 to origin now so everyone else sees payments landed?"。<strong>Push main</strong> は
 <code>aidlc unit share</code>（通常の push）を実行し、<strong>Not now</strong> はボードに 1 行を残します。
 手動の場合:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>main
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>main
+</code></pre></div>
 <p>依存する Unit は、マージ済みの行を基に claim 可能になります。最後の行がマージ
 されると、Unit ごとのブロックが確定し、main は単独の Construction とまったく
 同じように Build and Test (3.6)、次に CI Pipeline (3.7) へルーティングします。
@@ -3044,7 +3044,7 @@ status は Unit の stage を完了と数えます。Unit を自分で構築し�
 （"Redoing Functional Design for unit beta. alpha is finished and
 gamma is built by team-g, so they are not redone here."）。該当がなければ何も
 変わらず、その行がそう伝えます。チームが完了した Unit は承認を保ちます。</p>
-<h3 id="dispatcherstatus">dispatcher、status、ヘルスチェック<a class="headerlink" href="#dispatcherstatus" title="Permanent link">&para;</a></h3>
+<h3 id="dispatcherstatus">dispatcher、status、ヘルスチェック</h3>
 <p>scope していない main では、チームの fan-out が有効な間、<code>/aidlc</code> はターンを
 終端する dispatcher になります。決定論的な 1 つのボードをそのまま描画します。</p>
 <ul>
@@ -3082,35 +3082,35 @@ intent は、続けることがないため、どの workspace でも選択画�
 <li>intent id がローカルに存在しなくなった claim ref は orphan の指摘</li>
 </ul>
 <p>doctor が fetch や claim の解放を行うことはありません。</p>
-<h3 id="_3">解放、救出、再開<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<h3 id="_3">解放、救出、再開</h3>
 <p>チームが完了できない場合、統合担当の lead は scope していない main から claim を
 解放します。</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>aidlc<span class="w"> </span>unit<span class="w"> </span>release<span class="w"> </span>payments
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code>aidlc<span class="w"> </span>unit<span class="w"> </span>release<span class="w"> </span>payments
+</code></pre></div>
 <p>解放は、世代を上げる tombstone を publish します。古い receipt は履歴として残り
 ますが、後続の試行やマージを認可できません。有用なソース / 成果物は、後続の
 新しく claim したチェックアウトに cherry-pick かコピーをして保ってください。</p>
 <p>狭い競合が 1 つあり、明示的な復旧手段があります。レビュー済みのマージコミットが
 すでにローカルに取り込まれ（<code>land --step git</code>）、その後ちょうどその試行が解放
 された場合は、取り込んだコミットを確認し、折り込みの前に人の承知を記録します。</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>aidlc<span class="w"> </span>unit<span class="w"> </span>land<span class="w"> </span>payments<span class="w"> </span>--accept-released-attempt<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">  </span>--user-input<span class="w"> </span><span class="s2">"I inspected the landed commit and accept completing this tombstoned attempt"</span>
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code>aidlc<span class="w"> </span>unit<span class="w"> </span>land<span class="w"> </span>payments<span class="w"> </span>--accept-released-attempt<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--user-input<span class="w"> </span><span class="s2">"I inspected the landed commit and accept completing this tombstoned attempt"</span>
+</code></pre></div>
 <p>これが受け付けられるのは、直前の版が pin した OID である直近の tombstone に
 対して、状態の折り込み前の場合だけで、後続の claim には決して適用されません。
 ジャーナルと main の audit が、tombstone と承知を記録します。</p>
 <p>以前に解放 / 再 claim をした後で、意図して 2 回目の解放をする場合は、現在の
 nonce に結び付けます。</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>aidlc<span class="w"> </span>unit<span class="w"> </span>status
-</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>aidlc<span class="w"> </span>unit<span class="w"> </span>release<span class="w"> </span>payments<span class="w"> </span>--expect-nonce<span class="w"> </span>&lt;nonce&gt;
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code>aidlc<span class="w"> </span>unit<span class="w"> </span>status
+aidlc<span class="w"> </span>unit<span class="w"> </span>release<span class="w"> </span>payments<span class="w"> </span>--expect-nonce<span class="w"> </span>&lt;nonce&gt;
+</code></pre></div>
 <p>claim したチェックアウトは、ネットワークアクセスなしで、ローカルのスタンプと
 ディスク上の証拠から再開します。新しいチームメイトのチェックアウトは、正確な
 claim ブランチ上で <code>aidlc unit adopt &lt;unit&gt;</code> を一度実行する必要があります。
 claim、adopt、publish、pin の前には pull / fetch してください。通常の scope
 された <code>/aidlc</code> の再開にレジストリは不要です。</p>
 <hr />
-<h2 id="_4">リポジトリをまたぐチーム<a id="teams-across-repos"></a><a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<h2 id="_4">リポジトリをまたぐチーム<a id="teams-across-repos"></a></h2>
 <p>remote 上のチーム作業では、コードがどのリポジトリにあっても（独自のコード
 リポジトリでも、workspace 自身のリポジトリでも）、<strong>Several teams or people</strong> を
 選ぶと <code>Home Location</code> が記録され、Unit を引き受ける人はそれを独立した作業として
@@ -3141,7 +3141,7 @@ sign-off するまで "refunds waits for your sign-off." と表示されます�
 stage より後のマージについては尋ねません。作業の終了時に待機中だと伝え、lead は
 自分の言葉で sign-off します。作業を主導していないクローンでは、何も記録され
 ません。</p>
-<h3 id="3">3 つの構成<a class="headerlink" href="#3" title="Permanent link">&para;</a></h3>
+<h3 id="3">3 つの構成</h3>
 <ul>
 <li><strong>全員で 1 つの workspace。</strong> 各チームメンバーは lead の workspace を
   クローンします。Unit はそこで提示され、各チームの構築は同じリポジトリの
@@ -3167,7 +3167,7 @@ AI-DLC は、Unit を引き受けたクローンの git の名前かメールで
 一方で引き受けた Unit は、もう一方ではチームメイトではなくあなたのものとして
 表示されます。1 つのクローンの worktree は名前とメールを共有するので、各
 チームメイトには専用のクローンを用意してください。</p>
-<h3 id="unit">Unit を自分のチームの作業として引き受ける<a id="take-a-unit-as-your-teams-own-work"></a><a class="headerlink" href="#unit" title="Permanent link">&para;</a></h3>
+<h3 id="unit">Unit を自分のチームの作業として引き受ける<a id="take-a-unit-as-your-teams-own-work"></a></h3>
 <p>lead のプロジェクトが <code>Home Location</code> を記録している場合、各チームは自分の
 Unit を、自分の workspace で自分の rule の下、独立した作業として構築します。
 lead の workspace のクローンでは、そこで自分の作業を何も選んでいない状態で
@@ -3297,11 +3297,11 @@ lead の作業と同じ方法で Unit を承認します。各 stage の後か�
 （<code>aidlc-intent.json</code>）にエントリを保持します。そのため、1 つの space で 2 人が
 2 つの Unit を引き受けても、ファイルを共有せず、pull がコンフリクトすることは
 ありません。</p>
-<h3 id="lead-unit">lead のアドレスで Unit を引き受ける<a id="take-a-unit-by-the-leads-address"></a><a class="headerlink" href="#lead-unit" title="Permanent link">&para;</a></h3>
+<h3 id="lead-unit">lead のアドレスで Unit を引き受ける<a id="take-a-unit-by-the-leads-address"></a></h3>
 <p>チームは、lead のものを何も含まない独自の workspace リポジトリを持てます。
 チームメンバーが、lead のプロジェクトの場所を自分の言葉で一度伝えると
 （"the lead's plan is in the shop workspace at
-<a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#103;&#105;&#116;&#64;&#101;&#120;&#97;&#109;&#112;&#108;&#101;&#46;&#99;&#111;&#109;">&#103;&#105;&#116;&#64;&#101;&#120;&#97;&#109;&#112;&#108;&#101;&#46;&#99;&#111;&#109;</a>:shop/shop-ws.git, take our Unit"）、AI-DLC は、lead の workspace の
+git@example.com:shop/shop-ws.git, take our Unit"）、AI-DLC は、lead の workspace の
 クローンが提示するのと同じように、チームがそこで引き受けられる Unit を提示します。
 AI-DLC は、あなた自身のログインで lead のブランチを独自の git ref に読み込みます。
 lead のフォルダも remote も追加されません。</p>
@@ -3320,7 +3320,7 @@ lead のフォルダも remote も追加されません。</p>
   プロジェクトに置かれたまま、チーム自身のものより前に読み込まれます。space の
   <code>memory/</code> には何もコピーされず、lead が push した変更は、AI-DLC が次に lead の
   プロジェクトを確認した時点（新しいチャット、または構築の次の stage）で適用され
-  ます。Kiro CLI (V2) では specialist は preload したものと brief からしか rule を
+  ます。<abbr title="Kiro の harness。">Kiro</abbr> CLI (V2) では specialist は preload したものと brief からしか rule を
   得られないため、AI-DLC は読み込んだとおりの内容を、構築の record 内の
   git 無視ファイルに書き、specialist の brief にそれを指定させます。それができない
   場合は一度だけ伝えます。rule を読めない場合（最初の確認で lead のプロジェクトに
@@ -3328,7 +3328,7 @@ lead のフォルダも remote も追加されません。</p>
 <li>lead 自身の workspace のクローンでは、アドレスを伝えても何も変わりません。Unit は
   ここにあるものから読み取られます。</li>
 </ul>
-<h3 id="unit-push">Unit を push し、自分たちの方法でマージする<a id="push-your-unit-and-merge-it-your-way"></a><a class="headerlink" href="#unit-push" title="Permanent link">&para;</a></h3>
+<h3 id="unit-push">Unit を push し、自分たちの方法でマージする<a id="push-your-unit-and-merge-it-your-way"></a></h3>
 <p>Unit の最後の stage が承認されると、AI-DLC は push を提案します: "Refunds is
 built and you approved it. It changed checkout-api and billing. Commit its
 changes on branch refunds in each and push them, with the commit message below?"。
@@ -3423,11 +3423,11 @@ fetch します。push されたすべての Unit のリポジトリを、lead �
 （パスワードのプロンプトは出さない）で各統合ブランチと照合してから、ボードを
 表示します（remote に到達できない場合は、ボードが古い可能性があると 1 行で
 伝えます）。</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>Units of checkout-revamp:
-</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>- refunds, payments space: built by bea, checkout-api merged, billing not merged yet (1 of 2 merged)
-</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>- checkout-ui, web space: building since 14 Nov, taken by sam
-</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>- reporting: waiting for refunds
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code>Units of checkout-revamp:
+- refunds, payments space: built by bea, checkout-api merged, billing not merged yet (1 of 2 merged)
+- checkout-ui, web space: building since 14 Nov, taken by sam
+- reporting: waiting for refunds
+</code></pre></div>
 <p>各引き受けの行は、構築がある space を示し（default の space での引き受けは space
 名なし）、push 済みや完了の行は誰が構築したかを示します。まだ push されていない
 引き受けは、その record 自身のコミットから取得した引き受け日を示すので、動きの
@@ -3440,7 +3440,7 @@ gate を通れば完了、現在の stage、gate が開いている間はあな�
 自身の Unit がない場合、そのステップは何も開始しません。lead のプロジェクトが
 何も構築していない間、<code>/aidlc --status</code> はそう伝えます。Status は
 "Waiting on the Units below" と表示され、agent も次の stage も示しません。
-Current Stage は、plan が共有されるまで "none here: the plan is not shared yet, so
+Current <abbr title="ライフサイクルの 33 の個別のステップの 1 つ。">Stage</abbr> は、plan が共有されるまで "none here: the plan is not shared yet, so
 nobody can
 take the Units left (below)"、それ以降は "none here: the Units
 left are taken or open to take (below)" と表示されます。</p>
@@ -3476,7 +3476,7 @@ Unit に不備を見つけた場合は、lead が選びます。失敗そのも�
 unit assign --here &lt;unit&gt;</code>）、その plan、レビュー、承認とともに lead の
 プロジェクトで Code Generation を再び開き、それより前の stage はマージされた
 状態のまま保ちます。</p>
-<h3 id="_5">チームの記録をチェックインする<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<h3 id="_5">チームの記録をチェックインする</h3>
 <p>AI-DLC が作業について記録するもの（plan、各チームの構築、承認、audit の記録）は
 <code>aidlc/</code> にあり、workspace の人々は他の変更と同じ方法で受け取ります。各自が
 コミットして push します。<code>aidlc/</code>（リポジトリ一覧の <code>aidlc/repos.json</code> も
@@ -3510,7 +3510,7 @@ workspace にリポジトリのコピーがないか、今到達できない構�
 表示されません。Unit の構築からは、<code>Yours:</code> の行が、同じ plan の自分の他の完了
 した構築を同じ言葉で挙げます。例: "Yours: u5-checkout-field
 (merged)"。</p>
-<h3 id="github-flow">GitHub Flow を使うチーム<a id="teams-on-github-flow"></a><a class="headerlink" href="#github-flow" title="Permanent link">&para;</a></h3>
+<h3 id="github-flow">GitHub Flow を使うチーム<a id="teams-on-github-flow"></a></h3>
 <p>GitHub Flow（変更ごとの短命なブランチ、pull request、レビューと必須チェック、
 保護された main）は、そのままチーム作業に使えます。AI-DLC は各 Unit のブランチを
 push し、pull request、そのレビュー、マージはあなたとホストに任せます。AI-DLC は
@@ -3529,8 +3529,8 @@ git で読み取ります。GitHub の <code>refs/pull/&lt;n&gt;/head</code>、G
 コミットが示すもの（"(#12)"、"!12"）です。その head がマージを証明しない場合
 （rebase マージ、force で書き換えたブランチ、他のホスト、古い GitLab のマージ）は、
 ボードがマージかもしれないコミットを一度だけ示し、lead の言葉で記録されます。</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>app has a8c3f21 "refunds" changing every file of refunds; if that is refunds merged, say so.
-</span></code></pre></div>
+<div class="highlight"><pre><span></span><code>app has a8c3f21 "refunds" changing every file of refunds; if that is refunds merged, say so.
+</code></pre></div>
 <p>ホストがブランチ名を拒否した場合は、希望の名前を伝えてください。AI-DLC は
 そこに push し（<code>aidlc unit push --branch &lt;name&gt;</code>）、後の push でもその名前を
 保ち、そのブランチには git 自身の push remote を使います。fork に push する
@@ -3603,7 +3603,7 @@ Way of Working の下に <code>Integration branch</code> の行を記録し、�
 します。作業のコードが独自のリポジトリにある場合、チェックアウトが別のブランチに
 あるときは常に、Practices Discovery の gate が、Approve が AI-DLC の記録と plan に
 どのブランチを指定するかを伝えるので、そこで変更を依頼できます。</p>
-<h3 id="_6">早期開始と、共有入力の変更<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<h3 id="_6">早期開始と、共有入力の変更</h3>
 <p>Unit は、待っている Unit が完了すると開放されます。待っている Unit を誰かが構築中
 でまだ push していない間、引き受けはその Unit が push されれば早期開始できると
 伝え、ほかに開始できるものがないときの提示も同様です。lead のプロジェクトが構築
@@ -3641,7 +3641,7 @@ waits for your answer" で終わります。
 ままなので、lead のプロジェクトで再び尋ねることはありません。それを読む stage を
 持つ Unit のすべてのチームは、claim で新しいバージョンを受け取り（Unit の構築は、
 チャットごとに一度と、引き受け時や push 時に lead のプロジェクトから claim を
-fetch します）、どの Guard Policy でも一度だけ知らされます。すでに push した
+fetch します）、どの <abbr title="1 件の作業で guard がどこまで退くかを決める intent ごとの設定（strict、relaxed、off）。">Guard Policy</abbr> でも一度だけ知らされます。すでに push した
 チームには事実として伝えられ、他のチームにはそれを使った stage のやり直しが
 提案されます: "Something Functional Design used changed after it finished. I'm
 carrying on
@@ -3667,7 +3667,7 @@ Unit とブランチを挙げます。構築中の Unit を持つチームは、
 一度だけ知らされ、構築は残ります。続けるか、返却してください。アーカイブの解除や、
 lead のプロジェクトでの後戻りは、plan を再び開きます。</p>
 <hr />
-<h2 id="2-lead">単独作業の 2 人目と、lead の最終承認<a id="a-second-person-on-solo-work-and-the-leads-sign-off"></a><a class="headerlink" href="#2-lead" title="Permanent link">&para;</a></h2>
+<h2 id="2-lead">単独作業の 2 人目と、lead の最終承認<a id="a-second-person-on-solo-work-and-the-leads-sign-off"></a></h2>
 <p>1 台のマシンで Unit を 1 つずつ構築する単独作業にも、コードがどちらの構成に
 あっても、チームメイトが加われます。チームメイトが引き受けた Unit は、
 <a href="#teams-across-repos">リポジトリをまたぐ場合</a>と同じように、独立した作業として
@@ -3720,9 +3720,9 @@ plan updates wait until you decide."。ボードは以後の各チャットで�
 別の変更が届いた場合は、新しい方について改めて尋ねます。残すと以前のものも
 残り、取り除くと両方が取り消されます。</p>
 <hr />
-<h2 id="2_1">2 日間のワークショップの流れ<a class="headerlink" href="#2_1" title="Permanent link">&para;</a></h2>
-<h3 id="workspace_1">workspace 自身のリポジトリの場合<a class="headerlink" href="#workspace_1" title="Permanent link">&para;</a></h3>
-<h4 id="1">1 日目<a class="headerlink" href="#1" title="Permanent link">&para;</a></h4>
+<h2 id="2_1">2 日間のワークショップの流れ</h2>
+<h3 id="workspace_1">workspace 自身のリポジトリの場合</h3>
+<h4 id="1">1 日目</h4>
 <ol>
 <li>facilitator がグループと Inception を進めます。</li>
 <li>有効な場合、facilitator は main で walking skeleton を構築して gate を通し、
@@ -3732,7 +3732,7 @@ plan updates wait until you decide."。ボードは以後の各チャットで�
 <li>各チームは scope された 3.1-3.5 の連鎖とチーム gate を実行します。</li>
 <li>各チームは尋ねられたら自分の Unit を publish します。</li>
 </ol>
-<h4 id="2_2">2 日目<a class="headerlink" href="#2_2" title="Permanent link">&para;</a></h4>
+<h4 id="2_2">2 日目</h4>
 <ol>
 <li>facilitator のボードが Alice の Unit のレビューを提示し、facilitator は証拠を
    レビューして merge gate を記録し、取り込みます。</li>
@@ -3746,8 +3746,8 @@ plan updates wait until you decide."。ボードは以後の各チャットで�
 </ol>
 <p>チーム同士が main への push を競うことはありません。候補の ref は claim に紐付く
 CAS の publish でのみ動き、main はレビュー済みの pin された OID を順に処理します。</p>
-<h3 id="_7">リポジトリをまたぐ場合<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
-<h4 id="1_1">1 日目<a class="headerlink" href="#1_1" title="Permanent link">&para;</a></h4>
+<h3 id="_7">リポジトリをまたぐ場合</h3>
+<h4 id="1_1">1 日目</h4>
 <ol>
 <li>facilitator は lead の workspace でグループと Inception を進め、チームを選び、
    plan を共有します。</li>
@@ -3760,7 +3760,7 @@ CAS の publish でのみ動き、main はレビュー済みの pin された OI
    各チームは自分の stage を承認し、AI-DLC がそう伝えたら <code>aidlc/</code> をチェックイン
    します。</li>
 </ol>
-<h4 id="2_3">2 日目<a class="headerlink" href="#2_3" title="Permanent link">&para;</a></h4>
+<h4 id="2_3">2 日目</h4>
 <ol>
 <li>各チームは Unit を完成させ、push を指示し、各リポジトリで pull request を
    開きます。reviewer は各リポジトリのマージ方法でマージします。</li>
@@ -3774,13 +3774,13 @@ CAS の publish でのみ動き、main はレビュー済みの pin された OI
    誰が何を引き受け、構築し、マージしたかを確認します。</li>
 </ol>
 <hr />
-<h2 id="_8">関連資料<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
+<h2 id="_8">関連資料</h2>
 <ul>
 <li><a href="../facilitator-guide/">Facilitator Guide</a> - 準備状況の確認、サイドタスク向けの scope、復旧手順、各 harness が workflow を強制する強さ</li>
 <li><a href="../12-cli-commands/">CLI Commands</a> - リポジトリをまたぐ assign、take、push、propose、amend、sign-off。workspace 自身のリポジトリでの claim、publish、pin、gate、land</li>
 <li><a href="../10-state-and-audit/">State and Audit</a> - クローンごとのシャードとマージ済み receipt の下限</li>
 <li><a href="../../../docs/reference/04-stages/construction/">Construction</a> - Unit-major のルーティングと gate の間隔</li>
-<li><a href="../../../docs/reference/13-runtime-graph/">Runtime Graph</a> - 別系統の solo / swarm の Bolt マージ経路</li>
+<li><a href="../../../docs/reference/13-runtime-graph/">Runtime Graph</a> - 別系統の solo / swarm の <abbr title="依存関係でつながった 1 つ以上の Unit にまたがる、計画された Construction の提供単位。">Bolt</abbr> マージ経路</li>
 <li><a href="../../../core/knowledge/aidlc-pipeline-deploy-agent/branching-strategies/">Branching Strategies</a> - merge-dispatch の戦略選択</li>
 </ul>
 
