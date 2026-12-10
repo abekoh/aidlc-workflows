@@ -1,0 +1,2532 @@
+
+
+
+<!doctype html>
+<html lang="ja" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="awslabs&#x2f;aidlc-workflows の docs&#x2f;guide 非公式日本語訳">
+      
+      
+        <meta name="author" content="abekoh">
+      
+      
+      
+      
+      
+        <link rel="prev" href="../harnesses/opencode/">
+      
+      
+        <link rel="next" href="../workflow-profiles/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.6">
+    
+    
+      
+        <title>オンボーディング: 最初の 1 週間のガイド - AI-DLC ガイド（日本語訳）</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.66234c7e.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        コンテンツにスキップ
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="ヘッダー">
+    <a href="./.." title="AI-DLC ガイド（日本語訳）" class="md-header__button md-logo" aria-label="AI-DLC ガイド（日本語訳）" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">ナビゲーション</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            AI-DLC ガイド（日本語訳）
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              オンボーディング: 最初の 1 週間のガイド
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">検索</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="検索">
+  <button type="button" class="md-search__button">
+    検索
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/abekoh/aidlc-workflows" title="リポジトリへ" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    abekoh/aidlc-workflows
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="ナビゲーション" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="AI-DLC ガイド（日本語訳）" class="md-nav__button md-logo" aria-label="AI-DLC ガイド（日本語訳）" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    AI-DLC ガイド（日本語訳）
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/abekoh/aidlc-workflows" title="リポジトリへ" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    abekoh/aidlc-workflows
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ホーム
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../00-introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  はじめに
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  はじめに
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-your-first-workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  最初の workflow
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-spaces-and-intents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Spaces と Intents
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-phases-and-stages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Phases と Stages
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-1-interactive-composer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Interactive Composer
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-scopes-and-depth/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  scope、depth、test strategy
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-interaction-modes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  対話モード
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-knowledge/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  knowledge
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09-rules-and-the-learning-loop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  rule と learning loop
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10-state-and-audit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  state の追跡と監査証跡
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11-session-management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  セッション管理
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../12-cli-commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  CLI コマンド
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../13-customization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  カスタマイズ
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../14-artifacts-reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  成果物リファレンス
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../15-troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  トラブルシューティング
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../16-worked-examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  実例
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../17-skills/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Skill と runner コマンド
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../18-install-and-lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  インストールとライフサイクル
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_22" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../agents/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  エージェント
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_22" id="__nav_22_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_22_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_22">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  エージェント
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agents/architect-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Architect Agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agents/aws-platform-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  AWS Platform Agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agents/compliance-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Compliance Agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agents/delivery-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Delivery Agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agents/design-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Design Agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agents/developer-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Developer Agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agents/devsecops-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  DevSecOps Agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agents/operations-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Operations Agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agents/pipeline-deploy-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Pipeline & Deploy Agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agents/product-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Product Agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agents/quality-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Quality Agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../facilitator-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ファシリテーターガイド
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  用語集
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_25" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../harnesses/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ハーネス
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_25" id="__nav_25_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_25_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_25">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  ハーネス
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../harnesses/codex-cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Codex CLI での AI-DLC
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../harnesses/copilot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  GitHub Copilot（CLI + VS Code）での AI-DLC
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../harnesses/cursor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Cursor での AI-DLC
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../harnesses/kiro-cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Kiro CLI で AI-DLC を実行する
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../harnesses/kiro-ide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Kiro IDE と Kiro CLI で AI-DLC を実行する
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../harnesses/kiro/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Kiro で AI-DLC を実行する<a id="running-ai-dlc-on-kiro"></a>
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../harnesses/opencode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  opencode での AI-DLC
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  オンボーディング: 最初の 1 週間のガイド
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  オンボーディング: 最初の 1 週間のガイド
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#ai-dlc" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        AI-DLC が腑に落ちる一つの考え方
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4 つの交通ルール
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4 つの交通ルール">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-stage" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. stage は順番に実行され、入力がそろう前には実行されない
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. 承認ゲートは意図的に止める
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. 実行する量は scope で決まる — まず小さいものを選ぶ
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-record-dir" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4. すべてが書き残される — record dir があなたの記憶
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        段階を追った進め方
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="段階を追った進め方">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#run-1-express-15" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Run 1: 使い捨ての Express 実行（15 分）<a ></a>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#run-2-poc-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Run 2: 同じアイデアを <code>poc</code> で — scope で経路が変わるのを見る
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#run-3-gate" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Run 3: gate で変更を依頼する — 制御点を体感する
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#run-4-record-dir" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Run 4: record dir を調べる — ディスク上で「なぜ」を見つける
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#run-5-feature" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Run 5: 実際のコードで本物の <code>feature</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        何かが止まっているように見えるとき<a ></a>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        オンボーディングのチェックリスト
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        次のステップ
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../workflow-profiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Workflow Profiles
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../workshop-mode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  マルチチーム Construction と Workshop Mode
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_29" >
+        
+          
+          <label class="md-nav__link" for="__nav_29" id="__nav_29_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  入力ドキュメント作成
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_29_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_29">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  入力ドキュメント作成
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../writing-inputs/technical-environment-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  技術環境文書の書き方
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../writing-inputs/vision-document-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ビジョン文書の書き方
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#ai-dlc" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        AI-DLC が腑に落ちる一つの考え方
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4 つの交通ルール
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4 つの交通ルール">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-stage" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. stage は順番に実行され、入力がそろう前には実行されない
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. 承認ゲートは意図的に止める
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. 実行する量は scope で決まる — まず小さいものを選ぶ
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-record-dir" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4. すべてが書き残される — record dir があなたの記憶
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        段階を追った進め方
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="段階を追った進め方">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#run-1-express-15" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Run 1: 使い捨ての Express 実行（15 分）<a ></a>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#run-2-poc-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Run 2: 同じアイデアを <code>poc</code> で — scope で経路が変わるのを見る
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#run-3-gate" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Run 3: gate で変更を依頼する — 制御点を体感する
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#run-4-record-dir" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Run 4: record dir を調べる — ディスク上で「なぜ」を見つける
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#run-5-feature" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Run 5: 実際のコードで本物の <code>feature</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        何かが止まっているように見えるとき<a ></a>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        オンボーディングのチェックリスト
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        次のステップ
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+  
+
+
+<h1 id="1">オンボーディング: 最初の 1 週間のガイド<a class="headerlink" href="#1" title="Permanent link">&para;</a></h1>
+<p>AI-DLC v2 は初めてですか。多くのチームが同じことを口にします。phase と
+stage を決定論的に強制する仕組みは強力だが、engine が<em>なぜ</em>そのように
+振る舞うのかはすぐには分からない。そのため最初の数回の実行は、ツールを
+使うというより、ツールと戦っているように感じられます。</p>
+<p>この章は、手を取って案内する道筋です。他のすべてが腑に落ちるようになる
+一つのメンタルモデルを説明し、次に、使い捨ての Express 実行からフル機能の
+feature まで、意図的に組んだ 5 回の実行を順に案内します。順番どおりに
+進めてください。終わる頃には、この強制は拘束衣ではなくシートベルトの
+ように感じられるはずです。</p>
+<blockquote>
+<p><strong>インストール済みで待ちきれない場合は</strong>、
+<a href="#run-1-a-throwaway-express-run-15-minutes">Run 1</a> へ進んでください。まだインストールしていなければ、
+先に <a href="../01-getting-started/">Getting Started</a> を済ませてから戻ってきてください。</p>
+</blockquote>
+<hr />
+<h2 id="ai-dlc">AI-DLC が腑に落ちる一つの考え方<a class="headerlink" href="#ai-dlc" title="Permanent link">&para;</a></h2>
+<p>AI-DLC は、要件、判断、実装のつながりを保つために、workflow の
+ルーティングと実行を分離しています。</p>
+<p><strong>決定論的な engine がルーティングを受け持ち</strong>、<strong>conductor が実行を受け持ちます</strong>。</p>
+<ul>
+<li><strong>engine</strong>（AI ではない普通のプログラム）は、<em>次に何が起きるか</em>を決めます。
+  どの stage が実行されるか、scope によってどの stage がスキップされるか、
+  gate がいつ止めるべきか、phase の境界がいつ検証されるか、です。決定論的で、
+  同じ状態を入れれば同じ次の一手が返ります。即興はしません。</li>
+<li><strong>conductor</strong>（<code>/aidlc</code> セッション）は、<em>作業がどれだけうまく行われるか</em>を
+  決めます。適切な agent のペルソナをまとい、良い質問をし、判断すべき点を
+  提示します。ルーティングは決して決めません。engine に次の一手を尋ね、
+  それを実行し、結果を報告し、また尋ねます。</li>
+</ul>
+<pre class="mermaid"><code>sequenceDiagram
+    participant You
+    participant Conductor as Conductor (/aidlc)
+    participant Engine as Engine (deterministic)
+    Conductor-&gt;&gt;Engine: What is next?
+    Engine--&gt;&gt;Conductor: Run the next stage ...
+    Conductor-&gt;&gt;You: Work the stage, present result at a gate
+    You--&gt;&gt;Conductor: Approve / Request Changes
+    Conductor-&gt;&gt;Engine: Stage approved
+    Engine--&gt;&gt;Conductor: Run the next stage ...</code></pre>
+<!-- Text fallback: The conductor asks the engine what is next. The engine returns a specific stage. The conductor runs that stage with you and stops at an approval gate. You approve or request changes. The conductor reports the outcome to the engine, which returns the next move. The loop repeats. -->
+
+<p><strong>初めて使うあなたにとって、これが重要な理由:</strong> 「なぜ頼んだことを
+そのままやってくれないのか」という場面のほとんどは、conductor が自由に
+動くと期待することから生じます。設計上、それはできません。stage が
+止まっているように見えるなら、engine が何かを待っているからです。
+たいていは gate でのあなたの回答か、前の stage からの不足している入力です。
+「engine がルーティングし、私が gate を通す」が身につけば、この強制は
+謎ではなくなります。</p>
+<p>アーキテクチャ全体は、後で
+<a href="../00-introduction/#how-the-orchestrator-works">Introduction</a> を読んでください。
+今はこの段落一つで十分です。</p>
+<hr />
+<h2 id="4">4 つの交通ルール<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
+<p>次の 4 つの事実は、初めての人が最も驚く振る舞いを説明します。最初の
+1 週間は頭に置いておいてください。</p>
+<h3 id="1-stage">1. stage は順番に実行され、入力がそろう前には実行されない<a class="headerlink" href="#1-stage" title="Permanent link">&para;</a></h3>
+<p>ライフサイクルは 5 つの phase、つまり <strong>Initialization → Ideation → Inception →
+Construction → Operation</strong> で構成され、その中の stage は決まった順序で実行されます。
+stage は、必要な入力が存在する前には決して実行されません。Construction は、
+あなたの scope に含まれる前の stage が必要な成果物を作り終えるまで、
+コードを書けません。これは、人が最初に体感する強制です。お役所仕事では
+ありません。まだ存在しない入力の上に積み上げることを engine が拒んでいるのです。</p>
+<p>手続きを<em>減らしたい</em>場合は、engine を迂回するのではなく、より小さい
+<strong>scope</strong> を選びます。scope は、stage 全体（ときには phase 全体）を
+最初から経路から外します。ルール 3 を参照してください。</p>
+<h3 id="2">2. 承認ゲートは意図的に止める<a class="headerlink" href="#2" title="Permanent link">&para;</a></h3>
+<p>ほとんどの stage の後、workflow は<strong>承認ゲート</strong>で停止し、あなたが
+<strong>Approve</strong> か <strong>Request Changes</strong> を選ぶのを待ちます。本当に止まっており、
+自分からは先へ進みません（自動で進む Initialization の stage と、あなたが
+有効にした場合の通常の Construction チェックポイントは例外です）。</p>
+<p>gate はあなたの制御点です。完了サマリーには、作られたものと未解決の指摘が
+表示されます。各指摘には安定した ID が付くので、後の再チェックで、同じ
+懸念が解決されたのか、未解決のままか、リスクとして受け入れられたのかが
+分かります。未解決の指摘がある状態で承認すると、受け入れ済みとして記録
+されます。これは問題なく、普通のことです。</p>
+<p>gate では、次にどうするかをあなたが選びます。承認する、変更を依頼する、
+対話モードを切り替える、別の stage へジャンプする、のいずれかです。
+<a href="../07-interaction-modes/">Interaction Modes</a> を参照してください。
+hook が実行されない場合や、チェックが agent のコマンドを拒み続ける場合は、
+gate 以外でも作業が止まることがあります。それは不具合であり、あなたの
+誤りではありません。<a href="#when-something-looks-stuck">何かが止まっているように見えるとき</a>
+を参照してください。</p>
+<h3 id="3-scope">3. 実行する量は scope で決まる — まず小さいものを選ぶ<a class="headerlink" href="#3-scope" title="Permanent link">&para;</a></h3>
+<p>フルの <code>feature</code> は、セットアップ後の 30 stage すべてを実行します。本番向けの
+機能には適切な手続きの量ですが、初めて触るには多すぎます。<strong>scope</strong>
+（<em>workflow profile</em> とも呼びます）は、手続きの量を増減する手段です。</p>
+<table>
+<thead>
+<tr>
+<th>やりたいこと</th>
+<th>使うもの</th>
+<th>stage 数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全体を最初から最後まで素早く見る</td>
+<td><code>express</code></td>
+<td>7 / 30</td>
+</tr>
+<tr>
+<td>既知のバグを 1 件直す</td>
+<td><code>bugfix</code></td>
+<td>6 / 30</td>
+</tr>
+<tr>
+<td>アイデアがそもそも実現可能か試す</td>
+<td><code>poc</code></td>
+<td>5 / 30</td>
+</tr>
+<tr>
+<td>本番向けの本格的な機能を作る</td>
+<td><code>feature</code></td>
+<td>30 / 30</td>
+</tr>
+</tbody>
+</table>
+<p>小さく始めてください。<code>poc</code> か <code>express</code> の実行なら、gate に溺れることなく
+数分でループを学べます。全一覧は <a href="../workflow-profiles/">Workflow Profiles</a>、
+depth と test strategy がそれぞれをどう調整するかは
+<a href="../05-scopes-and-depth/">Scopes, Depth, and Test Strategy</a> を参照してください。</p>
+<h3 id="4-record-dir">4. すべてが書き残される — record dir があなたの記憶<a class="headerlink" href="#4-record-dir" title="Permanent link">&para;</a></h3>
+<p>どの stage も、バージョン管理できる markdown を intent の <strong>record dir</strong> に書き込みます。</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>aidlc/spaces/&lt;space&gt;/intents/&lt;YYMMDD&gt;-&lt;label&gt;/
+</span></code></pre></div>
+<p>要件、判断、設計、コードの要約、そして完全な <code>audit/</code> の記録がすべてそこに
+あります。プロジェクトが大きくなっても AI-DLC が話の筋を見失わないのは
+このためで、何かが<em>なぜ</em>作られたのかを知りたいときに見る場所でもあります。
+全体の構成をまだ理解する必要はありません。何が起きたのか分からなくなったら、
+答えはディスク上のそのフォルダにある、とだけ覚えておいてください。
+<a href="../03-spaces-and-intents/">Spaces and Intents</a> と
+<a href="../14-artifacts-reference/">Artifacts Reference</a> を参照してください。</p>
+<hr />
+<h2 id="_1">段階を追った進め方<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p>次の 5 回の実行を順番に行ってください。1 回ごとに、新しい考え方がちょうど
+一つ加わります。Run 1〜3 では、捨てても構わない試し用のプロジェクトを
+使ってください。</p>
+<blockquote>
+<p>以下の例は Claude Code を使います。他のどの harness も同一の workflow を
+実行し、違うのはウェルカムバナーとステータスラインだけです。違いは
+<a href="../harnesses/">他の harness で実行する</a> にある各 harness の章に
+一覧があり、<a href="../02-your-first-workflow/">Your First Workflow</a> には全体に
+注釈を付けた実行例があります。</p>
+</blockquote>
+<h3 id="run-1-express-15">Run 1: 使い捨ての Express 実行（15 分）<a id="run-1-a-throwaway-express-run-15-minutes"></a><a class="headerlink" href="#run-1-express-15" title="Permanent link">&para;</a></h3>
+<p><strong>目標:</strong> 最小の手続きで、依頼 → stage → gate → 次へ、というループを一度体験する。</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>mkdir<span class="w"> </span>/tmp/aidlc-hello<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>/tmp/aidlc-hello
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>aidlc<span class="w"> </span>config<span class="w"> </span>--harness<span class="w"> </span>claude<span class="w">   </span><span class="c1"># use your harness</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>aidlc<span class="w"> </span>doctor
+</span></code></pre></div>
+<p>harness を開き、最も軽いプロファイルを実行します。</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>/aidlc express Build a CLI that converts between Celsius and Fahrenheit
+</span></code></pre></div>
+<p>何が起きるかを見てください。</p>
+<ol>
+<li><strong>Initialization は自動で実行されます。</strong> 3 つの stage が gate なしで
+   1 秒もかからずに完了します。あなたは何もしていません。ライフサイクルが
+   始まったのです。</li>
+<li><strong>経路が告知されます。</strong> <code>express</code> を指定したので、workflow はすぐに始まり、
+   実行する stage と承認ゲートの数を表示します。</li>
+<li><strong>最初の gate に当たります。</strong> stage が何かを作り、サマリーを表示して
+   停止します。これがルール 2 です。サマリーを読んでから <strong>Approve</strong> してください。</li>
+<li><strong>ループが繰り返され</strong>、実行が完了するまで続きます。</li>
+</ol>
+<p><strong>注目点:</strong> あなたは「次は要件、次は設計」と一度も指示していません。すべての
+手順は engine がルーティングし、あなたは gate に答えただけです。モデル全体が
+この 1 回の実行に詰まっています。</p>
+<h3 id="run-2-poc-scope">Run 2: 同じアイデアを <code>poc</code> で — scope で経路が変わるのを見る<a class="headerlink" href="#run-2-poc-scope" title="Permanent link">&para;</a></h3>
+<p><strong>目標:</strong> 手続きの量を決めるのはスキップではなく scope だと自分で確かめる。</p>
+<p>新しい試し用フォルダで（Run 1 と同じく、先にそこで
+<code>aidlc config --harness &lt;your harness&gt;</code> を実行します）、同じ種類の依頼を
+概念実証として実行します。</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>/aidlc poc Build a CLI that converts between Celsius and Fahrenheit
+</span></code></pre></div>
+<p>Run 1 と比べてください。<code>poc</code> は scope の経路が違うため、実行される stage の
+組み合わせが異なります。プロファイルを変えることで、<em>どれだけ</em>行われるかを
+変えたのです。手で何かをスキップしたのではなく、engine が別の経路を
+計画しました。これはルール 3 を具体化したものです。各プロファイルにどの
+stage が含まれるかは、
+<a href="../05-scopes-and-depth/#stage-by-scope-matrix">stage と scope の対応表</a> で
+確認してください。</p>
+<h3 id="run-3-gate">Run 3: gate で変更を依頼する — 制御点を体感する<a class="headerlink" href="#run-3-gate" title="Permanent link">&para;</a></h3>
+<p><strong>目標:</strong> gate は形式的な承認印ではなく、両方向に開く扉だと知る。</p>
+<p>もう一度小さな <code>poc</code> 実行を始めます（<code>poc</code> は reviewer が付く Intent Capture を
+実行します。<code>express</code> は reviewer を無効にします）。最初の stage の gate で、
+承認する代わりに <strong>Request Changes</strong> を選び、具体的な指示を一つ出します
+（例えば「成功基準に目標日が必要」）。conductor がその成果物に戻り、修正して、
+gate を再び提示する様子を見てください。</p>
+<p><strong>注目点:</strong> reviewer が指摘を出していた場合、その ID は再チェックをまたいで
+変わらないので、同じ項目が未解決から解決済みに移るのが分かります。どちらの
+場合も、conductor は成果物を修正して gate を再提示します。自分でファイルを
+編集せずに舵を取る方法がこれです。試し終えたら、承認して最後まで進めて
+ください。stage の途中で切り替えられる Guide Me / Edit File / Chat の
+各モードは <a href="../07-interaction-modes/">Interaction Modes</a> を参照してください。</p>
+<h3 id="run-4-record-dir">Run 4: record dir を調べる — ディスク上で「なぜ」を見つける<a class="headerlink" href="#run-4-record-dir" title="Permanent link">&para;</a></h3>
+<p><strong>目標:</strong> workflow と、それが残す成果物を結び付ける。</p>
+<p>Run 3 が完了したら、intent の record dir を開きます。</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>ls<span class="w"> </span>aidlc/spaces/default/intents/
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="c1"># open the newest &lt;YYMMDD&gt;-&lt;label&gt;/ folder</span>
+</span></code></pre></div>
+<p><code>aidlc-state.md</code>（実行した stage は <code>[x]</code>、scope から除外されたものは <code>[S]</code>）を
+読み、scope が実行した phase のフォルダ（例えば <code>inception/</code>）にある成果物に
+ざっと目を通してください。<code>audit/</code> のシャードを一つ開くと、判断がタイムスタンプ
+付きで記録されているのが分かります。これがルール 4 です。record dir は、
+成長するプロジェクトの一貫性を保つ永続的な記憶です。
+<a href="../10-state-and-audit/">State and Audit</a> と
+<a href="../14-artifacts-reference/">Artifacts Reference</a> を参照してください。</p>
+<h3 id="run-5-feature">Run 5: 実際のコードで本物の <code>feature</code><a class="headerlink" href="#run-5-feature" title="Permanent link">&para;</a></h3>
+<p><strong>目標:</strong> 本当に大事な仕事で、すべてを組み合わせる。</p>
+<p>実際のプロジェクトで、次を実行します。</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>/aidlc feature &lt;describe the feature you want&gt;
+</span></code></pre></div>
+<p>これはライフサイクル全体を実行します。初回は量が多く感じられるでしょうが、
+本番向けの機能にはそれだけの手続きが見合います。ただ、あなたはもう全体の形を
+知っています。engine がルーティングし、phase は順番に実行され、gate が
+制御点で、規模は scope で決まり、すべての判断は record dir に残ります。
+この実行と並行して、gate ごとの解説がある
+<a href="../02-your-first-workflow/">Your First Workflow</a> をたどり、何かが止まって
+見えたらすぐに <a href="../15-troubleshooting/">Troubleshooting</a> を頼ってください。</p>
+<hr />
+<h2 id="_2">何かが止まっているように見えるとき<a id="when-something-looks-stuck"></a><a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p>初めての人は、たいてい次のどれかに当たります。ほとんどは workflow が設計
+どおりに動いている状態で、最後の行だけが不具合です。</p>
+<table>
+<thead>
+<tr>
+<th>症状</th>
+<th>実際に起きていること</th>
+<th>対処</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>「止まったまま続きをやらない」</td>
+<td>承認ゲートにいる（ルール 2）。</td>
+<td>サマリーを読み、<strong>Approve</strong> か <strong>Request Changes</strong> で答える。</td>
+</tr>
+<tr>
+<td>「コードをすぐ書いてくれない」</td>
+<td>Construction には前の phase からの入力が必要（ルール 1）。</td>
+<td>前の stage を実行させるか、小さい scope を選ぶ。</td>
+</tr>
+<tr>
+<td>「手順が多すぎる」</td>
+<td>scope がタスクの必要量より大きい（ルール 3）。</td>
+<td><code>express</code>、<code>poc</code>、<code>bugfix</code> のいずれかでやり直す。</td>
+</tr>
+<tr>
+<td>「質問が多すぎる」</td>
+<td>各 stage の質問数は depth で決まり、既定値は scope が選ぶ。</td>
+<td><code>/aidlc --depth minimal</code> と入力する（stage ごとに約 2〜4 問）。</td>
+</tr>
+<tr>
+<td>「今どの stage にいるのか」</td>
+<td>ステータスライン / 進捗行に表示される。</td>
+<td>Claude Code では、有効にしていれば（<code>/aidlc --statusline on</code>）AI-DLC のステータスラインを読む。他の環境では <code>/aidlc --status</code>（Codex では <code>$aidlc --status</code>）を実行する。</td>
+</tr>
+<tr>
+<td>「あの判断はどこへ行った」</td>
+<td>record dir にある（ルール 4）。</td>
+<td><code>aidlc/spaces/&lt;space&gt;/intents/&lt;...&gt;/</code> とその <code>audit/</code> シャードを開く。</td>
+</tr>
+<tr>
+<td>「agent が実行するコマンドがすべて拒否される」、または同じ手順が繰り返される。</td>
+<td>workflow より下の層で失敗している。hook が動いていないか、チェックが誤って拒否している。</td>
+<td>agent を止め、自分のターミナルで <code>aidlc doctor --export</code> を実行し、<a href="../facilitator-guide/#recovery-playbook">復旧手順</a> に従う。</td>
+</tr>
+</tbody>
+</table>
+<p>セットアップ、hook、provider、trust、古い状態の問題は、プロジェクトルートで
+<code>aidlc doctor</code> を実行してください。対処用のコマンドを示してくれます。その上で
+<a href="../15-troubleshooting/">Troubleshooting</a> を参照してください。</p>
+<hr />
+<h2 id="_3">オンボーディングのチェックリスト<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> engine と conductor の分担を 1 文で説明できる。</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>express</code> 実行を完了し、gate に答えただけだった。</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 同じアイデアを別の scope で実行し、経路が変わるのを確認した。</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> gate で <strong>Request Changes</strong> を使い、conductor が修正して再提示するのを見た。</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> record dir で要件、判断、audit シャードを見つけた。</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 本物の <code>feature</code> を最後まで実行した。</li>
+</ul>
+<p>すべてにチェックが付けば、決定論的な強制は摩擦ではなく予測可能性として
+読めるようになるはずです。それが狙いです。</p>
+<hr />
+<h2 id="_4">次のステップ<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../02-your-first-workflow/">Your First Workflow</a> — 全体に注釈を付けた feature 実行</li>
+<li><a href="../workflow-profiles/">Workflow Profiles</a> — すべての scope と使いどころ</li>
+<li><a href="../04-phases-and-stages/">Phases and Stages</a> — 5 phase、33 stage の全体図</li>
+<li><a href="../07-interaction-modes/">Interaction Modes</a> — Guide Me、Edit File、Chat、gate</li>
+<li><a href="../03-spaces-and-intents/">Spaces and Intents</a> — workspace が複数の実行を保持する仕組み</li>
+<li><a href="../glossary/">Glossary</a> — すべての用語の定義</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  ページトップへ戻る
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="フッター" >
+        
+          
+          <a href="../harnesses/opencode/" class="md-footer__link md-footer__link--prev" aria-label="前: opencode での AI-DLC">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                前
+              </span>
+              <div class="md-ellipsis">
+                opencode での AI-DLC
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../workflow-profiles/" class="md-footer__link md-footer__link--next" aria-label="次: Workflow Profiles">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                次
+              </span>
+              <div class="md-ellipsis">
+                Workflow Profiles
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["content.code.copy","content.footnote.tooltips","content.tabs.link","content.tooltips","navigation.footer","navigation.indexes","navigation.instant","navigation.sections","navigation.top","navigation.tracking","search.highlight","search.suggest","toc.follow"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"コピーしました","clipboard.copy":"クリップボードへコピー","clipboard.error":"Could not copy to clipboard","search.result.more.one":"このページ内にもう1件見つかりました","search.result.more.other":"このページ内にあと#件見つかりました","search.result.none":"何も見つかりませんでした","search.result.one":"1件見つかりました","search.result.other":"#件見つかりました","search.result.placeholder":"検索キーワードを入力してください","search.result.term.missing":"検索に含まれない","select.version":"バージョン切り替え"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.6e080b7b.min.js"></script>
+      
+      
+    
+  </body>
+</html>

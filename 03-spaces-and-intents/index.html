@@ -1,0 +1,3122 @@
+
+
+
+<!doctype html>
+<html lang="ja" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="awslabs&#x2f;aidlc-workflows の docs&#x2f;guide 非公式日本語訳">
+      
+      
+        <meta name="author" content="abekoh">
+      
+      
+      
+      
+      
+        <link rel="prev" href="../02-your-first-workflow/">
+      
+      
+        <link rel="next" href="../04-phases-and-stages/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.6">
+    
+    
+      
+        <title>Spaces と Intents - AI-DLC ガイド（日本語訳）</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.66234c7e.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        コンテンツにスキップ
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="ヘッダー">
+    <a href="./.." title="AI-DLC ガイド（日本語訳）" class="md-header__button md-logo" aria-label="AI-DLC ガイド（日本語訳）" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">ナビゲーション</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            AI-DLC ガイド（日本語訳）
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Spaces と Intents
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">検索</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="検索">
+  <button type="button" class="md-search__button">
+    検索
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/abekoh/aidlc-workflows" title="リポジトリへ" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    abekoh/aidlc-workflows
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="ナビゲーション" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="AI-DLC ガイド（日本語訳）" class="md-nav__button md-logo" aria-label="AI-DLC ガイド（日本語訳）" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    AI-DLC ガイド（日本語訳）
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/abekoh/aidlc-workflows" title="リポジトリへ" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    abekoh/aidlc-workflows
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ホーム
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../00-introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  はじめに
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  はじめに
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-your-first-workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  最初の workflow
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Spaces と Intents
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Spaces と Intents
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-workspace" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1 つの workspace を、取り組んでいる内容で整理する
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#intent-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Intent — 作業ごとに 1 つ
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Intent — 作業ごとに 1 つ">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2 つ目の作業を始める
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#intent" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        intent を切り替える
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1 つのチェックアウトでの同時セッション
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#space-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Space — チームごとに 1 つ
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Space — チームごとに 1 つ">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#space" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        今どの space にいるかを知る
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aidlc" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>aidlc/</code> の置き場所<a ></a>
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="aidlc&#x2f; の置き場所">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1 つのリポジトリ、またはモノレポ
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1-aidlc" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1 つの <code>aidlc/</code> の横に複数のリポジトリ
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        どのレイアウトを選ぶか
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-intent" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1 つの intent で複数のリポジトリ<a ></a>
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1 つの intent で複数のリポジトリ">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#manifest" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        リポジトリの組を宣言する（任意の manifest）<a ></a>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        引き継がれるものと引き継がれないもの<a ></a>
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="引き継がれるものと引き継がれないもの">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        多数のプロジェクトのための標準
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        コミットするものとしないもの<a ></a>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        次のステップ
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-phases-and-stages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Phases と Stages
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-1-interactive-composer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Interactive Composer
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-scopes-and-depth/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  scope、depth、test strategy
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-interaction-modes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  対話モード
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-knowledge/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  knowledge
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09-rules-and-the-learning-loop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  rule と learning loop
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10-state-and-audit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  state の追跡と監査証跡
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11-session-management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  セッション管理
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../12-cli-commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  CLI コマンド
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../13-customization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  カスタマイズ
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../14-artifacts-reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  成果物リファレンス
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../15-troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  トラブルシューティング
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../16-worked-examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  実例
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../17-skills/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Skill と runner コマンド
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../18-install-and-lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  インストールとライフサイクル
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_22" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../agents/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  エージェント
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_22" id="__nav_22_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_22_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_22">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  エージェント
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agents/architect-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Architect Agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agents/aws-platform-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  AWS Platform Agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agents/compliance-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Compliance Agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agents/delivery-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Delivery Agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agents/design-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Design Agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agents/developer-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Developer Agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agents/devsecops-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  DevSecOps Agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agents/operations-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Operations Agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agents/pipeline-deploy-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Pipeline & Deploy Agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agents/product-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Product Agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agents/quality-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Quality Agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../facilitator-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ファシリテーターガイド
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  用語集
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_25" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../harnesses/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ハーネス
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_25" id="__nav_25_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_25_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_25">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  ハーネス
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../harnesses/codex-cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Codex CLI での AI-DLC
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../harnesses/copilot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  GitHub Copilot（CLI + VS Code）での AI-DLC
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../harnesses/cursor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Cursor での AI-DLC
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../harnesses/kiro-cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Kiro CLI で AI-DLC を実行する
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../harnesses/kiro-ide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Kiro IDE と Kiro CLI で AI-DLC を実行する
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../harnesses/kiro/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Kiro で AI-DLC を実行する<a id="running-ai-dlc-on-kiro"></a>
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../harnesses/opencode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  opencode での AI-DLC
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../onboarding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  オンボーディング: 最初の 1 週間のガイド
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../workflow-profiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Workflow Profiles
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../workshop-mode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  マルチチーム Construction と Workshop Mode
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_29" >
+        
+          
+          <label class="md-nav__link" for="__nav_29" id="__nav_29_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  入力ドキュメント作成
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_29_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_29">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  入力ドキュメント作成
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../writing-inputs/technical-environment-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  技術環境文書の書き方
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../writing-inputs/vision-document-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ビジョン文書の書き方
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-workspace" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1 つの workspace を、取り組んでいる内容で整理する
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#intent-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Intent — 作業ごとに 1 つ
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Intent — 作業ごとに 1 つ">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2 つ目の作業を始める
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#intent" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        intent を切り替える
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1 つのチェックアウトでの同時セッション
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#space-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Space — チームごとに 1 つ
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Space — チームごとに 1 つ">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#space" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        今どの space にいるかを知る
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#aidlc" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>aidlc/</code> の置き場所<a ></a>
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="aidlc&#x2f; の置き場所">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1 つのリポジトリ、またはモノレポ
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1-aidlc" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1 つの <code>aidlc/</code> の横に複数のリポジトリ
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        どのレイアウトを選ぶか
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-intent" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1 つの intent で複数のリポジトリ<a ></a>
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1 つの intent で複数のリポジトリ">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#manifest" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        リポジトリの組を宣言する（任意の manifest）<a ></a>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        引き継がれるものと引き継がれないもの<a ></a>
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="引き継がれるものと引き継がれないもの">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        多数のプロジェクトのための標準
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        コミットするものとしないもの<a ></a>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        次のステップ
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+  
+
+
+<h1 id="spaces-intents">Spaces と Intents<a class="headerlink" href="#spaces-intents" title="Permanent link">&para;</a></h1>
+<p><a href="../02-your-first-workflow/">最初の workflow</a> では、1 回の実行を最初から最後まで
+追いました。しかし実際の仕事が一度に 1 つだけということはまれです。進行中の機能があるところに
+緊急のバグが入り、2 つ目のチームがリポジトリを共有します。この章では、AI-DLC が
+<strong>多数の</strong>作業を <strong>1 つの</strong>場所（<em>workspace</em>）でどう整理するか、そしてそこを
+移動するための 2 つの概念、<strong>space</strong> と <strong>intent</strong> を説明します。</p>
+<p>手短に言うと、<strong>intent</strong> は 1 つの作業（ライフサイクルの 1 回の実行）で、
+<strong>space</strong> は 1 つのチームの intent、knowledge、practice の世界です。ほとんどの人は
+単一の space（<code>default</code> と呼びます）で作業し、space を意識することはありません。
+intent を開始して切り替えるだけです。この章の残りでは、その仕組みと、すべてが
+どこにあるかを説明します。</p>
+<hr />
+<h2 id="1-workspace">1 つの workspace を、取り組んでいる内容で整理する<a class="headerlink" href="#1-workspace" title="Permanent link">&para;</a></h2>
+<p><code>aidlc config</code> を実行すると、選んだ engine が harness 独自のディレクトリ
+（Claude Code では <code>.claude/</code>、Kiro では <code>.kiro/</code>、Codex では <code>.codex/</code>、
+Cursor では <code>.cursor/</code>、opencode と GitHub Copilot では <code>.aidlc/</code>）に投影され、
+加えてその harness 自身が読むフォルダー（Codex の <code>.agents/skills/</code>、
+opencode の <code>.opencode/</code>、GitHub Copilot の <code>.github/</code>）も作られます。レイアウトのうち
+harness によって異なるのはこれらの部分<em>だけ</em>です。以後、AI-DLC が生み出すものはすべて
+プロジェクトのルートにある 1 つの中立な <code>aidlc/</code> ディレクトリに置かれます。
+どの harness で実行しているかではなく、<em>何に取り組んでいるか</em>で整理されます。
+見るのは <code>aidlc/</code> で、engine ディレクトリを開く必要はありません。</p>
+<p>次は、2 つのチームといくつかの進行中の intent がある完全な workspace です
+（engine ディレクトリは <code>.claude/</code> と表記しています。該当する harness では
+<code>.kiro/</code> や <code>.codex/</code> と読み替えてください）。上から下へ読んでください。これが
+この章の残りの土台になるメンタルモデルです。</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>my-project/
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>│
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>├── .claude/                      THE ENGINE — tools, hooks, skills, agents.
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>│                                 (or .kiro/ / .codex/ — the one harness-specific dir)
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>│                                 You never browse this; it just runs /aidlc.
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>│
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>├── aidlc/                        EVERYTHING AI-DLC — neutral, browsable, committed to git
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>│   ├── active-space              ← cursor: which space you're in (gitignored, per-user)
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>│   └── spaces/
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>│       ├── default/              ★ the only space most people ever see
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>│       │   ├── memory/           THE METHOD — how this team works (committed)
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>│       │   │   ├── org.md          framework defaults
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>│       │   │   ├── team.md         your team's practices  (adds to org)
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>│       │   │   ├── project.md      project-specific practices (adds to org and team)
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>│       │   │   ├── phases/         phase-scoped rules
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>│       │   │   └── templates/      your output-format overrides, one per artifact
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>│       │   │
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>│       │   ├── knowledge/        DOMAIN KNOWLEDGE — standards an agent reads (committed)
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>│       │   │   │                   free-form; empty until you add files
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>│       │   │   ├── documents/      YOUR ORIGINALS — PDFs, Word, Markdown (you own this)
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>│       │   │   │                     nest them however you like; never reorganised
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>│       │   │   └── documentkb/     THE CATALOG — derived from documents/ (tool-owned)
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>│       │   │       ├── index.json     every indexed document, with its state
+</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>│       │   │       └── &lt;doc-id&gt;/      metadata.json + extracted content.md
+</span><span id="__span-0-25"><a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>│       │   ├── codekb/           CODE KNOWLEDGE — what each repo is (committed, per-repo)
+</span><span id="__span-0-26"><a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>│       │   │   └── &lt;repo&gt;/          architecture, component inventory, freshness marker
+</span><span id="__span-0-27"><a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>│       │   │
+</span><span id="__span-0-28"><a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>│       │   └── intents/          THE RECORD — one subdir per piece of work
+</span><span id="__span-0-29"><a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>│       │       ├── active-intent   ← cursor: which intent is current (gitignored)
+</span><span id="__span-0-30"><a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>│       │       ├── intents.json    the registry: every intent + its scope/repos/status
+</span><span id="__span-0-31"><a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>│       │       ├── 260620-inventory-api/        ✓ a completed intent
+</span><span id="__span-0-32"><a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a>│       │       └── 260624-export-bug/           ◷ an in-flight intent
+</span><span id="__span-0-33"><a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>│       │           ├── aidlc-state.md             where this intent is in the lifecycle
+</span><span id="__span-0-34"><a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a>│       │           ├── audit/                     the decision trail
+</span><span id="__span-0-35"><a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a>│       │           └── inception/requirements-analysis/requirements.md   …artifacts
+</span><span id="__span-0-36"><a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a>│       │
+</span><span id="__span-0-37"><a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a>│       └── payments-team/        another SPACE (another team) — identical shape
+</span><span id="__span-0-38"><a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a>│           └── memory/  knowledge/  codekb/  intents/
+</span><span id="__span-0-39"><a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a>│
+</span><span id="__span-0-40"><a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a>├── repo-a/                       YOUR CODE REPOS live as siblings (each its own git)
+</span><span id="__span-0-41"><a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a>└── repo-b/                       an intent can span more than one
+</span></code></pre></div>
+<p>このツリーは、複数のコードリポジトリを持つプロジェクトを示しています。リポジトリが 1 つの
+プロジェクトは、リポジトリそのものが workspace になる同じ形です
+（<a href="#where-aidlc-lives"><code>aidlc/</code> の置き場所</a>）。</p>
+<p>このツリーから取り上げるべき点は 3 つです。これが考え方のすべてです。</p>
+<ul>
+<li><strong><code>aidlc/spaces/&lt;space&gt;/</code></strong> は 1 つのチームの自己完結した世界です。method
+  （<code>memory/</code>）、knowledge、コード knowledge、すべての intent の記録を持ちます。
+  <code>spaces/default/</code> は最初から用意され、一人の開発者や単一のチームであれば、
+  その先を見ることはありません。</li>
+<li><strong><code>intents/&lt;YYMMDD&gt;-&lt;label&gt;/</code></strong> は 1 つの作業で、
+  <a href="../02-your-first-workflow/">最初の workflow</a> で埋まっていった実行ごとの記録です。
+  <code>&lt;YYMMDD&gt;</code> は記録が時系列に並ぶようにするための短い UTC 日付で、<code>&lt;label&gt;</code> は短く
+  人が読める名前です。識別そのものはディレクトリ名ではなくレジストリ内の UUIDv7 が担うので、
+  同じ日に同じ label を持つ 2 つの intent も区別されます。</li>
+<li><strong>2 つのカーソル</strong>（<code>active-space</code> と <code>active-intent</code>）は、<em>今どこにいるか</em>を記録します。
+  ユーザーごと（gitignore 対象）なので、2 人のチームメイトは共有ファイルを奪い合うことなく、
+  同時に別々の intent にいられます。</li>
+</ul>
+<blockquote>
+<p><strong>古いバージョンからのアップグレードですか。</strong> 以前のリリースは、プロジェクトの
+ルートにある 1 つの平坦なディレクトリに単一の workflow を保持し、新しい実行が上書きして
+いました。workspace モデルはこれを上記の intent ごとの record dir に置き換えるため、
+ほかを潰すことなく多くの作業を並べて保持できます。</p>
+</blockquote>
+<hr />
+<h2 id="intent-1">Intent — 作業ごとに 1 つ<a class="headerlink" href="#intent-1" title="Permanent link">&para;</a></h2>
+<p><strong>intent</strong> は、1 つのタスクに絞った AI-DLC ライフサイクルの 1 回の実行です。
+各 intent は、space の <code>intents.json</code> レジストリの 1 行（<code>{uuid, slug, dirName,
+scope, repos, status}</code>）と、その実行の state、監査証跡、成果物を保持する
+<strong>record dir</strong> を持ちます。チームが 1 つの Unit を構築する場合は、その行を自身の
+record dir に <code>aidlc-intent.json</code> として保持するので、1 つの space で同時に始めた
+2 つのビルドがファイルを共有することはありません（<a href="../workshop-mode/#take-a-unit-as-your-teams-own-work">Unit を引き受ける</a>）。<code>uuid</code>（UUIDv7）は衝突しない正式な
+識別子で、<code>dirName</code> は人が読める record dir 名をそのまま記録します。
+手作業の編集で末尾のカンマ、コメント、BOM が残っても、すべての行として読み取られます。
+何も読み取れない一覧が上書きされることはありません。次の新しい作業が始まると、
+そのバイト列を <code>intents.json.unreadable-&lt;UTC time&gt;</code> として新しい一覧の隣に残し、
+一度だけ知らせます。</p>
+<p>行の <code>status</code> は intent のライフサイクルです。作成時から <code>in-flight</code>、
+対象内の最後の gate が閉じると <code>complete</code>、完了させない作業を引退させるか
+完了した作業を隠すと <code>archived</code> です（<code>/aidlc intent archive
+&lt;name&gt;</code>）。アーカイブは何も削除しません。record dir、監査証跡、Bolt の worktree は
+そのまま残り、デフォルトの一覧にその行が表示されなくなるだけです
+（<code>/aidlc intent list --all</code> では表示されます）。<code>/aidlc intent unarchive &lt;name&gt;</code> で、
+進行中か完了かを含めて元の状態に戻ります。アーカイブした作業がもう不要になったら、
+<code>/aidlc intent delete &lt;name&gt;</code> でプロジェクトから取り除き、git で復元できるかを知らせます。</p>
+<p>intent を作る専用のコマンドはありません。作業を初めて説明すると、agent がその plan を
+提案します。</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>/aidlc Build a REST API for inventory management
+</span></code></pre></div>
+<p>plan を確認すると、AI-DLC は intent とその record dir を作成し（
+<a href="../01-getting-started/">はじめに</a>の実行例では
+<code>aidlc/spaces/default/intents/261013-inventory-rest-api/</code>）、それを active な
+intent にして、前の章と同じように最初の stage を開始します。</p>
+<h3 id="2">2 つ目の作業を始める<a class="headerlink" href="#2" title="Permanent link">&para;</a></h3>
+<p>ここが workspace の本領です。機能の開発中に、無関係なバグの対応が必要になったと
+します。何かをアーカイブしたり init コマンドを実行したりする必要はなく、
+新しい作業を説明するだけです。</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>/aidlc Fix the timeout on the export endpoint
+</span></code></pre></div>
+<p>すでに active な intent がある場合、AI-DLC は、これが現在の機能の続きではなく
+<em>新しい無関係な</em>作業かもしれないと認識し、最初の intent と並行して 2 つ目の intent を
+開始する前に<strong>尋ねます</strong>。</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a> New request
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a> Work is already in progress on: "Build a REST API for inventory management". You said: "Fix the
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a> timeout on the export endpoint". What should I do?
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a> &gt; 1. Part of the active work
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>      Continue the current workflow
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>   2. Separate new piece of work
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>      Set it up alongside the current one as "bugfix" work (6 stages, 6 approval gates) without changing it
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>   3. Reshape the active work
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>      Change how the remaining plan is shaped
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>   4. Type something.
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>   5. Chat about this
+</span></code></pre></div>
+<ul>
+<li><strong>2</strong> を選ぶと、AI-DLC は最初の intent の隣に、その選択肢に示された plan と
+  規模で 2 つ目の intent を作成します（ここでは agent が <code>bugfix</code> を提案しました）。
+  選択肢に plan が示されていない場合は、次に新しい作業の plan を選びます。この実行では
+  agent は次のように述べました。「I've set up the export timeout fix as a separate piece of
+  work using the bug-fix plan, and it's waiting at Requirements Analysis. Your
+  inventory API work is unchanged at the feasibility stage.」最初の intent の
+  record dir、state、進捗は、離れた時点のまま保たれます。</li>
+<li><strong>1</strong> を選ぶと、AI-DLC はあなたのメッセージを active な intent の一部として扱います。</li>
+<li><strong>3</strong> を選ぶと、AI-DLC は active な intent の残りの plan をどう組み直すかを
+  あなたと一緒に考えます。</li>
+</ul>
+<p>作業を続けてほしいとだけ伝える場合（<code>/aidlc carry on</code>、「proceed」、「keep
+going」など、自分の言葉で）は何も尋ねません。AI-DLC は言葉を読み取って active な
+作業を続けます。作業の現状を尋ねる場合（<code>/aidlc how far along are
+we?</code> など）も同様で、AI-DLC は status をもとに質問に答えます。プロジェクトに作業が
+あるのにまだ何も選択されていない場合は、どれを引き継ぐかを尋ねます。言葉で作業を
+指定すると（<code>/aidlc continue auth</code>）、その作業を引き継いですぐに続けます。</p>
+<p>新しい作業と一緒に入力した設定は、選んだ作業に適用されます。
+<code>/aidlc --depth minimal --learnings off Fix the timeout on the export endpoint</code>
+は同じ質問をします。<strong>2</strong> を選べば新しい intent がその depth と learnings オフで始まり、
+<strong>1</strong> か <strong>3</strong> を選べば active な intent に適用されます（<strong>3</strong> では plan を組み直す前に
+適用されます）。この方法で下げた Guard Policy も選んだ作業に適用され、AI-DLC は
+一度だけそれを伝えます。チームが Guard Policy を strict に固定している場合、
+新しい intent は strict で作成されます。plan の名前を先に指定すると
+（<code>/aidlc bugfix Fix the timeout</code>）、その plan を提案して同じ質問をします。
+plan の名前があなた自身の最初の言葉でもある場合（<code>classic car rental website</code>）、
+アシスタントはどちらの意味かを読み取り、一度尋ねることがあるので、
+選んでいない plan のためにあなたの言葉が消費されることはありません。
+active な intent と異なる scope を説明付きで入力した場合
+（<code>/aidlc --scope express "add a health endpoint"</code>）も同様で、新しい作業が先に示されます。
+<strong>1</strong> を選べば説明をもとに新しい express の作業が始まり、active な intent はそのまま残ります。
+<strong>2</strong> を選べば active な intent が express に変わります。
+説明なしの <code>--scope</code>（<code>/aidlc --scope express</code>）は、尋ねずに active な intent の
+scope を変更します。別の plan の名前だけを入力した場合（<code>/aidlc workshop</code>）は、
+その plan で新しい作業を始める意味かもしれないし、active な intent をそれに移す意味かも
+しれません。アシスタントはどちらかを読み取り、判断できない場合は一度尋ねます。
+その plan で新しい作業を始める場合は、何かを始める前に作業の目的を尋ねます。</p>
+<p>AI-DLC は尋ねずに 2 つ目の intent を作ることはありません。プロンプトが本当に現在の作業の
+続き（gate への回答、要件の訂正など）であれば、active な intent にとどまります。
+この提案が現れるのは、作業が明らかに別のものである場合だけです。</p>
+<h3 id="intent">intent を切り替える<a class="headerlink" href="#intent" title="Permanent link">&para;</a></h3>
+<p>space 内の intent を一覧表示し、名前（slug）を指定して切り替えます。同じ実行例で、
+エクスポートの修正が active な状態からの例です。</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>&gt; /aidlc intent
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>Intents in space "default":
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>  261013-inventory-rest-api  [in-flight]
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>* 261013-export-timeout-fix  [in-flight]
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>&gt; /aidlc intent inventory-rest-api
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>Now working on inventory-rest-api. You were on export-timeout-fix: /aidlc intent export-timeout-fix goes back.
+</span></code></pre></div>
+<p><code>*</code> は active な intent を示します。</p>
+<p>切り替えると、呼び出したセッションの binding が更新され、<code>active-intent</code> カーソルにも
+書き込まれます。そのセッションの次の <code>/aidlc</code> は、止まった場所（同じ stage、同じ state、
+同じ監査証跡）から intent を再開します。いくつの intent でも同時に抱えて自由に行き来でき、
+それぞれは独立した実行です。</p>
+<blockquote>
+<p>引数なしの <code>/aidlc intent</code> は読み取り専用で、一覧を表示するだけです。機械可読な出力には
+<code>--json</code> を追加します。フラグの全一覧は <a href="../12-cli-commands/">CLI コマンド</a>を
+参照してください。</p>
+</blockquote>
+<h3 id="1">1 つのチェックアウトでの同時セッション<a class="headerlink" href="#1" title="Permanent link">&para;</a></h3>
+<p>稼働中の各セッションは、マシンローカルな binding を
+<code>aidlc/.aidlc-engine/sessions/&lt;session-id&gt;.binding.json</code> に保持します。binding はその
+セッションの space と intent を記録するので、別のターミナルや IDE ウィンドウが共有カーソルを
+動かしても、このセッションの workflow が黙って移ることはありません。</p>
+<p>binding は intent がどう選ばれたかも記録します。記録を見つけることと、それに参加することは
+同じではありません。チームメイトの intent の記録はコミットされているが、あなたの
+<code>active-intent</code> カーソルはない、というまっさらなクローンでは、唯一の記録が解決されても、
+どのセッションも参加していません。最初の <code>/aidlc</code> がどの intent で作業するかを尋ね、
+セッションが <code>/aidlc intent &lt;slug&gt;</code> を実行する（または自分の intent を作成する）か、
+このマシンがその記録を選ぶ（別のチャットやターミナルから、<code>active-intent</code> カーソルが
+その記録を指す）まで、AI-DLC の hook はその記録に触れません。選ばれると、そのチャットは
+次のターンで、選択後に開いたチャットと同じように黙って参加します。参加していないチャットに
+入力した内容も、intent の記録の外にある、そのチャット自身のメッセージ記録に保持されます。
+以前のバージョンが bind したセッションは、カーソルが同じ記録を指していればその intent の
+作業を続けます。そうでなければ、その intent への再 bind が提案されます。以前のバージョンが
+stamp だけして bind していないセッションは、再開時に stamp に従うので、アップグレードを
+またいで開いたままのチャットは自分の intent を続けます。
+AI-DLC の worktree コマンドを使わずに作った素の <code>git worktree</code>（またはホストがチャットごとに
+作るもの）は独自のカーソルを持たずに始まるため、このマシンのメインのチェックアウトが持つ
+カーソルを読みます。メインのチェックアウトがいる space を開き、worktree にその intent の
+記録があれば intent も開くので、そこのチャットは次の段落のとおりその作業に就きます。
+worktree で intent を切り替えると独自の intent カーソルができ、以後メインのチェックアウトの
+カーソルは影響しません。就いている intent をアーカイブすると、メインのチェックアウトと
+同様に、そこでもその intent は解決されなくなります。メインのチェックアウトにもカーソルが
+ない場合は、<code>/aidlc intent &lt;slug&gt;</code> で intent を選びます。このマシンで claim した Unit は、
+その Unit の intent に数えます。Unit の participant マーカーはチェックアウト全体のもので
+intent を指さないため、特定の記録への参加には数えません。</p>
+<p>カーソルが作業を指している間に開いたチャットは、その作業に就きます。そこでの <code>/aidlc</code> は、
+何も尋ねずに現状から作業を続けます。Claude Code、Codex CLI、Kiro CLI (V2)、opencode では、
+その作業の検査（Code Generation 中の Plan Approval、レビューの凍結）は、チャットが
+そこで最初の AI-DLC の操作（<code>/aidlc</code>、回答、依頼したレビュー、設定の変更）をした
+時点からチャットに適用されます。そのため、別の用事で同じフォルダーに開いたチャットは、
+workflow のないフォルダーと同じように依頼を実行します。Cursor、GitHub Copilot、
+Kiro（Kiro IDE、または <code>kiro-cli --v3</code> で起動した Kiro CLI）では、コマンドがどのチャットで
+実行されているかを AI-DLC に伝えられないため、検査は最初からチャットに適用されます。
+AI-DLC がその作業のために作った worktree や、このマシンで claim した Unit は、
+どのホストでも最初からチャットに適用されます。</p>
+<p>セッションの識別は、次の順序で決まります。</p>
+<ol>
+<li>hook に渡されるホストのセッション id。</li>
+<li>harness プロセスから引き継いだ有効な <code>AIDLC_SESSION_OVERRIDE</code>、または
+   AI-DLC の opencode plugin がチャットで実行する各シェルコマンドに与えるもの
+   （opencode の <code>shell.env</code> hook）。これにより、1 つの opencode ウィンドウの 2 つの
+   チャットはそれぞれ自分の作業を操作します。</li>
+<li>agent 自身のシェルでホストが指し示すチャット: Codex の <code>CODEX_THREAD_ID</code>、
+   <code>CLAUDE_PID</code> が指すプロセスが生きている間の Claude Code の <code>CLAUDE_CODE_SESSION_ID</code>、
+   または Kiro CLI の <code>KIRO_SESSION_ID</code>。チャット終了後も開いたままのシェルには変数が
+   残るため、Claude Code の id はそのチャットのプロセスが生きている間だけ読み、
+   pid が終了しているか存在しなければ読みません。唯一の例外は Linux の Claude Code の
+   サンドボックスで、実行するコマンドからそのプロセスを隠します。サンドボックスとして
+   マークされたコマンド（<code>SANDBOX_RUNTIME=1</code>）は、プロセスが見つからなくても、
+   Claude Code 自身のそのチャットの記録（設定フォルダーの <code>sessions/&lt;pid&gt;.json</code>）が
+   残っていれば id を読みます。Kiro CLI はシェルに pid を入れないため、Codex と同様に
+   id 単独で成立します。ほかの harness はそこでチャットを指し示しません。</li>
+<li>最も近い、生きている PID の祖先エントリー。</li>
+<li>セッション識別なし。</li>
+</ol>
+<p>この方法で見つかった id と、すべての hook ペイロードのセッション id は、チャットや作業の
+記録を読む前に、1 つの関門を通ります。ヘルパー自身の id（生成された Codex agent や
+レビュースレッド、Kiro CLI の委任、Copilot の subagent のもの）は、それが属するチャットに
+対応付けられます。adapter が、両方を示す最初の hook ペイロードからその組を記録します。
+これは engine が自力では知り得ない唯一の事実です。次にそのチャットの binding を読み、
+まだ binding のないチャット（SessionStart を実行しなかったホスト、またはチャットを開いた後に
+hook をインストールした場合）は、最初の接触で、SessionStart が新しいチャットに適用するのと
+同じルールで bind されます。このマシンが参加していれば共有カーソルが指す作業に、
+そうでなければ記録なしに、黙って bind します。以後チャットはその作業にとどまります。
+別のウィンドウで入力した切り替えは、チャットではなくカーソルを動かします。ここの唯一の
+記録がまだ選ばれていないというだけで記録なしに bind されたチャットは、入るたびに
+読み直されます。カーソルが記録を指すと、同じように黙ってその作業に参加します。
+セッション識別がまったくないコマンド（あなた自身のターミナル）は、引き続きカーソルに従います。</p>
+<p>識別がわかると、明示的な space や intent の指定が優先され、次にそのセッションの binding、
+次に共有の <code>active-space</code> と <code>active-intent</code> カーソル（既存の唯一の intent と空の workspace の
+フォールバックを含む）となります。</p>
+<p>ヘッドレス自動化では、個々のツールコマンドではなく harness プロセスに
+<code>AIDLC_SESSION_OVERRIDE</code> を設定してください。生成されるすべてのツールが同じ識別を
+引き継ぎます。この上書きが PID の祖先から見つかったセッションと食い違う場合、
+AI-DLC はどちらの workflow も書き込む前に拒否し、所有する会話か、再 bind 用の intent と
+space の切り替えコマンドを案内します。
+<code>AIDLC_SESSION_OVERRIDE_SOURCE=payload</code> は同一ユーザー内の内部的な取り決めであり、
+認証されたセキュリティ境界ではありません。両方の変数を意図的に設定することは、
+意図した正規のセッション切り替えと同様に扱われます。</p>
+<p>カーソルは、互換性のための write-through の state として残ります。そのため、binding のない
+古い環境や未対応の環境は、以前とまったく同じように動作します。</p>
+<p>セッションの binding は space をまたいで workflow の選択を分離しますが、harness ネイティブの
+method の include は依然としてチェックアウト全体で 1 つの面です。すべての include は、
+active な space の memory ファイルの git 無視対象のコピー 1 つ、
+<code>aidlc/.aidlc-engine/active-memory/</code> を読みます。SessionStart と space 切り替えコマンドが、
+選択した space のためにこれを書き込みます。そのため、異なる space の 2 つの同時セッションは、
+harness が次に配信する space の常駐 rule を互いに上書きすることがあります。この段階では
+1 つの space 内の同時 intent をサポートします。複数 space の常駐 method の同時配信は
+今後の課題です。</p>
+<p>space を切り替えても追跡対象のファイルは変わりません。include はどのチームメイトにも
+同じで、<code>aidlc config</code> はほかの同梱ファイルと同じように更新します。以前のリリースの
+切り替えで include が別の space を指しているインストールは、次の更新で競合なく
+同梱ファイルに揃います。</p>
+<p>Codex の adapter は、検証した hook ペイロードのセッションをすべての core-hook の子に固定し、
+Codex は実行するすべてのコマンドに <code>CODEX_THREAD_ID</code> としてセッションを渡します
+（0.145.0 以降、AI-DLC が対応する最小バージョン。hook はこれを受け取りません）。
+そのためツールはそこから id を読み、すべてのコマンドは agent が書いた言葉のままになります。
+macOS のサンドボックスが <code>ps</code> を拒否しても Codex の workflow 選択は弱まらず、
+同梱の <code>.codex/rules/default.rules</code> の接頭辞は agent が実行するものと一致します。
+Windows x64 と arm64 では、ネイティブのプロセスハンドル、作成時刻、親 PID が、
+Linux や macOS と同じ 2 秒 / 64 祖先の制限内で所有セッションを特定します。
+再利用された PID の世代や検証できない祖先は、セッションを選びません。
+プロセスを共有する harness は、1 つのプロセスを使うチャット（Kiro IDE のマルチチャットを
+含む）を依然として区別できません。複数セッションの opencode では、シェルコマンドが
+自分のチャットを持ち（項目 2）、ファイル書き込みの監査行、sensor、to-do リストの同期も
+同様です。ペイロードを持つ hook の子はペイロードのセッションに従います。そのような親を
+持たないツールは、harness プロセスに有効な <code>AIDLC_SESSION_OVERRIDE</code> がない限り、
+祖先が利用できないときは共有カーソルにフォールバックします。</p>
+<p>既知の制限: これらのプロセス共有チャットでの hook の書き込みと intent や space の
+切り替えコマンドは、以前からの v2 の共有カーソルと <code>.current-session</code> の動作を保ちます。
+そのため、あるチャットが別のチャットの移動や hook の帰属に影響することがあります。
+これらの経路のセッションごとの分離は今後の課題です。例外は、Kiro IDE のチャットに
+入力した intent や space の切り替えで、どちらの形式でも
+（<code>/aidlc intent switch &lt;name&gt;</code> や <code>/aidlc intent &lt;name&gt;</code>、<code>space</code> も同様）、
+prompt hook がそのチャットのセッションで実行するため、そのチャットだけを bind します。</p>
+<hr />
+<h2 id="space-1">Space — チームごとに 1 つ<a class="headerlink" href="#space-1" title="Permanent link">&para;</a></h2>
+<p><strong>space</strong> は 1 つのチームの完全な世界で、独自の <code>memory/</code>（method）、<code>knowledge/</code>、
+<code>codekb/</code>、<code>intents/</code> を持ちます。この章のここまでの話はすべて、自動的に作成される
+<code>default</code> という単一の space の中の出来事でした。<strong>一人の開発者や単一のチームであれば、
+話はここで終わりです。space に名前を付けることはなく、すべてがそのまま動きます。</strong></p>
+<p>space があるのは、<strong>複数のチームが 1 つのプロジェクトを共有し</strong>、それぞれが衝突せずに
+独自の method、knowledge、記録を持ちたい場合のためです。チームの追加は純粋に加算的です。
+同じ形の新しい <code>spaces/&lt;name&gt;/</code> が <code>default/</code> の隣に現れ、何も移動せず、何も
+移行しません。</p>
+<p>space の作成、一覧、切り替えは、intent のコマンドとそのまま対になるコマンドで行います。</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>/aidlc space                      List all spaces
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>/aidlc space create payments-team Create a new space, starting from the default space's org rules
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>/aidlc space switch payments-team Switch the active space to "payments-team"
+</span></code></pre></div>
+<p>作成すると、何を用意したかが表示されます。</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>&gt; /aidlc space create payments-team
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>Space created: payments-team
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>  memory/org.md (copied from default), team.md, project.md, phases/, templates/, codekb/, knowledge/
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>Switch to it with /aidlc space payments-team.
+</span></code></pre></div>
+<p>短い形の <code>/aidlc space-create &lt;name&gt;</code> と、引数だけの <code>/aidlc space &lt;name&gt;</code> も
+使えます。</p>
+<p>新しく作った space は、default の space の
+<code>aidlc/spaces/default/memory/org.md</code>（チームがそこに加えた変更を含む）のコピー、
+フレームワーク自身の phase rule、空の新しい <code>team.md</code> / <code>project.md</code> の practice
+ファイルから始まります。新しいチームは別のチームから引き継ぐのではなく、自分の
+practice を積み上げます。<code>knowledge/</code> と <code>codekb/</code> も空で始まります。コピーは一度だけで、
+後で default の space の <code>org.md</code> を変えても新しい space には反映されません。
+<a href="#what-carries-over-and-what-doesnt">引き継がれるものと引き継がれないもの</a>に、
+共有されるものとされないものを一覧しています。</p>
+<p>space を切り替えると、次の 2 つが自動的にカーソルに追従します。</p>
+<ol>
+<li><strong>AI-DLC 自身の解決処理</strong>: 次に開始する intent と、agent が読み込む practice と
+   knowledge は、すべて切り替え先の space のものになります。</li>
+<li><strong>harness がコンテキストに読み込む rule</strong>: 切り替えると、新しい space の <code>memory/</code>
+   ファイルが、harness ネイティブの rule include が読む git 無視対象のコピー
+   <code>aidlc/.aidlc-engine/active-memory/</code> に書き込まれます（Claude の <code>@</code> インポート、
+   Kiro CLI の resources、Cursor の rules、opencode の instructions、Copilot の
+   <code>AGENTS.md</code>。Kiro IDE の steering ファイルは本文そのものを持ち、Codex では engine が
+   各ステップに rule を渡します）。そのため次のターンはそのチームの method のもとで
+   作業します。</li>
+</ol>
+<p>追跡対象のファイルは変わらないので、切り替えがコミット済みのツリーを乱すことはなく、
+pull したチームメイトがあなたの space を引き継ぐこともありません。コピーはセッション単位では
+なくチェックアウト全体で共有されるため、workflow の記録の選択は bind されたままでも、
+異なる space の同時セッションは常駐 method の配信で競合することがあります。</p>
+<h3 id="space">今どの space にいるかを知る<a class="headerlink" href="#space" title="Permanent link">&para;</a></h3>
+<p>Claude Code で AI-DLC のステータスラインを有効にすると、行は現在の作業で始まり、
+space が複数になるとその前に space が付きます。シェルのプロンプトが現在のディレクトリを
+示すのと同じように、常時表示される「現在地」です（バーと区切りの点はプレーンテキストで
+示し、行はウィンドウの端で切れています）。</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>[AIDLC] default - inventory-rest-api - IDEATION [##--------] 1/4 &gt; Feasibility -- Architect Age...
+</span></code></pre></div>
+<p><code>default</code> しかない単一チームのユーザーには、space 名はまったく表示されません。どの harness
+でも、<code>/aidlc space</code> と <code>/aidlc intent</code> が現在地を <code>*</code> を付けて一覧表示します。</p>
+<hr />
+<h2 id="aidlc"><code>aidlc/</code> の置き場所<a id="where-aidlc-lives"></a><a class="headerlink" href="#aidlc" title="Permanent link">&para;</a></h2>
+<p><strong><code>aidlc/</code> は <code>aidlc config</code> がインストールするフォルダーに置かれ、そのフォルダーが
+workspace になります。</strong> それは実行したフォルダーか、<code>--project-dir</code> で指定した
+フォルダーです。AI-DLC は git のルートを上位に探しに行きません。サブフォルダーに
+インストールすると、そのサブフォルダーは独自の harness フォルダーと独自の <code>aidlc/</code> を持ち、
+独自の space と intent を持ちます。harness も同じフォルダーで開いてください。</p>
+<p>ほとんどのチームは 2 つのレイアウトでまかなえます。</p>
+<h3 id="1_1">1 つのリポジトリ、またはモノレポ<a class="headerlink" href="#1_1" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>inventory-api/        ← run `aidlc config` here; this is the git repo
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>├── .claude/          the harness files (committed)
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>├── aidlc/            rules, knowledge, and the record of each piece of work (committed)
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>├── .gitignore        AI-DLC adds its own marked block
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>└── src/              your code
+</span></code></pre></div>
+<p>すべてがコードと一緒に、同じリポジトリ、同じ pull request で移動します。
+モノレポも同じレイアウトです。リポジトリのルートで <code>aidlc config</code> を実行すると、すべての
+パッケージが 1 つの <code>aidlc/</code> を共有します。このレイアウトの作業はリポジトリを記録しないので、
+生成コードと git 操作はそのフォルダー内にとどまります。ただし、独自の <code>.git</code> を持つ直下の
+子フォルダー（初期化済みの submodule や入れ子のリポジトリは持ちます）がリポジトリにない
+場合に限ります。ある場合、AI-DLC は次のレイアウトと同様に、それらのフォルダーをリポジトリと
+して扱います。代わりに 1 つのパッケージのサブフォルダーにインストールすると、そのパッケージは
+独自の記録を持つ別の <code>aidlc/</code> を持ちます。git は分離されません。git はサブフォルダーから
+リポジトリを解決するので、ブランチと worktree はリポジトリ全体のものです。複数のチームが
+リポジトリを共有する場合は、チームごとの space（上記の Spaces を参照）の方が適しています。
+サブフォルダーへのインストールは、パッケージが本当に独立したプロジェクトである場合にだけ
+使ってください。</p>
+<h3 id="1-aidlc">1 つの <code>aidlc/</code> の横に複数のリポジトリ<a class="headerlink" href="#1-aidlc" title="Permanent link">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>my-project/           ← run `aidlc config` here
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>├── .claude/          the harness files
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>├── aidlc/            records for work that spans the repos, and repos.json, the optional list of repos to clone (see below)
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>├── .gitignore
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>├── checkout-api/     its own git repo
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>└── checkout-web/     its own git repo
+</span></code></pre></div>
+<p>コードリポジトリは、<code>aidlc/</code> の隣にある、独自の <code>.git</code> を持つフォルダーです。
+AI-DLC が自分で見つけます（<a href="#multiple-repos-in-one-intent">1 つの intent で複数のリポジトリ</a>）。
+<code>repos.json</code> でそれぞれに <code>path</code> を指定すれば、workspace フォルダーの横や別のドライブなど、
+ディスク上のどこにでも置けます
+（<a href="#declaring-the-repo-set-optional-manifest">リポジトリの組を宣言する</a>）。その場合、
+workspace には AI-DLC とその記録だけがあり、コードの pull request にはコードだけが
+含まれます。
+作業の記録はリポジトリごとではなく <code>aidlc/</code> に 1 つだけあるので、両方のリポジトリに
+またがる変更は、1 組の要件と 1 つの監査証跡を持ちます。それらのリポジトリの中や、
+workspace 内のそれ自体はセットアップされていないフォルダーから実行したコマンドも、
+workspace の <code>aidlc/</code> を対象にするので、AI-DLC のものがリポジトリのファイルに
+書き込まれることはありません。チーム作業では、AI-DLC は各 Unit を誰が取ったかと
+共有の plan も、コードリポジトリのリモートに、ブランチと並ぶ独自の git ref として保持します
+（ホストがそのような ref を拒否する場合はブランチとして）。
+<a href="../workshop-mode/#teams-on-github-flow">AI-DLC がコードリポジトリに保持するもの</a>を参照してください。</p>
+<p>それらを収めるフォルダーは git リポジトリである必要はなく、AI-DLC がリポジトリにする
+こともありません。<code>.git</code> やプロジェクトファイルがないため、<code>aidlc config</code> はフォルダーの
+確認を求めることがあります（スクリプトでは <code>--project-dir</code> を渡します）。
+<code>aidlc/</code> にとっての意味は次のとおりです。</p>
+<ul>
+<li><strong>あなた一人の場合:</strong> 何もする必要はありません。<code>aidlc/</code> は追跡されないまま
+  ディスクに残ります。</li>
+<li><strong>チームの場合:</strong> フォルダーで <code>git init</code> を実行し、小さな独自の workspace リポジトリと
+  して push します。コードリポジトリは独自のリモートを持つ別のリポジトリのままで、
+  workspace リポジトリはそれらを追跡してはいけないので、先に除外してください。
+  <code>repos.json</code> に列挙されたリポジトリは、
+  <a href="../12-cli-commands/#aidlc-workspace-sync-clone-and-reconcile-the-declared-repo-set"><code>aidlc-workspace-sync</code></a>
+  ツールが代わりに行います。それ以外はそれぞれに ignore 行を追加します。その後、
+  <code>aidlc/</code>（リポジトリ一覧 <code>aidlc/repos.json</code> はこの中にあります）、チームが持つ場合は
+  <code>aidlc.settings.json</code>、<code>aidlc config</code> が書き込んだ <code>.claude/</code> や <code>.codex/</code> などの
+  harness フォルダーを、ほかのプロジェクトと同様にコミットします。チームメイトは
+  workspace リポジトリをクローンし、リポジトリに自分の harness がまだなければそこで
+  <code>aidlc config</code> を実行し、sync ツールを実行してコードリポジトリを横にクローンします。</li>
+<li><strong>Codex CLI と Cursor:</strong> Codex は git リポジトリ内でしか hook を見つけず、
+  Cursor もリポジトリ外では読み飛ばすことがあります
+  （<a href="../01-getting-started/">はじめに</a>）。どの共有方法でも、フォルダーで <code>git init</code> を
+  実行してください。</li>
+</ul>
+<h3 id="_1">どのレイアウトを選ぶか<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>状況</th>
+<th>使うもの</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>コードが 1 つのリポジトリにある</td>
+<td>1 つのリポジトリ: その中にインストールする</td>
+</tr>
+<tr>
+<td>1 つの作業が複数のリポジトリを変更する</td>
+<td>1 つの <code>aidlc/</code> の横に複数のリポジトリ</td>
+</tr>
+<tr>
+<td>複数のチームが同じリポジトリを共有する</td>
+<td>1 つの workspace に、チームごとの space（上記の Spaces を参照）</td>
+</tr>
+<tr>
+<td>無関係なプロジェクト</td>
+<td>それぞれに別のフォルダーと <code>aidlc/</code>。記録、rule、knowledge は共有せず、両方に及ぶのはマシン全体の設定と active なリリースだけ（<a href="#what-carries-over-and-what-doesnt">引き継がれるもの</a>）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>途中でリポジトリを分割する場合。</strong> リポジトリの一部が独立したリポジトリになったら
+（外の横に移した、または中にクローンした）、agent に新しいリポジトリの場所を伝えてください。
+作業の Construction が始まる前なら、agent が <code>/aidlc intent add-repo</code> で作業に追加し、
+以後すべてのステップが両方のリポジトリを挙げ、各変更は属するリポジトリに入ります。
+Construction が始まった後は、一人が構築する作業は
+<code>/aidlc intent add-checkout &lt;folder&gt;</code> で続けられます。agent がこれを実行し、レビューと
+その検査が新しいリポジトリも対象にするようにします。チームが構築する作業は、始めた
+リポジトリにとどまります。Unit の push は、Unit が新しいリポジトリで変更した内容を
+運ばず、そのことを伝えます。そのコードは構築者がそこでコミットして push します。
+分割する時期を選べるチームは、作業と作業の間か、Construction が始まる前に行います。</p>
+<p>各レイアウトで何をコミットするかは、
+<a href="#whats-committed-and-whats-not">コミットするものとしないもの</a>を参照してください。</p>
+<hr />
+<h2 id="1-intent">1 つの intent で複数のリポジトリ<a id="multiple-repos-in-one-intent"></a><a class="headerlink" href="#1-intent" title="Permanent link">&para;</a></h2>
+<p>intent は 1 つのリポジトリに限られません。コードリポジトリは workspace フォルダー内の
+<code>aidlc/</code> の横にある（どれかの中に入れ子になっていない）ため、intent は必要なだけの
+リポジトリにまたがれます。</p>
+<p>リポジトリの組は <strong>intent の作成時に</strong>確定します。追加で何かを入力する必要はありません。
+デフォルトでは、AI-DLC は兄弟のリポジトリ（独自の <code>.git</code> を持つ workspace ルート直下の
+子すべて）を自動検出し、その組を intent の <code>intents.json</code> の行に記録します。以後
+Construction では、各 git 操作が自動的に正しいリポジトリに固定されます。</p>
+<p>git submodule は、それを持つプロジェクトに独自のコードがある場合（例えば
+<code>git submodule add</code> で追加した共有ライブラリ）、組には含まれません。そのプロジェクトは
+1 リポジトリのプロジェクトで、workspace フォルダーが作業のリポジトリであり、submodule には
+手を付けません。submodule だけで構成されるプロジェクトは submodule を記録します。
+この動作より前に始めた作業は submodule を記録しています。コードがプロジェクト本体に
+書かれる場合、Code Generation は submodule を作業のリポジトリから外すかを一度尋ねます
+（フォルダーはそのままです）。</p>
+<p>各リポジトリは、あなたが付けたフォルダー名で記録されます。空白、アクセント記号、
+アポストロフィ、その他の文字も使えます（<code>my lib</code>、<code>C# lib</code>、アクセント付きの名前）。
+一部の文字は AI-DLC が依存する何かを壊すため、名前にそれを含むフォルダーは作業から
+除外され、最初のステップがどのフォルダーかとその理由を伝えます。<code>&lt;</code> <code>&gt;</code>
+<code>:</code> <code>"</code> <code>|</code> <code>?</code> <code>*</code>（Windows はフォルダー名に使えません）、<code>&amp;</code> <code>^</code> <code>%</code>
+（Windows の AI-DLC のコマンド）、カンマ（リポジトリ名の区切り）、<code>!</code>、<code>$</code>、バッククォートと
+併用されたアポストロフィ（Windows の PowerShell と Git Bash の両方で同じように読める
+引用の仕方がありません）、<code>-</code> という名前や <code>--</code> で始まる名前、<code>@checkout</code> で終わる名前、
+空白で始まるか終わる名前です。</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>my-project/
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>├── aidlc/          # AI-DLC's records
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>├── checkout-api/   # repo-a   ┐ both auto-discovered as siblings;
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>└── checkout-web/   # repo-b   ┘ an intent here can touch either or both
+</span></code></pre></div>
+<p>リポジトリを記録しない intent は、通常の単一リポジトリの場合です。record dir の詳細は
+<a href="../14-artifacts-reference/">成果物リファレンス</a>を、用語集の
+<a href="../glossary/">Multi-repo intent</a> を参照してください。</p>
+<h3 id="manifest">リポジトリの組を宣言する（任意の manifest）<a id="declaring-the-repo-set-optional-manifest"></a><a class="headerlink" href="#manifest" title="Permanent link">&para;</a></h3>
+<p>自動検出には、兄弟のリポジトリがすでにクローンされている必要があります。共有 workspace を
+新しくチェックアウトした状態ではクローンされていないため、チームメイトはどのリポジトリを
+どこにクローンするかを知らなければなりません。<strong>任意の</strong>リポジトリ一覧
+<code>aidlc/repos.json</code> はチームの記録とともに保持され、想定されるその組を記録して、
+1 つのコマンドで再現できるようにします。2.12 より前のリリースが書き込んでいた
+workspace ルートの <code>repos.json</code> も引き続き読み込まれます。次の更新で、git が追跡して
+いないものは <code>aidlc/</code> に移動し、追跡しているものは、更新のコミットに同意したときに
+移動します
+（<a href="../18-install-and-lifecycle/#configure-or-refresh-a-project">プロジェクトの設定と更新</a>）。</p>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="p">{</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">  </span><span class="nt">"repos"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"checkout-api"</span><span class="p">,</span><span class="w"> </span><span class="nt">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"git@github.com:your-github-org/checkout-api.git"</span><span class="p">,</span><span class="w"> </span><span class="nt">"branch"</span><span class="p">:</span><span class="w"> </span><span class="s2">"main"</span><span class="w"> </span><span class="p">},</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"checkout-web"</span><span class="p">,</span><span class="w"> </span><span class="nt">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://github.com/your-github-org/checkout-web.git"</span><span class="w"> </span><span class="p">},</span>
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"billing"</span><span class="p">,</span><span class="w"> </span><span class="nt">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://gitlab.example.com/platform/billing.git"</span><span class="p">,</span><span class="w"> </span><span class="nt">"path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"../billing"</span><span class="w"> </span><span class="p">}</span>
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="w">  </span><span class="p">]</span>
+</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="p">}</span>
+</span></code></pre></div>
+<ul>
+<li><code>path</code> はリポジトリのチェックアウトの場所を示します。workspace からの相対パス
+  （<code>../billing</code> のように外を指せます）、絶対パス、または workspace フォルダー自体を表す
+  <code>"."</code> です。<code>path</code> がなければ、リポジトリは同じ名前の workspace の子フォルダーです。
+  <code>path</code> にすでにチェックアウトがあればそのまま使い、空か存在しないフォルダーには
+  <code>url</code> からクローンします。リポジトリのフォルダーは workspace の中（<code>"src/billing"</code>）に
+  置くこともでき、workspace 自体がそのフォルダーを gitlink として記録する独自の
+  リポジトリである場合も可能です。その場合、各ファイルは自分のリポジトリの下で
+  一度だけ数えます。作業が変更する workspace フォルダー自身のファイル（例えば <code>docs/</code>
+  フォルダー）がある場合は、workspace も <code>"."</code> として列挙してください。中のリポジトリだけを
+  列挙すると、レビューと変更の確認は workspace のフォルダーを除外します。workspace
+  フォルダーにコードを置いていた作業での最初の <code>intent add-repo</code> は、そのエントリーを
+  代わりに書き込みます。</li>
+<li><code>url</code> は git がクローンできる任意のアドレスです（GitHub の https や SSH、GitLab、
+  その他何でも）。空の <code>url</code> は未設定とみなします。<code>url</code> のないリポジトリはクローンされず、
+  sync ツールが <code>url</code> の追加方法を示します。</li>
+<li><code>org</code> キー（2.12 より前のリリースが <code>url</code> のないリポジトリを
+  <code>git@github.com:&lt;org&gt;/&lt;name&gt;.git</code> からクローンするのに使っていたもの）は、
+  読み込んで無視します。</li>
+<li><code>branch</code> は新しいクローンのチェックアウトを選び、ディスク上にすでにあるリポジトリには
+  参考となる期待値です。省略するとリポジトリ自身のデフォルトを使います。</li>
+<li>リポジトリ名は 1 つのフォルダーの名前で、検出されるフォルダーに使える文字
+  （上記）を使います。</li>
+</ul>
+<p><strong>あなた自身のパス: <code>aidlc/repos.local.json</code>。</strong> ディスクの構成がチームのレイアウトと
+異なる場合（例えばクローンが <code>C:/src</code> にある）は、<code>aidlc/</code> の <code>aidlc/repos.json</code> の隣に
+<code>repos.local.json</code> を置きます。AI-DLC はそこでだけ読み込みます。同じ形式で、
+<code>repos.json</code> が列挙するリポジトリの <code>path</code>、<code>url</code>、<code>branch</code> だけを読みます。
+<code>repos.json</code> にない名前は無視され、<code>--doctor</code> と sync ツールがそのことを 1 行で伝えます。
+コミットされることはありません。AI-DLC 自身の <code>.gitignore</code> のブロックに含まれています。</p>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="p">{</span><span class="w"> </span><span class="nt">"repos"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"checkout-api"</span><span class="p">,</span><span class="w"> </span><span class="nt">"path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"C:/src/checkout-api"</span><span class="w"> </span><span class="p">},</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">             </span><span class="p">{</span><span class="w"> </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"billing"</span><span class="p">,</span><span class="w"> </span><span class="nt">"path"</span><span class="p">:</span><span class="w"> </span><span class="s2">"C:/src/billing"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
+</span></code></pre></div>
+<p>Windows では、パスはスラッシュで書いてください。ドライブレターを含めたり、別のドライブに
+置いたりできます。</p>
+<p>リポジトリがどこにあっても、AI-DLC はプロジェクトの一部として扱います。ビルドはそこに
+書き込む前に承認済みの plan を待ち、その中の Code Generation の対象は
+<code>&lt;repo&gt;/&lt;path&gt;</code> と表記されます。リポジトリがファイルの示す場所にない場合、AI-DLC は
+どこを探したかと対処方法を伝えます。「billing is not at ../billing, where
+repos.json puts it. Clone it there, or give its path in aidlc/repos.local.json.」</p>
+<p><strong>現状から書き出す。</strong> チームが構築する作業がリポジトリを記録し、workspace に
+<code>repos.json</code> がない場合、AI-DLC は stage の境目で一度だけ（Unit を 1 つずつ構築する
+場合は、Unit の stage の最初のステップも境目です）、見つけたリポジトリから書き出すことを
+提案します。各リポジトリのフォルダーと、その <code>origin</code> が指すアドレス（読むだけで
+変更しません。なければ空欄）を書きます。回答は保持され、このクローンでは再び尋ねません。
+この一覧はチームメイトのクローン用なので、唯一のリポジトリが workspace フォルダー自体
+である作業には尋ねず、1 つのリポジトリでの一人の作業にも尋ねません。チームを選んだとき、
+または作業に 2 つ以上のリポジトリがあるときに提示されます。</p>
+<p><a href="../12-cli-commands/#aidlc-workspace-sync-clone-and-reconcile-the-declared-repo-set">CLI コマンド</a>の
+ガイドは、このファイルを読んで不足しているリポジトリをクローンし、gitignore のブロックを
+最新に保ち、VSCode のマルチルート workspace を生成する <code>aidlc-workspace-sync</code>
+ツールを説明しています。</p>
+<p><a href="../12-cli-commands/#aidlc-intent-add-repo-name-add-a-sibling-repo-to-work-already-under-way"><code>/aidlc intent add-repo &lt;name&gt;</code></a>
+もこのファイルを書き込みます。作業に必要だがここで誰もクローンしていないリポジトリは、
+そのエントリーからクローンします。エントリーのないリポジトリは、指定したアドレスから
+クローンしてエントリーを追加し（ファイルのコメントとレイアウトは保ちます）、アドレスが
+なければ尋ねます。<code>repos.json</code> に名前だけで列挙されたリポジトリはクローンされません。
+行がその <code>url</code> を求めるので、エントリーに追加するか <code>--url</code> で指定します。
+まだ <code>repos.json</code> がない場合、ホスト型の <code>--url</code>（ホスト、owner、名前）はリポジトリを
+列挙したファイルを作成するので、一覧をチームと共有するためにコミットしてください。
+ここに書き込まれるアドレスに認証情報が残ることはありません。</p>
+<p>manifest は便利のためのもので、第 2 の信頼できる情報源ではありません。<strong>実行時は
+ディスクが優先されます。</strong> intent の作成では、<code>path</code> がどこを指していてもディスクに
+ある宣言済みのリポジトリと、実際に存在するほかのすべての子リポジトリを記録します。
+そのためリポジトリはクローンした時点から使え、一度もクローンしていない宣言済みの
+リポジトリは単に組に含まれません。唯一のリポジトリが自分自身である workspace
+（<code>"path": "."</code>）は、1 リポジトリの workspace が常にそうであったように、何も記録しません。
+manifest は sync ツールと、宣言した組とディスクがずれたことを知らせる参考情報の
+<code>--doctor</code> の行も駆動します。（この「workspace manifest」は、パッケージング用ファイルである
+harness の <code>manifest.ts</code> とは無関係です。）</p>
+<hr />
+<h2 id="_2">引き継がれるものと引き継がれないもの<a id="what-carries-over-and-what-doesnt"></a><a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p>AI-DLC が知っていることはすべてファイルにあるので、共有はフォルダーに従います。
+space は 1 つの境界、workspace も境界で、git がファイルを人やマシンの間で運びます。</p>
+<table>
+<thead>
+<tr>
+<th>対象</th>
+<th>同じ space の intent 間</th>
+<th>space 間</th>
+<th>プロジェクト間（別々の <code>aidlc/</code> フォルダー）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>rule: <code>org.md</code>、<code>team.md</code>、<code>project.md</code>、<code>phases/</code></td>
+<td>共有。各 stage は現在のファイルを読む</td>
+<td>新しい space は default の space の <code>org.md</code> とフレームワークの phase rule を一度だけコピーし、<code>team.md</code> と <code>project.md</code> は空で始まる。以後は何も流れない。ただし lead の rule にも従うチームの Unit ビルドは、自分のものより前に、lead の <code>team.md</code> と <code>project.md</code> をその場所で読む</td>
+<td>ファイルをコピーするか、テンプレートリポジトリから始める（下記）。lead のアドレスで取得した、lead の rule に従うチームの Unit ビルドは、lead のプロジェクトから rule を読み、新しいチャットと新しい stage のたびに読み直す。チームの <code>memory/</code> には何もコピーしない（Kiro CLI (V2) では、専門家の brief が、読んだ内容を保持するビルドの記録内の git 無視対象ファイルを示す）</td>
+</tr>
+<tr>
+<td>保持する learnings</td>
+<td>active な space の <code>project.md</code>、昇格させた場合は <code>team.md</code> に入る</td>
+<td>共有しない。space ごとに独自のものを持つ</td>
+<td>欲しい行をコピーする</td>
+</tr>
+<tr>
+<td>あなたのドキュメント（<code>knowledge/</code>）</td>
+<td>共有。<code>associate</code> はドキュメントの一覧に intent を追加し、繰り返し実行できる。intent のないドキュメントは space 全体のもの</td>
+<td>共有しない。space ごとに独自のフォルダーを持つ</td>
+<td><code>onboard</code> はファイルをコピーして取り込み、プロジェクト外のパスは拒否するので、ファイルを相手のプロジェクトにコピーする</td>
+</tr>
+<tr>
+<td>コード knowledge（<code>codekb/</code>）</td>
+<td>共有、リポジトリごと。現在のスキャンは選択して再利用できる</td>
+<td>共有しない。別の space は改めてスキャンする</td>
+<td>各プロジェクトが自分でスキャンする。同じリポジトリのチームメイトのクローンはスキャンを再利用できる</td>
+</tr>
+<tr>
+<td>保存した scope（<code>aidlc/scopes/</code>）</td>
+<td>共有</td>
+<td>workspace のすべての space で共有</td>
+<td>ファイルをコピーする</td>
+</tr>
+<tr>
+<td>出力形式の上書き（<code>memory/templates/</code>）</td>
+<td>共有</td>
+<td>space ごと。自分のファイルは新しい space にコピーされない。plugin が同梱するものは自動で届く</td>
+<td>ファイルをコピーする</td>
+</tr>
+<tr>
+<td>追加した agent（harness フォルダー内）</td>
+<td>共有</td>
+<td>すべての space で共有</td>
+<td>ファイルをコピーする</td>
+</tr>
+<tr>
+<td>リポジトリ一覧（<code>repos.json</code>）</td>
+<td>workspace ごとに 1 つ</td>
+<td>workspace ごとに 1 つ</td>
+<td>プロジェクトごと</td>
+</tr>
+<tr>
+<td>モデルとフラグのポリシー</td>
+<td>共有</td>
+<td>共有</td>
+<td>マシンの設定ファイルに一度設定すると、そのマシンのすべてのプロジェクトに適用される。プロジェクト自身の <code>aidlc.settings.json</code> は値ごとに上書きするが、bypass はファイル間で積み重なる（<a href="../18-install-and-lifecycle/">階層</a>）。モデルと effort のポリシーは Cursor と GitHub Copilot には適用されず、すべての agent がツールで選んだモデルを使う。Kiro IDE では 1 つの agent 自身のモデルと effort だけが適用され、プリセットやグループの effort は適用されない。</td>
+</tr>
+<tr>
+<td>Kiro CLI のセッションモデルと、プリセットが設定する effort</td>
+<td>共有</td>
+<td>共有</td>
+<td>個人の Kiro 設定に保存されるため、すべての Kiro CLI プロジェクトが使う。agent やグループのポリシーの変更は、これを行わない</td>
+</tr>
+<tr>
+<td>更新、オフライン、ミラー、CA バンドルの設定</td>
+<td>共有</td>
+<td>共有</td>
+<td>マシン専用。プロジェクトのファイルでは設定できない</td>
+</tr>
+<tr>
+<td>Kiro IDE の Workflows スイッチと、Windows では既定のターミナル</td>
+<td>共有</td>
+<td>共有</td>
+<td>プロジェクト外の Kiro のユーザー設定に保持する。セットアップは一度尋ね（<code>aidlc config --yes</code> は推奨の回答を採用）、<code>aidlc config trust</code> が依頼に応じて変更する。その IDE で開くすべてのプロジェクトに適用される</td>
+</tr>
+<tr>
+<td>Kiro CLI の Workflows スイッチ</td>
+<td>共有</td>
+<td>共有</td>
+<td>プロジェクト外の自分の Kiro CLI 設定に保持する。Kiro IDE プロジェクトではセットアップが一度尋ね、回答は Kiro IDE のものと別に保持し（<code>aidlc config --yes</code> は推奨の回答を採用）、<code>aidlc config trust --kiro-cli-workflows off|on --yes</code> が依頼に応じて変更する。Kiro CLI を実行するすべてのプロジェクトに適用される</td>
+</tr>
+<tr>
+<td>AI-DLC のリリース自体</td>
+<td>共有</td>
+<td>共有</td>
+<td>リリースを固定していない（<code>.aidlc-version</code> のない）ネイティブプロジェクトは、マシンで active なリリースを実行するので、<code>aidlc update</code> はそのようなすべてのプロジェクトを変える（プロジェクト自身のファイルは次の <code>aidlc config</code> で追いつく）。コピーしたプロジェクトは、コピーした自分のリリースを実行する</td>
+</tr>
+</tbody>
+</table>
+<p>これらのマシン全体の設定、IDE の選択、active なリリースを除けば、AI-DLC には
+2 つのプロジェクトをつなぐものはありません。
+チームメイトはリポジトリを pull して共有ファイルを受け取り、
+<a href="#whats-committed-and-whats-not">コミットするものとしないもの</a>にあるユーザーごとの
+ファイルが移動することはありません。</p>
+<h3 id="_3">多数のプロジェクトのための標準<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<p>多くのプロジェクトに同じ出発点の rule を与えるには、組織がどこでも使いたい <code>org.md</code>、
+<code>team.md</code>、knowledge ファイルを持つ <code>aidlc/</code> を収めたテンプレートリポジトリを用意します。
+新しいプロジェクトはそのコピーから始め、独自の <code>project.md</code> を追加します。変更を展開する
+には、テンプレートを変更し、ほかの変更と同じように pull request で各プロジェクトに
+取り込みます。</p>
+<p>新しいリリースを上書きコピーしてプロジェクトを更新すると、コピーは default の space の
+<code>org.md</code> と <code>phases/</code> の rule を同梱のものに置き換え、<code>team.md</code> と <code>project.md</code> は
+保ちます。コミット前に git diff を確認してください
+（<a href="../18-install-and-lifecycle/#copy-channel">コピーチャネル</a>）。ネイティブの
+<code>aidlc config</code> の更新は、すべての space の memory ファイルを保ちます
+（<a href="../18-install-and-lifecycle/#configure-or-refresh-a-project">プロジェクトの設定と更新</a>）。</p>
+<hr />
+<h2 id="_4">コミットするものとしないもの<a id="whats-committed-and-whats-not"></a><a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<p><code>aidlc/</code> は git にチェックインされ、チームは作業を<strong>共有</strong>します。method、intent の
+レジストリ、各 intent の state、監査証跡、成果物はすべてリポジトリと一緒に移動します。
+一方、2 種類のファイルは意図的に <strong>gitignore</strong> されます。</p>
+<table>
+<thead>
+<tr>
+<th>gitignore 対象（ユーザーごと、マシンローカル）</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>aidlc/active-space</code>、<code>…/intents/active-intent</code></td>
+<td>カーソル（「今どこにいるか」）。コミットするとユーザーごとの移動が共有リポジトリの state になり、intent の作成やカーソルの切り替えでチームメイトが衝突する。</td>
+</tr>
+<tr>
+<td><code>.../intents/&lt;id&gt;/runtime-graph.json</code>、<code>.aidlc-*</code>、<code>aidlc/.aidlc-engine/sessions/</code>、<code>aidlc/.aidlc-active-space-*.tmp</code></td>
+<td>派生したマシンローカルな実行時の state。セッションごとの binding と PID の祖先エントリーを含む。</td>
+</tr>
+<tr>
+<td><code>aidlc/.aidlc-engine/request-text/</code></td>
+<td>engine に読ませるために agent がファイルに書いた依頼。コマンドが進むと削除される。進まずに残ったものはあなたの言葉であり、共有する作業ではない。</td>
+</tr>
+<tr>
+<td><code>aidlc/repos.local.json</code></td>
+<td>ディスクの構成が <code>repos.json</code> のチームのレイアウトと異なる場合の、workspace のリポジトリの<em>あなたの</em>クローンの場所（<a href="#declaring-the-repo-set-optional-manifest">リポジトリの組を宣言する</a>を参照）。あなただけのもの。</td>
+</tr>
+<tr>
+<td><code>.aidlc/worktree-meta.json</code>、<code>.aidlc/base-source-listing.tsv</code></td>
+<td>Unit を並行して構築している間に、その Unit のチェックアウト内に AI-DLC が書くメタデータ。このマシンのものなので、worker の <code>git add -A</code> はこれを除外し、Unit の取り込みでもあなたのブランチに運ばれない。</td>
+</tr>
+<tr>
+<td><code>…/knowledge/documentkb/.journal/</code></td>
+<td>進行中のドキュメントのトランザクションごとに 1 つのディレクトリ。一時的でクローンごと。コミットすると、同時に <code>sync</code> するたびにマージ競合になる。</td>
+</tr>
+<tr>
+<td><code>…/knowledge/.sources.local.json</code></td>
+<td><em>このマシン</em>がリポジトリ外のドキュメントを見つける場所。パスは本質的にマシン固有なので、コミットするとすべてのチームメイトのチェックアウトが壊れる。現在このようなリンクを作るコマンドはない（<code>onboard</code> はファイルを <code>documents/</code> にコピーする）ため、通常このファイルは目にしない。</td>
+</tr>
+</tbody>
+</table>
+<p><code>aidlc/.aidlc-engine/</code> はこのコンピューター自身のファイル（セッション、クローン id、
+active memory）を持ち、各作業の <code>.aidlc-engine/</code> フォルダーはその作業の作業用データ
+（レビュー、ローカルの監査ログ、待機中の質問）を持って、作業とともに移動します。
+git はどちらも無視します。</p>
+<p>space の下のそれ以外のもの（<code>memory/**</code>、<code>knowledge/**</code>、<code>codekb/**</code>、
+<code>intents.json</code>、各記録の <code>aidlc-state.md</code>、<code>audit/</code> のシャード、成果物）はコミットされます。
+目安は、<strong>カーソルと実行時の作業用データはローカル、共有する作業はコミット</strong>です。</p>
+<p>pull、rebase、stash pop で記録の <code>aidlc-state.md</code> に git の競合が残った場合
+（2 つのクローンが同じ作業を進めた）、次のステップはあなた側の内容から続行し、
+git のマーカーなしで記録を書き戻します。相手側がどこにあるかと、そちらを採用する
+git コマンドを一度だけ伝えます。git は add するまでファイルを競合状態と表示します。</p>
+<p><code>knowledge/documents/</code> と <code>knowledge/documentkb/</code> はどちらもコミットされますが、
+所有者が異なり、その違いが設計の要です。<code>documents/</code> にはあなたの原本があります。
+そこでファイルを追加、移動、削除するのはあなたで、フレームワークが整理し直すことは
+ありません。<code>documentkb/</code> はツールが派生するカタログで、workspace のロックの下で
+トランザクションとして書き込まれます。その<strong>インデックス</strong>は再構築できます。
+<code>documentkb/index.json</code> だけを削除すると、<code>/aidlc knowledge sync</code> が、残っている
+ドキュメントごとの <code>metadata.json</code> から、tombstone を含めて再構築します。
+<code>documentkb/</code> ツリー全体の削除は別の、復元できない操作です。すべての <code>metadata.json</code> も
+壊れるため、ドキュメント id と tombstone は失われ、<code>sync</code> は残った原本を新しい id を持つ
+新しい行として取り込み直します。これが、<code>documentkb/</code> の手作業の編集が近道ではなく
+誤りである理由でもあります。次の <code>sync</code> が、<code>documents/</code> の実際の内容に合わせて
+戻してしまいます。</p>
+<hr />
+<h2 id="_5">次のステップ<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../04-phases-and-stages/">Phases と Stages</a> — 1 つの intent の実行内で何が起こるか</li>
+<li><a href="../08-knowledge/">Knowledge</a> — space の <code>knowledge/</code> にチームの標準を追加する</li>
+<li><a href="../09-rules-and-the-learning-loop/">Rules と学習ループ</a> — space の <code>memory/</code> の method をどう作成し、学習するか</li>
+<li><a href="../14-artifacts-reference/">成果物リファレンス</a> — intent ごとの record dir の詳細</li>
+<li><a href="../12-cli-commands/">CLI コマンド</a> — <code>space</code> / <code>intent</code> コマンドの全リファレンス</li>
+<li><a href="../glossary/">用語集</a> — Space、Intent、Record dir、Multi-repo intent の定義
+```</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  ページトップへ戻る
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="フッター" >
+        
+          
+          <a href="../02-your-first-workflow/" class="md-footer__link md-footer__link--prev" aria-label="前: 最初の workflow">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                前
+              </span>
+              <div class="md-ellipsis">
+                最初の workflow
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../04-phases-and-stages/" class="md-footer__link md-footer__link--next" aria-label="次: Phases と Stages">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                次
+              </span>
+              <div class="md-ellipsis">
+                Phases と Stages
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["content.code.copy","content.footnote.tooltips","content.tabs.link","content.tooltips","navigation.footer","navigation.indexes","navigation.instant","navigation.sections","navigation.top","navigation.tracking","search.highlight","search.suggest","toc.follow"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"コピーしました","clipboard.copy":"クリップボードへコピー","clipboard.error":"Could not copy to clipboard","search.result.more.one":"このページ内にもう1件見つかりました","search.result.more.other":"このページ内にあと#件見つかりました","search.result.none":"何も見つかりませんでした","search.result.one":"1件見つかりました","search.result.other":"#件見つかりました","search.result.placeholder":"検索キーワードを入力してください","search.result.term.missing":"検索に含まれない","select.version":"バージョン切り替え"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.6e080b7b.min.js"></script>
+      
+      
+    
+  </body>
+</html>

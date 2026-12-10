@@ -1,0 +1,2470 @@
+
+
+
+<!doctype html>
+<html lang="ja" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="awslabs&#x2f;aidlc-workflows の docs&#x2f;guide 非公式日本語訳">
+      
+      
+        <meta name="author" content="abekoh">
+      
+      
+      
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../copilot/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.6">
+    
+    
+      
+        <title>Codex CLI での AI-DLC - AI-DLC ガイド（日本語訳）</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.66234c7e.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        コンテンツにスキップ
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="ヘッダー">
+    <a href="../.." title="AI-DLC ガイド（日本語訳）" class="md-header__button md-logo" aria-label="AI-DLC ガイド（日本語訳）" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">ナビゲーション</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            AI-DLC ガイド（日本語訳）
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Codex CLI での AI-DLC
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">検索</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="検索">
+  <button type="button" class="md-search__button">
+    検索
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/abekoh/aidlc-workflows" title="リポジトリへ" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    abekoh/aidlc-workflows
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="ナビゲーション" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="AI-DLC ガイド（日本語訳）" class="md-nav__button md-logo" aria-label="AI-DLC ガイド（日本語訳）" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    AI-DLC ガイド（日本語訳）
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/abekoh/aidlc-workflows" title="リポジトリへ" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    abekoh/aidlc-workflows
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ホーム
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../00-introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  はじめに
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  はじめに
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-your-first-workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  最初の workflow
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-spaces-and-intents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Spaces と Intents
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-phases-and-stages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Phases と Stages
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05-1-interactive-composer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Interactive Composer
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05-scopes-and-depth/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  scope、depth、test strategy
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06-agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../07-interaction-modes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  対話モード
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../08-knowledge/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  knowledge
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09-rules-and-the-learning-loop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  rule と learning loop
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../10-state-and-audit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  state の追跡と監査証跡
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../11-session-management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  セッション管理
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../12-cli-commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  CLI コマンド
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../13-customization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  カスタマイズ
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../14-artifacts-reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  成果物リファレンス
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../15-troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  トラブルシューティング
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../16-worked-examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  実例
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../17-skills/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Skill と runner コマンド
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../18-install-and-lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  インストールとライフサイクル
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_22" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../agents/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  エージェント
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_22" id="__nav_22_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_22_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_22">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  エージェント
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../agents/architect-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Architect Agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../agents/aws-platform-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  AWS Platform Agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../agents/compliance-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Compliance Agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../agents/delivery-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Delivery Agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../agents/design-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Design Agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../agents/developer-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Developer Agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../agents/devsecops-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  DevSecOps Agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../agents/operations-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Operations Agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../agents/pipeline-deploy-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Pipeline & Deploy Agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../agents/product-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Product Agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../agents/quality-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Quality Agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../facilitator-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ファシリテーターガイド
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  用語集
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_25" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ハーネス
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_25" id="__nav_25_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_25_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_25">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  ハーネス
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Codex CLI での AI-DLC
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Codex CLI での AI-DLC
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ルート指示の上書き
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        前提条件
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        インストール
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="インストール">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ネイティブチャネル（推奨）
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        バージョン付き手動コピーという代替手段
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        更新とバージョンのずれ
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        使い方
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#claude-code-harness" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Claude Code との harness の違い
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        再生成
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        次のステップ
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../copilot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  GitHub Copilot（CLI + VS Code）での AI-DLC
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cursor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Cursor での AI-DLC
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kiro-cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Kiro CLI で AI-DLC を実行する
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kiro-ide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Kiro IDE と Kiro CLI で AI-DLC を実行する
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../kiro/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Kiro で AI-DLC を実行する<a id="running-ai-dlc-on-kiro"></a>
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../opencode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  opencode での AI-DLC
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../onboarding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  オンボーディング: 最初の 1 週間のガイド
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workflow-profiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Workflow Profiles
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workshop-mode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  マルチチーム Construction と Workshop Mode
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_29" >
+        
+          
+          <label class="md-nav__link" for="__nav_29" id="__nav_29_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  入力ドキュメント作成
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_29_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_29">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  入力ドキュメント作成
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../writing-inputs/technical-environment-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  技術環境文書の書き方
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../writing-inputs/vision-document-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ビジョン文書の書き方
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ルート指示の上書き
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        前提条件
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        インストール
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="インストール">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ネイティブチャネル（推奨）
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        バージョン付き手動コピーという代替手段
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        更新とバージョンのずれ
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        使い方
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#claude-code-harness" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Claude Code との harness の違い
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        再生成
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        次のステップ
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+  
+
+
+<h1 id="codex-cli-ai-dlc">Codex CLI での AI-DLC<a class="headerlink" href="#codex-cli-ai-dlc" title="Permanent link">&para;</a></h1>
+<p>Codex runtime は、フレームワークの harness 配布物の 1 つで、OpenAI の
+<strong>Codex CLI</strong> harness 向けです。1 つの決定論的な core、多数の harness という
+構成です。engine、state machine、audit log、graph、swarm referee、learnings
+gate はすべての配布物でバイト単位で同一で、異なるのはシェル部分だけです。
+ソース／開発用ツリーは、<code>bun scripts/package.ts codex</code> によって <code>core/</code> +
+<code>harness/codex/</code> から Git 管理外のローカルな <code>dist/codex/</code> に<strong>生成</strong>されます。
+決して手で編集しないでください。</p>
+<p>プロジェクトの <code>.codex/config.toml</code> は、
+<a href="https://developers.openai.com/codex/config-reference/">Codex configuration reference</a>
+に記載のとおり、<code>developer_instructions</code> に Codex 向けのオンボーディングを設定します。
+信頼されたプロジェクトの Codex セッションは、ファイルを読まなくてもこの
+オンボーディングを受け取ります。<code>.codex/onboarding.md</code> は同じ内容を人が読める
+コピーとして保持します。harness に依存しないルートの <code>AGENTS.md</code> ブロックは
+そのコピーを案内し、engine ディレクトリが異なる、インストール済みの他の harness と
+共有されます。</p>
+<p>新しい Codex セッションで、この harness の AI-DLC コマンドを尋ねてください。回答は
+<code>.codex/onboarding.md</code> を読まずに <code>$aidlc</code> と <code>.agents/skills/</code> を挙げるはずです。
+<code>$aidlc --doctor</code> は読める形のコピーを検証します。</p>
+<h3 id="_1">ルート指示の上書き<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
+<p>Codex は各ディレクトリで <code>AGENTS.md</code> より先に <code>AGENTS.override.md</code> を確認し、
+最初に存在するファイルを選びます
+（<a href="https://github.com/openai/codex/blob/rust-v0.163.0/codex-rs/core/src/agents_md.rs">Codex のファイル選択</a>を参照）。
+空、または空白のみの上書きファイルは何の指示も与えず、<code>AGENTS.md</code> にも
+フォールバックしません。<code>AGENTS.override.md</code> という名前のディレクトリは選ばれず、
+指示ファイルへのシンボリックリンクは選ばれます。</p>
+<p>doctor は Codex が選ぶルートファイルを確認し、上書きファイルが優先される場合は
+その名前を示します。AI-DLC ブロックが欠けているか変更されている場合は、助言の
+警告を出します。Codex が上書きファイルを読み込む場合でも、config や更新を止める
+原因となる <code>AGENTS.md</code> 内の壊れたブロックを報告します。doctor はどちらのファイルも
+編集しません。</p>
+<p><code>AGENTS.override.md</code> はあなたのものです。AI-DLC は決して書き込まず、config と
+セッション開始は AI-DLC のブロックを <code>AGENTS.md</code> に保ちます。そのブロックを
+上書きファイルにコピーするかは任意です。どちらの場合も Codex は
+<code>.codex/config.toml</code> から AI-DLC 自体の指示を受け取るためです。Codex にブロックも
+読ませたい場合は、<code>AGENTS.md</code> の <code>&lt;!-- BEGIN AI-DLC:agents --&gt;</code> から
+<code>&lt;!-- END AI-DLC:agents --&gt;</code> までのブロックを、あなた自身の文章を残したまま
+上書きファイルにコピーし、更新で内容が変わったら再びコピーしてください。ブロックが
+壊れていたり重複していたりする場合は、コピーを追加するのではなく、そのブロックと
+壊れたマーカー行を置き換えてください。</p>
+<h2 id="_2">前提条件<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Codex CLI &gt;= 0.145.0</strong> - これより前のリリースは、ターン途中の自動コンパクション後の
+  compact ソースの <code>SessionStart</code> を後回しにするため、モデルの継続が 1 回、復元された
+  workflow の使命なしで実行されることがあります。0.139.0 より前のリリースには、
+  信頼できる subagent の役割の帰属と、ハイフン付きの agent TOML の解決もありません。
+  <code>/aidlc --doctor</code> がこの固定バージョンについて助言します。<code>codex --version</code> で
+  確認してください。</li>
+<li><strong>bun</strong> は、ソース／開発用の <code>dist/</code> 投影、またはバージョン付きの手動コピー
+  runtime を生成または実行する場合にのみ必要です。ネイティブインストールは
+  自己完結しています。</li>
+<li><strong>対象プロジェクトの Git リポジトリ</strong> — Codex はプロジェクトの
+  <code>.codex/hooks.json</code> を Git リポジトリ内でのみ検出します。ネイティブインストーラーと
+  AI-DLC runtime 自体は Git に依存しません。</li>
+<li><strong>モデルプロバイダー</strong> — 配布するプロジェクトの <code>config.toml</code> はプロバイダーを
+  選びません。Codex はプロバイダー、認証情報、モデル、コンテキストウィンドウ、
+  reasoning effort を <code>~/.codex/config.toml</code> から継承します。agent の役割は
+  選択されたモデルを継承します。balanced の reviewer は、中程度の reasoning effort
+  の上限だけを保持します。
+  モデルプロバイダーはそのユーザーレベルのファイルで設定してください。Codex は
+  プロジェクトレベルの <code>model_provider</code> と <code>model_providers</code> を無視します。信頼
+  されたプロジェクトの <code>.codex/config.toml</code> にある <code>model</code> などの他の設定は
+  ユーザー設定より優先されるため、プロジェクトレベルのモデルのキーは、意図して
+  共有で上書きする場合にのみ追加してください。</li>
+</ul>
+<h2 id="_3">インストール<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<h3 id="_4">ネイティブチャネル（推奨）<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nv">tmp</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>mktemp<span class="w"> </span>-d<span class="k">)</span><span class="s2">"</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>curl<span class="w"> </span>-fsSL<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span>https://github.com/awslabs/aidlc-workflows/releases/latest/download/install.sh<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">  </span>-o<span class="w"> </span><span class="s2">"</span><span class="nv">$tmp</span><span class="s2">/install.sh"</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>sh<span class="w"> </span><span class="s2">"</span><span class="nv">$tmp</span><span class="s2">/install.sh"</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>rm<span class="w"> </span>-rf<span class="w"> </span><span class="s2">"</span><span class="nv">$tmp</span><span class="s2">"</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="nb">cd</span><span class="w"> </span>your-project
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>aidlc<span class="w"> </span>config
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>aidlc<span class="w"> </span>doctor
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>codex
+</span></code></pre></div>
+<p>インストーラーは、リリースのメタデータ、実行ファイル、全 harness 分の runtime アーカイブを、公開されている SHA-256 チェックサムと照合して検証します。インストールされた runtime は Bun、Node.js、Git を必要としません。harness の選択は <code>aidlc config</code> で行います。</p>
+<p>Windows では <code>install.ps1</code> をダウンロードし、その PowerShell ウィンドウで
+<code>Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force</code> を実行して
+スクリプトを許可してから、<code>&amp; $installer</code> を実行します。アカウントの適用範囲、
+User PATH への自動登録、<code>-NoModifyPath</code> については
+<a href="../../18-install-and-lifecycle/#windows-powershell">Windows installation</a> を
+参照してください。
+エアギャップ環境向けのパッケージでは、同じ <code>Set-ExecutionPolicy</code> の行を
+実行した後、Unix では <code>install.sh --from &lt;release-directory&gt; --offline</code>、
+Windows では <code>&amp; $installer -From &lt;release-directory&gt; -Offline</code> を
+使います。</p>
+<p><code>aidlc config</code> は Codex のシェル部分を投影し、<code>.gitignore</code> と <code>AGENTS.md</code> の
+AI-DLC ブロックをマージして、<code>.codex/config.toml</code>、hooks、権限ルール、対応する
+<code>.codex/trust-seed.toml</code> を書き込みます。Codex では、これらの hooks が実行される前に、
+プロジェクトごとの hook の信頼操作が 1 回必要です。</p>
+<ul>
+<li><code>codex</code> を起動し、hooks のダイアログで <strong>Trust all and continue</strong> を選びます
+  （ダイアログを通り過ぎた場合は、Codex で <code>/hooks</code> と入力し、<code>t</code> を押してすべて
+  信頼してから Esc を押します。同じチャットの次のメッセージから有効になります）。
+  または、</li>
+<li><code>.codex/trust-seed.toml</code> の <code>&lt;PROJECT_DIR&gt;</code> をプロジェクトの絶対パスに置き換え、
+  その <code>[hooks.state]</code> の一式全体を <code>$CODEX_HOME/config.toml</code> にマージします。
+  その hooks のパスに対する既存の一式がある場合は、重複する TOML テーブルを
+  追記せず、置き換えてください。</li>
+</ul>
+<p>生成された <code>.codex/config.toml</code> はプロジェクト単位のままにしてください。
+<code>developer_instructions</code> がこのプロジェクトの AI-DLC オンボーディングを持つため、
+<code>~/.codex/config.toml</code> にマージしないでください。プロバイダーとモデルの設定は
+ユーザー設定に置きます。その後、Codex で <code>$aidlc --doctor</code> を実行します。</p>
+<p>生成される <code>sandbox_mode = "workspace-write"</code> は最上位の TOML 設定で、
+<code>[shell_environment_policy]</code> のメンバーではありません。AI-DLC は、これを
+<code>developer_instructions</code> とともに自身のエントリの 1 つとして追跡します。
+プロバイダーの回答では変更されません。更新は、あなたが設定した値を保持し
+（リリースが異なる値を配布する場合は注記します）、キーが削除されていた場合は
+配布値を戻します。ファイルの残りはあなたのものです。現在のプロバイダーを選択
+すると、由来を特定できるレガシーの Bedrock デフォルトだけが削除されます。
+サンドボックスのポリシーは変わりません。</p>
+<h3 id="_5">バージョン付き手動コピーという代替手段<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<p><a href="../../18-install-and-lifecycle/#copy-channel">Install and Lifecycle: Copy Channel</a>
+の説明に従って、特定のリリースの <code>aidlc-copy-runtime-X.Y.Z.tar.gz</code> をダウンロードして
+展開し、<code>RUNTIME_ROOT</code> に展開後の <code>runtime/</code> ディレクトリを設定します。</p>
+<p>手順 2 を AI-DLC 2.11.1 以降で実行したプロジェクトは、手順 1 を省略します。新しい
+リリースに移行するには、<code>RUNTIME_ROOT</code> にそのリリースの展開後の <code>runtime/</code> を
+設定して手順 2 を実行します。手順 1 を再実行すると、プロジェクトが記録した plugin の
+選択とセットアップの回答が置き換えられ、セットアップが質問を再び尋ねます。それ以外の
+コピーしたプロジェクトは
+<a href="../../18-install-and-lifecycle/#copy-channel">Copy Channel</a> に従ってください。</p>
+<ol>
+<li>配布物をプロジェクトにコピーします（プロジェクトは <strong>git リポジトリ</strong>である
+   必要があります。Codex はプロジェクトの <code>.codex/hooks.json</code> を git リポジトリ内で
+   のみ検出します）。</li>
+</ol>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>your-project/.codex/before-aidlc
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="c1"># The copy replaces .codex/config.toml, hooks.json and rules/default.rules; keep the project's own first.</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>-f<span class="w"> </span>your-project/.codex/config.toml<span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">  </span>cp<span class="w"> </span>your-project/.codex/config.toml<span class="w"> </span>your-project/.codex/before-aidlc/config.toml
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="k">fi</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="k">for</span><span class="w"> </span>f<span class="w"> </span><span class="k">in</span><span class="w"> </span>hooks.json<span class="w"> </span>rules/default.rules<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>-f<span class="w"> </span><span class="s2">"your-project/.codex/</span><span class="nv">$f</span><span class="s2">"</span><span class="w"> </span><span class="o">]</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>!<span class="w"> </span>-f<span class="w"> </span><span class="s2">"your-project/.codex/before-aidlc/</span><span class="k">$(</span>basename<span class="w"> </span><span class="s2">"</span><span class="nv">$f</span><span class="s2">"</span><span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">    </span>cp<span class="w"> </span><span class="s2">"your-project/.codex/</span><span class="nv">$f</span><span class="s2">"</span><span class="w"> </span><span class="s2">"your-project/.codex/before-aidlc/</span><span class="k">$(</span>basename<span class="w"> </span><span class="s2">"</span><span class="nv">$f</span><span class="s2">"</span><span class="k">)</span><span class="s2">"</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">  </span><span class="k">fi</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="k">done</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>cp<span class="w"> </span>-R<span class="w"> </span><span class="s2">"</span><span class="nv">$RUNTIME_ROOT</span><span class="s2">/codex/.codex/."</span><span class="w"> </span>your-project/.codex/
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="k">if</span><span class="w"> </span><span class="o">[</span><span class="w"> </span>-f<span class="w"> </span>your-project/.codex/before-aidlc/config.toml<span class="w"> </span><span class="o">]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="w">  </span>cp<span class="w"> </span>your-project/.codex/before-aidlc/config.toml<span class="w"> </span>your-project/.codex/config.toml
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="k">fi</span>
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>cp<span class="w"> </span>-R<span class="w"> </span><span class="s2">"</span><span class="nv">$RUNTIME_ROOT</span><span class="s2">/codex/.agents/."</span><span class="w"> </span>your-project/.agents/
+</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>cp<span class="w"> </span>-r<span class="w"> </span><span class="s2">"</span><span class="nv">$RUNTIME_ROOT</span><span class="s2">/codex/aidlc/"</span><span class="w">   </span>your-project/aidlc/<span class="w">      </span><span class="c1"># the workspace shell (spaces/default/memory) — a sibling of .codex/, not inside it</span>
+</span></code></pre></div>
+<p>コピーは <code>.codex/config.toml</code>、<code>.codex/hooks.json</code>、
+   <code>.codex/rules/default.rules</code> を置き換えるため、このブロックはまずプロジェクト独自の
+   ものを <code>.codex/before-aidlc/</code> に保存します（<code>.codex/</code> の中なので、<code>.codex/</code> を git の
+   管理外にしているプロジェクトではコピーも管理外になります。以前の実行で保存された
+   <code>hooks.json</code> や <code>default.rules</code> は保持されるため、再コピーで上書きされることは
+   ありません）。次に <code>config.toml</code> を元に戻します。手順 2 がそこに AI-DLC の設定を
+   追加し、あなたの設定は保持します。<code>hooks.json</code> と <code>default.rules</code> は Codex
+   プロジェクトでは AI-DLC のものです（どちらかが配布版と異なる間、手順 2 は競合として
+   停止します）。そのため、保存したコピーに独自の hooks や rules が含まれていた場合は
+   移してください。Codex は <code>~/.codex/hooks.json</code> と <code>.codex/config.toml</code> の <code>[hooks]</code>
+   テーブルにある hooks も実行し（1 つのフォルダに両方あると起動時に警告します）、
+   <code>.codex/rules/</code> と <code>~/.codex/rules/</code> の rules を読むため、<code>.codex/rules/project.rules</code>
+   のように別の名前のファイルにすれば、あなたのものは保たれます。新規インストールでは
+   保存するものはありません。続いて <code>cp -R &lt;src&gt;/. &lt;dst&gt;/</code> という形式は、
+   Linux、macOS、Git Bash のいずれでも、<code>your-project/.codex</code> の有無にかかわらず
+   フォルダの中身をコピーします。</p>
+<p><code>aidlc/</code> ディレクトリは workspace のシェルで、engine が読む構築済みの
+   <code>aidlc/spaces/default/memory/</code> メソッドツリーを含んでいます。これは <code>.codex/</code> と
+   <strong>同じ階層</strong>にあるため、別にコピーしてください（または <code>$RUNTIME_ROOT/codex/</code>
+   ツリー全体を一度にコピーします）。これがないと、<code>$aidlc --doctor</code> の
+   「workspace shell ready」チェックが失敗します。</p>
+<ol>
+<li>プロジェクトから、コピー版のセットアップを 1 回実行します。</li>
+</ol>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>bun<span class="w"> </span>.codex/tools/aidlc.ts<span class="w"> </span>config<span class="w"> </span>--from<span class="w"> </span><span class="s2">"</span><span class="nv">$RUNTIME_ROOT</span><span class="s2">"</span><span class="w"> </span>--harness<span class="w"> </span>codex
+</span></code></pre></div>
+<p>これは、最初の workflow の前に、AI-DLC の行を <code>AGENTS.md</code> と <code>.gitignore</code> の
+   既存の内容すべての後ろと、<code>.gitattributes</code> の先頭に追加します（なければ作成
+   します）。各 intent の <code>audit/</code> にあるクローンごとの audit シャードは意図的に
+   コミットし（各クローンは自分の <code>&lt;host&gt;-&lt;clone&gt;.md</code> を書くため、並行する追記が
+   git の競合を起こすことはありません）、ユーザーごとのカーソルとマシンローカルの
+   runtime の state は無視したままにします。</p>
+<ol>
+<li>プロジェクトを信頼し、hook の信頼を事前に登録します。Codex は信頼されていない
+   hooks を決して実行しません（<code>--dangerously-bypass-hook-trust</code> フラグでも
+   実行されません）。対話型の TUI セッションを 1 回実行して、hooks のダイアログで
+   "Trust all and continue" を選ぶか、AI-DLC のソースのチェックアウトから
+   決定論的に事前登録します。固定バージョンの開発依存関係を一度インストールしてから、
+   エントリを生成します。</li>
+</ol>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>bun<span class="w"> </span>install<span class="w"> </span>--frozen-lockfile
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>bun<span class="w"> </span>scripts/package.ts<span class="w"> </span>codex<span class="w"> </span>trust<span class="w"> </span>--project<span class="w"> </span><span class="s2">"/abs/path/to/your project"</span>
+</span></code></pre></div>
+<p>このコマンドは、<code>$CODEX_HOME/config.toml</code> にそのまま貼り付けられる
+   <code>[hooks.state]</code> のエントリを出力します（各ハッシュは、Codex のハッシュ方法と
+   同じく、hook のイベント、matcher、コマンド、タイムアウトを対象とし、パスは
+   含みません。出力されるエントリは、コピーした <code>hooks.json</code> と正確に一致します）。
+   このコマンドは出力全体を TOML としてシリアライズするため、引用符付きのパス、
+   空白、Windows のバックスラッシュは保持されます。hook の manifest が
+   <code>&lt;project&gt;/.codex/hooks.json</code> にない場合は、正確なパスを明示して渡します。</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>bun<span class="w"> </span>scripts/package.ts<span class="w"> </span>codex<span class="w"> </span>trust<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">  </span>--project<span class="w"> </span><span class="s2">"/abs/path/to/your project"</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">  </span>--hooks-json<span class="w"> </span><span class="s2">"/abs/custom path/hooks.json"</span>
+</span></code></pre></div>
+<p>両方の引数はシェルで引用符で囲んでください。<code>--hooks-json</code> はそのまま Codex の
+   信頼の識別子として使われます。エントリを生成した後で正規化したり置き換えたり
+   しないでください。コマンドの stdout 全体をユーザー設定に貼り付けます。同じ
+   <code>hooks.json</code> パスのエントリが既にある場合は、その一式全体を置き換えてください。
+   TOML テーブルの重複は設定全体を無効にするため、2 つ目のコピーを追記しないで
+   ください。</p>
+<p>AI-DLC のアップグレードで <code>.codex/hooks.json</code> が変わったとき（新しい matcher を
+   追加するアップグレードを含む）は、この信頼コマンドを再実行してください。新しい
+   Codex セッションを開く前に古いテーブルを置き換えます。そうしないと、Codex は
+   起動時に、変更された hooks について改めて尋ねます（Codex 0.160.0 で確認）。</p>
+<ol>
+<li><code>your-project/</code> に戻り（手順 3 は AI-DLC のソースのチェックアウトから実行しました）、
+   配布された設定は、信頼されたプロジェクトの <code>.codex/config.toml</code> に置いたままに
+   します。<code>~/.codex/config.toml</code> にマージしないでください。その
+   <code>developer_instructions</code> はこのプロジェクトの AI-DLC オンボーディングを持って
+   います。次で確認します。</li>
+</ol>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nb">cd</span><span class="w"> </span>your-project
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>bun<span class="w"> </span>.codex/tools/aidlc-utility.ts<span class="w"> </span>doctor
+</span></code></pre></div>
+<p>Bun 形式の投影が必要なフレームワーク開発者は、リポジトリをクローンして
+<code>bun install --frozen-lockfile</code> と <code>bun scripts/package.ts</code> を実行し、
+Git 管理外のローカル出力 <code>dist/codex/</code> を使えます。ソースのチェックアウトの
+信頼生成ツールは、その Bun 形式の hook コマンド専用で、ネイティブの runtime では
+使いません。</p>
+<h2 id="_6">更新とバージョンのずれ<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<p><code>aidlc update</code> はマシンの runtime を更新しますが、プロジェクトは書き換えません。
+<code>aidlc doctor</code> はプロジェクトの runtime スタンプを選択中の engine と比較します。
+workflow の合間に、プロジェクトの更新をプレビューして適用します。</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>aidlc<span class="w"> </span>config<span class="w"> </span>--dry-run
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>aidlc<span class="w"> </span>config
+</span></code></pre></div>
+<p>config はユーザー所有の内容を保持し、フレームワークへのローカル編集を競合として
+報告します。workflow が開いている間の更新も実行され、開いている作業がそのまま
+続くことを伝えます。アップグレードとロールバックはプロジェクトのファイルに
+触れないため、workflow の実行中でも安全です。更新によって Codex の hook の識別子が
+変わることがあるため、config の後に Codex が求めた場合は、新しい信頼ダイアログを
+承認するか、対応する trust-seed のエントリを置き換えてください。</p>
+<h2 id="_7">使い方<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
+<p><code>$aidlc</code>（または <code>/skills</code> → aidlc）に続けて scope か説明を入力して、orchestrator を
+呼び出します。コマンドは Claude の harness と同じです（<code>$aidlc --status</code>、
+<code>$aidlc --config [section]</code>、<code>$aidlc --help</code> などの形式）。stage の runner は明示的な
+呼び出しのみです。<code>$aidlc-domain-design</code>、<code>$aidlc-bugfix</code> などです（37 個の runner の
+説明が索引を汚さないように、暗黙の skill マッチングから除外しています）。</p>
+<h2 id="claude-code-harness">Claude Code との harness の違い<a class="headerlink" href="#claude-code-harness" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>gate</strong> は、配布する設定フラグが有効にしている場合は <code>request_user_input</code> tool で
+  表示し、それ以外は番号付きの文章にフォールバックします（番号か自由記述で回答）。
+  どちらの場合も gate の意味論は engine にあります。Codex はこのピッカーをまだ開発中と
+  位置付けているため、配布する <code>.codex/config.toml</code> はこれをオンにし、これに関する
+  Codex の起動時警告をオフにします。このプロジェクトで作業する間は、他の開発中機能の
+  警告も非表示になります。1 つのセッションで番号付き文章の gate を使うには、
+  <code>codex -c features.default_mode_request_user_input=false</code> で Codex を起動します。</li>
+<li><strong>ステータス行はプロジェクトの選択</strong>: workflow の現在位置は <code>update_plan</code> tool
+  （<code>task-progress</code> ステータス行項目）と <code>$aidlc --status</code> で示します。AI-DLC の
+  ステータス行は、誰かが選ぶまでオフです。セットアップが一度尋ね、
+  <code>$aidlc --statusline on|off</code>（または <code>aidlc config --statusline
+  on|off</code>）が、共有の <code>.codex/config.toml</code> の AI-DLC の <code>[tui]</code> <code>status_line</code> 行を
+  追加または削除します。これはプロジェクトで作業する全員に適用されます。Codex には
+  プロジェクト内の個人別設定ファイルがないため、各自は代わりに Codex の
+  <code>/statusline</code> で自分のステータス行にタスクの進捗を追加できます。</li>
+<li><strong>時間切れになる質問ボックス</strong>: Codex は、回答がないまま約 2 分経つと質問ボックスを
+  閉じます。代わりに何かが回答されることはありません。戻ってくると、同じ質問が
+  チャットで待っています。</li>
+<li><strong>サンドボックス下の Git</strong>: <code>workspace-write</code> は、設計上サンドボックス内で <code>.git</code> を
+  読み取り専用に保ちます。対話型セッションは自動的に昇格し、配布する
+  <code>.codex/rules/default.rules</code> は <code>git worktree</code>/<code>commit</code>/<code>add</code> を事前に許可します。
+  ヘッドレス実行（CI）には
+  <code>writable_roots = ["&lt;main repo&gt;/.git"]</code> が必要です。テンプレートは配布する
+  <code>config.toml</code> にあります（リンクされた worktree は <code>&lt;main&gt;/.git/worktrees/*</code> に
+  解決されるため、メインリポジトリの <code>.git</code> でなければなりません）。</li>
+<li><strong>サンドボックス下のネットワーク</strong>: 配布する <code>.codex/config.toml</code> は
+  <code>[sandbox_workspace_write]</code> の下で <code>network_access = true</code> を設定するため、この
+  プロジェクトで Codex がサンドボックス内で実行するコマンドは、あなた自身の Codex の
+  デフォルトにかかわらず、ネットワークに到達できます（パッケージのインストールや
+  依存関係の取得のため）。このプロジェクトで閉じたままにするには、そこで
+  <code>network_access = false</code> を設定してください。更新はあなたが設定した値を保持します。
+  1 つのセッションだけの場合は、
+  <code>codex -c sandbox_workspace_write.network_access=false</code> で Codex を起動します。</li>
+<li><strong>workspace の隣のリポジトリ</strong>: <code>workspace-write</code> では、Codex は起動したフォルダの
+  内側にしか書き込めません。引き受ける Unit が、<code>repos.json</code>（または
+  <code>repos.local.json</code>）で workspace の外に置いたリポジトリを変更する場合、take は
+  Codex 側の手順を一度だけ伝えます。workspace で
+  <code>codex --add-dir ../checkout-api --add-dir ../billing</code> のように Codex を起動して
+  ください（フォルダごとに 1 つの <code>--add-dir</code>。Codex CLI 0.166.0 の <code>--help</code> で確認）。
+  AI-DLC はそのためのサンドボックス設定を書きません。Codex が書き込めるフォルダは
+  あなたが選びます。</li>
+<li><strong>swarm の最低限の形 = developer の subagent</strong>: 出力された Construction の Unit ごとに
+  1 つの <code>aidlc-developer-agent</code> subagent を並行して実行し、それぞれがその Unit の
+  Bolt 用の分離された worktree で作業します。決定論的な referee は同じです。これらは
+  あなたの承認設定のもと、サンドボックス内で実行されます。あなたが承認したテスト
+  コマンドは AI-DLC 自体の <code>swarm check</code> を通じて実行し、配布するルールがこれを許可する
+  ため、確認なしでサンドボックスの外で実行されます。<code>AIDLC_USE_SWARM=1</code> には対応する
+  Workflow tool がここにないため、明示的に縮退します（<code>SWARM_DEGRADED</code> が audit に
+  記録されます）。</li>
+<li><strong>あなたの返答として数えるのは、メインチャットで入力したものだけです。</strong> Codex は、
+  subagent への指示と agent が送るすべての追加指示を、あなたのメッセージと同じ
+  プロンプト hook を通して送ります。独自の reviewer（<code>/review</code>、auto-review）にも同様で、
+  subagent の ID か自身のスレッドのトランスクリプトで印が付きます。AI-DLC はそれらを
+  あなたのターンに数えません。承認を満たすことはなく、あなたの回答や変更依頼として
+  読まれることもありません。subagent 自体のスレッドに切り替えて（<code>/subagents</code>）そこで
+  入力した場合、そのメッセージは worker 向けなので、メインチャットの質問にも回答
+  しません。</li>
+<li><strong>セッションのライフサイクル</strong>: Codex には SessionEnd イベントがありません。閉じられて
+  いないセッションは、次のセッション開始時に、推定の <code>SESSION_ENDED</code> の audit 行として
+  整合させます。コンパクション後、Codex は <code>source=compact</code> の SessionStart を発行
+  します。このサポートされたイベントが、コンパクション後の最初の継続の前に workflow の
+  使命を再注入します。この即時の処理があるため、AI-DLC は Codex &gt;= 0.145.0 を
+  要求します。</li>
+<li><strong>成果物の audit の忠実度</strong>: ヘッドレスの <code>codex exec</code> 実行では、モデルがシェルの
+  ヒアドキュメントでファイルを書くことが多く、<code>apply_patch</code> の hook matcher を
+  迂回します。そのため <code>ARTIFACT_*</code> の行がまばらになることがあります。忠実度の高い
+  audit のモードは、対話型の TUI セッション（システムプロンプトが <code>apply_patch</code> を
+  必須とする）です。</li>
+<li><strong>AIDLC の rule の層</strong>は、workspace ルートの <code>aidlc/spaces/&lt;active-space&gt;/memory/</code> に
+  あります（手で編集できる 1 つの情報源で、すべての harness で同一）。Codex には
+  これらを常時取り込む仕組みがありません。engine がアクティブな space のファイルを
+  読み、各ステップにその rule を渡します（<code>config.toml</code> は <code>AIDLC_RULES_DIR</code> を空で
+  配布し、engine はこれをなしと解釈するため、2.11.0 からコピーしたプロジェクトは自身の
+  tool で更新できます。以前のリリースの行が指定する space は、次の <code>aidlc config</code> で
+  空になります）。Codex ネイティブの <code>.codex/rules/</code> ディレクトリは Starlark の権限
+  ルールを保持するもので、AIDLC のメソッドとは別物です。</li>
+<li><strong>ウェルカムメッセージなし</strong>: Claude の harness は、セッション開始時に
+  <code>settings.json</code> の <code>companyAnnouncements</code> から Phases/Stages/Scopes の
+  オンボーディングバナーを表示します。Codex には相当する機能がありません。
+  session-start の経路は workflow のコンテキストだけを注入します。</li>
+<li><strong>MCP サーバー</strong>: Codex は MCP の定義を <code>config.toml</code>（プロジェクトの
+  <code>.codex/config.toml</code> または <code>~/.codex/config.toml</code>）の <code>[mcp_servers.&lt;name&gt;]</code>
+  テーブルから読みます。必要なサーバーはそこに追加してください。配布する設定は
+  <strong>何も</strong>宣言しません（Claude の harness は <code>.mcp.json</code> で 5 つを配布しますが、
+  Codex のデフォルトはゼロです）。</li>
+</ul>
+<h2 id="_8">再生成<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>bun<span class="w"> </span>scripts/package.ts<span class="w"> </span>codex<span class="w">          </span><span class="c1"># regenerate dist/codex from core/ + harness/codex/</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>bun<span class="w"> </span>scripts/package.ts<span class="w"> </span>--check<span class="w">        </span><span class="c1"># build twice and byte-compare (every harness)</span>
+</span></code></pre></div>
+<p>core の <code>.ts</code> ファイルは、<code>core/tools/</code> と <code>core/hooks/</code> のソースとバイト単位で
+同一です（<code>tests/unit/t150-codex-packaging.test.ts</code> で固定）。文章は、packager が
+<code>.codex</code> に置換する <code>{{HARNESS_DIR}}</code> トークンを持ちます（加えて <code>rules/</code> →
+<code>aidlc-rules/</code> のリネーム）。これは許可された唯一の変換の種類です。実機の
+エンドツーエンドのジャーニーテストは <code>tests/e2e/t-exec-codex-status.serial.test.ts</code>
+です（有効化条件: <code>AIDLC_CODEX_EXEC_LIVE=1</code>）。</p>
+<h2 id="_9">次のステップ<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h2>
+<p>インストールと信頼の設定は終わりましたか。方法論はどの harness でも同じです。
+harness に依存しない章を読み進めてください。</p>
+<ul>
+<li><a href="../../02-your-first-workflow/">Your First Workflow</a> — 注釈付きのエンドツーエンドの実行例。</li>
+<li><a href="../../04-phases-and-stages/">Phases and Stages</a> — 5 つの phase と 33 個の stage。</li>
+<li><a href="../../05-scopes-and-depth/">Scopes, Depth, and Test Strategy</a> — 実行を適切な規模にする。</li>
+<li><a href="../../glossary/">Glossary</a> — すべての用語の定義。</li>
+</ul>
+<p>その他の harness: <a href="../kiro/">Kiro で AI-DLC を実行する</a> · <a href="../cursor/">Cursor での AI-DLC</a> · <a href="../">harness ファミリーの索引</a>。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  ページトップへ戻る
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="フッター" >
+        
+          
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="前: ほかの harness で実行する">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                前
+              </span>
+              <div class="md-ellipsis">
+                ほかの harness で実行する
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../copilot/" class="md-footer__link md-footer__link--next" aria-label="次: GitHub Copilot（CLI + VS Code）での AI-DLC">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                次
+              </span>
+              <div class="md-ellipsis">
+                GitHub Copilot（CLI + VS Code）での AI-DLC
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.code.copy","content.footnote.tooltips","content.tabs.link","content.tooltips","navigation.footer","navigation.indexes","navigation.instant","navigation.sections","navigation.top","navigation.tracking","search.highlight","search.suggest","toc.follow"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"コピーしました","clipboard.copy":"クリップボードへコピー","clipboard.error":"Could not copy to clipboard","search.result.more.one":"このページ内にもう1件見つかりました","search.result.more.other":"このページ内にあと#件見つかりました","search.result.none":"何も見つかりませんでした","search.result.one":"1件見つかりました","search.result.other":"#件見つかりました","search.result.placeholder":"検索キーワードを入力してください","search.result.term.missing":"検索に含まれない","select.version":"バージョン切り替え"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.6e080b7b.min.js"></script>
+      
+      
+    
+  </body>
+</html>

@@ -1,0 +1,4456 @@
+
+
+
+<!doctype html>
+<html lang="ja" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="awslabs&#x2f;aidlc-workflows の docs&#x2f;guide 非公式日本語訳">
+      
+      
+        <meta name="author" content="abekoh">
+      
+      
+      
+      
+      
+        <link rel="prev" href="../14-artifacts-reference/">
+      
+      
+        <link rel="next" href="../16-worked-examples/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.6">
+    
+    
+      
+        <title>トラブルシューティング - AI-DLC ガイド（日本語訳）</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.66234c7e.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        コンテンツにスキップ
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="ヘッダー">
+    <a href="./.." title="AI-DLC ガイド（日本語訳）" class="md-header__button md-logo" aria-label="AI-DLC ガイド（日本語訳）" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">ナビゲーション</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            AI-DLC ガイド（日本語訳）
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              トラブルシューティング
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">検索</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="検索">
+  <button type="button" class="md-search__button">
+    検索
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/abekoh/aidlc-workflows" title="リポジトリへ" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    abekoh/aidlc-workflows
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="ナビゲーション" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="AI-DLC ガイド（日本語訳）" class="md-nav__button md-logo" aria-label="AI-DLC ガイド（日本語訳）" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    AI-DLC ガイド（日本語訳）
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/abekoh/aidlc-workflows" title="リポジトリへ" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    abekoh/aidlc-workflows
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ホーム
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../00-introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  はじめに
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  はじめに
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-your-first-workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  最初の workflow
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-spaces-and-intents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Spaces と Intents
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-phases-and-stages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Phases と Stages
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-1-interactive-composer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Interactive Composer
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-scopes-and-depth/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  scope、depth、test strategy
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-interaction-modes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  対話モード
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-knowledge/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  knowledge
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09-rules-and-the-learning-loop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  rule と learning loop
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10-state-and-audit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  state の追跡と監査証跡
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11-session-management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  セッション管理
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../12-cli-commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  CLI コマンド
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../13-customization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  カスタマイズ
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../14-artifacts-reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  成果物リファレンス
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  トラブルシューティング
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  トラブルシューティング
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        クイック対処表
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#native" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        native インストールチャネル<a ></a>
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="native インストールチャネル">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#config-commit-record-ignore-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        config が commit 対象の record を隠す ignore rule を警告する
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#config" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        config がストレージエラーで失敗する<a ></a>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#transaction-lock" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        transaction lock の所有<a ></a>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hook" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        hook が発火しない
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="hook が発火しない">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#native-runtime-bun-projection" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        native runtime とソースから生成した Bun projection
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kiro-ide-hook" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Kiro IDE の hook が動かない<a ></a>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kiro-cli-hook" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Kiro CLI の hook が動かない<a ></a>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#github-copilot-hook" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        GitHub Copilot の hook が動かない<a ></a>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#codex-cli-hook" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Codex CLI の hook が信頼されていない
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#opencode-plugin" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        opencode の plugin が読み込まれない
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#claude-code-codex" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Claude Code や Codex をプロジェクト内のフォルダーで起動した
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#claude-managed-policy-hook" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Claude の managed policy がプロジェクトの hook をブロックする
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#git-repository-cursor" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        git repository 外の Cursor プロジェクト<a ></a>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reviewer-this-review-cannot-open" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        reviewer のツール呼び出しが拒否される（"This review cannot open ..."）
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sensor" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        sensor が発火しない
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#statusline" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        statusline に不要なコスト表示が出る（または使用量追跡が気になる）<a ></a>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hook_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        hook が設定されていない
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hook-disableallhooks" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        hook がグローバルに無効（<code>disableAllHooks</code>）
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#off-kiro-hook" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        off にされた Kiro の hook<a ></a>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kiro" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Kiro の読み取り拒否<a ></a><a ></a>
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Kiro の読み取り拒否">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kiro-ide-kiro-cli-v3-kiro-deny-fs_read-matching" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Kiro IDE または Kiro CLI v3 が .kiro/ 配下の読み取りをすべて拒否する（"deny fs_read matching"）
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        状態ファイルの問題
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="状態ファイルの問題">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        状態ファイルがない
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        状態ファイルが壊れた
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dispatch-stage" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        dispatch された stage のタイムアウト
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="dispatch された stage のタイムアウト">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        起きること
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        手動での復旧
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        承認ゲートで止まる
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="承認ゲートで止まる">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        進め方
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        修正の繰り返しを抜ける手段
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stage" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        stage を飛ばす
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        レビュー済みの文書にさらに変更が必要
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#source-manifest" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        無視される出力を含むため、ディレクトリの source manifest が拒否される
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#git-source-manifest" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Git が無視しているため、source manifest の完全なファイル指定が拒否される
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unit-code-generation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        どの Unit も対象にしていないファイルが変わり、Code Generation を完了できない
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#plan-approval-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        同じ計画の Plan Approval を 2 回尋ねられる
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#plan-approval" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Plan Approval が記録されない
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bolt" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Bolt の試行が退避された — ファイルを取り戻す<a ></a>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#compaction" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        コンテキストの compaction
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="コンテキストの compaction">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        保持されるもの
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        復旧する方法
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#compaction_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        compaction の後にビルドが止まる
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        監査ログが大きくなりすぎる<a ></a>
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="監査ログが大きくなりすぎる">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#git" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Git に関する考慮点
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        移動、コピー、同期されたプロジェクト
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lock" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        残された lock ファイル<a ></a>
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="残された lock ファイル">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lock_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        古い lock を探す
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lock_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        古い lock を解除する
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#statusline_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        statusline の問題
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="statusline の問題">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#workflow-ready" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        workflow が有効なのに "ready" と表示される
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        古いデータが表示される
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_17" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        まったく表示されない
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#-doctor" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>--doctor</code> を使う
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_18" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        診断レポートの共有<a ></a>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_19" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        次のステップ
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../16-worked-examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  実例
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../17-skills/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Skill と runner コマンド
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../18-install-and-lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  インストールとライフサイクル
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_22" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../agents/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  エージェント
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_22" id="__nav_22_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_22_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_22">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  エージェント
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agents/architect-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Architect Agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agents/aws-platform-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  AWS Platform Agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agents/compliance-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Compliance Agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agents/delivery-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Delivery Agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agents/design-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Design Agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agents/developer-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Developer Agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agents/devsecops-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  DevSecOps Agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agents/operations-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Operations Agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agents/pipeline-deploy-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Pipeline & Deploy Agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agents/product-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Product Agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agents/quality-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Quality Agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../facilitator-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ファシリテーターガイド
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  用語集
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_25" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../harnesses/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ハーネス
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_25" id="__nav_25_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_25_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_25">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  ハーネス
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../harnesses/codex-cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Codex CLI での AI-DLC
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../harnesses/copilot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  GitHub Copilot（CLI + VS Code）での AI-DLC
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../harnesses/cursor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Cursor での AI-DLC
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../harnesses/kiro-cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Kiro CLI で AI-DLC を実行する
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../harnesses/kiro-ide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Kiro IDE と Kiro CLI で AI-DLC を実行する
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../harnesses/kiro/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Kiro で AI-DLC を実行する<a id="running-ai-dlc-on-kiro"></a>
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../harnesses/opencode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  opencode での AI-DLC
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../onboarding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  オンボーディング: 最初の 1 週間のガイド
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../workflow-profiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Workflow Profiles
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../workshop-mode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  マルチチーム Construction と Workshop Mode
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_29" >
+        
+          
+          <label class="md-nav__link" for="__nav_29" id="__nav_29_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  入力ドキュメント作成
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_29_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_29">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  入力ドキュメント作成
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../writing-inputs/technical-environment-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  技術環境文書の書き方
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../writing-inputs/vision-document-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ビジョン文書の書き方
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        クイック対処表
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#native" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        native インストールチャネル<a ></a>
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="native インストールチャネル">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#config-commit-record-ignore-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        config が commit 対象の record を隠す ignore rule を警告する
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#config" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        config がストレージエラーで失敗する<a ></a>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#transaction-lock" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        transaction lock の所有<a ></a>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hook" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        hook が発火しない
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="hook が発火しない">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#native-runtime-bun-projection" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        native runtime とソースから生成した Bun projection
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kiro-ide-hook" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Kiro IDE の hook が動かない<a ></a>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kiro-cli-hook" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Kiro CLI の hook が動かない<a ></a>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#github-copilot-hook" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        GitHub Copilot の hook が動かない<a ></a>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#codex-cli-hook" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Codex CLI の hook が信頼されていない
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#opencode-plugin" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        opencode の plugin が読み込まれない
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#claude-code-codex" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Claude Code や Codex をプロジェクト内のフォルダーで起動した
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#claude-managed-policy-hook" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Claude の managed policy がプロジェクトの hook をブロックする
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#git-repository-cursor" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        git repository 外の Cursor プロジェクト<a ></a>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reviewer-this-review-cannot-open" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        reviewer のツール呼び出しが拒否される（"This review cannot open ..."）
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sensor" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        sensor が発火しない
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#statusline" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        statusline に不要なコスト表示が出る（または使用量追跡が気になる）<a ></a>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hook_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        hook が設定されていない
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hook-disableallhooks" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        hook がグローバルに無効（<code>disableAllHooks</code>）
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#off-kiro-hook" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        off にされた Kiro の hook<a ></a>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kiro" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Kiro の読み取り拒否<a ></a><a ></a>
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Kiro の読み取り拒否">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kiro-ide-kiro-cli-v3-kiro-deny-fs_read-matching" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Kiro IDE または Kiro CLI v3 が .kiro/ 配下の読み取りをすべて拒否する（"deny fs_read matching"）
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        状態ファイルの問題
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="状態ファイルの問題">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        状態ファイルがない
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        状態ファイルが壊れた
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dispatch-stage" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        dispatch された stage のタイムアウト
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="dispatch された stage のタイムアウト">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        起きること
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        手動での復旧
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        承認ゲートで止まる
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="承認ゲートで止まる">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        進め方
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        修正の繰り返しを抜ける手段
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stage" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        stage を飛ばす
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        レビュー済みの文書にさらに変更が必要
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#source-manifest" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        無視される出力を含むため、ディレクトリの source manifest が拒否される
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#git-source-manifest" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Git が無視しているため、source manifest の完全なファイル指定が拒否される
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unit-code-generation" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        どの Unit も対象にしていないファイルが変わり、Code Generation を完了できない
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#plan-approval-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        同じ計画の Plan Approval を 2 回尋ねられる
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#plan-approval" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Plan Approval が記録されない
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bolt" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Bolt の試行が退避された — ファイルを取り戻す<a ></a>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#compaction" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        コンテキストの compaction
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="コンテキストの compaction">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        保持されるもの
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        復旧する方法
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#compaction_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        compaction の後にビルドが止まる
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        監査ログが大きくなりすぎる<a ></a>
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="監査ログが大きくなりすぎる">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#git" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Git に関する考慮点
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        移動、コピー、同期されたプロジェクト
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lock" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        残された lock ファイル<a ></a>
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="残された lock ファイル">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lock_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        古い lock を探す
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lock_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        古い lock を解除する
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#statusline_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        statusline の問題
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="statusline の問題">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#workflow-ready" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        workflow が有効なのに "ready" と表示される
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        古いデータが表示される
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_17" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        まったく表示されない
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#-doctor" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>--doctor</code> を使う
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_18" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        診断レポートの共有<a ></a>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_19" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        次のステップ
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+  
+
+
+<h1 id="_1">トラブルシューティング<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
+<p>この章では、よくある問題とその解決方法を症状ごとにまとめます。</p>
+<blockquote>
+<p><strong>harness に関する注記。</strong> 以下の症状と対処は <strong>Claude Code</strong> 向けに書かれています（hook の
+ファイル名、<code>settings.json</code> のブロック、compaction の挙動）。決定論的な中核部分
+（状態、監査、engine）はどの harness でも同じように動きますが、shell レベルの
+表面は異なります。他の harness は、それぞれの方法で hook と設定を配線します
+（<a href="../harnesses/">他の harness で動かす</a>を参照）。対処で <code>.claude/</code> の
+パスや Claude の仕組みが挙げられている場合、相当するものは、お使いの harness の
+設定ディレクトリにあります。</p>
+</blockquote>
+<hr />
+<h2 id="_2">クイック対処表<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>症状</th>
+<th>簡単な対処</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>監査エントリーが現れない</td>
+<td><code>aidlc doctor</code> を実行する。copy インストールの場合は、<code>bun</code> が hook の PATH にあることも確認する</td>
+</tr>
+<tr>
+<td>Windows: 監査などの record で <code>—</code> が <code>â€”</code>、<code>→</code> が <code>â†’</code> と表示される</td>
+<td>ファイルは UTF-8 だが、Windows PowerShell 5.1 が ANSI として読んでいる。<code>Get-Content -Encoding UTF8</code> で読むか、PowerShell 7 を使う。その読み取り結果から書き直したファイルには誤った文字が残るので、record は <code>Copy-Item</code> か Explorer でコピーし、実行内容の共有は <code>/aidlc --doctor --export</code> で行う</td>
+</tr>
+<tr>
+<td>ファイルを手で編集したが、agent は受け入れるか</td>
+<td>受け入れる。編集してから <strong>done</strong> と言う（またはそのまま続ける）。完了した stage への編集はそのまま使われるが、再承認はされない。承認させるには <code>/aidlc --stage &lt;name&gt;</code> で戻る。これはその stage と以降のすべての stage を再び開く。各ケースは<a href="../07-interaction-modes/#editing-files-yourself">自分でファイルを編集する</a>を参照</td>
+</tr>
+<tr>
+<td>Claude の hook がポリシーで制限されている</td>
+<td>Claude Code の管理者に、管理対象の <code>allowManagedHooksOnly</code> の解除を依頼する。プロジェクト設定では上書きできない</td>
+</tr>
+<tr>
+<td>Cursor: 承認が記録されない</td>
+<td>プロジェクトが git repository 内にない場合は、その中で <code>git init</code> を実行し、Cursor を完全に再起動してフォルダーを信頼する（<a href="#cursor-project-outside-a-git-repository">git repository 外の Cursor プロジェクト</a>を参照）</td>
+</tr>
+<tr>
+<td>Kiro IDE または Kiro CLI v3: <code>deny fs_read matching ".kiro/"</code></td>
+<td><code>/aidlc --doctor</code> を実行し、示された ignore ファイルから <code>.kiro/</code> の rule を削除する（<a href="#kiro-read-denials">Kiro の読み取り拒否</a>を参照）</td>
+</tr>
+<tr>
+<td>Kiro IDE: AI-DLC のレビューやヘルパーが動かない、チャットに <strong>Approval needed in agent-aidlc-...</strong> パネルが出る、または <code>/aidlc</code> が Kiro の workflow に渡される</td>
+<td>Kiro の Workflows 機能が on になっている。agent に off にするよう頼むか、<code>aidlc config trust --kiro-workflows off --yes</code> を実行してから <strong>Developer: Reload Window</strong> を行う（<a href="../harnesses/kiro/#kiros-workflows-feature-stops-ai-dlcs-reviews-and-helpers">Kiro の Workflows 機能</a>を参照）</td>
+</tr>
+<tr>
+<td>Kiro CLI: AI-DLC のレビューやヘルパーが動かず、agent が作業を渡すツールがないと言う</td>
+<td>Kiro CLI の Workflows 機能が on になっている。agent に off にするよう頼むか、<code>aidlc config trust --kiro-cli-workflows off --yes</code> を実行してから、Kiro CLI を終了し、このプロジェクトで <code>kiro-cli --v3</code> を再び起動する（<a href="../harnesses/kiro/#kiros-workflows-feature-stops-ai-dlcs-reviews-and-helpers">Kiro の Workflows 機能</a>を参照）</td>
+</tr>
+<tr>
+<td>Kiro CLI 3.6（v3 engine）: AI-DLC の reviewer やヘルパーが <code>ls</code>、<code>cat</code>、<code>grep</code> コマンドの承認を何度も求める</td>
+<td>Kiro CLI 3.6 では、AI-DLC の agent にフォルダー一覧やファイル検索のツールが与えられないことがあり、その場合は shell で読むため、読み取りのたびに繰り返し尋ねられる。Kiro が提示する場合は <code>/permissions</code> → <strong>Policies</strong> で <strong>approve for me</strong> を選び、Kiro のモデルがそれらの読み取りを承認できるようにする。この設定は、元に戻すまで、このプロジェクトでどの rule でも決まらないほかの操作も Kiro のモデルに判断させる。または、このチャットに限り、Kiro のツール承認待ちボックスで (f) を選ぶ。ヘルパーは尋ねずに要求したものを実行でき、設定は書き込まれない（<a href="../harnesses/kiro/#supervised-autopilot-or-approve-for-me">Supervised、Autopilot、Approve for me</a>を参照）</td>
+</tr>
+<tr>
+<td>Windows の Kiro IDE で、Kiro の端末がコマンドプロンプト: コマンドの結果が <code>AI-DLC reply:</code> の行で終わるかその後で切れ、ステップに余分なターンがかかる。または、すべてのコマンドが終了コード -1 になる</td>
+<td>agent に Kiro の端末を PowerShell に設定するよう頼むか、<code>aidlc config trust --kiro-terminal powershell --yes</code> を実行してから Kiro を再起動する（<a href="../harnesses/kiro/#command-prompt-as-kiros-terminal-on-windows">Kiro の端末としてのコマンドプロンプト</a>を参照）</td>
+</tr>
+<tr>
+<td>Windows の Kiro IDE で、Kiro の端末が PowerShell: フォルダーは信頼済みなのにすべてのコマンドが終了コード -1 になり、結果が <code>AI-DLC reply:</code> の行で終わるか途中で切れる</td>
+<td>Kiro の shell integration が読み込まれていない。たとえば PowerShell の実行ポリシーが <code>Restricted</code> や <code>AllSigned</code> の場合に起きる。Kiro の端末で実行した <code>aidlc doctor</code>（チャットの <code>/aidlc --doctor</code> ではこれを確認できない）は、<code>Kiro terminal</code> の行に原因を示す。Kiro の PowerShell 端末（Windows PowerShell と PowerShell 7 はポリシーが別々）で <code>Get-ExecutionPolicy -List</code> と <code>$ExecutionContext.SessionState.LanguageMode</code> を実行する。<code>MachinePolicy</code> か <code>UserPolicy</code> が設定されている、または language mode が <code>FullLanguage</code> でない場合は、IT チームに依頼する。<code>Process</code> が設定されている場合は、スタートメニューから Kiro を起動する。有効なポリシーが <code>CurrentUser</code> か <code>LocalMachine</code> に由来し、<code>Restricted</code> か <code>AllSigned</code> の場合は、そこで <code>Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned</code> を実行して Kiro を再起動する。Kiro の <code>terminal.integrated.shellIntegration.enabled</code> が off の場合や、追加引数を持つ PowerShell プロファイルでも同じ症状になる（<a href="../harnesses/kiro/#powershell-without-kiros-shell-integration-on-windows">Kiro の shell integration がない PowerShell</a>を参照）</td>
+</tr>
+<tr>
+<td>Kiro IDE: agent が「my memory」を引き合いに出し、チェックの回避や hook の手動実行を提案する</td>
+<td>無視して、その Kiro memory を削除する（<a href="../harnesses/kiro/#kiro-memories-carry-old-ai-dlc-advice">古い AI-DLC の助言が残る Kiro memory</a>を参照）</td>
+</tr>
+<tr>
+<td>状態ファイルが壊れた</td>
+<td><code>/aidlc --doctor</code> を実行し、状態テンプレートと比較する</td>
+</tr>
+<tr>
+<td>承認ゲートで止まったまま</td>
+<td>返答を入力する。飛び越えるには <code>/aidlc --stage &lt;target&gt;</code> を使う</td>
+</tr>
+<tr>
+<td>Kiro IDE: agent が実行したビルド、テスト、調査のコマンドが <code>Exit Code: -1</code> を示すが、AI-DLC 自身のコマンドは動く</td>
+<td>Kiro は実行していない。あなたの許可待ちか、あなたが拒否した。Kiro のプロンプトで <strong>Allow</strong>（または <strong>Always allow</strong>）を選ぶか、agent にどう進めるかを伝える</td>
+</tr>
+<tr>
+<td>Kiro IDE: 承認の質問への返答が認識されない、またはコマンドが終了コード -1 で返る</td>
+<td>Kiro がこのフォルダーを信頼するか尋ねたら <strong>Trust Folder &amp; Continue</strong> を選び（または Restricted Mode のバナーで <strong>Manage</strong>、次に <strong>Trust</strong> を選び）、Command Palette から <strong>Developer: Reload Window</strong> を実行して、続けるように伝える。次のメッセージもまだ記録されない場合は、<code>/aidlc --doctor</code> が理由を示す。Kiro CLI では、終了してそのフォルダーで <code>kiro-cli --v3</code> を再び起動する（フォルダーの信頼を尋ねられ、中身を把握している場合は <strong>Trust, continue</strong> を選ぶ）（<a href="#kiro-ide-hooks-not-running">Kiro IDE の hook が動かない</a>を参照）</td>
+</tr>
+<tr>
+<td>Kiro IDE または Kiro CLI: 承認で <code>aidlc-record-human-turn</code> が off のため回答が記録されなかったと表示される、または次の AI-DLC のステップで AI-DLC の hook が off だと表示される</td>
+<td><code>.kiro/hooks/</code> のその hook のファイルに <code>"enabled": false</code> がある。Kiro IDE の Agent Hooks パネルが書き込むもので、その状態で commit されたファイルはすべての clone に引き継がれる。AI-DLC が勝手に on に戻すことはない。Kiro IDE では Agent Hooks で on に戻す。Kiro CLI では、行が示すファイルの <code>"enabled": false</code> を <code>true</code> に変えてから、Kiro を終了し、そのフォルダーで <code>kiro-cli --v3</code> を再び起動する（hook ファイルはセッション開始時に読まれる）（<a href="#a-kiro-hook-switched-off">off にされた Kiro の hook</a>を参照）</td>
+</tr>
+<tr>
+<td>Kiro CLI（または Kiro の ACP クライアント）: すべての承認で人の返答が届いていないと表示され、再起動しても直らない</td>
+<td>engine が配布物と合っていない。Kiro CLI (V2) には Kiro CLI の v2 engine（<code>kiro-cli --v2</code>）が必要で、Kiro がその agent ファイルをアップグレードした後は v3 でもよい。Kiro には v3（<code>kiro-cli --v3</code>）が必要（<a href="#kiro-cli-hooks-not-running">Kiro CLI の hook が動かない</a>を参照）</td>
+</tr>
+<tr>
+<td>AI-DLC が knowledge documents フォルダーのファイルを knowledge base が読めないと言う、または <code>aidlc doctor</code> が警告する</td>
+<td>それらのファイルは knowledge base に追加されていないか、読めるテキストがない。各ファイルについて行の指示に従い（追加するか、隣に <code>.md</code>、<code>.txt</code>、<code>.csv</code> のコピーを保存する）、<code>/aidlc knowledge sync</code> を実行する（<a href="../08-knowledge/#document-knowledge-documentkb">Document Knowledge</a>を参照）</td>
+</tr>
+<tr>
+<td><code>aidlc doctor</code> がプロジェクトが同期フォルダー（Google Drive、OneDrive、Dropbox、Box、iCloud Drive）内にあると言う、または誰も編集していないファイルを理由にレビューや計画の承認が拒否される</td>
+<td>同期クライアントは AI-DLC がチェックするファイルを書き換えることがあり、変更されたファイルは再レビューされるまで承認を止める。プロジェクトを同期フォルダーの外へ移すか、同期を一時停止してから、拒否メッセージが示すステップを実行する</td>
+</tr>
+<tr>
+<td>AI-DLC が <code>is multiply linked (a hardlink) and is not trusted</code> のファイルを拒否する</td>
+<td>Google Drive の Folder backup は、アップロード中の各ファイルを、完了するまで隠しフォルダー <code>.tmp.driveupload</code> にリンクする。AI-DLC は、ほかのリンクがそこにしかないファイルは読む。それ以外の 2 つ目のリンクは拒否される。拒否メッセージは、アップロードフォルダーで見つけたリンクと、説明できないリンクの数を示す。リンクを作ったバックアップや同期クライアントの対象からフォルダーを除外し、ファイルをコピーして元のファイルを削除し、コピーに元の名前を付けて再実行する</td>
+</tr>
+<tr>
+<td>セッション途中でコンテキストが compaction された</td>
+<td><code>/aidlc</code> を実行してチェックポイントから再開する</td>
+</tr>
+<tr>
+<td>監査ログが大きすぎる</td>
+<td>そのままにする。長いプロジェクトの監査ファイルが大きいのは設計どおりで、engine は承認と完了の内容を知るためにこれを読む（<a href="#audit-log-growing-too-large">監査ログが大きくなりすぎる</a>を参照）</td>
+</tr>
+<tr>
+<td>hook がハングしているように見える</td>
+<td><code>/aidlc --doctor</code> で lock の所有者を診断する。<a href="#lock-files-left-behind">残された lock ファイル</a>を参照</td>
+</tr>
+<tr>
+<td>statusline に "ready" と表示される</td>
+<td><code>aidlc-state.md</code> に <code>**Lifecycle Phase**</code> フィールドがあるか確認する</td>
+</tr>
+<tr>
+<td>statusline が表示されない</td>
+<td>on にした場合にだけ表示される: <code>/aidlc --statusline on</code>（Claude Code と Codex）。その後 <code>aidlc doctor</code> を実行する。copy インストールでは <code>bun</code> が PATH にあるか確認する</td>
+</tr>
+<tr>
+<td>subagent がタイムアウトした</td>
+<td><code>/aidlc</code> を実行して再試行するか、stage を inline で実行する</td>
+</tr>
+<tr>
+<td><code>A program is watching the project folder (most likely a dev server or a test watcher still running)</code>（Windows）</td>
+<td>dev server（Vite）や動かしたままの test watcher のように、プロジェクトの全フォルダーを監視するプログラムがあると、AI-DLC は作業 record の lock フォルダーを移動できず、各ステップが約 10 秒待つ。そのプログラムを停止する（<code>npm run dev</code> を止めても <code>npm</code> だけが止まりサーバーが残ることがある。タスクマネージャーか <code>taskkill /T /PID &lt;pid&gt;</code> で閉じる）と、次のステップは通常どおり進む。アシスタント、またはアシスタントが送った agent が会話内でそのプログラムを起動した場合（たとえばアプリの確認のため）は、自分で停止して作業を続ける。この行が表示されるのは、どちらも起動していない場合か、停止してもフォルダーが解放されなかった場合だけ。Guard Policy が strict の場合、停止するまでビルドの書き込みは拒否される。</td>
+</tr>
+<tr>
+<td>Windows: git が <code>aidlc/</code> 配下のファイルに <code>Filename too long</code> と言う、またはレビューや質問のファイルを書けない</td>
+<td>プロジェクトフォルダーの階層が深すぎる。長いパスを有効にしていないと、Windows のツールと Git は 260 文字を超えるパスを拒否し、AI-DLC の record はプロジェクトフォルダーの深い位置にある。<code>aidlc config</code> は 1 行でそれを伝え、<code>aidlc doctor</code> は <code>Project folder</code> 行で、フォルダーの深さと record が加える長さを示す。プロジェクトをより短いフォルダー（例: <code>C:\src\&lt;name&gt;</code>）へ移すか、長いパスを有効にする。管理者として PowerShell で <code>New-ItemProperty -Path HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem -Name LongPathsEnabled -Value 1 -PropertyType DWORD -Force</code> を実行し、次に <code>git config --global core.longpaths true</code> を実行する。AI-DLC はこの 2 つの設定を読み、両方が on なら何も言わない。設定、フォルダー、git の設定を AI-DLC が変更することはない。Copilot CLI は、この 2 つの設定にかかわらず、260 文字を超えるパスの読み取りのたびに尋ねる（<code>copilot -p</code> は拒否する）ため、Copilot CLI ではフォルダーを短くすることだけがその質問をなくす方法で、どちらの場合もこの行は表示される。</td>
+</tr>
+<tr>
+<td>workflow が止まった、または挙動がおかしく、助けが必要</td>
+<td><code>/aidlc --doctor --export</code> を実行し、生成された <code>.tar.gz</code>（秘匿処理済み。成果物は含まない）を共有する。お使いの AI ツール自身のチャットログにしか表れないもの（拒否、繰り返しの質問、承認）も含めるには、<code>/aidlc-issue-report</code>（Codex: <code>$aidlc-issue-report</code>）で issue レポートを依頼する。実行の record とツールのイベントで、名前と本文がラベルに置き換えられ、送信前に確認される。doctor の検出結果は含まれるが、アーカイブ自体は送られない（チームに求められたら <code>/aidlc --doctor --export</code> をもう一度実行する）</td>
+</tr>
+<tr>
+<td>Bolt の試行が退避された</td>
+<td>保存された abort 結果の <code>restore_operation</code> を、正確な argv で呼び出すようアシスタントに依頼する。hint は表示専用。evidence だけの試行には、復元する保存ファイルがない。<a href="#a-bolt-attempt-was-set-aside-getting-the-files-back">ファイルを取り戻す</a>を参照</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="native">native インストールチャネル<a id="native-install-channel"></a><a class="headerlink" href="#native" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>症状またはエラー</th>
+<th>解決方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Checksum mismatch for &lt;asset&gt;.</code> または <code>&lt;asset&gt;: checksum mismatch</code></td>
+<td>作業を中止する。ダウンロードしたディレクトリは再利用しない。同じリリースから、完全なリリース asset 一式と <code>checksums.txt</code> をダウンロードし直す。</td>
+</tr>
+<tr>
+<td><code>install.sh</code> の後に <code>command not found: aidlc</code></td>
+<td>インストーラーが示した bin ディレクトリを <code>PATH</code> に追加し（通常は <code>export PATH="$HOME/.local/bin:$PATH"</code>）、新しい shell を開いて <code>aidlc doctor</code> を実行する。</td>
+</tr>
+<tr>
+<td><code>install.ps1</code> の後に <code>aidlc</code> が認識されない</td>
+<td>デフォルトのインストールは、PowerShell を実行したアカウントの User PATH に登録する。インストール中にすでに開いていた端末アプリや IDE（Kiro、VS Code、Cursor）は起動時の PATH を保持するので、完全に終了して開き直す。新しいタブや Reload Window では不十分。<a href="../18-install-and-lifecycle/#windows-powershell"><code>-NoModifyPath</code></a> を使った場合は、表示された直接コマンド（通常は <code>&amp; "$env:LOCALAPPDATA\aidlc\bin\aidlc.exe" config</code>）を使うか、このスイッチなしでインストーラーを再実行して PATH に登録する。</td>
+</tr>
+<tr>
+<td><code>aidlc</code> が PowerShell や CMD では動くが Git Bash（または他の MSYS shell）では動かない</td>
+<td>これらの shell は Unix の <code>execvp</code> の規則でコマンドを解決し、<code>PATHEXT</code> を無視するため、<code>aidlc</code> だけを指定すると bin ディレクトリ（通常は <code>%LOCALAPPDATA%\aidlc\bin</code>）の <code>aidlc.exe</code> は見つかるが、<code>aidlc.cmd</code> は見つからない。<code>aidlc.exe</code> 導入前のインストールには、代わりに <code>aidlc.cmd</code> の隣に拡張子なしの <code>aidlc</code> ランチャーがあるため、これらの shell でも名前だけで解決される。どちらもない場合は、インストーラーを再実行するか、<code>aidlc use &lt;version&gt;</code>（<code>aidlc</code> がすでに解決される PowerShell か CMD から）を実行して <code>aidlc.exe</code> を書き出す。<code>/hooks</code> には登録済みと表示されるのに Windows で発火しない hook の既知の原因の 1 つがこれで、hook の shell が <code>aidlc</code> を解決できない。<code>aidlc doctor</code> は、これを失敗した <code>Windows launcher (Git Bash)</code> 行として表示し、取るべきステップを示す。<strong>AI-DLC が書いていない <code>aidlc</code> という名前のファイル（たとえば以前に手で作った転送スクリプト）がすでにその bin ディレクトリにある場合、インストーラー、<code>aidlc update</code>、<code>aidlc use</code> は、端末で置き換えるかを 1 回尋ね、あなたのファイルは隣に <code>aidlc.bak-&lt;time&gt;</code> として残す。<code>--yes</code>（インストーラーでは <code>-Yes</code>）は yes と答える。端末も <code>--yes</code> もない場合は、ファイルをそのままにして、退避するように伝える。そこにある <code>aidlc</code> という名前のディレクトリは決して置き換えられないので、削除か改名をしてから、インストーラーか <code>aidlc use &lt;version&gt;</code> を再実行する。</strong></td>
+</tr>
+<tr>
+<td><code>This PowerShell window is running as administrator</code></td>
+<td>最も安全にインストールするには、N と答え、PowerShell を通常の方法で開き（「管理者として実行」ではなく）、インストーラーを再実行する。それでも管理者として続けるには、y と答えるか、インストーラーに <code>-Yes</code> を渡す。<code>aidlc uninstall</code> は何も尋ねず、同じ警告を表示して実行するので、最も安全にアンインストールするには通常の PowerShell ウィンドウから実行する。AI-DLC はユーザーごとのもので、管理者権限は不要。Windows Server の組み込み Administrator など、UAC の昇格がないセッションでは警告は出ない。</td>
+</tr>
+<tr>
+<td>Windows のインストールが PATH の競合を報告する</td>
+<td>ファイルはインストールされたが、永続的な PATH は別のコマンドを選ぶ。表示されたフルパスのコマンドを <code>config</code> に使うか、報告された競合を解消する。終了コードは 0 でも、JSON は <code>status: "warning"</code> と <code>data.ready: false</code> を報告する。</td>
+</tr>
+<tr>
+<td>Windows のインストールが PATH を設定できなかったと報告する</td>
+<td>ファイルはインストールされたが、PATH のステップが終了コード 1 で失敗した。表示された復旧手順に従うか、<code>-NoModifyPath</code> を付けて再実行し、直接コマンドを使う。JSON は <code>data.installed: true</code> と <code>data.ready: false</code> を報告する。</td>
+</tr>
+<tr>
+<td>Windows のアンインストール後に User PATH のエントリーが残る</td>
+<td>アンインストールは <code>windows-path.json</code> で所有しているエントリーだけを削除する。以前から存在したエントリーや、その所有記録のないインストールでは、User PATH は変更されない。<a href="../18-install-and-lifecycle/#uninstall">アンインストール</a>を参照。</td>
+</tr>
+<tr>
+<td>アンインストール後にファイルが残る</td>
+<td>アンインストールは、個別に検証したファイルを削除し、ディレクトリは空の場合にだけ削除する。一覧にないファイルや変更されたファイルは、古いインストールで所有インベントリのないファイルも含めて保持して報告する。報告されたパスを確認する。<code>--purge</code> も無関係な内容は削除しない。</td>
+</tr>
+<tr>
+<td><code>--offline requires --from &lt;release-directory&gt;</code></td>
+<td>offline mode がネットワークのリリースに切り替わることはない。完全なリリース asset 一式を転送し、そのディレクトリを <code>--from</code> / <code>-From</code> で渡す。インストーラーが検証する。</td>
+</tr>
+<tr>
+<td><code>aidlc</code> が終了コード 4 になる、または Windows の active pointer が無効</td>
+<td>ランチャー（bin の <code>aidlc.exe</code> または <code>aidlc.cmd</code>）は、使えなかったファイル（active version marker、active command target、active executable）を示す <code>aidlc:</code> の行を 1 つ表示し、続けて <code>Rerun the AI-DLC installer (install.ps1) to repair the aidlc command.</code> と表示する。以前のリリースから <code>aidlc update</code> した後は、何も表示せず終了コード 4 になるそのリリースのランチャーが、<code>aidlc doctor</code> と <code>aidlc uninstall</code> 以外の次の <code>aidlc</code> コマンドで置き換えられるまで残る。その 1 回のコマンドはまだ古いランチャーを通り、空白を含む値は別々の単語に分割される。古いランチャーがある間、<code>aidlc doctor</code> は <code>Windows launcher</code> 行を表示する。AI-DLC が置き換えられない場合（たとえばインストール後に <code>aidlc.cmd</code> や <code>aidlc-shim.ps1</code> が変更された場合）は、行が理由と直すステップを示す。古いランチャーがコマンドの開始前に終了コード 4 になる場合は、インストーラーを再実行する。<code>%LOCALAPPDATA%\aidlc\active-executable</code> は編集しない。同じ検証済みインストーラーを再実行するか、動作する保持済みの実行ファイルから <code>aidlc use &lt;version&gt;</code> を使う。PowerShell がランチャーを <code>ConstrainedLanguage</code> mode で実行しているという行は、アプリケーション制御ポリシー（AppLocker や WDAC）がブロックしていることを意味する。管理者に <code>aidlc-shim.ps1</code> の許可を依頼するか、<code>%LOCALAPPDATA%\aidlc\versions\&lt;version&gt;\aidlc.exe</code> を直接実行する。</td>
+</tr>
+<tr>
+<td>Windows で <code>aidlc-shim.ps1 cannot be loaded</code> や <code>is not digitally signed</code> と表示される、またはインストーラー、<code>aidlc update</code>、<code>aidlc use</code>、<code>aidlc rollback</code> が <code>command pointer validation failed for &lt;version&gt;: version probe returned 1 ""</code> で始まるエラーで止まる</td>
+<td>グループポリシーの実行ポリシーが、<code>aidlc.cmd</code> の渡す <code>-ExecutionPolicy Bypass</code> を上書きするため、PowerShell がランチャーを実行前に拒否する。新しいバージョンを <code>aidlc.cmd</code> 経由で確認して有効化するリリースは、その後有効化を取り消すので、以前のバージョンが有効なままになる（初回インストールの後はどれも有効でない）。<code>Get-ExecutionPolicy -List</code> を実行する。上から見て最初に <code>Undefined</code> でない行が有効なポリシーなので、<code>MachinePolicy</code> は <code>UserPolicy</code> より優先される。その行が <code>MachinePolicy</code> か <code>UserPolicy</code> で、<code>AllSigned</code> か <code>Restricted</code> なら、それが原因。<code>RemoteSigned</code> と <code>Unrestricted</code> ならランチャーは実行できる。管理者にスクリプトの許可を依頼するか、<code>%LOCALAPPDATA%\aidlc\versions\&lt;version&gt;\aidlc.exe</code> を直接実行する。</td>
+</tr>
+<tr>
+<td><code>pending Windows uninstall</code> または Windows のアンインストール復旧の失敗</td>
+<td>実行中の AI-DLC コマンドを閉じて <code>aidlc doctor</code> を実行する。保留中のクリーンアップは次のコマンドで再開する。doctor がクリーンアップの失敗を報告した場合は、示された原因を解消し、doctor が表示するフルパスで <code>aidlc uninstall</code> をもう一度実行する（PATH のエントリーがすでに消えている可能性があるため。通常は <code>&amp; "$env:LOCALAPPDATA\aidlc\bin\aidlc.exe" uninstall</code>、bin の <code>aidlc.exe</code> と <code>aidlc.cmd</code> の両方が AI-DLC のインストールしたままでない場合は記録された <code>aidlc.cmd</code>。元の実行で <code>--purge</code> を使った場合は付ける）。ファイルを削除する前に失敗したクリーンアップはディスクから計画し直され、開始していたものは再開する。そのコマンドが動かなくなった場合は、インストーラーを再実行する。インストーラーは保留中のクリーンアップを先に再試行するので、2 回実行が必要なことがある。doctor が無効な continuation（一時ジャーナルやスクリプトが消えた、読めない、変更された）を列挙した場合は、<code>aidlc uninstall</code> かインストーラーを実行する。どちらも列挙されたファイルを削除し、その中のものは何も実行しない。</td>
+</tr>
+<tr>
+<td><code>the last AI-DLC uninstall is still finishing</code></td>
+<td>Windows は <code>aidlc uninstall</code> の終了後に AI-DLC のファイルを削除する。インストール済みバージョンが 1 つか 2 つなら 1 分未満、それより多い場合や遅いマシンではもっとかかる。何も変更されていないので、行が示すタイミングでインストーラーを再実行する。完了せずに止まったクリーンアップは、開始から 10 分後、doctor 以外の最初の AI-DLC コマンドで再開される。</td>
+</tr>
+<tr>
+<td>Alpine が <code>libstdc++.so.6</code> や <code>libgcc_s.so.1</code> がないと報告する</td>
+<td><code>apk add libgcc libstdc++</code> で、Bun と Node.js の musl ビルドに必要なものと同じ runtime 依存をインストールし、インストーラーかコマンドを再実行する。完全に静的な Bun の musl コンパイルターゲットは現在利用できない。インストーラーはこの対処を報告するが、パッケージはインストールしない。</td>
+</tr>
+<tr>
+<td>harness 自身がすでにモデルを利用できるのに、<code>Providers</code> が <code>no recorded answers</code> 付きの <code>[needs]</code> になる</td>
+<td>Kiro CLI と Kiro IDE では、モデルの利用は Kiro に含まれるため、行は <code>[ok]</code> になり、<code>aidlc config providers</code> は何も尋ねない。GitHub Copilot と Cursor では、セッションがモデルの利用を提供するため、回答がなくても行は <code>[ok]</code> になる。<code>aidlc config providers</code> は、自分の Amazon Bedrock を使う場合にだけ実行する（Cursor では IDE だけが Bedrock のキーを受け付け、CLI は常に Cursor のバックエンドを使う）。それ以外の harness では行は本当に必要なもの。<code>amazon-bedrock</code> と答えるか、<code>keep current</code>（<code>--provider current</code>）を選び、harness に設定済みの provider を保持して記録する。<code>--provider other --acknowledge</code> は、自分で設定した別の provider を記録する。</td>
+</tr>
+<tr>
+<td><code>Models</code> が <code>no recorded policy</code> 付きの <code>[needs]</code> になる</td>
+<td>ポリシーがない場合、ほとんどの agent はセッションのモデルと effort を引き継ぐため、高い effort のセッションでは agent も高い effort で動く。agent の effort を設定する preset を記録する（<code>aidlc config models --preset balanced --project --yes</code>）か、引き継いだままにする。Kiro CLI では、preset は対話セッション全体に 1 つの effort を設定する。<code>aidlc config models</code> がセッションのモデルを選び、その effort とともに個人の Kiro 設定に保存し、Kiro 内では <code>/model</code> と <code>/effort</code> で変更する（<a href="../harnesses/kiro/#kiro-cli-v2-session-model-and-effort">Kiro CLI (V2) のセッションのモデルと effort</a>を参照）。GitHub Copilot、Cursor、Kiro IDE では、preset がそこでは何も変えないため、行は <code>[ok]</code> になりホスト名を示す。モデルと effort はホスト側で選ぶ（Kiro では、<code>aidlc config models --agent</code> で 1 つの agent 固有のモデルと effort を設定する）。<a href="../18-install-and-lifecycle/#choosing-a-model-and-effort">モデルと effort の選び方</a>を参照。</td>
+</tr>
+<tr>
+<td><code>aidlc doctor</code> で <code>workspace shell ready</code> が失敗し、<code>aidlc config</code> を再実行しても直らない</td>
+<td>対話型の再実行は既存の projection を使い、欠けた <code>aidlc/spaces/default/memory/</code> を作り直さない。shell が不完全な間は、<code>Workspace</code> 行を報告し、修正するセクションは提示しない。その行が示すコマンドを実行する。native インストールでは <code>aidlc config --harness &lt;name&gt;</code> で、インストール済みの runtime から refresh して workspace shell を作り直す。<code>aidlc-copy-runtime-X.Y.Z.tar.gz</code> の <code>runtime/&lt;name&gt;/</code> ルートや checkout の <code>dist/&lt;name&gt;/</code> ツリーからコピーした、Bun を呼び出す projection には、refresh 元となるインストール済みの runtime がないため、コマンドには <code>--download</code> も付き、プロジェクトのリリースの <code>aidlc-copy-runtime-&lt;version&gt;.tar.gz</code> を取得して検証する。native の <code>aidlc-runtime-X.Y.Z.tar.gz</code> や <code>dist-release/</code> のバイトを使うことはない。それらを使うと、プロジェクトの hook が native コマンドに入れ替わってしまう。</td>
+</tr>
+<tr>
+<td><code>aidlc config</code> がリリースが必要だと言う: <code>This project is set to use AI-DLC &lt;version&gt;</code>、<code>needs AI-DLC &lt;version&gt;'s &lt;tool&gt; files</code>、<code>needs the &lt;version&gt; release files</code>、<code>is missing aidlc/spaces/default/memory/</code>、<code>no longer has the MCP server list</code></td>
+<td>このマシンにないリリースのファイルがプロジェクトに必要になっている。チームメイトがより新しいバージョンに固定した、harness を追加する、ファイルが失われた、など。<code>fix:</code> の行を実行する。これはあなたのコマンドに <code>--download</code> を付けたもので、そのリリースだけを取得し、checksum と（<code>gh</code> がインストールされていれば）リリースの attestation を検証して、コマンドを完了する。native では、<code>aidlc config --pin</code> と同じく、固定されたリリースをインストールして登録する。コピーしたプロジェクトでは <code>aidlc-copy-runtime-&lt;version&gt;.tar.gz</code> をダウンロードする。端末では、config は代わりに尋ねる。固定されたリリースがすでにインストール済みなら、尋ねずに使う。ネットワークがない場合は <code>To do it by hand</code> の行に従う。示されたファイルを別の場所で取得して <code>--from</code> で渡すか、native では <code>aidlc config --pin &lt;version&gt; --offline --from &lt;that folder&gt;</code> を使う。<code>--release-base-url</code> と <code>--ca-bundle</code> でミラーを選べる。checksum や attestation の失敗では、何も変更せずに停止する。</td>
+</tr>
+<tr>
+<td>copy channel でインストールしていないプロジェクトで <code>aidlc doctor</code> が Bun を要求する</td>
+<td>copy channel の projection は hook を Bun で実行し、native インストールは <code>aidlc</code> コマンドで実行する。対処の説明は、プロジェクトがどちらのチャネルかを示す。Bun を不要にするには、native のリリースインストーラーで再インストールし、<code>aidlc config --harness &lt;name&gt;</code> を再実行する。</td>
+</tr>
+<tr>
+<td><code>aidlc doctor</code> の <code>Harness trees on different releases</code></td>
+<td>プロジェクトの harness ツリーが異なるリリースからインストールされたため、ツールごとに workflow の挙動が異なることがある。行が示すコマンドを実行する。固定されたプロジェクトのツリーは固定バージョンにそろえる。native では、engine のリリース（または固定バージョン）でない各ツリーに <code>aidlc config --harness &lt;name&gt;</code> を実行する。固定されたコピープロジェクトでは <code>bun &lt;harness-dir&gt;/tools/aidlc.ts config --harness &lt;name&gt; --download</code>、固定がない場合は、最新のツリーの <code>aidlc-copy-runtime-&lt;version&gt;.tar.gz</code> を指定して <code>bun &lt;harness-dir&gt;/tools/aidlc.ts config --harness &lt;name&gt; --from &lt;file&gt;</code> を実行する。config の実行で記録されていないツリーは、先に <code>--download</code> で 1 回 refresh する。進行中の作業は refresh をまたいで継続するので、完了を待つ必要はない。</td>
+</tr>
+<tr>
+<td><code>config plan changed after approval</code></td>
+<td><code>aidlc config --dry-run --json</code> を再実行し、<code>data.actions</code> を確認して、まったく同じ source と挙動のオプションを付けて新しい <code>data.planToken</code> を適用する。</td>
+</tr>
+<tr>
+<td><code>aidlc config</code> の <code>locally modified</code> または <code>managed block was locally modified</code></td>
+<td><code>aidlc config --dry-run --json</code> を実行して <code>data.actions</code> を確認する。<code>--force</code> は、baseline が所有する framework のバイトや managed block を置き換える場合にだけ使う。無関係な root の内容を許可することはない。<code>.claude/settings.json</code> はエントリー単位でマージされるため <code>--force</code> は不要。refresh は AI-DLC の hook とコマンドの allow エントリーを戻し、あなたの hook、deny rule、カスタム statusline、環境変数、その他の設定を保持して、戻した内容をメモで示す。同梱をやめた allow エントリーは自動では削除されない。<code>.codex/config.toml</code> も同様にエントリー単位でマージされる。refresh は AI-DLC 自身のキーだけを変え、あなたのキー、テーブル、コメントはそのまま保ち、AI-DLC のキーであなたが変えた値も保つ。リリースが異なる値を同梱している場合はメモを表示する。</td>
+</tr>
+<tr>
+<td><code>aidlc doctor</code> の <code>AI-DLC files: N changed in this project</code></td>
+<td>それらの AI-DLC ファイルがこのプロジェクトで編集されているため、<code>aidlc config</code> はそれらを保持し、何も refresh せずに停止する。自分の版を残すには、示されたファイルを別の場所へ移してから <code>aidlc config</code> を実行する。同梱版で上書きするには <code>aidlc config --force</code> を実行する。改行コードだけが異なるファイル（Windows の checkout は LF を CRLF にする）は数えられない。</td>
+</tr>
+<tr>
+<td><code>cannot coexist in one project</code></td>
+<td>2 つ目の harness が、engine ディレクトリ（<code>opencode</code> / <code>copilot</code> は <code>.aidlc</code> を使う）や排他的な managed block（Copilot の <code>AGENTS.md</code>）を共有している。別々の engine ディレクトリを選び、排他的な block を避ける。Kiro CLI (V2) と Kiro も <code>.kiro</code> を共有するが、<code>aidlc config --harness kiro</code>（または <code>--harness kiro-v2</code>）は、インストール済みの一方をその場で他方に切り替える（端末なしで、または <code>--quiet</code> や <code>--json</code> で Kiro CLI (V2) から Kiro へ切り替える場合は <code>--yes</code> を付ける）。<a href="../18-install-and-lifecycle/">1 つのプロジェクトに複数の harness</a>を参照。中立の <code>AGENTS.md</code> block は Kiro CLI、Kiro IDE、Codex、Cursor、OpenCode で共有され、<code>.gitignore</code> は同梱エントリーを結合する。</td>
+</tr>
+<tr>
+<td><code>cannot switch .kiro from &lt;row&gt; to &lt;row&gt;: installed &lt;row&gt; has no ownership baseline</code>、<code>has an ownership baseline recorded before it listed only shipped files</code>、<code>has an unusable ownership baseline</code></td>
+<td>インストール済みの行がどの <code>.kiro/</code> ファイルを所有するかを示す使える記録がないため、切り替えるとそのファイルが残ってしまう。何も変更しない。表示された手順に従う。壊れた <code>.kiro/tools/data/aidlc-manifest.json</code> を退避し（手順がフルパスを示す）、表示された <code>config --harness &lt;installed row&gt;</code> を実行してから、切り替えを再実行する。</td>
+</tr>
+<tr>
+<td><code>switching .kiro to kiro lets Kiro run hook files AI-DLC does not own</code></td>
+<td>Kiro は v3 engine と Kiro IDE で、すべての <code>.kiro/hooks/*.json</code> ファイルを実行する。示されたファイルを確認し、端末のプロンプトに答えるか、表示された <code>--dry-run</code> を実行して、表示される <code>--plan-token</code> で切り替えを適用する。<code>config plan changed after approval</code> や <code>hook files no longer match this switch's plan</code> は、切り替えが確認した内容がその後変わったことを意味する。<code>--dry-run</code> を再実行し、示された内容を確認する。</td>
+</tr>
+<tr>
+<td><code>cannot switch .kiro to kiro: .kiro/hooks is a link or a file, not a directory</code>、または <code>Kiro would run hooks through entries that are not regular files in .kiro/hooks</code></td>
+<td><code>.kiro/hooks</code> を、ファイルを持つ実際のディレクトリにする。または、列挙された hook エントリー（リンク、ディレクトリ、その他ファイルでないもの）を通常のファイルに置き換えるか、<code>.kiro/hooks</code> の外へ移す。その後、切り替えを再実行する。</td>
+</tr>
+<tr>
+<td><code>predates shared onboarding</code></td>
+<td>示されたインストール済み harness が、選択したリリースより古い（または有効なバージョンの記録がない）うえ、その block が共有されていない。preview は、同じ基本バージョンの stable リリースより前に並ぶ。中立の <code>AGENTS.md</code> block を共有する別の harness を追加する前に、<code>aidlc config --harness &lt;name&gt;</code> で refresh を試す。これは古い兄弟向けのヒントで、その後も拒否される場合は、block が排他的で、1 つのプロジェクトで共存できない。Copilot の block は refresh 後も排他的。現行の排他的な block は、代わりに <code>cannot coexist in one project</code> を報告する。<code>--force</code> はこの互換性チェックを回避できない。</td>
+</tr>
+<tr>
+<td><code>refusing to refresh &lt;harness&gt; from a release whose AGENTS.md is not shared</code></td>
+<td>インストール済みの別の harness が中立の root block を共有しているが、選択した refresh の source はそれを共有と宣言していない。<code>AGENTS.md</code> を共有と宣言するリリースを使う。<code>--force</code> はこの guard を回避できず、プロジェクトのファイルは変更されない。</td>
+</tr>
+<tr>
+<td><code>shared block is owned by &lt;harness&gt; from a different release</code></td>
+<td>共有の <code>AGENTS.md</code> block が、選択したリリースではなく、示された兄弟の baseline と一致している。エラーの refresh 順序に従う。選択した harness を兄弟と同じリリースから refresh するか、先に兄弟を選択したリリースから refresh する。拒否された refresh はプロジェクトのファイルを変更しない。</td>
+</tr>
+<tr>
+<td><code>multiple project harnesses are present; pass one --harness &lt;name&gt;</code></td>
+<td>複数の harness があるプロジェクトでは、すべての <code>aidlc config</code> で <code>--harness &lt;name&gt;</code> により対象を指定する必要がある。例外は bypass の記録や消去（ほかに変更するものがない <code>aidlc config flags --bypass &lt;NAME&gt;</code> や <code>--clear-bypass &lt;NAME&gt;</code>）で、これはプロジェクトに属し、harness は不要。</td>
+</tr>
+<tr>
+<td><code>.gitignore</code> に <code>preserve (owned by &lt;harness&gt;)</code> と表示される（<code>aidlc config --dry-run --json</code> では <code>action: "preserve"</code>、<code>detail: "owned by &lt;harness&gt;"</code>）</td>
+<td>このフォールバックは、所有する harness が <code>tools/data/root-blocks/</code> のないリリースでインストールされた場合に現れる。<code>aidlc config --harness &lt;owner&gt;</code> で refresh すると、両方の harness が 1 つの結合された block にまとまる。</td>
+</tr>
+<tr>
+<td><code>managed block has no ownership baseline</code></td>
+<td>block が、もう存在しないか baseline のないインストール（たとえば削除した harness ツリー）によって書かれた。<code>aidlc config --dry-run --json</code> を確認してから、<code>--force</code> で現行の同梱 block（共有の <code>.gitignore</code> では結合されたエントリー）に置き換える。</td>
+</tr>
+<tr>
+<td><code>has no readable projection descriptor</code> または <code>has lost its projection descriptor and ownership baseline</code></td>
+<td>別の harness を追加する前に、<code>aidlc config --harness &lt;name&gt;</code> で示されたインストール済み harness を修復する。共同所有の block では、source がその block を共有と宣言し、現在の block を変えず、兄弟の baseline と一致する場合、兄弟の descriptor が欠けていても同じリリースの refresh が許可される。これにより、欠けた両方の descriptor を harness 1 つずつ修復できる。それ以外の場合、<code>co-owns AGENTS.md</code> の拒否では、先に示された兄弟の descriptor を復元する必要があり、<code>--force</code> はこの guard を回避できない。descriptor と baseline の両方を失った stamp 付きの兄弟（<code>aidlc-stamp.json</code> がある）は、結合でない managed block を変更する refresh を <code>has lost its projection descriptor and ownership baseline</code> で止めるので、先にその兄弟を復元する。現在の block を変えない同じリリースの refresh は引き続き許可されるが、block を変える refresh は <code>--force</code> でも許可できない。stamp がなく、共同所有を示す baseline の証拠もない従来のツリーは、引き続き harness 1 つずつ取り込める。</td>
+</tr>
+<tr>
+<td><code>is missing its shipped block copy</code></td>
+<td>示された harness のインストールが <code>tools/data/root-blocks/&lt;marker&gt;</code> を失った。<code>aidlc config --harness &lt;name&gt;</code> で復元してから、refresh を再実行する。<code>--force</code> は、その harness のエントリーなしで block を書く。</td>
+</tr>
+<tr>
+<td>通常の <code>aidlc config</code> のリリース refresh での <code>unowned whole file</code></td>
+<td>refresh の前に、既存のファイルを手で移動するかマージする。OpenCode の <code>opencode.json</code> はもうここで止まらない。config は AI-DLC のエントリーをあなたのファイルに追加し、ほかの内容はすべて保持する。</td>
+</tr>
+<tr>
+<td><code>opencode.json</code> で config が <code>&lt;key&gt; must be a JSON object</code> または <code>must be a JSON array</code> で止まる</td>
+<td>AI-DLC は <code>skills.paths</code>、<code>instructions</code>、<code>permission</code> にエントリーを追加する。いずれかが別の形（例: <code>"permission": "ask"</code>）の場合、config は何も変更しない。map か list として書き（<code>"permission": { "bash": "ask" }</code>）、config を再実行する。</td>
+</tr>
+<tr>
+<td><code>&lt;file&gt; is not valid UTF-8; convert its encoding before config</code></td>
+<td>示された root ファイル（<code>.gitignore</code> や <code>AGENTS.md</code> など）をバックアップし、内容を保ったまま現在のエンコーディングから UTF-8 に変換して、config を再実行する。デコードで情報が失われる場合、AI-DLC は元のバイトに手を付けない。</td>
+</tr>
+<tr>
+<td><code>managed markers are missing, duplicated, or malformed</code></td>
+<td>示された root ファイルを、対応する <code>BEGIN AI-DLC</code> / <code>END AI-DLC</code> の組がちょうど 1 つになるように修復するか、壊れた AI-DLC block を削除して <code>aidlc config</code> を再実行する。</td>
+</tr>
+<tr>
+<td><code>project runtime &lt;version&gt; is incompatible with selected engine &lt;version&gt;</code></td>
+<td><code>aidlc use &lt;version&gt;</code> で互換性のあるバージョンをインストールして選択するか、意図して <code>aidlc config</code> でプロジェクトを refresh する。</td>
+</tr>
+<tr>
+<td><code>this project requires &lt;version&gt;, which is not installed completely</code></td>
+<td><code>aidlc config --pin &lt;version&gt;</code> で、厳密な semver の固定バージョンをインストールまたは再インストールする。このコンピューターにない場合はそのリリースをインストールし、ファイルが欠けているか変更されている場合は元に戻す。dispatcher は、マシンの有効なバージョンに切り替えず、安全側に失敗する。<code>aidlc config --unpin</code> は、チームがプロジェクトの固定をやめる場合にだけ使う。</td>
+</tr>
+<tr>
+<td><code>.aidlc-version must contain one release version id</code></td>
+<td>commit された固定ファイルに、余分なテキストや紛れ込んだコマンドなど、1 つのリリース id 以外のものが入っている。<code>aidlc config</code> と dispatcher は、内容を表示せずに拒否する。意図したリリース id（例: <code>2.10.0</code>）に直すか、<code>aidlc config --unpin</code> でプロジェクトの固定をやめる。</td>
+</tr>
+<tr>
+<td>AI-DLC を依頼すると <code>AI-DLC can't run in &lt;folder&gt;. Start the session from your project's folder.</code> と表示される</td>
+<td>セッションが、AI-DLC のマシンインストールやコマンドディレクトリを含むフォルダー（ホームフォルダーなど）、またはその中のフォルダーで開始された。AI-DLC はそこでは動かないため hook は退き、そのフォルダーでのほかの作業は通常どおり進む。AI-DLC を使うには、プロジェクトのフォルダーからセッションを開始する。</td>
+</tr>
+<tr>
+<td>更新が中断され、<code>aidlc version</code> がまだ以前のリリースを示す</td>
+<td>これは安全に復元された状態で、古いコマンドが有効なまま。<code>aidlc doctor</code> を実行してから、同じ <code>aidlc update --version &lt;version&gt;</code> コマンドを再実行する。</td>
+</tr>
+<tr>
+<td><code>another AI-DLC command is still working in &lt;project&gt;.</code></td>
+<td>別の AI-DLC コマンド（このプロジェクトの別のチャット、ツール、端末）が保持している。終了を待ってから、コマンドを再実行する。ほかに何も実行していないのに繰り返される場合は、<a href="#transaction-lock-ownership">transaction lock の所有</a>に従う。</td>
+</tr>
+<tr>
+<td><code>an AI-DLC command on another computer ... is working in &lt;project&gt; ... or left its lock there.</code>、または <code>.../.aidlc-transaction.lock cannot be read.</code></td>
+<td>lock が、フォルダーを共有する別のコンピューター（または再起動前のこのコンピューター）に残されたか、読めない。そこで実行中の AI-DLC コマンドがなければ、行が示すフォルダーを削除してから、コマンドを再実行する。<a href="#transaction-lock-ownership">transaction lock の所有</a>を参照。</td>
+</tr>
+<tr>
+<td><code>an earlier AI-DLC command stopped before it finished, so its lock was cleared</code></td>
+<td>実行したコマンドについては何もする必要はない。以前のコマンドは完了していないので、まだ必要なら再実行する。</td>
+</tr>
+<tr>
+<td><code>another AI-DLC command is still changing this machine's install, so this ran on aidlc &lt;version&gt; without waiting for it to finish</code></td>
+<td>何もする必要はない。固定されたプロジェクトのコマンドや hook が、更新、アンインストール、その他のマシンの変更を最大 30 秒待ち、その後固定されたリリースで実行した。ほかの <code>aidlc</code> コマンドが動いていないのに繰り返される場合は、<a href="#transaction-lock-ownership">transaction lock の所有</a>に従う。</td>
+</tr>
+<tr>
+<td>config 中の <code>Cannot create an AI-DLC transaction lock</code> または <code>Cannot use the filesystem at ...</code></td>
+<td>プロジェクトのストレージに、AI-DLC が必要とする操作がない。<a href="#config-fails-with-a-storage-error">config がストレージエラーで失敗する</a>を参照。</td>
+</tr>
+<tr>
+<td><code>existing aidlc is managed by Homebrew</code> / <code>Nix</code>、または宛先のコマンドが <code>not owned by the AI-DLC installer</code></td>
+<td>報告された所有者を通じてアップグレードする。別の native インストールを併存させるには、<code>AIDLC_BIN_DIR</code> を、ユーザーが所有する空のディレクトリに明示的に設定する。このリリース自体は Homebrew や Nix のパッケージを同梱せず、所有が混在するコマンドを置き換えることはない。</td>
+</tr>
+<tr>
+<td><code>update cache is invalid</code> またはマシン設定が拒否される</td>
+<td><code>aidlc system config global list</code> を実行する。示された <code>%LOCALAPPDATA%\aidlc\aidlc.settings.json</code>（Windows）または <code>${XDG_DATA_HOME:-$HOME/.local/share}/aidlc/aidlc.settings.json</code>（macOS/Linux）だけを修復するか削除する。未知のキーと保存された認証情報は拒否される。</td>
+</tr>
+<tr>
+<td><code>HTTPS_PROXY must use HTTP or HTTPS</code> またはリリース URL が拒否される</td>
+<td>HTTP(S) の proxy URL と、認証情報、クエリ、フラグメントを含まない HTTPS のリリースミラーを使う。native クライアントは <code>HTTPS_PROXY</code> と <code>NO_PROXY</code> を読み、<code>HTTP_PROXY</code> は読まない。エラーでは秘密らしい URL の部分を伏せる。</td>
+</tr>
+<tr>
+<td>社内 CA の環境でダウンロードが失敗する</td>
+<td><code>--ca-bundle &lt;absolute-path&gt;</code> を渡すか、<code>AIDLC_CA_BUNDLE</code> を設定する。Windows の bootstrap は、独自の CA を指定する場合に <code>curl.exe</code> を必要とする。</td>
+</tr>
+<tr>
+<td>plugin コマンドの <code>host inventory unavailable</code></td>
+<td>現在の plugin ルートを注入するホストセッションから sync を実行するか、Claude/Codex のホストレジストリを復元する。インベントリが欠落または不正な場合、内容を安全に prune できる証拠とは決して扱わない。</td>
+</tr>
+<tr>
+<td><code>&lt;your tool&gt; doesn't tell AI-DLC which plugins you have, so nothing was updated</code></td>
+<td>Kiro CLI、Kiro IDE、Cursor、Copilot、opencode には plugin の一覧がない。行が示すコマンドを、各 plugin のフォルダーを <code>--plugin-root</code> の後に指定して実行する。</td>
+</tr>
+<tr>
+<td><code>cannot sync &lt;plugin&gt;</code> または <code>cannot prune &lt;plugin&gt;: owned path changed since composition</code></td>
+<td>plugin が追加したファイルを編集した。編集を残すには、そのファイルを別の場所へ移してから、行が示すコマンド（同じ <code>aidlc engine plugin sync</code>。plugin の一覧がないホストでは plugin のフォルダー付き。または <code>sync --prune-missing</code>）を再実行する。sync は plugin 自身の版を戻す。<code>--yes</code> は所有ハッシュを上書きしない。</td>
+</tr>
+<tr>
+<td><code>aidlc system versions prune</code>、<code>uninstall</code>、plugin の prune が <code>--yes</code> を要求する</td>
+<td>コマンドが対話型の stdin なしで実行されている。列挙された削除対象を確認してから、<code>--yes</code> を付けて再実行する。整合性による拒否は回避できない。端末ではこれらのコマンドは何も尋ねず、削除するものを表示してから実行する。</td>
+</tr>
+<tr>
+<td><code>aidlc setup</code> が不明、または npm インストールが利用できない</td>
+<td>それらのチャネルは計画中で、未提供。リリースインストーラーと <code>aidlc config</code> を使う。提案の記録にあるものを、利用できるコマンドとして扱わない。</td>
+</tr>
+</tbody>
+</table>
+<p>native の <code>aidlc doctor</code> は、有効な command pointer、rollback の
+可否、保持した固定バージョンの完全性、古くなった固定の登録、放棄された
+transaction の staging、プロジェクトのバージョンのずれ、binary channel の
+ホストの hook と permission/trust のエントリーが一貫して native コマンドを
+選んでいるかも確認します。</p>
+<h3 id="config-commit-record-ignore-rule">config が commit 対象の record を隠す ignore rule を警告する<a class="headerlink" href="#config-commit-record-ignore-rule" title="Permanent link">&para;</a></h3>
+<p>Git repository では、config は、あなた自身の ignore rule が、commit して
+共有するための record を隠していないかを確認します。<code>aidlc/</code> のような rule は
+これに該当するため、config は完了しますが、最後に <code>&lt;file&gt;:&lt;line&gt;</code> と隠された
+record のパス（<code>memory/**</code>、<code>codekb/**</code>、<code>intents.json</code>、<code>aidlc-state.md</code>、
+<code>audit/*.md</code>）を示すメモを表示します。新しいファイルはチームメイトに届きません
+（git がすでに追跡しているファイルは引き続き commit されます）。初回セットアップと
+<code>--quiet</code> でも表示されます。意図したものでなければ、無関係な ignore を保ちながら、
+示された rule を狭めてください。個人用の作業領域を Git から除くような、意図した
+rule はそのままで構いません。Git の外や、Git の実行ファイルがない場合は、
+チェックは行われません。</p>
+<h3 id="config">config がストレージエラーで失敗する<a id="config-fails-with-a-storage-error"></a><a class="headerlink" href="#config" title="Permanent link">&para;</a></h3>
+<p>AI-DLC はハードリンクを作りません。プロジェクトの lock は所有者を記録した
+<code>.aidlc-transaction.lock</code> フォルダーで、ある名前にファイルを置くのは、そこに何もない
+場合だけで、排他的な作成と rename によって行います。そのため、exFAT ドライブ、
+ネットワーク共有、WSL の <code>/mnt/c</code> に追加の対応は不要です。config が lock なしの
+書き込みを進めることはありません。</p>
+<p>初回実行のウィザードは、セットアップの選択肢を提示する前に、必要なファイルシステム
+操作を試し、その後一時的な試験ファイルを削除します。試験に失敗すると、何も書かずに
+セットアップを中止します。試験ファイル自体を削除できない場合は、そのファイル名を
+示し、ほかには何も書いていないと伝えます。人向けの出力は失敗と対処を示します。
+<code>--quiet</code> は対処を表示し、<code>--json</code> は構造化された失敗を返します。スクリプトからの
+<code>aidlc config --harness &lt;name&gt;</code> は独自の試験を行いません。ファイルを rename できない
+ストレージでは、最初の rename で同じ <code>Cannot use the
+filesystem at ...</code> の行と対処を表示して停止し、rollback して、自分が作った
+空のフォルダーだけを残します。試験の成功は、アトミック性やクラッシュ時の永続性を
+保証するものではありません。機能と対応状況の表は
+<a href="../18-install-and-lifecycle/#transactions-and-recovery">Transactions and Recovery</a> を参照してください。
+S3 のマウント名やストレージエラーだけでは、ドライバー、バージョン、オプションは
+特定できません。</p>
+<p>互換性のないマウントの場合は、EC2 の EBS ボリューム上の ext4 や XFS のような、
+互換性のあるローカルストレージへプロジェクトを移動または clone し、そこで
+<code>aidlc config</code> を再実行してください。作業中のプロジェクトは S3 マウントの外に
+置いてください。後からのアップロードは別の公開操作で、複数ファイルのアトミック性は
+保証されません。同じマウントへの alias や symlink は、その機能を変えません。
+<code>--force</code>、<code>--from</code>、lock の削除のいずれも、欠けたファイルシステムの機能を
+修復できません。</p>
+<h3 id="transaction-lock">transaction lock の所有<a id="transaction-lock-ownership"></a><a class="headerlink" href="#transaction-lock" title="Permanent link">&para;</a></h3>
+<p>実行中の init/lifecycle の所有者が終了してから再試行してください。次の AI-DLC
+コマンドは、所有者が停止した lock を解除し、1 行でそれを伝えます。所有者が停止したと
+みなすのは、その PID が存在しない場合、またはシステムがその PID を後のプロセスに
+割り当てた場合（Windows は PID をすぐに再利用します）です。後のプロセスとは、開始の
+記録が lock の記録と異なるプロセス、または開始を記録しなかったリリースの lock では、
+lock が書かれた後に開始したプロセスです。このコンピューターが再起動前に記録した
+lock も、その所有者が再起動とともに停止したため、同様に解除されます。所有者の記録が
+完了しなかった lock（<code>owner.json</code> がない、空、または JSON として読める前に途切れた
+もの）は、lock の取得中に停止したコマンドが残すものです。最初の数秒は別のコマンドが
+作業中とみなされ、その後は次のコマンドが解除します。実行中の所有者の lock は保持
+されます。フォルダーを共有する別のコンピューターが記録した lock や、コンピューターと
+起動を記録しなかったリリースの lock も保持されます。ここに PID がないことは、所有者が
+停止した証拠にならないためです。読めても有効な所有者を示さない記録も同様です。
+この 2 つは、そこで何も実行されていないことを確認した後に削除するフォルダーを
+示します。</p>
+<p>手動で診断する場合は、エラー、lock、示された staging/recovery のパスを保存してください。
+<code>.aidlc-transaction.lock/owner.json</code>（古いリリースが残したファイル形式の lock では
+lock ファイル自体）を調べ、運用担当者とともに、所有プロセス、コンピューター、
+マウントの履歴を確認します。1 台のコンピューター上のコマンドは、PID namespace を
+共有している必要があります（同じホスト名の 2 つのコンテナは共有しません）。修正作業の
+前に書き込み側を停止し、所有者が不確かな間は証拠を保持してください。AI-DLC コマンドが
+まだ実行中の可能性がある間は、再試行を通すためにプロジェクトの lock やそのローカルの
+調整 gate を削除しないでください。</p>
+<hr />
+<h2 id="hook">hook が発火しない<a class="headerlink" href="#hook" title="Permanent link">&para;</a></h2>
+<p><strong>症状</strong>: ファイルを書いた後も intent の <code>audit/</code> の shard にエントリーが現れない、または subagent の完了ログがない。</p>
+<h3 id="native-runtime-bun-projection">native runtime とソースから生成した Bun projection<a class="headerlink" href="#native-runtime-bun-projection" title="Permanent link">&para;</a></h3>
+<p>ソース/開発用の <code>dist/</code> projection は、17 の TypeScript hook を
+<code>bun</code> で実行します。native インストールとバージョン付きリリースの runtime は、同じ
+hook を <code>aidlc</code> 経由で実行します。ソースから生成したインストールが、非対話の PATH で
+Bun を見つけられない場合、hook は発火しません。</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># macOS / Linux</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>curl<span class="w"> </span>-fsSL<span class="w"> </span>https://bun.sh/install<span class="w"> </span><span class="p">|</span><span class="w"> </span>bash
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="c1"># Windows</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>npm<span class="w"> </span>install<span class="w"> </span>-g<span class="w"> </span>bun
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="c1"># or: powershell -c "irm bun.sh/install.ps1 | iex"</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="c1"># Verify</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>bun<span class="w"> </span>--version
+</span></code></pre></div>
+<p>ソースから生成した <code>dist/</code> インストールでは、<code>bun</code> が、harness が hook に渡す PATH に
+含まれている必要があります。端末から起動した harness は、その端末の PATH を hook に
+渡すので、そこで <code>bun --version</code> が動けば十分です。Dock、デスクトップアイコン、
+サービスから起動した harness は、その PATH を受け取りません。hook が動かない場合は、
+<code>bun --version</code> が動く端末を開き、そこで
+<code>bun &lt;harness-dir&gt;/tools/aidlc.ts doctor</code> を実行してください（例:
+<code>bun .kiro/tools/aidlc.ts doctor</code>）。<code>Runtime hook PATH</code> の行が、追加すべき
+ディレクトリと追加先を示します。その後 harness を再起動してください。それまでは、
+その端末から harness を起動してください。native の
+Windows PowerShell では、<code>npm install -g bun</code> が設定するシステム PATH の
+エントリーで十分です。</p>
+<h3 id="kiro-ide-hook">Kiro IDE の hook が動かない<a id="kiro-ide-hooks-not-running"></a><a class="headerlink" href="#kiro-ide-hook" title="Permanent link">&para;</a></h3>
+<p>Kiro IDE がフォルダーの hook を実行するのは、そのフォルダーでのコマンド実行を許可し、
+ウィンドウを再読み込みした後だけです。許可するまで、agent が実行するすべてのコマンドは
+出力なしの終了コード -1 で返るため、AI-DLC のメッセージは表示できず、agent が
+ステップを直接伝えます。Kiro がフォルダーを開いた後に信頼した場合は、コマンドは
+動きますが、再読み込みするまで hook は動きません。この場合 AI-DLC は作業の前に停止し、
+agent は同じステップを示します。プロジェクトで最初のチャットメッセージを送る前は、
+doctor が "AIDLC hooks have not run in this project
+yet" と警告しますが、これは想定どおりです。</p>
+<p>信頼するのは、中身を把握しているフォルダー（自分のプロジェクト、または確認済みのもの）
+だけにしてください。信頼すると、そのフォルダーの <code>.kiro</code> の hook が、あなたのマシンで
+コマンドを実行できるようになります（<a href="../harnesses/kiro/#first-run">初回実行</a>を参照）。</p>
+<ol>
+<li>Kiro がこのフォルダーを信頼するか尋ねたら、<strong>Trust Folder &amp; Continue</strong> を
+   選びます。代わりにウィンドウ上部に Restricted Mode のバナーが表示される場合は、
+   バナーの <strong>Manage</strong>、次に <strong>Trust</strong> を選びます。</li>
+<li>Command Palette（Ctrl+Shift+P、macOS では Cmd+Shift+P）を開き、
+   <strong>Developer: Reload Window</strong> を実行します。信頼は再読み込み後に有効になります。</li>
+<li>チャットで続けるように伝えます。次のメッセージもまだ記録されない場合は、
+   <code>/aidlc --doctor</code> が理由を示します。</li>
+</ol>
+<h3 id="kiro-cli-hook">Kiro CLI の hook が動かない<a id="kiro-cli-hooks-not-running"></a><a class="headerlink" href="#kiro-cli-hook" title="Permanent link">&para;</a></h3>
+<p>Kiro CLI の v2 と v3 の engine は、異なる hook の登録を読みます。engine が
+インストールした AI-DLC の配布物と合っていないと、どの hook も動きません。その場合、
+すべての承認と確認で人の返答が届いていないと表示され、レビューは出力に書き込みの
+記録がないと言い、最初の workflow stage の後、doctor は "Hooks have never executed"
+と報告します。同じ engine で再起動しても何も変わりません。</p>
+<ul>
+<li><strong>Kiro CLI (V2) の配布物</strong>（<code>--harness kiro-v2</code>、<code>.kiro/agents/aidlc.json</code>）:
+  hook は Kiro CLI の v2 engine で動くため、<code>aidlc</code> agent を有効にして
+  <code>kiro-cli --v2</code> で起動します（Kiro CLI 2.21.4 以降。それより古い場合は
+  <a href="../harnesses/kiro/#kiro-cli-v2-prerequisites">Kiro CLI (V2) の前提条件</a>を参照）。
+  v3 は、AI-DLC が同梱した状態のファイルは実行しませんが、Kiro がアップグレードした後は
+  実行します。Kiro CLI 2.37 以降は、Kiro CLI の設定で
+  <code>chat.enableAutoAgentUpgrade</code> が <code>false</code> でない限り、v3 での起動時に自動でこれを
+  行います（元のファイルは <code>&lt;name&gt;.json.bak</code> として残ります。
+  <a href="../harnesses/kiro/#kiro-cli-v2-usage">Kiro CLI (V2) の使い方</a>を参照）。別の agent を
+  選んでいる場合は、<code>/agent</code> と入力して <code>aidlc</code> を選び、同じチャットで続けます。
+  <code>aidlc</code> がその一覧にない場合（起動時に Kiro が <code>agent "aidlc" needs
+  upgrading for this agent engine</code> と言う）は、ファイルがアップグレードされていない
+  状態でセッションが v3 になっています。<code>/upgrade-agent</code> と入力して workspace の agent を
+  選び、Kiro を終了してこのフォルダーで <code>kiro-cli --v3</code> を再び起動します。または、
+  <code>aidlc config --harness kiro</code> で Kiro（下記）に切り替えます。あるいは、Kiro を終了し、
+  このフォルダーで <code>kiro-cli --v2 --agent aidlc</code> として起動し直します。ACP クライアントからは
+  <code>kiro-cli acp --agent-engine v2</code> を起動します。</li>
+<li><strong>Kiro の配布物</strong>（<code>--harness kiro</code>、<code>.kiro/hooks/aidlc-*.json</code>）: hook は
+  Kiro CLI の v3 engine でのみ動くため、<code>kiro-cli --v3</code> で起動します。Kiro CLI 2.33.0 は、
+  engine をコマンドラインか自分の Kiro CLI 設定からのみ受け取ります。
+  <code>.kiro/settings/cli.json</code> が同梱する <code>"chat.agentEngine": "v3"</code> は無視されます
+  （<code>kiro-cli settings --workspace chat.agentEngine</code> も拒否されます）。これを読むのは
+  Kiro CLI 2.24.1 から 2.32.x だけです。ACP クライアントは
+  <code>kiro-cli acp --agent-engine v3</code> を起動する必要があります。さらに、<code>initialize</code>
+  リクエストで <code>clientCapabilities._meta.kiro.hooks</code> を
+  <code>{ enabled: true, v2: true }</code> と宣言する必要があります。両方の値がないと、v3 は
+  hook を実行しません。</li>
+</ul>
+<p>これらの挙動は Kiro CLI 2.21.1 で測定したもので、以降の Kiro CLI では変わる可能性が
+あります。切り替えた後は、メッセージを送って <code>/aidlc --doctor</code> を実行してください。
+Kiro CLI (V2) の配布物では、メッセージが最初の heartbeat を残すので、以降は doctor が
+hook を確認できます。それまでは、このプロジェクトではまだ hook が動いていないと
+警告します。</p>
+<h3 id="github-copilot-hook">GitHub Copilot の hook が動かない<a id="github-copilot-hooks-not-running"></a><a class="headerlink" href="#github-copilot-hook" title="Permanent link">&para;</a></h3>
+<p>VS Code がプロジェクトの hook を実行するのは、<strong>Chat: Use
+Hooks</strong> 設定（<code>chat.useHooks</code>）が on の信頼済み workspace だけで、組織はこの設定を
+off にできます。<code>aidlc config</code> は、プロジェクトでこの設定がない場合、フォルダーの
+<code>.vscode/settings.json</code> で on にします。フォルダーの値は、off のユーザー設定より
+優先されます。Copilot CLI が hook を実行するのは、信頼したフォルダーだけです。
+どちらも hook を飛ばしてもチャットには何も表示しないため、AI-DLC が伝えます。
+あなたのメッセージで hook が 1 つも実行されなかった場合、agent は自分でフォルダー
+設定を on にして 1 行を表示します。同じチャットで次のメッセージを送ってください。
+新しいチャットや再読み込みは不要です。そのフォルダーで最初の Copilot チャットを
+始める前は、doctor が "AIDLC
+hooks have not run in this project yet" と警告しますが、チャットが始まるまでは
+想定どおりです。</p>
+<ol>
+<li>VS Code では、最初にフォルダーの作成者を信頼するか尋ねられるので、信頼します。
+   組織が Chat: Use Hooks を off にしている場合、on に戻せるのは管理者だけです。</li>
+<li>Copilot CLI では、尋ねられたらフォルダーを信頼します。ヘッドレスの <code>copilot -p</code>
+   の実行は尋ねないため、そのフォルダーで一度 <code>copilot</code> を起動し、"Yes, and
+   remember this folder for future sessions" を選びます。</li>
+</ol>
+<p>フォルダーの信頼の詳細は <a href="../harnesses/copilot/">GitHub Copilot</a> を参照してください。</p>
+<h3 id="codex-cli-hook">Codex CLI の hook が信頼されていない<a class="headerlink" href="#codex-cli-hook" title="Permanent link">&para;</a></h3>
+<p>Codex は、<code>/hooks</code> 画面で信頼した後にだけプロジェクトの hook を実行し、hook が
+変わると再び尋ねます。Codex で <code>/hooks</code> と入力し、<code>t</code> を押してすべてを信頼してから
+Esc を押し、同じチャットで続けてください。Codex の外からこれを代行することは
+できません。</p>
+<h3 id="opencode-plugin">opencode の plugin が読み込まれない<a class="headerlink" href="#opencode-plugin" title="Permanent link">&para;</a></h3>
+<p>opencode が AI-DLC の plugin を読み込むのは、プロジェクトフォルダーで素の状態で
+起動した場合だけです。<code>--pure</code> を付けた場合や、サブフォルダーからの起動では
+読み込まれません。opencode を終了し、プロジェクトフォルダーで <code>opencode</code> だけで
+起動し直してから、<code>/aidlc</code> と入力して続けてください。agent がこのステップを示して
+あなたの依頼を止めた場合は、代わりに表示された
+<code>/aidlc --request &lt;id&gt;</code> の行を入力してください。その依頼が一度だけ続行されます。</p>
+<h3 id="claude-code-codex">Claude Code や Codex をプロジェクト内のフォルダーで起動した<a class="headerlink" href="#claude-code-codex" title="Permanent link">&para;</a></h3>
+<p>どちらのツールも、<code>src/</code> のようなプロジェクト内のフォルダーから <code>/aidlc</code>（Codex では
+<code>$aidlc</code>）を提供しますが、AI-DLC の hook は、ツールをプロジェクトフォルダー自体で
+起動した場合にだけ動きます。Claude Code はそこではプロジェクトの hook を一切
+実行せず、Codex はそのフォルダーから実行するため起動できません。どの設定も <code>/hooks</code>
+の信頼も、これを変えられません。ツール自身のチャットの記録がそのようなフォルダーで
+起動されたことを示す場合、agent は何も変更せず 1 行を表示します。ツールを終了し、
+プロジェクトフォルダーで起動し直して、表示された <code>/aidlc --request &lt;id&gt;</code>
+の行を入力すると、依頼が一度だけ続行されます。doctor も同じステップを示します。
+チャットの開始場所を調べるために AI-DLC が読むのはその記録だけで、ほかの内容は
+読みません。Claude Code では設定フォルダー（<code>CLAUDE_CONFIG_DIR</code>、なければ <code>~/.claude</code>）
+の <code>sessions/&lt;pid&gt;.json</code>、Codex ではホーム（<code>CODEX_HOME</code>、なければ <code>~/.codex</code>）の
+<code>sessions/</code> 配下にあるチャットのファイルの最初の行です。その記録がない場合は、
+hook が動かないときの通常のステップが適用されます。</p>
+<h3 id="claude-managed-policy-hook">Claude の managed policy がプロジェクトの hook をブロックする<a class="headerlink" href="#claude-managed-policy-hook" title="Permanent link">&para;</a></h3>
+<p><code>/hooks</code> が、hook はポリシーで制限されていると報告し、設定された hook が 0 件と表示する場合は、<code>/aidlc --doctor</code> を実行してください。Claude Code では、doctor は macOS の <code>/Library/Application Support/ClaudeCode/managed-settings.json</code>、Linux/WSL の <code>/etc/claude-code/managed-settings.json</code>、Windows の <code>%ProgramFiles%\ClaudeCode\managed-settings.json</code> と、続けて従来の <code>%PROGRAMDATA%\ClaudeCode\</code> の場所を読みます。各候補には、隣の <code>managed-settings.d/</code> ディレクトリにある JSON の断片もアルファベット順に含まれます。有効な最上位の <code>allowManagedHooksOnly: true</code> は、<code>.claude/settings.json</code> で宣言されたすべてのプロジェクト hook をブロックします。managed ファイルが別の場所にある場合は <code>AIDLC_MANAGED_SETTINGS_PATH</code> を設定してください。隣の断片ディレクトリも自動的に含まれます。</p>
+<p>この managed 設定を解除できるのは Claude Code の管理者だけです。プロジェクトの hook を許可するよう依頼してください。</p>
+<h3 id="git-repository-cursor">git repository 外の Cursor プロジェクト<a id="cursor-project-outside-a-git-repository"></a><a class="headerlink" href="#git-repository-cursor" title="Permanent link">&para;</a></h3>
+<p>Cursor が同じ計画の承認を何度も求める、またはあなたの選択が記録されなかったと言う場合は、<code>/aidlc --doctor</code> を実行してください。Cursor は git repository にないフォルダーではプロジェクトの hook を飛ばすことがあり、hook がないと承認は記録されません。doctor が "project is in a git repository" を失敗と判定した場合は、プロジェクトで <code>git init</code> を実行してから、Cursor を完全に再起動し、尋ねられたらフォルダーを信頼してください。<code>aidlc config --harness cursor</code> と copy インストーラーも、git repository 外のプロジェクトをセットアップするときに同じ助言を表示します。</p>
+<h3 id="reviewer-this-review-cannot-open">reviewer のツール呼び出しが拒否される（"This review cannot open ..."）<a class="headerlink" href="#reviewer-this-review-cannot-open" title="Permanent link">&para;</a></h3>
+<p>Unit ごとの Construction レビュー中、reviewer-scope hook は、dispatch された reviewer のツール呼び出しのうち、兄弟 unit の <code>construction/</code> パスに及ぶものを拒否します（stage-protocol-reviewer-unit.md の読み取り範囲の制限）。拒否メッセージは現在の unit を示し、reviewer を、渡されたファイルとその unit 自身のパスへ導きます。拒否のたびに <code>REVIEWER_SCOPE_BLOCKED</code> の監査行が記録されます。プロジェクトフォルダーのように、すべての unit のフォルダーを含むフォルダーから始まる検索や一覧が拒否された場合は、そのことを伝え、代わりに開始できるフォルダーを示します。AI-DLC の unit と無関係な <code>construction/</code> ディレクトリがあなた自身のソースツリーにある場合（そのため正当な reviewer の読み取りが拒否される場合）、<code>/aidlc config set guard.reviewer-scope off</code> で、取り組んでいる作業についてだけ reviewer の読み取り範囲チェックを下げられます（<code>GUARD_DISABLED</code> の監査行として記録され、次の作業では再び on になります）。<code>AIDLC_DISABLE_REVIEWER_SCOPE_HOOK=1</code> は、その読み取り範囲の強制をマシン全体で無効にします。どちらの場合も、文章で定めた制限は引き続き適用されます。どちらの設定も、claim 済みの team checkout が別の Unit の <code>construction/</code> サブツリーに書き込むことは許可しません。チャットでの一般的な依頼では読み取り範囲チェックは下がりません。上のスイッチを入力すれば、agent がそのための setter を実行します。scope を変えるだけでは、実行中の policy は下がりません。レビューが進行していないのに reviewer が拒否される場合は、古い dispatch 記録があります。<code>/aidlc --doctor</code> の hook-drop カウンター（<code>reviewer-scope.drops</code>）を確認し、<code>&lt;record&gt;/.aidlc-engine/reviewer-dispatch.json</code> があれば削除してください（6 時間より古い記録は無視され、自動で削除されます）。</p>
+<p><code>grep latency construction/U03-scoring/nfr.md | grep endpoint</code> のような通常のフィルターは、2 つ目の <code>grep</code> がパイプされたテキストを検索するため許可されます。ファイルをなおもたどるコマンドは、パイプがあっても除外されません。再帰的な <code>grep</code>、<code>rg --files</code>、<code>rg -f -</code> には、引き続き範囲内の検索ルート、または <code>rg</code> の場合は現在の unit に限定した glob が必要です。<code>-f</code> で指定するパターンファイルも範囲内でなければなりません。パス指定のないコマンドが <code>.</code> にフォールバックして拒否された場合、メッセージはそのルートが暗黙のものだと示します。</p>
+<h3 id="sensor">sensor が発火しない<a class="headerlink" href="#sensor" title="Permanent link">&para;</a></h3>
+<p><code>/aidlc --status</code> の <strong>Sensors</strong> 行を確認してください。<code>classic</code> scope は Sensors が on です。intent の上書きや kill switch で Sensors が off になっていると、書き込み時の自動チェック、gate 開始時のチェック、修正のチェック、承認時の修正の予備チェックは実行されません。<code>/aidlc --sensors on</code> で、アクティブな intent を再び有効にします。<code>AIDLC_DISABLE_SENSORS=1</code> はその intent 設定より優先されます。自動チェックを再び許可するには、これ（と記録されたプロジェクトの bypass）を解除してください。すべての hook はインストールされたままで、自動 sensor が off でも、明示的な <code>aidlc engine sensor fire</code> は診断用に引き続き利用できます。</p>
+<h3 id="statusline">statusline に不要なコスト表示が出る（または使用量追跡が気になる）<a id="statusline-shows-a-cost-segment-you-dont-want-or-usage-tracking-concerns"></a><a class="headerlink" href="#statusline" title="Permanent link">&para;</a></h3>
+<p>Claude Code では、stage ごとのトークン使用量とコストの追跡がデフォルトで on です。fold-usage hook が、transcript の使用量を git 管理外のローカル台帳（<code>aidlc/.aidlc-engine/sessions/usage-ledger.json</code>）に記録し、statusline は <code>↑&lt;in&gt; ↓&lt;out&gt; $&lt;usd&gt;</code> を追加し、完了の監査イベントにはコストの集計が含まれます。どこにも送信されません（metrics の送信は <code>AIDLC_METRICS_ENDPOINT</code> による別のオプトインです）。ローカルの追跡をすべて off にするには、<code>AIDLC_DISABLE_USAGE_TRACKING=1</code> を設定してください。台帳の更新が止まり、statusline の表示がなくなり、完了イベントに集計フィールドが追加されなくなります。既存の台帳はディスクに残ります。履歴も消したい場合は手動で削除してください。フラグを解除すると追跡が再開します。</p>
+<p><strong><code>$&lt;usd&gt;</code> の値はローカルの推定で、請求額ではありません。</strong> 同梱の料金表にある<strong>公開定価</strong>で算出されます（<a href="../../../docs/reference/06-hooks-and-tools/#rate-table-and-overrides">料金表と上書き</a>を参照）。記録された provider が Amazon Bedrock の場合（<code>CLAUDE_CODE_USE_BEDROCK=1</code>）、Bedrock の実際の請求額は、inference profile、リージョン、サービスティア、交渉価格やサブスクリプション価格に依存するため、推定は請求書と一致しない可能性があります。長い workflow のトークン量の大半は cache read で、割引された cache-read の単価で課金されるため、件数と推定は着実に増えます。これは実際の使用量で、水増しではありません。この数字は、個人の目安として扱ってください。</p>
+<p><strong>推定を自分の単価で算出するには</strong>、<code>AIDLC_MODEL_RATES</code> に、同梱の <code>.claude/tools/data/model-rates.json</code> と同じ形式の単価ファイルを設定してください（100 万トークンあたりの USD。モデルのバージョンごとに 1 キーなので、<code>opus-5-5</code> と <code>opus-5</code> は別の行です）。部分的なファイルは、指定したモデルだけを変更し、ほかは同梱のデフォルトのままです。単価は使用量の記録時に適用されるため、変更はその時点以降のターンに反映されます。台帳にすでにある合計は、記録時の単価のままです。</p>
+<p><strong>プレゼン、画面共有、録画の際など、推定を表示したくない場合は、コスト表示を off にしてください。</strong> git 管理外の <code>.claude/settings.local.json</code> に kill switch を追加します（削除されるのはトークン/コストの表示だけで、workflow に影響はありません）。</p>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="p">{</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="nt">"env"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="nt">"AIDLC_DISABLE_USAGE_TRACKING"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1"</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">  </span><span class="p">}</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="p">}</span>
+</span></code></pre></div>
+<h3 id="hook_1">hook が設定されていない<a class="headerlink" href="#hook_1" title="Permanent link">&para;</a></h3>
+<p>hook は、harness の native の設定にプロジェクト全体で登録されます。Claude では、
+<code>.claude/settings.json</code> に想定どおりの <code>hooks</code> イベントがあることを確認してください。
+native プロジェクトでは、
+<code>aidlc config --harness claude</code> を実行して同梱の登録を復元します。
+あなた自身の hook のエントリーは保持されます。copy channel のプロジェクトでは、代わりに
+<code>bun .claude/tools/aidlc.ts config --harness claude --from &lt;the runtime/claude root you copied from&gt;</code> を使います。
+<code>--force</code> は不要です。登録を復元した場合はメモで知らせます。
+フローを変える登録のイベント、matcher、コマンドが変わった場合や、同梱の hook が
+配線されていない場合、doctor は失敗します。ほかの AI-DLC の登録のずれは警告に
+なります。あなたが追加した hook はずれの警告を出しません。チームがそのファイルに
+設定した status line は保持されます。AI-DLC 自身の status line はそこには同梱されません。
+各自が <code>/aidlc --statusline on</code> で有効にします。
+手動コピーの場合、修復には上の copy channel のコマンドを使います。
+<code>runtime/&lt;harness&gt;/</code> のアーカイブをプロジェクトにもう一度コピーしないでください。
+記録されたセットアップの回答と plugin の選択が置き換えられます。1 つの hook コマンドだけを
+個別に修正しないでください。手動のアーカイブは Bun 形式で、native の <code>aidlc</code>
+実行ファイルは必要ありません。</p>
+<h3 id="hook-disableallhooks">hook がグローバルに無効（<code>disableAllHooks</code>）<a class="headerlink" href="#hook-disableallhooks" title="Permanent link">&para;</a></h3>
+<p>Claude Code は、どの設定層の <code>"disableAllHooks": true</code> にも従います。enterprise の managed settings、<code>.claude/settings.local.json</code>、<code>.claude/settings.json</code>、<code>~/.claude/settings.json</code>（<code>CLAUDE_CONFIG_DIR</code> が設定されている場合はその下の <code>settings.json</code>）です。設定されると、ファイルが存在して正しく配線されていても、<strong>すべての</strong> hook が黙って飛ばされるため、workflow はあなたの返答を記録できません。<code>/aidlc --doctor</code> はこれを検出し、Claude Code の層の優先順位（優先度の高い <code>false</code> は低い <code>true</code> を抑える）に従って、原因の層を示した <strong>Hooks enabled</strong> 行を失敗にします。あなたのメッセージで hook が 1 つも実行されなかった場合、agent は作業の前に下の変更を自分で行い、Claude Code が先にあなたに確認します。</p>
+<ul>
+<li>原因の層が<strong>プロジェクトまたはユーザーのファイル</strong>の場合は、このプロジェクトの <code>.claude/settings.local.json</code> で <code>"disableAllHooks": false</code> を設定します。このファイルはプロジェクトとユーザーのファイルより優先されるため、ユーザー設定を変えずに、いずれの無効化にも対応できます。同じチャットで有効になり、再起動も <code>/hooks</code> も不要です。</li>
+<li>原因が最も優先度の高い層である <strong>enterprise の managed settings</strong> の場合、プロジェクトやユーザーのファイルでは上書きできません。Claude Code の管理者に、プロジェクトの hook の許可を依頼してください。</li>
+<li><strong>hook を off にする設定を付けて Claude Code を起動した</strong>場合（例: <code>--settings '{"disableAllHooks": true}'</code>）も、プロジェクトのファイルでは上書きできず、doctor も検出できません。その設定なしで Claude Code を起動し直してください。</li>
+<li><strong>このフォルダーで Claude Code を開いている間に AI-DLC をセットアップした</strong>場合、そのセッションは hook を読み込んでいません（native インストールでは hook が <code>aidlc</code> を呼びますが、開いているセッションはまだ見つけられません）。Claude Code を終了してこのフォルダーで起動し直し、agent が表示した行を入力してください。<code>/aidlc --request &lt;id&gt;</code> は止められた依頼を一度だけ続行し、<code>/aidlc</code> だけの場合は現在の作業の位置から続けます。</li>
+</ul>
+<p>このチェックは、ディスク上の managed settings <strong>ファイル</strong>（Linux の <code>/etc/claude-code/managed-settings.json</code>、macOS の <code>/Library/Application Support/ClaudeCode/managed-settings.json</code>、現行の Windows の <code>%ProgramFiles%\ClaudeCode\managed-settings.json</code>。<code>%PROGRAMDATA%\ClaudeCode\</code> は従来の副次的な場所）と、隣の <code>managed-settings.d/</code> ディレクトリの JSON ファイル（アルファベット順）を読みます。Claude Code が対応するほかの managed チャネル（MDM、Windows レジストリ、リモート/サーバー管理のソース）は<strong>調べません</strong>。そのため、行が成功しても、チェックが読めた設定ファイルで解決後の値が <code>true</code> でないことを示すだけで、それらのチャネルに問題がないことは保証しません。managed ファイルが標準でないパスにある場合は、<code>AIDLC_MANAGED_SETTINGS_PATH=/path/to/managed-settings.json</code> でチェック対象を指定してください。そのファイルの隣の断片も含まれます。</p>
+<h3 id="off-kiro-hook">off にされた Kiro の hook<a id="a-kiro-hook-switched-off"></a><a class="headerlink" href="#off-kiro-hook" title="Permanent link">&para;</a></h3>
+<p>Kiro IDE では、Agent Hooks パネルで任意のプロジェクト hook を off にでき、その場合 <code>.kiro/hooks/</code> のその hook のファイルに <code>"enabled": false</code> が書き込まれます。その状態で commit されたファイルは、すべての clone で hook を off にします。そのようなパネルのない Kiro CLI でも同様です。hook はほかに何の兆しもなく動かなくなります。<code>/aidlc --doctor</code> は、すべての AI-DLC の hook ファイルでこのフラグを読みます。<code>aidlc-guard-tool-call</code> が off だと、承認済みの計画、レビュー済みの作業、AI-DLC の record は保護されません。<code>aidlc-record-human-turn</code> が off だと、返答が記録されないため、承認は見えない回答を待ち続け、チャットで入力した <code>/aidlc</code> コマンドは直接実行されません。どちらの場合も、hook を示す行が失敗になります。<code>aidlc-continue-workflow</code> も同様で、これは Kiro が Stop hook によるブロックを許す環境（Kiro CLI v3。Kiro IDE は記録するだけ）で workflow を進め続けます。それ以外の AI-DLC の hook が off の場合は、何が失われるかを示す警告になります。Kiro IDE では Agent Hooks で hook を on に戻します。Kiro CLI では、doctor が示すファイルの <code>"enabled": false</code> を <code>true</code> に変えてから、Kiro を終了し、そのフォルダーで <code>kiro-cli --v3</code> を再び起動します。Kiro はセッション開始時に hook ファイルを読みます。次の AI-DLC のステップは、変更ごとに一度、作業の前の 1 行で同じことを伝えます。<code>aidlc-record-human-turn</code> が off の間、承認はフォルダーの信頼ではなくこの手順を伝えます。hook を自動で on に戻すものはありません。</p>
+<hr />
+<h2 id="kiro">Kiro の読み取り拒否<a id="kiro-ide-read-denials"></a><a id="kiro-read-denials"></a><a class="headerlink" href="#kiro" title="Permanent link">&para;</a></h2>
+<h3 id="kiro-ide-kiro-cli-v3-kiro-deny-fs_read-matching">Kiro IDE または Kiro CLI v3 が .kiro/ 配下の読み取りをすべて拒否する（"deny fs_read matching"）<a class="headerlink" href="#kiro-ide-kiro-cli-v3-kiro-deny-fs_read-matching" title="Permanent link">&para;</a></h3>
+<p><strong>症状</strong>: stage、agent、protocol の読み取りがすべて拒否され、workflow が止まる。</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Tool call denied by user's permissions. Rule: deny fs_read matching ".kiro/" Source: ~/.config/git/ignore
+</span></code></pre></div>
+<p>Kiro CLI v3 では次のように表示されます。</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Blocked by a permission rule (deny fs_read matching ".kiro/"); the user did not reject it. Source: ~/.config/git/ignore.
+</span></code></pre></div>
+<p><a href="https://kiro.dev/docs/kiroignore/">Kiro IDE と Kiro CLI v3 は</a>、git のグローバルな
+excludes ファイル（git repository 内）と <code>~/.kiro/settings/kiroignore</code> に自動的に
+従います。Kiro CLI v3 はプロジェクトの <code>.kiroignore</code> も適用し、<code>.gitignore</code> は
+適用しません。Kiro IDE では、workspace の ignore ファイルは、
+<code>kiroAgent.agentIgnoreFiles</code> 設定で指定した場合にだけ適用されます（デフォルトには
+<code>.gitignore</code> が含まれ、<code>[]</code> は workspace のソースを無効にします）。
+Kiro は各 ignore ファイルを個別に評価します。プロジェクトの <code>!.kiro/</code> の否定は、
+グローバルな <code>.kiro/</code> の rule を取り消しません。<code>git check-ignore</code> がそのパスを
+無視されていないと報告する場合でも同じです。<code>permissions.yaml</code> の <code>fs_read</code> の
+allow は拒否を解除<strong>しません</strong>。
+<a href="https://kiro.dev/docs/permissions/">Kiro はスコープをまたいで deny を優先します</a>。</p>
+<p><code>/aidlc --doctor</code> を実行してください。Kiro IDE または Kiro CLI v3 のインストール
+（<code>.kiro/agents/aidlc-aidlc.md</code> がある）では、原因のソースを次のように報告します。</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>Kiro ignore sources: &lt;source&gt;:&lt;line&gt; hides .kiro/
+</span></code></pre></div>
+<p>doctor は、engine が agent に <code>fs_read</code> で読ませるものを、engine 自身の一覧に
+基づいて試します。コンパイル済み stage graph で <code>harness.json</code> が選択するすべての
+stage について、stage ファイルと、conductor が inline で保持する persona と
+knowledge（Standard と Minimal の depth では、directive の 8 KiB の
+<code>inline_context_paths</code> の上限内）、さらに <code>stage-protocol.md</code> と
+<code>stage-protocol-&lt;name&gt;.md</code> モジュール、各 skill の <code>SKILL.md</code> の隣のファイルです。
+plugin は、どのように compose されたかにかかわらず含まれます。
+<code>stage-definition.md</code> のような contributor 専用の protocol ファイルは読み込まれません。
+<code>SKILL.md</code> ファイル、conductor の agent（<code>agents/aidlc-aidlc.md</code>）、
+<code>aidlc-common/conductor.md</code>、<code>tools/</code>、<code>sensors/</code>、<code>hooks/</code>、<code>scopes/</code>、
+<code>steering/</code> は、<code>fs_read</code> ではなく Kiro 自身か engine が読み込むため、
+数えません。一部だけを隠す rule は、件数と影響する framework フォルダーとともに
+報告されます。例:
+<code>hides 11 of 110 framework files (.kiro/agents/)</code>。</p>
+<p>グローバルなソースの一致は doctor を失敗にします。プロジェクトの <code>.gitignore</code> と
+<code>.kiroignore</code> の一致は警告になります。doctor は、どの Kiro を使っているかを判別できず、
+Kiro IDE でそれらの workspace ファイルを適用するかを決める IDE の設定も読めないためです。
+警告は、それぞれがどこで適用されるかを示します。Kiro CLI v3 は <code>.kiroignore</code> を適用する
+ため、そこでは <code>.kiroignore</code> の一致が読み取りを拒否します。<code>.gitignore</code> は
+適用しません。</p>
+<p><code>&lt;source&gt;</code> は固定の名前で、<code>~/.config/git/ignore</code>（または
+<code>$XDG_CONFIG_HOME/git/ignore</code>）、<code>core.excludesFile</code>（パスは
+<code>git config --get core.excludesFile</code> で確認）、<code>~/.kiro/settings/kiroignore</code>、
+<code>.gitignore</code>、<code>.kiroignore</code> のいずれかです。doctor の出力は agent が読むため、
+doctor は ignore ファイルのパス、rule、git のエラー文を表示しません。</p>
+<p>doctor が評価できないソースは <code>not evaluated</code> と警告し、その <code>fix:</code> の行が
+進め方を示します。</p>
+<ul>
+<li><strong><code>git is not available</code></strong>: <code>git</code> を PATH に追加して doctor を再実行します。
+  それまでは、示されたファイルを手で確認してください。git のグローバルな excludes
+  ファイルは、git が読む <code>core.excludesFile</code> で、優先度の高い順に、環境の
+  コマンドスコープの設定（<code>GIT_CONFIG_COUNT</code> と <code>GIT_CONFIG_KEY_&lt;n&gt;</code> および
+  <code>GIT_CONFIG_VALUE_&lt;n&gt;</code>、または <code>GIT_CONFIG_PARAMETERS</code>）、repository の config
+  （<code>.git/config</code> と <code>.git/config.worktree</code>。<code>.git</code> がファイルである linked worktree や
+  submodule では、その <code>gitdir:</code> の行が示す git ディレクトリと、その git
+  ディレクトリの <code>commondir</code> ファイルが示すディレクトリ）、グローバルな git config
+  （<code>~/.gitconfig</code>、<code>$XDG_CONFIG_HOME/git/config</code> または <code>~/.config/git/config</code>、
+  または <code>GIT_CONFIG_GLOBAL</code> が示すファイル）、次にシステムの gitconfig
+  （<code>GIT_CONFIG_SYSTEM</code> が示すファイル、なければ git インストールのシステムファイル。
+  <code>/etc/gitconfig</code> や Git for Windows インストール下の <code>etc/gitconfig</code> など。
+  <code>GIT_CONFIG_NOSYSTEM</code> が true の場合は飛ばす）の順です。各ファイルの
+  <code>include.path</code> と、該当する <code>includeIf.&lt;condition&gt;.path</code> のエントリーを
+  再帰的にたどってください。どれも設定していない場合、ファイルは
+  <code>$XDG_CONFIG_HOME/git/ignore</code>、<code>XDG_CONFIG_HOME</code> が未設定なら
+  <code>~/.config/git/ignore</code> です。</li>
+<li><strong><code>git rev-parse exit &lt;n&gt;</code></strong> または <strong><code>git config exit &lt;n&gt;</code></strong>: ディスク上に
+  repository があるのに、git がこのプロジェクトを拒否しています。理由はプロジェクトで
+  <code>git status</code> を実行して確認します。dubious ownership の場合は、git が表示する
+  <code>git config --global --add safe.directory</code> コマンドを実行します。その間は、
+  プロジェクトの外（たとえばホームディレクトリ）で
+  <code>git config --get core.excludesFile</code> を実行して git のグローバルな excludes
+  ファイルを見つけ（出力がなければ <code>$XDG_CONFIG_HOME/git/ignore</code>、
+  <code>XDG_CONFIG_HOME</code> が未設定なら <code>~/.config/git/ignore</code>）、確認します。</li>
+<li><strong>それ以外の理由</strong>（git コマンドが <code>did not finish</code>（タイムアウト）など）:
+  示されたファイルを手で確認してください。git のグローバルな excludes ファイルは、
+  <code>git config --get core.excludesFile</code> が表示するものです。</li>
+</ul>
+<p>shell で <code>GIT_CONFIG</code> が設定されている場合は、
+<code>git config --get core.excludesFile</code> を実行する前に解除してください。たとえば
+<code>env -u GIT_CONFIG git config --get core.excludesFile</code> とします（PowerShell では
+先に <code>Remove-Item Env:GIT_CONFIG</code> を実行します）。<code>GIT_CONFIG</code> は <code>git config</code> だけを
+別のファイルに向けるため、解除しないと、git が適用しないファイルをコマンドが
+示してしまいます。doctor も同じように解除します。</p>
+<p>示された行の rule を削除するか狭めてから、<code>/aidlc --doctor</code> を再実行してください。
+repo ごとの個人的な ignore は、その repo の <code>.git/info/exclude</code> に置いてください。
+git はこれに従い、Kiro は ignore のソースとして扱いません。別のファイルでの否定や
+permissions の allow は、原因の rule を直す代わりにはなりません。</p>
+<hr />
+<h2 id="_3">状態ファイルの問題<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<p><strong>症状</strong>: orchestrator が状態の破損を報告する、または workflow が予期しない動きをする。</p>
+<h3 id="_4">状態ファイルがない<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<p>状態ファイルは、Initialization の間、または <code>/aidlc</code> に scope を渡したときに作成されます。</p>
+<ul>
+<li><code>/aidlc --status</code> を実行して、有効な workflow がないことを確認する</li>
+<li><code>/aidlc</code> または <code>/aidlc &lt;scope&gt;</code> を実行して、新しい workflow を始める</li>
+</ul>
+<h3 id="_5">状態ファイルが壊れた<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<p><code>validate-state.ts</code> hook は、compaction のたびに 2 つの必須セクション（<code>## Stage Progress</code> と <code>## Current Status</code>）を確認します。修復する手順は次のとおりです。</p>
+<ol>
+<li><code>/aidlc --doctor</code> を実行し、報告された状態、graph、hook の問題に対処する</li>
+<li>生成された Stage Progress の行が古い場合は、状態の再同期を担う engine の経路を再実行する。<code>/aidlc</code> で workflow を開始または再開するか、<code>/aidlc --scope &lt;scope&gt;</code> で scope を変更して、コンパイル済みの graph と scope grid を再適用する</li>
+<li><code>.claude/knowledge/aidlc-shared/state-template.md</code> は、セクションとフィールドの取り決めとしてだけ使う。テンプレートから stage の行を手で復元しない</li>
+<li>record を修復できない場合は、<code>/aidlc intent archive &lt;name&gt;</code> で退役させ（<code>aidlc/spaces/&lt;space&gt;/intents/</code> 配下の record dir は保持される）、<code>/aidlc</code> を実行して新しく始める</li>
+</ol>
+<hr />
+<h2 id="dispatch-stage">dispatch された stage のタイムアウト<a class="headerlink" href="#dispatch-stage" title="Permanent link">&para;</a></h2>
+<p><strong>症状</strong>: dispatch された stage（Reverse Engineering、Practices Discovery、User Stories、Code Generation）が、エラーや途切れた出力を返す。</p>
+<h3 id="_6">起きること<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<p>framework は、組み込みの再試行手順に従います。</p>
+<ol>
+<li>コンテキストを減らしたプロンプトで<strong>自動再試行</strong>する</li>
+<li><strong>再試行も失敗した場合</strong>は、2 つの選択肢がある。</li>
+<li><strong>Run inline</strong> — stage をメインの会話で直接実行する（subagent の境界なし）</li>
+<li><strong>Skip and revisit</strong> — stage を未完了としてマークし、後で戻る</li>
+</ol>
+<h3 id="_7">手動での復旧<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
+<p><code>/aidlc</code> を再実行します。<code>[-]</code>（進行中）の状態を検出して stage を続けます。最初から実行し直したい場合は redo と伝えます。何が失敗したかを理解するには、<code>audit/</code> の shard のエラーエントリーを確認してください。</p>
+<hr />
+<h2 id="_8">承認ゲートで止まる<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
+<p><strong>症状</strong>: workflow が承認ゲートであなたの返答を待っている。</p>
+<h3 id="_9">進め方<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
+<p>尋ねられたら返答を入力してください。選択肢は次のとおりです。</p>
+<ul>
+<li><strong>Approve</strong> — 次の stage へ進む</li>
+<li><strong>Request Changes</strong> — 修正のためのフィードバックを伝える</li>
+</ul>
+<p>Kiro IDE で、すでに返答したのに workflow が待ち続ける場合は、
+<a href="#kiro-ide-hooks-not-running">Kiro IDE の hook が動かない</a>を参照してください。Kiro CLI の場合は、
+<a href="#kiro-cli-hooks-not-running">Kiro CLI の hook が動かない</a>を参照してください。</p>
+<h3 id="_10">修正の繰り返しを抜ける手段<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h3>
+<p>同じ stage で 3 回の修正サイクルを経ると、3 つ目の選択肢 <strong>Accept as-is</strong> が現れます。これは stage を現状のまま承認して先に進みます。AI-DLC は回数を作業の記録に保持するので、停止して再開した後や、新しいチャットで続けた後も、この選択肢は表示されます。</p>
+<h3 id="stage">stage を飛ばす<a class="headerlink" href="#stage" title="Permanent link">&para;</a></h3>
+<p><code>/aidlc --stage &lt;target&gt;</code> を使って別の stage にジャンプします。間の stage は、状態ファイルで <code>[S]</code>（skipped）になります。</p>
+<h3 id="_11">レビュー済みの文書にさらに変更が必要<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h3>
+<p>最終レビューがすでにその文書を対象にしている場合、レビューが黙って別の内容を
+認証することがないよう、直接の編集はブロックされます。</p>
+<ul>
+<li>stage が進行中か承認待ちの間は、変更内容を説明して <strong>Request Changes</strong> を
+  選びます。この判断は、gate が開く前でも記録できます。</li>
+<li>stage が <code>[R]</code> の間は、<code>/aidlc --stage &lt;slug&gt;</code> でやり直します。</li>
+<li>stage が <code>[x]</code> になった後は、レビュー済みのソースの状態を復元するか、
+  <code>/aidlc --stage &lt;slug&gt;</code> で戻ってやり直します。</li>
+</ul>
+<p>workspace のソースだけが変わり、1 回だけの復旧レビューがまだ利用できる場合は、
+古い Review セクションを置き換える前に、その復旧の依頼を開始してください。
+保留中の依頼は、古くなった状態が続く間、その stage または Unit への書き込みだけを
+一時的に許可します。レビュー済みの workspace のソースを復元する、判定を記録する、
+別のセッションを開始/再開すると、凍結が再び有効になります。出力文書のバイトを
+復元しても、監査に記録された artifact の古さは解消されません。セッションを再起動した
+後は、Review セクションを置き換える前に、同じ保留中の依頼を再試行してください。
+対応する判定が記録されるまで、gate は閉じたままです。</p>
+<h3 id="source-manifest">無視される出力を含むため、ディレクトリの source manifest が拒否される<a class="headerlink" href="#source-manifest" title="Permanent link">&para;</a></h3>
+<p><strong>症状</strong>: <code>src/</code> のようなディレクトリの claim が、ビルド後に
+<code>contains ignored application source "src/main.js.map"</code> と返す。</p>
+<p>Git の ignore rule だけでは、ファイルはレビューのソース境界から外れません。
+その境界の外にあるべき生成物は、repo ルートの <code>.aidlc-source-paths.json</code> の
+<code>exclude</code> に正確なパス（またはその出力ディレクトリ）を追加し（例:
+<code>{"version":1,"exclude":["src/main.js.map"]}</code>）、レビューを再試行してください。
+ディレクトリの claim は、その隣のソースを引き続き対象にできます。登録された <code>paths</code>
+のエントリーは <code>exclude</code> より優先され、境界内に残るほかの無視ファイルは引き続き
+拒否されます。完全なファイル指定の claim は、引き続き受け入れ可能なソースを示す
+必要があります。除外しても、無視される出力がレビューの証拠になるわけではありません。</p>
+<h3 id="git-source-manifest">Git が無視しているため、source manifest の完全なファイル指定が拒否される<a class="headerlink" href="#git-source-manifest" title="Permanent link">&para;</a></h3>
+<p><strong>症状</strong>: <code>source-manifest.json</code> にすでに列挙された完全なファイル指定が、
+<code>is ignored by Git and cannot be source-review evidence</code> と返す。</p>
+<p>無視されたファイルの完全な指定は、HEAD がすでに追跡しているか、ソースとして
+明示的に登録されている場合に受け入れられます。Git の index に追加するだけ
+（force-add を含む）や、jj で追跡するだけでは、HEAD に含まれることになりません。
+レビュー対象のソースにするつもりのファイルは、そのソース repository のルートの
+<code>.aidlc-source-paths.json</code> に、<code>{"version":1,"paths":["src/runtime.js"]}</code> の
+ような登録をマージしてから、レビューを再試行してください。既存のエントリーは
+残します。登録されたパスは <code>exclude</code> より優先されます。
+<code>node_modules/</code> や sensor のキャッシュのように、AI-DLC がソースとして扱わない
+フォルダー内のファイルは登録できません。代わりに、完全指定の claim から外して
+ください。</p>
+<p>ソースでない出力は、完全指定の claim から外し、ソースとして登録する代わりに、
+レジストリの <code>exclude</code> の一覧を使ってソース境界の外に置いてください。<code>/</code> で終わる
+ディレクトリの claim には、無視される配下を確認する別のチェックがあります。
+完全指定のファイルの受け入れは、そのチェックを変えません。</p>
+<h3 id="unit-code-generation">どの Unit も対象にしていないファイルが変わり、Code Generation を完了できない<a class="headerlink" href="#unit-code-generation" title="Permanent link">&para;</a></h3>
+<p><strong>症状</strong>: Code Generation の承認が "N changes made during Code
+Generation that no Unit's review covers (...)" と返す。</p>
+<p>stage の間に、どの Unit の source manifest にも載っていないものが workspace で
+変わりました。この行は 3 つの解決方法を示し、アシスタントは適したものを選びます。
+変更した Unit がそのパスを列挙して、もう一度レビューを受ける。意図していない変更は
+取り消す。ソースでないパス（repo 内に書かれるツールのキャッシュ、ビルド出力、
+このプロジェクトのコードではないネストした repository）は、
+<code>.aidlc-source-paths.json</code>（記録された repo や checkout の場合は、それぞれの
+フォルダー内のファイル）の <code>exclude</code> に指定して、ソースチェックの対象外にする。
+exclude は、追加のレビューなしで直ちに有効です。行を削除すると、パスは対象に
+戻ります。プロジェクトの <code>.gitignore</code> がすでに無視するパスは数えられません。
+このフォルダーで開いている別の作業が、自身の Unit の source manifest に列挙している
+ファイル（ここで自分の作業をビルドしている別のチャット）や、列挙されたフォルダー配下の
+ものも数えられません。それは別の作業の変更で、そちらのチェックが対象にします。
+また、pull した後で、あなたの branch が追跡するリモート branch の内容と完全に同じ
+ファイル（チームメイトの commit や、すでに push された変更。ビルド自身のものも含む）は、
+この作業での誰の変更でもありません。あなたのマシンにしかない変更は引き続き
+数えられます。
+完了させない作業をアーカイブすると（<code>/aidlc intent archive &lt;name&gt;</code>）、その claim は
+終了します。Guard Policy が relaxed か off の場合は、変更は保持され、代わりに一度だけ
+伝えられます。</p>
+<p>Unit のない計画では、同じ変更に対して "the project source
+changed after <reviewer> reviewed it"（1 回だけの復旧レビューを使用済みの場合は
+"changed again after the one recovery review"）と返り、続けて何が変わったかと、
+ソースでないパスの同じ解決方法が示されます。この場合も exclude は、追加のレビューなしで
+直ちに有効です。</p>
+<h3 id="plan-approval-2">同じ計画の Plan Approval を 2 回尋ねられる<a class="headerlink" href="#plan-approval-2" title="Permanent link">&para;</a></h3>
+<p><strong>症状</strong>: Code Generation が、すでに承認した計画の Plan Approval の質問をもう一度
+提示する。</p>
+<p>Plan Approval は、計画、unit テストの指示、Testing Contract の内容、対象、
+現在の stage の試行に結び付きます。<code>/aidlc</code> の再実行、セッションの再起動や
+コンテキストの compaction、Stop hook の確認、<code>/aidlc --status</code> では、
+再び開かれません。計画のチェックボックスにチェックを入れても再び開かれず、
+レビューの記録が計画に触れることもありません。</p>
+<p>同じ対象と試行で、計画、テストの指示、Testing Contract の編集が承認を再び開くのは、
+Guard Policy が <code>strict</code> の場合だけです。<code>relaxed</code> や <code>off</code> では、更新した内容で
+作業が続き、元の承認記録はそのまま残ります。あなたがその編集を承認したとは
+扱いません。<code>/aidlc --status</code> の <code>Guard Policy:</code> の行が有効な設定を示します。
+計画をもう一度確認したいと依頼することもできます。</p>
+<p>計画について何も尋ねられずに code generation が始まる場合は、この作業では plan
+approval が off です。status はその由来を示します。例:
+<code>Plan Approval: off (from scope poc)</code>。各計画を示す行は、いつでも内容の確認を
+依頼できると伝えます。すべての計画について尋ねるよう依頼することもできます。
+<a href="../13-customization/#plan-approval">Plan approval</a> を参照してください。</p>
+<p>Testing Posture、scope、test strategy、プロジェクトの種類の変更も、同じ intent、
+対象、試行の中では同じ規則に従います。必要に応じて現在の contract と指示を
+更新してください。fence を下げていれば、それらの入力が変わったことだけを理由に
+再び承認を尋ねることなく、実行を継続できます。</p>
+<p>もう一度尋ねられた場合は、何が変わり、どの規則が適用されるかを確認してください。</p>
+<ul>
+<li>plan-approval fence が on の状態での、計画の内容や埋め込まれた Testing Contract
+  （チェックを入れた task の印と、review record の導入前に記録されたレビューが残した
+  末尾の <code>## Review</code> セクションを除く）</li>
+<li>unit テストの指示の内容（1 バイトでも）。指示は developer にそのまま全部渡される
+  ため、バイト単位で結び付いており、承認後にセクションを追記すると、plan-approval
+  fence が on なら承認が再び開かれる</li>
+<li>plan-approval fence が on の状態での、Testing Posture、scope、test strategy、
+  プロジェクトの種類（learnings のステップで残すテストの practice のように、ビルドの
+  レビュー後に行った Testing Posture の変更は、次の計画から適用され、そのビルドの
+  承認は再び開かれない）</li>
+<li>アクティブな intent、Unit、stage の対象</li>
+<li>stage の試行: 後方へのジャンプ、Request Changes、gate での却下、workflow の
+  やり直し</li>
+</ul>
+<p>質問は、何についてのものかを示します。承認後にほかのコードが変わった場合
+（<code>git pull</code> や別の Unit の取り込み）は、再び尋ねられません。ビルドは続き、
+どのファイルが変わったかが知らされます。例外は、<code>strict</code> で Unit を並行して
+ビルドする場合です。承認後の変更（あなたの編集や commit、<code>git pull</code>）があると、
+Unit をセットアップする前にもう一度尋ね、変更を取り消すか Guard Policy を
+<code>relaxed</code> にするまで、次の Unit の取り込みを止めます
+（<a href="../13-customization/#guard-policy">Guard Policy</a> を参照）。あなたの回答とビルドの
+間に起きることでも、再び尋ねることはありません。長いチャットのコンテキストの
+compaction、作業の park と再開、先に出てくる別の質問などです。先にもう一度
+確認したい場合は、これらの直後でも "review the plan" と伝えてください。さらに
+ビルドする前に、計画が承認のために再び表示されます。</p>
+<h3 id="plan-approval">Plan Approval が記録されない<a class="headerlink" href="#plan-approval" title="Permanent link">&para;</a></h3>
+<p><strong>症状</strong>: Plan Approval の質問に答えたのに、AI-DLC が再び表示する。</p>
+<p>回答は、この作業でその質問を表示したチャットであれば、どこからでも、自分の言葉
+（"1"、"approve"、"looks good"、"rename the
+handler"）で有効です。agent はあなたの選択を、あなたの言葉を添えて記録します。
+新しいチャットでは、まずそこで質問が一度表示され、そこでの選択が記録されます。
+それ以外で質問が戻ってくるのは、agent が選択を記録できなかった場合だけです。
+多くは、質問が表示される前に返答が届いた場合か、harness が返答を AI-DLC に
+渡さなかったチャットです。表示された質問に答えてください。繰り返し戻ってくる
+場合は、<code>/aidlc --doctor</code> を実行してください。プロンプトの hook が動かない
+harness は、返答を記録できません。質問の回答待ちの間に長いチャットが
+コンテキストを compaction しても、質問は開いたままなので、回答は有効です。</p>
+<p>AI-DLC が、プロジェクトのファイルをすべて読めない、または workspace のソースを
+結び付けられない（ループするリンク、大きすぎて読めないツリー、プロジェクト外の
+ソースパス）と言う場合、その後の動きは設定によります。Guard Policy が strict で
+plan approval が on の場合、ビルドの開始点を示せないため、計画はまだ承認できません。
+それ以外の場合は、計画の質問は通常どおり尋ねられ（plan approval が off なら、計画は
+書かれたとおりにビルドされます）、プロジェクトのファイルを確認せずにビルドが始まり、
+その旨を 1 行で伝えます。ファイルを確認させるには、メッセージが示すソース境界を
+修復し（原因のパスを <code>.aidlc-source-paths.json</code> の除外一覧に追加する。形式は
+<code>{"version":1,"exclude":["&lt;path&gt;"]}</code>。除外ディレクトリ配下の実際のソースは paths の
+一覧で宣言するか、壊れた symlink を削除する）、<code>/aidlc</code>
+（Codex では <code>$aidlc</code>）を実行してください。<code>/aidlc --doctor</code> には
+"Workspace source boundary binds" のチェックがあり、失敗しているパスと、
+どの対処が該当するかを示します。</p>
+<p>プロジェクト内に置いた有効な Git checkout は、linked worktree 経由を含め、jj と
+object store を共有できます。古い AI-DLC のインストールが、Git が jj 作成の pack
+から読める commit に対して "no resolvable HEAD commit" と報告する場合は、AI-DLC を
+更新し、プロジェクトのインストールを refresh してください。repository の repack や
+jj の設定変更は不要です。実際に欠落している、または読めない HEAD object は、
+引き続き修復が必要です。</p>
+<p>計画の <code>## Testing Contract</code> ブロックは AI-DLC のものです。計画の承認を尋ねる前に、ブロックが欠けている、壊れている、古い場合は、AI-DLC が計画に書き込みます。それでも計画の Testing Contract が拒否される場合、メッセージは 3 つの原因の
+いずれかを示します。ブロックがない、有効な JSON でない、render 後に変わった、です。
+修復方法は 3 つとも同じで、<code>render</code> を再実行して <code>## Testing Contract</code> セクション
+全体を置き換えます。ブロックが変わる原因は、通常、shell コマンドがファイルを
+書き換えて文字を再エンコードしたことです（例: PowerShell の
+<code>Set-Content</code>）。artifact は代わりにファイル編集ツールで編集します。あなた自身の
+編集でブロックが壊れた場合は、アシスタントが修復し、編集後の計画をビルドするかを
+一度尋ねます。</p>
+<p><strong>従来の Kiro IDE ウィンドウ。</strong> 入力されたテキストを AI-DLC に渡さない Kiro IDE の
+ビルドでは、記録された decision と answer の古いステップを通じて、picker だけで計画を
+承認します。この場合、回答は、回答したチャットセッションに結び付きます。プロジェクトの
+ファイルを確認できない場合でも、それを選ぶか伝えることで、そのまま計画をビルドするよう
+アシスタントに依頼でき、ファイルの確認なしのあなたの承認として記録されます。
+Kiro IDE を更新すると、任意のチャットから自分の言葉で回答したり、ファイルを編集したり
+できるようになります。</p>
+<hr />
+<h2 id="bolt">Bolt の試行が退避された — ファイルを取り戻す<a id="a-bolt-attempt-was-set-aside-getting-the-files-back"></a><a class="headerlink" href="#bolt" title="Permanent link">&para;</a></h2>
+<p>レビュー済みのファイルが再び変わり、許可された 1 回の再レビューをすでに使っていた
+場合、復旧処理は試行を退避することがあります。復旧の abort の <code>--discard</code> は、
+古い checkout と branch を削除する前に、追跡ファイルと無視されていない未追跡ファイル
+（checkout がすでにない場合は、残った branch の先端）と、レビュー済みのソース ref を
+ローカルの Git に保存します。これにより新しい試行を始められます。
+<code>--discard</code> なしの通常の Abort は checkout をそのまま残し、
+<code>parked_ref: null</code> を返し、<code>parked_stamp</code>、<code>parked_mode</code>、<code>parked_repo</code>、
+<code>restore_operation</code>、<code>restore_hint</code>、<code>restore_hint_error</code>、<code>parked_excludes</code> はありません。
+discard の後、アシスタントは試行を退避した理由を伝え、表示用の hint を作れたか
+どうかにかかわらず、<code>restore_operation</code> がある場合にだけ復元を提案します。
+成功した abort はすべて <code>reason: "aborted"</code> を保持し、指定された
+<code>--reason</code> の文章を追加の <code>abort_reason</code> フィールドに返します。試行が park された場合、
+結果には保存した記述子
+<code>parked_ref</code>、<code>parked_stamp</code>、<code>parked_mode</code>（<code>snapshot</code>、<code>branch-tip</code>、
+<code>evidence-only</code>）、<code>parked_repo</code>（プロジェクトルートなら <code>null</code>、それ以外は
+兄弟 repository の名前）が含まれます。</p>
+<p>ファイルが保存されている場合は、復元を依頼してください。アシスタントは、保存結果の
+<code>restore_operation</code> を使います。stamp が分かっている場合、route は <code>worktree</code>、args は
+<code>["restore", "--slug", slug, "--parked", stamp, "--repo", repo ?? ".", "--intent", recordDirName, "--space", space]</code>
+です。末尾の selector は、所有する intent を固定します。インストール済みの
+<code>{{INVOKE}} engine worktree &lt;args...&gt;</code> の route を、列挙した各 arg をそのまま別々の argv
+引数として呼び出し、shell コマンドとして結合することはありません。<code>restore_hint</code> は
+人向けの表示用テキストだけで、アシスタントの実行入力ではありません。メインの
+プロジェクト checkout から実行する、同等の手動コマンドは次のとおりです。</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>aidlc<span class="w"> </span>engine<span class="w"> </span>worktree<span class="w"> </span>restore<span class="w"> </span>--slug<span class="w"> </span>&lt;slug&gt;<span class="w"> </span>--parked<span class="w"> </span>&lt;stamp&gt;<span class="w"> </span>--repo<span class="w"> </span>&lt;name<span class="p">|</span>.&gt;<span class="w"> </span>--intent<span class="w"> </span>&lt;record-dir-name&gt;<span class="w"> </span>--space<span class="w"> </span>&lt;space&gt;
+</span></code></pre></div>
+<p>この操作には、兄弟 repository では常に <code>--repo &lt;name&gt;</code>、ルートでは <code>--repo .</code> が
+含まれます。任意の表示用 hint は、選択した shell 向けに安全に整形されます。
+native インストールは上の接頭辞を使い、Bun ベースの copy インストールは
+<code>bun .claude/tools/aidlc-worktree.ts</code> を使います（harness ディレクトリは置き換えて
+ください）。安全な整形に失敗した場合、たとえば harness ディレクトリが
+無効な場合、結果は <code>restore_hint</code> を省き、理由を <code>restore_hint_error</code> に示します。
+型付きの操作は引き続き利用できます。これは evidence だけが保存されたことを意味せず、
+復元の提案を取り下げるものでもありません。</p>
+<p>操作の正確な stamp、repository、所有 intent の selector を省かないでください。
+<code>--parked</code> がないと、restore は最新の保存 head を選びます。手動で呼び出す場合、
+1 つの repository にしかない正確な stamp は、汎用の slug の曖昧さより先にそれを
+選びます。それでも選択が曖昧な場合は、doctor の示す正確な操作を、<code>--repo &lt;name&gt;</code>、
+またはプロジェクトルートなら <code>--repo .</code> を付けて使ってください。</p>
+<p>保存された namespace は分かるが、その discard の記述子が利用できない場合、
+フォールバックは <code>parked_ref</code> を保持し、stamp が厳密にパースできる場合にだけ
+namespace から <code>parked_stamp</code> を導出します。それ以外の場合 <code>parked_stamp</code> は <code>null</code> です。
+repository、保存モード、最新の試行の選択を推測する代わりに、<code>parked_mode: null</code> と
+<code>parked_repo: null</code> を報告し、
+<code>restore_operation</code>、<code>restore_hint</code>、<code>restore_hint_error</code>、<code>parked_excludes</code> を省きます。
+代わりに <code>recovery_hint</code> が、doctor を実行して退避した試行と正確な復元コマンドを
+一覧表示するように求めます。この hint は平易な案内で、実行できる操作ではありません。
+アシスタントは、フォールバックだけを根拠に、どのファイルが保存されたかを述べたり、
+復元を提案したりしてはいけません。namespace が保存されなかった場合、<code>parked_ref</code> は
+<code>null</code> で、<code>parked_stamp</code>、<code>parked_mode</code>、<code>parked_repo</code>、<code>restore_operation</code>、<code>restore_hint</code>、
+<code>restore_hint_error</code>、<code>parked_excludes</code>、<code>recovery_hint</code> はありません。</p>
+<p>レビューの evidence だけが残っていた場合、discard は <code>parked_mode: "evidence-only"</code>
+と <code>parked_commit: "-"</code> を報告します。abort は ref、stamp、mode、repository を保持しますが、
+<code>restore_operation</code>、<code>restore_hint</code>、<code>restore_hint_error</code>、
+<code>parked_excludes</code> を省きます。アシスタントは "Nothing of its
+working files remained to save; only its review evidence was kept."（保存できる作業
+ファイルは残っておらず、レビューの evidence だけを保持した）と伝え、復元は
+提案しません。その試行を restore で選ぶと、<code>--raw</code> を付けても
+<code>no restorable files were parked for &lt;slug&gt; &lt;stamp&gt;; only review evidence was kept</code> で拒否されます。</p>
+<p>復元に成功したら、返された <code>worktree_path</code> を開いてください。通常は
+<code>.aidlc/restored/bolt-&lt;id8&gt;_&lt;slug&gt;-&lt;stamp&gt;</code> です（アップグレード前の試行では、記録された
+従来の名前）。これは新しい実行中の試行とは別のものです。ファイルを復元しても、古い試行は
+再開されず、そのレビューが現行になることもありません。
+これはローカルの復旧で、リモートのバックアップではありません。古い checkout がすでに
+なかった場合は、残った branch の先端とレビューの evidence だけが保存でき、branch も
+なかった場合は、レビューの evidence だけが残る可能性があります。</p>
+<p><strong>制限は <code>parked_mode</code> によって異なります。</strong> snapshot は
+<code>parked_excludes: ["ignored files", "eol/text=auto normalization"]</code> を報告します。無視されている
+未追跡ファイルは保存されず（追跡ファイルは含まれます）、保存時の正規化で改行コードが
+変わることがあります。正規化されたバイトは、<code>--raw</code> を使っても復元できません。
+branch tip は代わりに
+<code>["uncommitted files (no working tree existed)"]</code> を報告し、アシスタントは
+"I kept its committed work; there were no uncommitted files to save."（commit 済みの
+作業は保持した。保存する未 commit のファイルはなかった）と伝えます。
+snapshot は保存した blob を直接復元し、branch tip は <code>--raw</code> を指定しない限り、
+通常の checkout の変換を使います。
+filter の失敗と raw 復旧の詳細は、<a href="../12-cli-commands/#aidlc-engine-worktree-restore-recover-files-from-a-set-aside-attempt">restore コマンドのリファレンス</a>を
+参照してください。</p>
+<p>保存した試行を探すには <code>/aidlc --doctor</code>（または <code>aidlc doctor</code>）を実行してください。
+情報提供の <strong>Parked attempts</strong> セクションは、slug、stamp、経過日数、mode、復元済み
+checkout の有無、正確な <code>--parked &lt;stamp&gt;</code> と明示的な <code>--repo &lt;name&gt;</code> または
+<code>--repo .</code> の args を持つ型付きの復旧操作を、所有する <code>--intent</code> と <code>--space</code> の
+selector とともに一覧表示します。すべての JSON エントリーに
+<code>purge_operation</code> があり、<code>restore_operation</code> があるのは復元可能なエントリーだけです。
+それぞれ route は <code>worktree</code> で、args はそのまま argv として渡し、shell コマンドの
+文字列にはしません。任意の <code>restore_command</code> と <code>purge_command</code> は、人向けの安全な
+表示用テキストです。整形に失敗した場合は、該当するコマンドを省き、操作は残したまま、
+<code>restore_command_error</code> または <code>purge_command_error</code> が理由を説明します。evidence-only の
+エントリーには、purge の操作と、そのコマンドまたはエラーのフィールドしかありません。
+ありえない日付や時刻のエントリーは、JSON では <code>age_days: null</code>、人向けの出力では
+<code>unknown</code> になります。保存された試行は、警告でも失敗でもありません。</p>
+<p>doctor は、namespace 付きの試行は intent のレジストリ UUID から、従来の試行は
+<code>WORKTREE_DISCARDED</code> の正確な <code>Parked ref</code> の来歴から解決します。
+所有者が不明または曖昧なもの、帰属先のない従来の park は一覧に出ません。
+不要になったら、まず復元済みの checkout を削除してから、次を実行します。</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>aidlc<span class="w"> </span>engine<span class="w"> </span>worktree<span class="w"> </span>purge<span class="w"> </span>--slug<span class="w"> </span>&lt;slug&gt;<span class="w"> </span>--parked<span class="w"> </span>&lt;stamp&gt;<span class="w"> </span>--repo<span class="w"> </span>&lt;name<span class="p">|</span>.&gt;<span class="w"> </span>--intent<span class="w"> </span>&lt;record-dir-name&gt;<span class="w"> </span>--space<span class="w"> </span>&lt;space&gt;
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>aidlc<span class="w"> </span>engine<span class="w"> </span>worktree<span class="w"> </span>purge<span class="w"> </span>--slug<span class="w"> </span>&lt;slug&gt;<span class="w"> </span>--older-than<span class="w"> </span><span class="m">30</span><span class="w"> </span>--repo<span class="w"> </span>&lt;name<span class="p">|</span>.&gt;<span class="w"> </span>--intent<span class="w"> </span>&lt;record-dir-name&gt;<span class="w"> </span>--space<span class="w"> </span>&lt;space&gt;
+</span></code></pre></div>
+<p>stamp の selector をどちらも指定しない purge は、選択した intent の Bolt の保存
+stamp をすべて削除します。
+<code>--older-than</code> は 0 以上の有限の日数を受け付け、<code>-N</code> の接尾辞を無視した UTC の
+stamp の時刻が、厳密にそれより古いものを選びます。厳密な暦パーサーは、ありえない
+日付や時刻を正規化せずに拒否します。経過日数で絞る purge は、パースできない
+stamp を保持し、<code>skipped_unparseable</code> に報告します。この JSON 配列は常に存在し、
+該当がなければ空です。正確な stamp の指定や全 stamp の purge は、パースできない
+stamp も削除できます。<code>--older-than</code> は <code>--parked</code> と併用できません。選択した復元済み
+checkout が存在する間は、移動されていても purge は拒否されます。実行中の Bolt の
+checkout を削除することはありません。copy インストールでは、同じ Bun ツールの接頭辞を
+使ってください。<a href="../12-cli-commands/#aidlc-engine-worktree-purge-remove-recovery-refs">purge のリファレンス</a>を参照してください。</p>
+<p>restore と purge は、何かを選択または変更する前に、未知や重複のフラグを拒否します。
+コマンドリファレンスにあるフラグだけを使ってください。復旧の selector と doctor は、
+プロジェクトルート（<code>.</code>）と、同じ slug の <code>WORKTREE_CREATED</code> または
+<code>WORKTREE_DISCARDED</code> の監査の <code>Repo</code> フィールドに記録された有効な Git repository を、
+その兄弟の名前が symlink であっても受け付けます。framework は、試行の worktree や
+park を記録した場所を正確に復旧できます。この許可は slug の範囲に限られ、ほかの
+slug の記録がこの slug の repository の集合を広げることはありません。現在や過去の
+intent の repo 一覧に含まれるだけでは、symlink は許可されません。
+intent の一覧の候補と、記録のない発見された兄弟は、正規パスが正規の workspace
+ルート直下に収まる、実際の直接の子ディレクトリでなければなりません
+（<code>isWorkspaceRepoDir</code>）。同じ slug の監査の来歴がない任意のパスや symlink の
+別名は拒否されます。これらの復旧の selector は、実行中の create/discard コマンドや、
+必須の人の同意を変えません。</p>
+<hr />
+<h2 id="compaction">コンテキストの compaction<a class="headerlink" href="#compaction" title="Permanent link">&para;</a></h2>
+<p><strong>症状</strong>: Claude Code が以前の会話コンテキストを要約した。セッションが直近の議論を「忘れた」ように感じられる。</p>
+<h3 id="_12">保持されるもの<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
+<p>record dir のすべての artifact、<code>aidlc-state.md</code>、<code>audit/</code> の shard は、ディスクに残ります。失われるのは、メモリ上の会話コンテキストと、まだファイルに書かれていない途中の作業だけです。</p>
+<h3 id="_13">復旧する方法<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
+<p>compaction の後に <code>/aidlc</code> を実行してください。framework は次のことを行います。</p>
+<ol>
+<li><code>aidlc-state.md</code> を読み、workflow の位置を読み込む</li>
+<li>作業が止まった箇所から続ける</li>
+</ol>
+<p>進行中だった stage をもう一度実行させるには、"redo this stage" と伝えてください。</p>
+<h3 id="compaction_1">compaction の後にビルドが止まる<a class="headerlink" href="#compaction_1" title="Permanent link">&para;</a></h3>
+<p><strong>症状</strong>（GitHub Copilot）: コードの計画を承認してビルドが始まったが、チャットが compaction された後、アシスタントが試みるすべてのビルドのステップが拒否される。</p>
+<p>承認、workflow の状態、すでに書かれたすべてのファイルは保持されています。チャットから失われたのは、アシスタントがまだファイルに書いていなかったものだけです。compaction の後、アシスタントは何かをビルドする前に、自分のステップを読み直す必要があります。アシスタントは <code>next</code> を単独のコマンドとして実行し、これは承認済みのビルドを、あなたに再び尋ねることなくそのまま返します。チャットには、次に受け取るツールの結果とともに workflow の contract と現在の位置も渡されるので、発行するコマンドはフラグと名前を保ちます。その <code>next</code> が実行されるまで、<code>/aidlc --doctor</code> はステップを古いと表示し、時刻と理由（チャットが compaction されたか、ステップの発行後に workflow の状態が変わった。分かる場合は何が変わったかも示す）を伝えます。</p>
+<hr />
+<h2 id="_14">監査ログが大きくなりすぎる<a id="audit-log-growing-too-large"></a><a class="headerlink" href="#_14" title="Permanent link">&para;</a></h2>
+<p><strong>症状</strong>: 長いプロジェクトで、この clone の監査 shard が数千行になった。</p>
+<p>長いプロジェクトの shard が大きいのは設計どおりです。そのままにしてください。engine は、どの stage を承認し、どの Unit を完了したかを知るために <code>audit/</code> のすべての shard を読むため、いずれかを <code>audit/</code> の外へ移すと、その作業は未完了とみなされ、engine は再び配ります。（PreToolUse の guard は、agent のファイルツールや shell ツールによる <code>audit/</code> への書き込みを拒否します。）</p>
+<h3 id="git">Git に関する考慮点<a class="headerlink" href="#git" title="Permanent link">&para;</a></h3>
+<p><code>audit/</code> の shard は commit します（gitignore しません）。<a href="../14-artifacts-reference/#what-to-commit-vs-gitignore">commit するものと gitignore するもの</a>を参照してください。各 clone は自分の <code>&lt;host&gt;-&lt;clone&gt;.md</code> shard を書くため、同時の追記で merge の衝突は起きません。</p>
+<h3 id="_15">移動、コピー、同期されたプロジェクト<a class="headerlink" href="#_15" title="Permanent link">&para;</a></h3>
+<p><code>aidlc/.aidlc-engine/clone-id</code> は、この clone の token と、最初に使われたホスト名を記録するため、マシンの名前が変わったり、フォルダーが別のラップトップにコピーや同期されたりしても、shard の名前は変わりません。作業は 1 つの shard で続きます。新しい <code>git clone</code> は、独自の token と shard を持ちます。1 つのフォルダーの 2 つのコピーは 1 つの clone なので、2 人（または 2 台のラップトップ）が同時に作業する場合は、それぞれに <code>git clone</code> を用意してください。同期ツールが <code>&lt;host&gt;-&lt;clone&gt; 2.md</code> のような競合コピーを残した場合、AI-DLC は元と共通する行を一度だけ読むので、完了した作業は引き続き数えられ、コピーはそのままで構いません。チームの Unit 所有では、Unit の取り込みは、コピーを含め、想定外のファイルがあると引き続き停止し、ファイル名を示します（<code>Unit landing requires a clean source worktree; commit or stash: ...</code>）。</p>
+<p>以前のリリースで、そのようなコピーがすでにプロジェクトにある状態で作業を続けていた場合、アップグレード後に、コピーがあった間に完了した Unit がもう一度配られることがあります（コピーより前に完了した Unit は再び数えられます）。何も削除されません。Unit のファイルは残っているので、ほとんどの stage では、もう一度完了させても記録されるだけです。Code Generation の Unit は、計画の承認をもう一度求め、branch にすでにあるコードからビルドし直すことがあります。これは一度だけで繰り返されず、予定されている後続の対応でそれもなくなります。</p>
+<p>限定的なケースが 1 つあります。自身の worktree でビルドされた Code Generation の Unit が、完了したがまだ merge されていない状態でアップグレードした場合です。再ビルドすると、<code>Worktree directory already exists</code> か <code>resume requires the completed, merged prior Bolt</code> で停止します。<code>aidlc engine worktree discard --slug &lt;unit&gt;</code> を実行してください。以前の試行のファイルを退避してから、その worktree を削除します。次の <code>/aidlc</code> で Unit が再びビルドされ、<code>aidlc engine worktree restore --slug &lt;unit&gt;</code> は、必要なときに以前のファイルを別の checkout に戻します。</p>
+<hr />
+<h2 id="lock">残された lock ファイル<a id="lock-files-left-behind"></a><a class="headerlink" href="#lock" title="Permanent link">&para;</a></h2>
+<p><strong>症状</strong>: hook が短時間ハングしてから処理を飛ばすように見える。以降の監査エントリーが書かれない。</p>
+<p>監査 hook は、同時書き込みを防ぐために <code>mkdir</code> ベースの lock（<code>lib.ts</code> による）を使います。hook が中断されると、lock ディレクトリが残ることがあります。lock ファイルはシステムの一時ディレクトリ（<code>os.tmpdir()</code>。通常 macOS/Linux では <code>/tmp/</code>、Windows では <code>%TEMP%</code>）に作成されます。</p>
+<h3 id="lock_1">古い lock を探す<a class="headerlink" href="#lock_1" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1"># macOS / Linux</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>ls<span class="w"> </span>-la<span class="w"> </span>/tmp/.aidlc-*
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="c1"># Windows (PowerShell)</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>Get-ChildItem<span class="w"> </span><span class="nv">$env</span>:TEMP<span class="w"> </span>-Filter<span class="w"> </span><span class="s2">".aidlc-*"</span>
+</span></code></pre></div>
+<p>lock ディレクトリは、システムの一時ディレクトリ内の <code>.aidlc-audit-&lt;hash&gt;.lock</code> と <code>.aidlc-subagent-&lt;hash&gt;.lock</code> という名前です。</p>
+<h3 id="lock_2">古い lock を解除する<a class="headerlink" href="#lock_2" title="Permanent link">&para;</a></h3>
+<p>まず <code>/aidlc --doctor</code> を実行してください。自動で解除するのは、停止が証明できる
+generation、作成の generation が一致しなくなった再利用 PID、所有者の記録が完了
+しなかった古い lock（欠落、空、途切れ）だけです。一致する、または不明な実行中の
+generation、有効な所有者を示さない記録、読めない記録は、報告されますが削除
+されません。</p>
+<p>手動で後片付けする前に、影響する lock を使うすべての AI-DLC プロセスを停止し、
+所有者とプロジェクトが静止していることを確認して、診断の証拠を保存してください。
+示された lock だけを調査し、lock ディレクトリを一括削除しないでください。
+lock と、所有者を記録したその <code>.reap</code> 復旧 gate は一時的なもので、必要に応じて
+作り直されます。<code>.gate-mutex</code> ファイルは永続的な advisory lock の起点で、一時
+ディレクトリに空のまま残ることがあります。空のファイルは、古い所有者がある証拠では
+ありません。プロジェクトの transaction lock には、<a href="#transaction-lock-ownership">上の所有の確認</a>を
+使います。</p>
+<hr />
+<h2 id="statusline_1">statusline の問題<a class="headerlink" href="#statusline_1" title="Permanent link">&para;</a></h2>
+<h3 id="workflow-ready">workflow が有効なのに "ready" と表示される<a class="headerlink" href="#workflow-ready" title="Permanent link">&para;</a></h3>
+<p>statusline は、<code>aidlc-state.md</code> の <code>**Lifecycle Phase**</code> フィールドを読みます。そのフィールドがないか空の場合は、<code>[AIDLC] ready</code> にフォールバックします。</p>
+<p><strong>対処:</strong> <code>/aidlc --doctor</code> を実行して、状態ファイルの整合性を確認します。<code>## Current Status</code> セクションに <code>**Lifecycle Phase**</code> のエントリーがあることを確認してください。</p>
+<h3 id="_16">古いデータが表示される<a class="headerlink" href="#_16" title="Permanent link">&para;</a></h3>
+<p>想定どおりの挙動です。statusline は、状態ファイルが次に書かれたとき（通常は stage の遷移時）に更新されます。</p>
+<h3 id="_17">まったく表示されない<a class="headerlink" href="#_17" title="Permanent link">&para;</a></h3>
+<ol>
+<li>AI-DLC の status line は、セットアップで選んだか、有効にした場合にだけ表示されます。
+   <code>/aidlc --statusline on</code>（Codex では <code>$aidlc --statusline on</code>）を実行します。Claude
+   Code では、自分の <code>.claude/settings.local.json</code> に書き込まれます。組織の managed
+   settings が選ぶ status line は、引き続き優先されます。</li>
+<li><code>aidlc doctor</code> を実行し、報告された native コマンドやホストの配線を修復します。</li>
+<li>copy インストールでは、Bun がホストプロセスの PATH にあることを確認します。</li>
+<li>状態ファイルがない場合、<code>[AIDLC] ready</code> が想定どおりの出力です。</li>
+</ol>
+<hr />
+<h2 id="-doctor"><code>--doctor</code> を使う<a class="headerlink" href="#-doctor" title="Permanent link">&para;</a></h2>
+<p><code>--doctor</code> utility コマンドは、セットアップを検証します。何かおかしいと感じたら実行してください。</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>/aidlc --doctor
+</span></code></pre></div>
+<p>確認する項目は次のとおりです。前提条件（<code>bun</code>）、hook の可用性（<code>settings.json</code> が配線するすべての framework hook が <code>.claude/hooks/</code> に存在する必要があり、配線されているが欠けている hook は明確に失敗する。AI-DLC でない有効なカスタム <code>statusLine</code> は、配線されていない <code>aidlc-statusline.ts</code> を意図的に免除する）、hook がグローバルに無効化されていないこと（Claude Code のいずれかの設定層で解決された <code>disableAllHooks: true</code> は明確に失敗する）、managed のプロジェクト hook ポリシー（<code>allowManagedHooksOnly: true</code>）、プロジェクト構造（<code>settings.json</code>）、workspace shell の準備状態（<code>.claude/</code> + <code>aidlc/spaces/default/memory/</code>）、状態と監査の整合性（workflow の Status と記録された <code>WORKFLOW_COMPLETED</code>、および Stage Progress の各チェックボックスと、現在の試行で監査に記録された stage の開始と完了。監査では開始済みなのにチェックボックスが <code>[ ]</code> のままの stage があると、workflow はそれを完了させることを拒否し、警告は変更すべき正確な行を示す。チームの Unit Ownership では、Unit ごとの Construction のチェックボックスは Unit Progress から導出されるため比較しない）、hook の heartbeat、graph の整合性（循環がなく、すべての graph のエントリーにファイルがある）、<strong>Composed plugin surface</strong>（有効な plugin の stage がコンパイルされ、contribution の sidecar と対象が有効で、記録された構造の追加と文章の断片が存在し、変わっていない）、選択を考慮した plugin 作成のチェック、11 すべての scope にわたる scope の検証、<strong>Composed scope durability</strong>（composer が作成したすべての scope が実際の計画に解決される。grid の列がない scope ファイル、まだ投影されていない永続的な <code>aidlc/scopes/&lt;name&gt;.md</code> の記録、解決できない scope を指す実行可能な workflow は、いずれも失敗し、compile で原因に対処できる場合は <code>graph compile</code> が対処になる。背後に記録のない列の欠落は、compile が出力する列はいずれかの stage が宣言する scope だけなので、別に報告する）、stage の schema と graph の参照、scope 間のキーワードの重複。成功扱いの advisory 行には、graph の読み込み順で生産元が曖昧になる消費される artifact の <strong>Duplicate producers</strong>、<strong>Rule drift</strong>（lifecycle が古くなった重複は stale-suppressed として別に報告）、<strong>Rules some stages can't see</strong>（<code>aidlc/spaces/default/memory/</code> の rules ファイルのうち、AI-DLC の一部の stage がそれなしで動いているものと、直すコマンド）、<strong>Paired sensor coverage</strong>、<code>HUMAN_TURN</code> のない stage/gate の台帳、24 時間を超えて人を待つ承認ゲート、plugin の advisory チェック、commit されていない workspace の record、開いたままの進行中の compose の質問、新しい background subagent の状態、以前のバージョンが compose の質問用に書いたファイル（もう読まれないので安全に削除できる）、<code>repos.json</code> がある場合は宣言された repo と managed <code>.gitignore</code> のずれが含まれます。2 時間より古い background subagent のエントリーは失敗し、正確な <code>rm aidlc/.aidlc-*</code> の対処が示されます。doctor が削除することはありません。<strong>Hook drops</strong> は条件付きです。黙って機能が低下した hook（例: contribution を適用できなかった plugin compose や、失敗した再コンパイル）は、重大度タグ付きの行を <code>&lt;hooks-health&gt;/&lt;hook&gt;.drops</code> に記録します。<code>[degraded]</code> の drop は doctor を<strong>失敗</strong>させます（そのため CI の gate が中途半端に適用された plugin を検出できます）。それ以外の drop は成功扱いの行で、各 hook の最も多い理由（最初のコロンまで。詳細はファイルに残る）を示し、hook の最新の失敗が 24 時間以内なら <code>Hook failures, the latest within the last day</code> の警告に引き上げられます（1 日後かファイルを削除すると消えます。<code>[advisory]</code> の行は引き上げません）。回答が先に必要なために Stop hook がターンの終了を許すといった hook の通常の判断は、<code>&lt;hook&gt;.trace</code> に記録され、数えられません。plugin の compose hook は実行のたびに drops ファイルを書き直すので、原因を直して compose し直すと自然に消えます。問題なし、または警告のみのレポートは終了コード 0、失敗したチェックがあれば終了コード 1 です。<code>--verbose</code> がない場合、正常な行はセクションごとにまとめられますが、警告と失敗はすべて表示されます。レポートはどちらの場合も stdout に出力されます。core のチェックは<strong>読み取り専用</strong>です。まだ intent のない新しい shell では何も作成しないため、最初の intent を作る前に安全に実行できます。plugin のチェックは、慣例として読み取り専用であることが求められる、インストール済みの plugin のコードを実行しますが、runtime はその性質を強制できません。intent が存在すると、doctor は <code>HEALTH_CHECKED</code>（と <code>GUARDRAIL_LOADED</code>）の監査行を記録します。</p>
+<p>Kiro IDE と Kiro CLI v3 では、各 ignore ソースを個別に調べて <code>.kiro/</code> を隠す rule を確認し、ファイルと行を示します。グローバルなソースの一致は失敗になります。workspace のソースの一致は、doctor がどの Kiro を使っているか判別できないため警告になります。Kiro IDE では <code>kiroAgent.agentIgnoreFiles</code> が適用の有無を決め、Kiro CLI v3 は <code>.kiroignore</code> を適用し、<code>.gitignore</code> は適用しません。<a href="#kiro-read-denials">Kiro の読み取り拒否</a>を参照してください。Cursor 以外のすべての harness では、プロジェクトで AI-DLC の hook が 1 つも実行されていない場合、"AIDLC hooks have not run in this project yet" という警告も出します。最初のチャットメッセージの前なら想定どおりです。メッセージを送った後は、対処の説明がお使いのツールのステップを示します（例: <a href="#kiro-ide-hooks-not-running">Kiro IDE の hook が動かない</a>、<a href="#github-copilot-hooks-not-running">GitHub Copilot の hook が動かない</a>を参照）。Kiro CLI では、hook が一度も動いていない workflow は、hook に必要な engine を示して "Hooks have never executed" で失敗します。<a href="#kiro-cli-hooks-not-running">Kiro CLI の hook が動かない</a>を参照してください。</p>
+<p>commit されていない record の行の隣にある <strong>Workspace record visibility</strong> の
+advisory は、config の後に追加されたユーザーの ignore rule を検出します。rule の
+ファイル、行、隠された commit 対象の record のパスを示します。record を個別に
+force-add するのではなく、rule を狭めてください。この警告は doctor の終了コードを
+変えません。record が見えている場合、Git repository の外、Git が利用できない場合は、
+この行は表示されません。</p>
+<p>Claude Code では、doctor はマシン管理の <code>managed-settings.json</code> と、アルファベット順の <code>managed-settings.d/</code> の断片も読みます。有効な <code>allowManagedHooksOnly</code> の値が <code>true</code> の場合、組織のポリシーが、プロジェクトの <code>.claude/settings.json</code> で宣言されたすべての hook をブロックします。このポリシーを解除できるのは Claude Code の管理者だけです。このポリシーが設定されておらず、workflow が進んだ後も heartbeat がない場合は、このプロジェクトの <code>.claude/settings.local.json</code> で <code>"disableAllHooks": false</code> を設定してください。同じチャットで有効になります。
+workflow に問題がある場合、<code>--doctor</code> は <strong>Workflow diagnosis</strong> セクションも表示し、構造化された検出結果（runtime graph の欠落、冷えた hook など「先に進まない」原因）を一覧にします。これは <code>--doctor --export</code> がレポートに書くのと同じ分析です。</p>
+<p>各チェックが検証する内容と失敗の直し方の詳細は、<a href="../12-cli-commands/#aidlc-doctor-health-check">CLI コマンド</a>を参照してください。</p>
+<hr />
+<h2 id="_18">診断レポートの共有<a id="sharing-a-diagnostic-report"></a><a class="headerlink" href="#_18" title="Permanent link">&para;</a></h2>
+<p>workflow が止まったり、挙動がおかしかったりする場合（開かない gate、進まない
+stage、繰り返し拒否される承認済みの報告など）で、メンテナーに見てもらいたい
+ときは、次を実行します。</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>/aidlc --doctor --export
+</span></code></pre></div>
+<p>これは新たに <code>--doctor</code> を実行してから、小さな<strong>秘匿処理済み</strong>の診断レポートを
+<code>aidlc/diagnostics/</code> に書き出します（<code>--output &lt;dir&gt;</code> で変更できます）。タイムスタンプ
+付きの <code>.tar.gz</code> にまとめます。アーカイブを書けない場合は、レポートのディレクトリを
+残し、自分で圧縮するように伝えます。そのアーカイブ（またはディレクトリ）を
+共有してください。診断と秘匿処理済みの証拠が含まれ、<strong>成果物は含まれません</strong>。
+workspace のソース、生の状態/監査/runtime-graph のファイル、
+artifact/contribution/question/memory の本文は含まれません。パスは正規化され、
+intent の id と Unit の名前はハッシュ化され、秘密らしい値は除去されます。</p>
+<p>レポートは監査証跡から workflow の時系列を再構築し、決定論的な
+「状況 → 対処」の rule を実行します。検出する最も一般的な 2 つの原因は次のとおりです。</p>
+<ul>
+<li><strong>承認ゲートで待っている stage</strong>: 作業が進まない理由として最も多いものです。
+  レポートの時系列は、その Gate を <code>unresolved</code> と表示します。workflow はあなたの
+  回答を待っているので、警告ではありません。</li>
+<li><strong>runtime graph の欠落 / 冷えた hook</strong>: runtime graph がない、またはすべての
+  hook の最後の発火が、intent に記録された最新の stage や承認のステップより 1 日以上
+  前の場合は、再コンパイルが実行されなかったことを示します。チャットを開くこと、
+  プロンプト、doctor 自身の監査行は作業として数えないため、誰も作業していない intent が
+  冷えた hook を持つと判定されることはありません。</li>
+</ul>
+<p>レポート内の <code>report.md</code> は、すべてのエラーと警告を対処とともに列挙します（<code>report.json</code> は情報提供の検出結果も保持します）。復旧用の bypass（<code>AIDLC_DISABLE_*</code> の環境変数など）を
+挙げる対処には、自動化は安全でないという印が付きます。レポートの全内容と安全性の
+モデルは、<a href="../12-cli-commands/#aidlc-doctor-export-write-a-diagnostic-report">CLI コマンド</a>を参照してください。</p>
+<hr />
+<h2 id="_19">次のステップ<a class="headerlink" href="#_19" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../10-state-and-audit/">状態の追跡と監査証跡</a> — 状態ファイルの構造</li>
+<li><a href="../11-session-management/">セッション管理</a>: compaction の後に作業を続ける</li>
+<li><a href="../12-cli-commands/">CLI コマンド</a> — <code>--doctor</code>、<code>--status</code>、<code>--stage</code> の使い方</li>
+<li><a href="../glossary/">用語集</a>: compaction、hook の定義</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  ページトップへ戻る
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="フッター" >
+        
+          
+          <a href="../14-artifacts-reference/" class="md-footer__link md-footer__link--prev" aria-label="前: 成果物リファレンス">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                前
+              </span>
+              <div class="md-ellipsis">
+                成果物リファレンス
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../16-worked-examples/" class="md-footer__link md-footer__link--next" aria-label="次: 実例">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                次
+              </span>
+              <div class="md-ellipsis">
+                実例
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["content.code.copy","content.footnote.tooltips","content.tabs.link","content.tooltips","navigation.footer","navigation.indexes","navigation.instant","navigation.sections","navigation.top","navigation.tracking","search.highlight","search.suggest","toc.follow"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"コピーしました","clipboard.copy":"クリップボードへコピー","clipboard.error":"Could not copy to clipboard","search.result.more.one":"このページ内にもう1件見つかりました","search.result.more.other":"このページ内にあと#件見つかりました","search.result.none":"何も見つかりませんでした","search.result.one":"1件見つかりました","search.result.other":"#件見つかりました","search.result.placeholder":"検索キーワードを入力してください","search.result.term.missing":"検索に含まれない","select.version":"バージョン切り替え"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.6e080b7b.min.js"></script>
+      
+      
+    
+  </body>
+</html>

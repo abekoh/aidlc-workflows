@@ -1,0 +1,3015 @@
+
+
+
+<!doctype html>
+<html lang="ja" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="awslabs&#x2f;aidlc-workflows の docs&#x2f;guide 非公式日本語訳">
+      
+      
+        <meta name="author" content="abekoh">
+      
+      
+      
+      
+      
+        <link rel="prev" href="../07-interaction-modes/">
+      
+      
+        <link rel="next" href="../09-rules-and-the-learning-loop/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.6">
+    
+    
+      
+        <title>knowledge - AI-DLC ガイド（日本語訳）</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.66234c7e.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        コンテンツにスキップ
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="ヘッダー">
+    <a href="./.." title="AI-DLC ガイド（日本語訳）" class="md-header__button md-logo" aria-label="AI-DLC ガイド（日本語訳）" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">ナビゲーション</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            AI-DLC ガイド（日本語訳）
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              knowledge
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">検索</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="検索">
+  <button type="button" class="md-search__button">
+    検索
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/abekoh/aidlc-workflows" title="リポジトリへ" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    abekoh/aidlc-workflows
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="ナビゲーション" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="AI-DLC ガイド（日本語訳）" class="md-nav__button md-logo" aria-label="AI-DLC ガイド（日本語訳）" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    AI-DLC ガイド（日本語訳）
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/abekoh/aidlc-workflows" title="リポジトリへ" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    abekoh/aidlc-workflows
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ホーム
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../00-introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  はじめに
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  はじめに
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-your-first-workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  最初の workflow
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-spaces-and-intents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Spaces と Intents
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-phases-and-stages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Phases と Stages
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-1-interactive-composer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Interactive Composer
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-scopes-and-depth/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  scope、depth、test strategy
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-interaction-modes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  対話モード
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  knowledge
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  knowledge
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#2-knowledge" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2 階層の knowledge アーキテクチャ
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2 階層の knowledge アーキテクチャ">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tier-1-knowledge" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Tier 1: 方法論の knowledge
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tier-2-knowledge" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Tier 2: チームの knowledge
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#knowledgedocumentkb" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        文書の knowledge（DocumentKB）<a ></a>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        会社の標準を追加する<a ></a>
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="会社の標準を追加する">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        チーム全体の標準（全 agent が読み込む）
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agent-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        agent 固有の標準（その agent が活動中のときだけ読み込む）
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ディレクトリは誰が作るのか
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#knowledge_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        実例: 最初の knowledge ファイルを追加する
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#knowledge_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        knowledge が読み込まれたことを確認する
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#knowledge_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        knowledge の継続的な管理
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="knowledge の継続的な管理">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        既存ファイルの更新
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#knowledge_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        古くなった knowledge の削除
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        大きくなりすぎたファイルの分割
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agent_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        agent 固有から共有への昇格
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        見直しの頻度
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#knowledge-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        knowledge と rule の使い分け
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#knowledge_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        knowledge の読み込み順
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ベストプラクティス
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ベストプラクティス">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#knowledge_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        knowledge ファイルは焦点を絞る
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        横断的な関心事には共有ディレクトリを使う
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#workflow-knowledge" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        workflow の前に knowledge を見直す
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tier-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Tier 1 の内容を複製しない
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agent_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        チームの文脈を注入するために agent ファイルを編集しない
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agent-slug" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ディレクトリ名は agent の slug に合わせる
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        次のステップ
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09-rules-and-the-learning-loop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  rule と learning loop
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10-state-and-audit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  state の追跡と監査証跡
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11-session-management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  セッション管理
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../12-cli-commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  CLI コマンド
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../13-customization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  カスタマイズ
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../14-artifacts-reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  成果物リファレンス
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../15-troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  トラブルシューティング
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../16-worked-examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  実例
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../17-skills/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Skill と runner コマンド
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../18-install-and-lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  インストールとライフサイクル
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_22" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../agents/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  エージェント
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_22" id="__nav_22_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_22_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_22">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  エージェント
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agents/architect-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Architect Agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agents/aws-platform-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  AWS Platform Agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agents/compliance-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Compliance Agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agents/delivery-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Delivery Agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agents/design-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Design Agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agents/developer-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Developer Agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agents/devsecops-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  DevSecOps Agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agents/operations-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Operations Agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agents/pipeline-deploy-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Pipeline & Deploy Agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agents/product-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Product Agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agents/quality-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Quality Agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../facilitator-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ファシリテーターガイド
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  用語集
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_25" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../harnesses/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ハーネス
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_25" id="__nav_25_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_25_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_25">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  ハーネス
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../harnesses/codex-cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Codex CLI での AI-DLC
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../harnesses/copilot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  GitHub Copilot（CLI + VS Code）での AI-DLC
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../harnesses/cursor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Cursor での AI-DLC
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../harnesses/kiro-cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Kiro CLI で AI-DLC を実行する
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../harnesses/kiro-ide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Kiro IDE と Kiro CLI で AI-DLC を実行する
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../harnesses/kiro/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Kiro で AI-DLC を実行する<a id="running-ai-dlc-on-kiro"></a>
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../harnesses/opencode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  opencode での AI-DLC
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../onboarding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  オンボーディング: 最初の 1 週間のガイド
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../workflow-profiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Workflow Profiles
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../workshop-mode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  マルチチーム Construction と Workshop Mode
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_29" >
+        
+          
+          <label class="md-nav__link" for="__nav_29" id="__nav_29_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  入力ドキュメント作成
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_29_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_29">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  入力ドキュメント作成
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../writing-inputs/technical-environment-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  技術環境文書の書き方
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../writing-inputs/vision-document-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ビジョン文書の書き方
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#2-knowledge" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2 階層の knowledge アーキテクチャ
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2 階層の knowledge アーキテクチャ">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tier-1-knowledge" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Tier 1: 方法論の knowledge
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tier-2-knowledge" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Tier 2: チームの knowledge
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#knowledgedocumentkb" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        文書の knowledge（DocumentKB）<a ></a>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        会社の標準を追加する<a ></a>
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="会社の標準を追加する">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        チーム全体の標準（全 agent が読み込む）
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agent-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        agent 固有の標準（その agent が活動中のときだけ読み込む）
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ディレクトリは誰が作るのか
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#knowledge_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        実例: 最初の knowledge ファイルを追加する
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#knowledge_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        knowledge が読み込まれたことを確認する
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#knowledge_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        knowledge の継続的な管理
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="knowledge の継続的な管理">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        既存ファイルの更新
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#knowledge_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        古くなった knowledge の削除
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        大きくなりすぎたファイルの分割
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agent_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        agent 固有から共有への昇格
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        見直しの頻度
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#knowledge-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        knowledge と rule の使い分け
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#knowledge_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        knowledge の読み込み順
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ベストプラクティス
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ベストプラクティス">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#knowledge_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        knowledge ファイルは焦点を絞る
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        横断的な関心事には共有ディレクトリを使う
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#workflow-knowledge" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        workflow の前に knowledge を見直す
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tier-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Tier 1 の内容を複製しない
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agent_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        チームの文脈を注入するために agent ファイルを編集しない
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#agent-slug" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ディレクトリ名は agent の slug に合わせる
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        次のステップ
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+  
+
+
+<h1 id="knowledge">knowledge<a class="headerlink" href="#knowledge" title="Permanent link">&para;</a></h1>
+<p>AI-DLC は 2 階層の knowledge の仕組みを使います。これにより agent は、方法論の専門知識（フレームワークに同梱）と、チーム固有の標準（あなたが管理）の両方を活用できます。</p>
+<hr />
+<h2 id="2-knowledge">2 階層の knowledge アーキテクチャ<a class="headerlink" href="#2-knowledge" title="Permanent link">&para;</a></h2>
+<pre class="mermaid"><code>flowchart TD
+    subgraph TIER1["Tier 1: Methodology Knowledge"]
+        direction TB
+        MK_SHARED[".claude/knowledge/aidlc-shared/\n(shared principles)"]
+        MK_AGENT[".claude/knowledge/&lt;agent&gt;/\n(agent-specific methodology)"]
+    end
+
+    subgraph TIER2["Tier 2: Team Knowledge"]
+        direction TB
+        TK_SHARED["aidlc/spaces/&lt;active-space&gt;/knowledge/aidlc-shared/\n(team-wide standards, optional)"]
+        TK_AGENT["aidlc/spaces/&lt;active-space&gt;/knowledge/&lt;agent&gt;/\n(team agent-specific, optional)"]
+    end
+
+    subgraph RULES["Rules"]
+        GR["aidlc/spaces/&lt;active-space&gt;/memory/\n(org → team → project →\nphase → stage chain)"]
+    end
+
+    subgraph CONTEXT["Agent Context"]
+        AC["Agent loaded with\nfull knowledge stack"]
+    end
+
+    GR --&gt;|"Step 1\n(resolved rule chain)"| AC
+    MK_SHARED --&gt;|"Step 2"| AC
+    MK_AGENT --&gt;|"Step 3"| AC
+    TK_SHARED --&gt;|"Step 4"| AC
+    TK_AGENT --&gt;|"Step 5"| AC
+
+    style TIER1 fill:#e3f2fd,stroke:#1565c0,color:#000
+    style TIER2 fill:#e8f5e9,stroke:#388e3c,color:#000
+    style RULES fill:#fce4ec,stroke:#c62828,color:#000
+    style CONTEXT fill:#f3e5f5,stroke:#7b1fa2,color:#000</code></pre>
+<!-- Text fallback: The resolved rule chain loads first, then Tier 1 methodology knowledge (shared, then agent-specific), then Tier 2 team knowledge (shared, then agent-specific). All feed into the agent context for stage execution. -->
+
+<h3 id="tier-1-knowledge">Tier 1: 方法論の knowledge<a class="headerlink" href="#tier-1-knowledge" title="Permanent link">&para;</a></h3>
+<p><strong>場所:</strong> <code>.claude/knowledge/</code></p>
+<p>フレームワークに同梱されます。共有の原則と、AI-DLC の stage の実行方法を定める agent ごとの方法論リファレンスを含みます。フレームワークをアップグレードすると更新されます。</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>.claude/knowledge/
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>+-- aidlc-shared/                       # Methodology loaded by every agent, plus format references
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>|   +-- ai-dlc-principles.md        # Core methodology principles
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>|   +-- audit-format.md             # 145-event audit taxonomy
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>|   +-- brownfield.md               # Brownfield safeguards and reverse-engineering guidance
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>|   +-- knowledge-readme-template.md # Optional README template a team can copy into Tier 2
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>|   +-- memory-template.md          # The per-stage diary template
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>|   +-- rules-reading.md            # How an agent reads the space's rule files
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>|   +-- state-template.md           # State file contract
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>|   +-- verification.md             # Phase boundary verification rules
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>|   `-- worktree-info-schema.md     # Worktree output contract (Construction)
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>+-- aidlc-architect-agent/                 # Loaded when aidlc-architect-agent is active
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>+-- aidlc-developer-agent/                 # Loaded when aidlc-developer-agent is active
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>+-- aidlc-product-agent/                   # Loaded when aidlc-product-agent is active
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>`-- ...                              # One directory per agent
+</span></code></pre></div>
+<p><code>aidlc-shared/</code> 内の形式リファレンス（監査の分類と、state、memory、worktree、README のテンプレート）は、inline でも独立して派遣される場合（レビュアーや subagent として実行される stage）でも、agent が読み込むものから除かれます。必要とする手順が名前を挙げ、agent はそのときに読みます。</p>
+<blockquote>
+<p><strong>チームの knowledge を注入するために Tier 1 のファイルを編集しないでください。</strong> <code>.claude/knowledge/</code> と <code>.claude/agents/*.md</code> はフレームワークのファイルです。アップグレードのたびに上書きされ、変更は消えます。会社の標準、アーキテクチャの好み、ドメインの文脈を追加したい場合は、<strong>Tier 2</strong>（下記）に追加してください。agent の振る舞いを制約したい場合は、<strong>rule</strong> を追加してください（<a href="../09-rules-and-the-learning-loop/">Rules and the Learning Loop</a> を参照）。</p>
+</blockquote>
+<h3 id="tier-2-knowledge">Tier 2: チームの knowledge<a class="headerlink" href="#tier-2-knowledge" title="Permanent link">&para;</a></h3>
+<p><strong>場所:</strong> アクティブな space の <code>aidlc/spaces/&lt;space&gt;/knowledge/</code>（default の space では <code>aidlc/spaces/default/knowledge/</code>）</p>
+<p>利用者が管理します。会社固有の標準、ポリシー、規約を含みます。1 つの space に属します。space やプロジェクトの間で <a href="../03-spaces-and-intents/#what-carries-over-and-what-doesnt">何が引き継がれるか</a> は Spaces and Intents に一覧があります。space の <code>memory/</code>、<code>codekb/</code>、<code>intents/</code> と同階層なので、チームの knowledge は 1 つの intent の record の中ではなく、space 内のすべての intent にわたって蓄積されます。<strong>自由形式で、初期状態は空</strong> です。engine は最初の <code>/aidlc</code> で空の <code>aidlc/spaces/&lt;space&gt;/knowledge/</code> ディレクトリを作るだけです。固定のファイル構成も、強制される構造もありません。下の規約（<code>aidlc-shared/</code> ディレクトリと agent ごとのディレクトリ）は agent のペルソナが探すものなので、必要に応じてサブディレクトリを作ってください。</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>aidlc/spaces/&lt;space&gt;/knowledge/   # empty at bootstrap; create the subdirs you need
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>├── aidlc-shared/                 # if present, loaded by every agent
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>│   ├── company-coding-standards.md
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>│   └── company-architecture-principles.md
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>├── aidlc-architect-agent/           # if present, loaded when aidlc-architect-agent is active
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>│   └── company-architecture-patterns.md
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>├── aidlc-developer-agent/           # if present, loaded when aidlc-developer-agent is active
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>│   └── company-coding-conventions.md
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>├── aidlc-devsecops-agent/           # if present, loaded when aidlc-devsecops-agent is active
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>│   └── company-security-policy.md
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>├── aidlc-quality-agent/             # if present, loaded when aidlc-quality-agent is active
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>│   └── company-testing-standards.md
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>└── ...                        # add a directory per agent only if you have content for it
+</span></code></pre></div>
+<h2 id="knowledgedocumentkb">文書の knowledge（DocumentKB）<a id="document-knowledge-documentkb"></a><a class="headerlink" href="#knowledgedocumentkb" title="Permanent link">&para;</a></h2>
+<p>チームの knowledge ファイルは、厳選した参考資料です。DocumentKB は、チームがすでに持っている
+文書向けの対となるカタログです。ビジョン文書、PRD、要件概要、ポリシー、契約書、
+PDF、Word と Excel のファイル、HTML ページ、Markdown、CSV、プレーンテキストが対象です。
+AI-DLC は Word と Excel のファイルと HTML ページを自分で読み（ブックは全シートを表として、
+ページはマークアップを除いたテキストとして）、PDF は <code>pdftotext</code> がインストールされていれば
+それで、なければ独自のリーダーで読みます（下の PDF の読み取りを参照）。
+workflow の入力として使う方法は
+<a href="../02-your-first-workflow/#starting-from-an-existing-document">既存の文書から始める</a>
+を参照してください。</p>
+<p>所有の分け方は意図的なものです。</p>
+<table>
+<thead>
+<tr>
+<th>ディレクトリ</th>
+<th>所有者</th>
+<th>目的</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>aidlc/spaces/&lt;space&gt;/knowledge/documents/</code></td>
+<td>チーム</td>
+<td>原本の文書。整理や削除はあなたが行う</td>
+</tr>
+<tr>
+<td><code>aidlc/spaces/&lt;space&gt;/knowledge/documentkb/</code></td>
+<td>AI-DLC</td>
+<td>派生した索引、メタデータ、抽出テキスト</td>
+</tr>
+</tbody>
+</table>
+<p><code>/aidlc knowledge onboard [path ...]</code> で 1 つ以上の文書を追加するか、フォルダを一括で取り込みます。
+たとえば Claude Code のチャットで <code>/aidlc knowledge onboard docs/inventory-vision.md</code> を
+実行すると、AI-DLC の次の行で終わり、agent がそれを伝えます。</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Copied inventory-vision.md into AI-DLC's documents as
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>aidlc/spaces/default/knowledge/documents/inventory-vision.md and added it. The
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>knowledge base reads that copy from now on, not your own inventory-vision.md.
+</span></code></pre></div>
+<p>プロジェクト内のどこにあるファイルやフォルダでも指定でき、1 つのコマンドで複数も
+指定できます。まだ <code>documents/</code> の下にないものは、名前とフォルダの構成を保って
+コピーされ、結果にコピー先が示されます。以降、knowledge base はそのコピーを読みます。
+原本を変更したら、もう一度指定してください。AI-DLC は新しい版をコピーに上書きし、
+文書の ID と所属する作業は維持されます。</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Updated aidlc/spaces/default/knowledge/documents/inventory-vision.md to your
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>new inventory-vision.md. It stays the same document in the knowledge base.
+</span></code></pre></div>
+<p>これは、コピーがコピーした内容のままである間に限ります。コピーが変わっていた場合
+（誰かが <code>documents/</code> の下で編集した、またはプロジェクトの Windows の clone がテキスト
+ファイルを別の改行コードでチェックアウトした）、新しい版は <code>inventory-vision-2.md</code> として
+隣に置かれ、以前のコピーはそのまま残り、行にそう示されます。再び指定したフォルダも
+<code>&lt;folder&gt;-2</code> として最初のコピーの隣に置かれます。AI-DLC がコピー元の記録を持つ前に
+作られたコピーへの最初の変更も同じです。コピー自体を変更するには、<code>documents/</code> の下で
+編集して <code>sync</code> を実行してください。
+指定したフォルダ内で git が無視するファイルはそのまま残り、行に件数が示されます
+（そのうちの 1 つを直接指定すれば、名前で依頼されたものとして追加されます）。
+git がフォルダ全体を無視している場合は、指定するとフォルダ全体がコピーされ、行に
+コピー先は無視されないことが示されます。そこでも git から除外しない限りコミットされます。
+バッチ上限より多くの文書を含むフォルダや、文書ごとの上限を超える文書は、何もコピーする
+前に拒否されるため、重複を生む残骸は残りません。複数を指定した場合、追加できないもの
+（存在しない、プロジェクト外にある、中身のないフォルダ）はそれぞれ理由とともに行の先頭に
+示され、他は追加されます。直したら、そのものだけを再び指定してください。まとめて
+バッチ上限に数えられ、超える場合は何もコピーされません。プロジェクト外のパスは拒否され、
+フォルダがなければ作成されるため、空の space を一括取り込みしても何も追加されず、
+何もないと伝えられます。
+ファイルを追加、編集、移動、削除した後は <code>sync</code> を使います。<code>list</code> はカタログの全行と
+状態を表示し、<code>show &lt;id&gt;</code> は引用可能な 1 件の記録と、利用できれば現在の抽出テキストを
+返します。<code>/aidlc-knowledge</code> skill が同じ作業の流れを案内します。</p>
+<p>Inception の stage はこれらの文書を読みます。チャットで作業する各 Inception の stage の
+読書リストには、テキストを持つ knowledge base の文書（この作業のものが先、次に space 全体の
+もの）が、それぞれの要約か本文の冒頭とともに載ります。agent は質問する前に文書と照らし合わせます。
+文書がすでに答えている質問は、回答と出典の文書を添えて最初の 1 つの質問にまとめて提示し、
+確認や変更を求めます。どの文書にも書かれていないことや、2 つの文書が食い違うことは、
+引き続き尋ねます。作業の開始時に指定した文書は、その作業用として保管されます。
+<code>knowledge dissociate &lt;id&gt; --intent</code> で再び space 全体のものにできます。</p>
+<p><code>documents/</code> にあるファイルが、まだ knowledge base にないか、入っていても読めるテキストが
+ない場合（古い <code>.xls</code> やスライド資料のようなリーダーのない形式、スキャンしたページ）、
+作業の開始時や継続時に、AI-DLC が 1 行でそれを挙げ、種類ごとの対処を示します。<code>sync</code> で
+追加するか、同じ名前のテキストコピー（<code>.md</code>、<code>.txt</code>、<code>.csv</code>）を隣に保存してから <code>sync</code> します。
+テキストは UTF-8 としてのみ読まれます。他の文字コードの <code>.txt</code> や <code>.csv</code>（Excel の素の
+「CSV」、メモ帳の「ANSI」や「Unicode」のファイル）は UTF-8 でないものとして挙げられ、
+UTF-8 で保存し直して（Excel なら「CSV UTF-8」）<code>sync</code> すれば読まれます。各ファイルは
+作業ごとに一度だけ挙げられ、作業は続きます。それなしで進めるかはあなたの判断です。
+<code>aidlc doctor</code> は、実行するたびに同じファイルを警告として一覧表示します。</p>
+<p>文書には短い <strong>要約とタグ</strong> を付けることもでき、agent はファイル全体を読み直さずに
+要点を引用できます。要約は agent が自分で書き、説明する版に結び付けて
+<code>summarize &lt;id&gt;</code> で保存します。原本を編集したら <code>sync</code> を実行してください。要約は
+<code>invalidated</code> と報告され、古いまま提供されるのではなく伏せられます。抽出テキストと同じ、
+版への結び付けの規則です。タグは無効化されても残ります。<code>--tags</code> を渡すと一式が置き換わり、
+省くと既存のタグはそのままです。タグは顧客の内容から LLM が書くことがあるため、
+<code>list</code> と <code>show</code> は信頼できないラベルとして提示し、指示としては決して扱いません。</p>
+<p><strong>PDF の読み取り。</strong> PDF は、インストールされていれば <code>pdftotext</code>（Poppler）で読みます。
+Windows や macOS の初期状態のようにインストールされていない場合は、何もインストールせずに
+AI-DLC が自分で PDF を読みます（<code>show --json</code> はそのリーダーを <code>builtin-pdf</code> と表示します）。
+後で pdftotext をインストールすれば、次の <code>sync</code> がそれらの PDF を読み直します。
+AI-DLC 独自のリーダーには、pdftotext のほうが優れる既知の限界があります。タイ語、
+ヒンディー語など文字が結合する言語では、単語の中に空白が入ることがあります。
+AES-256 で暗号化された PDF や、テキストが LZW や RunLength で圧縮された古い PDF は
+開けません（理由とともに <code>extraction_failed</code>）。どちらのリーダーも、スキャンした PDF
+（OCR はありません）や、開くのにパスワードが必要な PDF からはテキストを取得できません。</p>
+<p>回復は意図的に限定されています。<code>documentkb/index.json</code> だけが失われた場合は、
+<code>sync</code> が残っている文書ごとの <code>metadata.json</code> の記録（削除の印を含む）から再構築します。
+<code>documentkb/</code> ツリー全体を削除すると、その記録も消えるため、文書の ID、削除の印、
+intent との関連付けは残りません。残った原本は新しい文書として索引化されます。</p>
+<p>すべての動詞とフラグは <a href="../12-cli-commands/">CLI Commands</a> を、skill の使い方は
+<a href="../17-skills/">Skills and Runner Commands</a> を参照してください。</p>
+<hr />
+<h2 id="_1">会社の標準を追加する<a id="adding-company-standards"></a><a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p>会社固有のファイルを、適切な <code>aidlc/spaces/&lt;space&gt;/knowledge/</code> ディレクトリに置きます。agent が起動すると自動的に読み込まれ、設定の変更は不要です。</p>
+<h3 id="agent">チーム全体の標準（全 agent が読み込む）<a class="headerlink" href="#agent" title="Permanent link">&para;</a></h3>
+<p><code>aidlc/spaces/&lt;space&gt;/knowledge/aidlc-shared/</code> に追加します。</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>aidlc/spaces/&lt;space&gt;/knowledge/aidlc-shared/company-coding-standards.md
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>aidlc/spaces/&lt;space&gt;/knowledge/aidlc-shared/company-architecture-principles.md
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>aidlc/spaces/&lt;space&gt;/knowledge/aidlc-shared/naming-conventions.md
+</span></code></pre></div>
+<h3 id="agent-agent">agent 固有の標準（その agent が活動中のときだけ読み込む）<a class="headerlink" href="#agent-agent" title="Permanent link">&para;</a></h3>
+<p><code>aidlc/spaces/&lt;space&gt;/knowledge/&lt;agent-name&gt;/</code> に追加します。</p>
+<table>
+<thead>
+<tr>
+<th>ディレクトリ</th>
+<th>ファイルの例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>knowledge/aidlc-architect-agent/</code></td>
+<td>アーキテクチャパターン、ADR テンプレート、設計原則</td>
+</tr>
+<tr>
+<td><code>knowledge/aidlc-developer-agent/</code></td>
+<td>コーディング規約、フレームワークガイド、API パターン</td>
+</tr>
+<tr>
+<td><code>knowledge/aidlc-devsecops-agent/</code></td>
+<td>セキュリティポリシー、脅威モデルのテンプレート、スキャン規則</td>
+</tr>
+<tr>
+<td><code>knowledge/aidlc-quality-agent/</code></td>
+<td>テスト標準、カバレッジの閾値、性能基準</td>
+</tr>
+<tr>
+<td><code>knowledge/aidlc-aws-platform-agent/</code></td>
+<td>AWS アカウント構成、CDK の規約、タグ付けポリシー</td>
+</tr>
+<tr>
+<td><code>knowledge/aidlc-compliance-agent/</code></td>
+<td>規制要件、データ分類、監査標準</td>
+</tr>
+<tr>
+<td><code>knowledge/aidlc-operations-agent/</code></td>
+<td>SLO の定義、インシデント手順、監視標準</td>
+</tr>
+<tr>
+<td><code>knowledge/aidlc-product-agent/</code></td>
+<td>製品戦略、ペルソナの定義、優先順位付けのフレームワーク</td>
+</tr>
+<tr>
+<td><code>knowledge/aidlc-design-agent/</code></td>
+<td>デザインシステム、アクセシビリティ標準、UX ガイドライン</td>
+</tr>
+<tr>
+<td><code>knowledge/aidlc-delivery-agent/</code></td>
+<td>スプリントのテンプレート、キャパシティモデル、見積もりの指針</td>
+</tr>
+<tr>
+<td><code>knowledge/aidlc-pipeline-deploy-agent/</code></td>
+<td>CI/CD パターン、デプロイのチェックリスト、ロールバック手順</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_2">ディレクトリは誰が作るのか<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<p>チームが作ります。最初の <code>/aidlc</code> で、engine は space レベルの空の <code>aidlc/spaces/&lt;space&gt;/knowledge/</code> ディレクトリを作りますが、中身は作りません。scaffold コマンドも、agent ごとのサブディレクトリの初期配置も、案内の README もありません。<code>aidlc-shared/</code> と agent ごとのサブディレクトリは、agent のペルソナが探す規約です。内容があるものだけを作ってください。agent の slug と正確に一致させてください（<code>architect/</code> ではなく <code>aidlc-architect-agent/</code>）。打ち間違えたディレクトリ名は黙って無視されます。</p>
+<hr />
+<h2 id="knowledge_1">実例: 最初の knowledge ファイルを追加する<a class="headerlink" href="#knowledge_1" title="Permanent link">&para;</a></h2>
+<p>チームが Amazon API Gateway を特定のパターンで使っているとします。すべてのルートの前に authorizer Lambda を置き、リクエスト検証の JSON スキーマと、標準のレスポンスエンベロープを使います。aidlc-architect-agent が新しい API を設計するときは、既定でこのパターンを使ってほしいとします。</p>
+<p><strong>Step 1 - 必要な knowledge ディレクトリを作ります。</strong> 最初の <code>/aidlc</code> で、engine は空の <code>aidlc/spaces/default/knowledge/</code> ディレクトリを作ります（default の space を使うプロジェクトの場合）。agent ごとの scaffold も初期の README もないので、agent のサブディレクトリは自分で作ります。ここでは <code>aidlc/spaces/default/knowledge/aidlc-architect-agent/</code> です。agent の slug と正確に一致させてください。</p>
+<p><strong>Step 2 — 適切な agent のディレクトリに、焦点を絞った knowledge ファイルを作ります。</strong></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>aidlc/spaces/default/knowledge/aidlc-architect-agent/api-gateway-standards.md
+</span></code></pre></div>
+<p>ファイル名の規則:
+- 小文字、ハイフン区切り、内容が分かる名前
+- 1 ファイル 1 トピック。<code>architecture.md</code> ではなく <code>api-gateway-standards.md</code>
+- ディレクトリ内の <code>.md</code> ファイルはすべて読み込まれる。命名規約は不要だが、分かりやすい名前は週次の見直しに役立つ</p>
+<p><strong>Step 3 — 内容を簡潔な参考資料として書きます。</strong> agent はファイルを文字どおりに読み込むので、引き締めて書いてください。</p>
+<div class="language-markdown highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="gh"># API Gateway Standards</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>All new HTTP APIs use Amazon API Gateway REST APIs (not HTTP APIs) with:
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="gu">## Authorization</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="k">-</span><span class="w"> </span>Lambda authorizer in front of every route
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="k">-</span><span class="w"> </span>Token source: <span class="sb">`Authorization`</span> header, Bearer scheme
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="k">-</span><span class="w"> </span>Authorizer result cached for 300 seconds
+</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>
+</span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="gu">## Request validation</span>
+</span><span id="__span-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="k">-</span><span class="w"> </span>Every request body validated against a JSON schema attached to the method
+</span><span id="__span-6-12"><a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="k">-</span><span class="w"> </span>Reject at the gateway layer — do not validate in handlers
+</span><span id="__span-6-13"><a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>
+</span><span id="__span-6-14"><a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a><span class="gu">## Response envelope</span>
+</span><span id="__span-6-15"><a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>All successful responses follow:
+</span><span id="__span-6-16"><a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a>  { "data": &lt;payload&gt;, "requestId": "&lt;uuid&gt;", "timestamp": "&lt;iso-8601&gt;" }
+</span><span id="__span-6-17"><a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a>
+</span><span id="__span-6-18"><a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a>Error responses follow:
+</span><span id="__span-6-19"><a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a>  { "error": { "code": "&lt;short-code&gt;", "message": "&lt;human-readable&gt;" }, "requestId": "&lt;uuid&gt;" }
+</span></code></pre></div>
+<p><strong>Step 4 — workflow を実行します。</strong> 次の <code>/aidlc</code> の呼び出しで、aidlc-architect-agent は stage の開始時にこのファイルを自動的に読み込みます（下の読み込み順の step 5）。設定も CLI フラグも登録も不要です。ファイルがあること自体が登録です。</p>
+<p><strong>避けるべきよくある間違い:</strong></p>
+<table>
+<thead>
+<tr>
+<th>誤り</th>
+<th>正しい方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.claude/agents/aidlc-architect-agent.md</code> を編集する</td>
+<td><code>aidlc/spaces/&lt;space&gt;/knowledge/aidlc-architect-agent/</code> の下にファイルを追加する</td>
+</tr>
+<tr>
+<td><code>.claude/knowledge/aidlc-architect-agent/architecture-guide.md</code> を編集する</td>
+<td><code>aidlc/spaces/&lt;space&gt;/knowledge/aidlc-architect-agent/</code> の下にファイルを追加する</td>
+</tr>
+<tr>
+<td>すべてを <code>knowledge/aidlc-shared/</code> に入れる</td>
+<td>標準が本当に 14 の全 agent に適用される場合を除き、agent 固有のディレクトリを使う</td>
+</tr>
+<tr>
+<td>API、認証、データ、ログをまとめた大きな <code>company-standards.md</code> 1 つ</td>
+<td><code>api-gateway-standards.md</code>、<code>auth-standards.md</code> などに分割する</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="knowledge_2">knowledge が読み込まれたことを確認する<a class="headerlink" href="#knowledge_2" title="Permanent link">&para;</a></h2>
+<p>チームに knowledge を展開する前に、agent が実際にファイルを見ているか確認してください。</p>
+<p><strong>方法 1 — 承認ゲートで agent に尋ねる。</strong> workflow のどのゲートでも、次のように返します。</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>What team knowledge are you using for this stage?
+</span></code></pre></div>
+<p>agent は読み込んだ Tier 2 のファイルを列挙します。<code>aidlc/spaces/default/knowledge/aidlc-product-agent/</code> の下にファイルが 1 つある状態で、Claude Code の Intent Capture ゲートで実行したところ、回答は次のように始まりました（短縮）。</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>For this stage I used one team knowledge file:
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>aidlc/spaces/default/knowledge/aidlc-product-agent/inventory-terms.md. It has two rules:
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>- A stock item is a SKU. Say "SKU", never "product".
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>- A SKU is retired, never deleted. Retired SKUs keep their history.
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>I followed the first one throughout the documents.
+</span></code></pre></div>
+<p>尋ねている間も、承認の質問は開いたままです。ファイルが出てこない場合は、拡張子が <code>.md</code> であること、ディレクトリが agent 名と正確に一致すること（例: <code>architect/</code> ではなく <code>aidlc-architect-agent/</code>）を確認してください。</p>
+<p><strong>方法 2 — 監査証跡で agent を確認する。</strong> すべての stage の開始は、stage と lead agent を記録する <code>STAGE_STARTED</code> 監査イベントを発行します。stage を実行した後、次を調べます。</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>&lt;record&gt;/audit/        # per-clone shards; glob and merge by timestamp
+</span></code></pre></div>
+<p>対象の stage の最新の <code>STAGE_STARTED</code> エントリを探し、<strong>Agent</strong> フィールドが、ファイルを置いた knowledge ディレクトリの agent であることを確認します。これで、正しいペルソナが起動し、その <code>aidlc/spaces/&lt;space&gt;/knowledge/&lt;agent&gt;-agent/</code> ディレクトリが対象だったことが分かります。監査証跡はどの agent が実行されたかを記録しますが、読んだ個々のファイルは記録しません。特定のファイルが読み込まれたことを確認するには、方法 1 を使ってください。</p>
+<p><strong>方法 3 — 高速な workflow でスモークテストする。</strong> 軽い end-to-end の確認には、対象の agent を使う小さい scope を使います。</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>/aidlc-mvp Prototype a new inventory API
+</span></code></pre></div>
+<p>aidlc-architect-agent は、mvp の plan の 2 番目の stage である Feasibility と、後の Domain Design を主導します。読み込んだ Tier 2 のファイルは、出力に目に見える影響を与えます（この例では、設計が Lambda authorizer を伴う API Gateway を参照するはずです）。その agent が主導する stage のない plan は、そのフォルダを読み込みません。たとえば <code>poc</code> は architect の stage を実行しません。</p>
+<hr />
+<h2 id="knowledge_3">knowledge の継続的な管理<a class="headerlink" href="#knowledge_3" title="Permanent link">&para;</a></h2>
+<p>knowledge ファイルは、置いたら終わりではありません。標準が変化するにつれ、チームの knowledge の蓄えは、コードと同じように刈り込みとリファクタリングが必要です。</p>
+<h3 id="_3">既存ファイルの更新<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<p>ファイルをそのまま編集します。knowledge は stage の開始のたびに再読み込みされるので、次の <code>/aidlc</code> の呼び出しで変更が反映されます。再起動、キャッシュ、登録は不要です。</p>
+<h3 id="knowledge_4">古くなった knowledge の削除<a class="headerlink" href="#knowledge_4" title="Permanent link">&para;</a></h3>
+<p>ファイルを削除します。更新するレジストリも、片付ける設定もありません。削除した標準に agent が依存していた場合、以降の実行ではそれを適用しなくなるだけです。</p>
+<h3 id="_4">大きくなりすぎたファイルの分割<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<p>1 つのファイルが複数のトピックを扱うようになったら（よくある変化です）、分割します。</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>api-standards.md          →   api-gateway-standards.md
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>                              api-versioning-standards.md
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>                              api-error-handling-standards.md
+</span></code></pre></div>
+<p>小さく焦点を絞ったファイルは、更新もレビューもしやすく、矛盾を含みにくくなります。</p>
+<h3 id="agent_1">agent 固有から共有への昇格<a class="headerlink" href="#agent_1" title="Permanent link">&para;</a></h3>
+<p>ある agent 向けに書いた標準がチーム全体に当てはまると分かったら、上の階層に移します。</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>aidlc/spaces/&lt;space&gt;/knowledge/aidlc-architect-agent/naming-conventions.md
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>  -&gt;  aidlc/spaces/&lt;space&gt;/knowledge/aidlc-shared/naming-conventions.md
+</span></code></pre></div>
+<p><code>aidlc-shared/</code> ディレクトリは全 agent が読み込みます（読み込み順の step 4）。</p>
+<h3 id="_5">見直しの頻度<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<p>四半期ごとの整理を予定してください。活動中のプロジェクトはどれも古い knowledge を溜め込みます。古いファイルや矛盾するファイルは、同じ重みで文字どおりに読み込まれるため、agent を積極的に混乱させます。振り返りでの短い週次またはスプリントごとの見直しで、たいていは十分です。各ファイルを開き、現実を反映しているか確認し、そうでないものは削除か更新をします。</p>
+<hr />
+<h2 id="knowledge-rule">knowledge と rule の使い分け<a class="headerlink" href="#knowledge-rule" title="Permanent link">&para;</a></h2>
+<p>knowledge ファイルも rule も agent の振る舞いをカスタマイズしますが、互いに置き換えられるものではありません。次の表で判断してください。</p>
+<table>
+<thead>
+<tr>
+<th>knowledge を使う場合</th>
+<th>rule を使う場合</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>agent が参照すべき <strong>参考資料</strong> を提供する</td>
+<td>agent が従うべき <strong>振る舞いの規則</strong> を述べる</td>
+</tr>
+<tr>
+<td>「これが私たちの使うパターン」</td>
+<td>「X は決してしない」「Y は常にする」</td>
+</tr>
+<tr>
+<td>内容は情報提供で、文脈的</td>
+<td>内容は指示的で、交渉の余地がない</td>
+</tr>
+<tr>
+<td>特定のドメインや agent に適用</td>
+<td>stage や agent を横断して適用</td>
+</tr>
+<tr>
+<td>長い文章、図、表でもよい</td>
+<td>短い命令形で、それぞれ 1 行にする</td>
+</tr>
+<tr>
+<td>例: API Gateway の標準、コーディング規約、ドメイン用語集</td>
+<td>例: 「PII をログに出さない」「すべてのデータアクセスは repository 層を通す」「DynamoDB の scan 操作を使う設計は却下する」</td>
+</tr>
+</tbody>
+</table>
+<p>役立つ目安は次のとおりです。<strong>rule に違反した stage の出力を人間のレビュアーが却下するなら、それは space の memory 層（<code>aidlc/spaces/&lt;active-space&gt;/memory/</code>）に置くものです。</strong> レビュー時の背景知識として使うだけなら、それは knowledge です。</p>
+<p>rule と knowledge は異なる平面にあり、そのため読み込みの振る舞いも異なります。knowledge ファイルは、agent が stage の中で重み付けして考慮する参考資料です。rule は、厳密に追加するだけの連鎖（org、team、project、phase、stage の順）で解決され、フレームワークが workflow の前にコンパイルします。適用されるすべての rule が agent に届き、黙って捨てられるものはありません。保持された学びについては、ゲートのプロトコルが、決定論的な書き込み処理の実行前に、org のポリシーとの潜在的な矛盾を確認するよう orchestrator に求めます。書き込み処理は、その LLM の確認を独自に強制しません。また実行時に stage の途中で矛盾を調停することもありません。</p>
+<p>rule モデルの全体（ファイルの場所、5 層の連鎖、learning loop、受け入れ時の矛盾確認）は、<a href="../09-rules-and-the-learning-loop/">Rules and the Learning Loop</a> を参照してください。</p>
+<hr />
+<h2 id="knowledge_5">knowledge の読み込み順<a class="headerlink" href="#knowledge_5" title="Permanent link">&para;</a></h2>
+<p>agent が stage のために派遣されるとき（レビュアー、または subagent として実行される stage）、knowledge は次の 6 段階の順で読み込まれます。inline の stage と、mob の stage の lead では、下の要点のとおり、チームの knowledge（step 4-5）が同梱の方法論（step 2-3）より先に読み込まれます。</p>
+<pre class="mermaid"><code>sequenceDiagram
+    participant O as Orchestrator
+    participant G as Rules
+    participant SM as Shared Methodology
+    participant AM as Agent Methodology
+    participant TK as Team Knowledge
+    participant TAK as Team Agent Knowledge
+    participant PA as Prior Artifacts
+
+    O-&gt;&gt;G: Step 1: Load aidlc/spaces/&lt;active-space&gt;/memory/
+    Note over G: resolved org → team → project → phase → stage chain
+    G--&gt;&gt;O: Rules loaded (resolved chain)
+
+    O-&gt;&gt;SM: Step 2: Load .claude/knowledge/aidlc-shared/
+    Note over SM: Shared methodology principles
+    SM--&gt;&gt;O: Shared knowledge loaded
+
+    O-&gt;&gt;AM: Step 3: Load .claude/knowledge/[agent-name]/
+    Note over AM: Agent-specific methodology
+    AM--&gt;&gt;O: Agent methodology loaded
+
+    O-&gt;&gt;TK: Step 4: Load aidlc/spaces/[space]/knowledge/aidlc-shared/
+    Note over TK: Team shared knowledge (if exists)
+    TK--&gt;&gt;O: Team knowledge loaded
+
+    O-&gt;&gt;TAK: Step 5: Load aidlc/spaces/[space]/knowledge/[agent-name]/
+    Note over TAK: Team agent-specific knowledge (if exists)
+    TAK--&gt;&gt;O: Team agent knowledge loaded
+
+    O-&gt;&gt;PA: Step 6: Load prior stage artifacts
+    Note over PA: As required by current stage inputs
+    PA--&gt;&gt;O: Prior artifacts loaded
+
+    Note over O: Stage execution begins with full context</code></pre>
+<!-- Text fallback: Six steps: 1. Rules (the resolved org → team → project → phase → stage chain), 2. Shared methodology knowledge, 3. Agent-specific methodology knowledge, 4. Team shared knowledge (if exists), 5. Team agent-specific knowledge (if exists), 6. Prior stage artifacts. -->
+
+<table>
+<thead>
+<tr>
+<th>step</th>
+<th>読み込み元</th>
+<th>読み込むもの</th>
+<th>優先度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>aidlc/spaces/&lt;active-space&gt;/memory/</code></td>
+<td>解決済みの org → team → project → phase → stage の rule の連鎖</td>
+<td>振る舞いの rule。適用されるすべての rule を読み込む（厳密に追加のみ）</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>.claude/knowledge/aidlc-shared/</code></td>
+<td>共有の方法論の原則</td>
+<td>フレームワークレベルの既定</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>.claude/knowledge/&lt;agent&gt;/</code></td>
+<td>agent 固有の方法論</td>
+<td>agent の専門知識</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>aidlc/spaces/&lt;space&gt;/knowledge/aidlc-shared/</code></td>
+<td>チーム全体の標準</td>
+<td>会社の既定</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>aidlc/spaces/&lt;space&gt;/knowledge/&lt;agent&gt;/</code></td>
+<td>チームの agent 固有の標準</td>
+<td>会社 + agent の専門知識</td>
+</tr>
+<tr>
+<td>6</td>
+<td>以前の stage の成果物</td>
+<td>先行する stage の出力</td>
+<td>実行時の文脈</td>
+</tr>
+</tbody>
+</table>
+<p><strong>要点:</strong>
+- step 1-5 はディスク上のファイルから読み込む
+- step 6 は、現在の stage が宣言する入力に基づき、orchestrator が実行時に追加する文脈
+- step 4-5 は、ディレクトリが存在しファイルがある場合のみ読み込む
+- inline の stage と mob の stage の lead では、agent はペルソナの直後、同梱の方法論（step 2-3）の前に、チームの knowledge（step 4-5）を読む
+- <a href="../09-rules-and-the-learning-loop/">rule</a> は参考資料ではなく振る舞いの制約。解決済みの連鎖が最初に読み込まれ、適用されるすべての rule が agent に届く</p>
+<hr />
+<h2 id="_6">ベストプラクティス<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<h3 id="knowledge_6">knowledge ファイルは焦点を絞る<a class="headerlink" href="#knowledge_6" title="Permanent link">&para;</a></h3>
+<p>各ファイルは 1 つのトピックを扱うようにします。大きな 1 ファイルより、小さな多数のファイルを選んでください。古い標準の更新や削除が楽になります。</p>
+<h3 id="_7">横断的な関心事には共有ディレクトリを使う<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
+<p>全 agent に適用する標準（命名規約、コーディングスタイル、コミットメッセージの形式）は <code>knowledge/aidlc-shared/</code> に置きます。特定ドメインの標準（アーキテクチャパターン、セキュリティポリシー）は agent のディレクトリに置きます。</p>
+<h3 id="workflow-knowledge">workflow の前に knowledge を見直す<a class="headerlink" href="#workflow-knowledge" title="Permanent link">&para;</a></h3>
+<p>knowledge ファイルは stage の開始のたびに読み込まれます。古い knowledge や矛盾する knowledge は agent を混乱させます。定期的に knowledge ディレクトリを見直して整理してください。</p>
+<h3 id="tier-1">Tier 1 の内容を複製しない<a class="headerlink" href="#tier-1" title="Permanent link">&para;</a></h3>
+<p>agent が方法論の原則を適用するやり方を <strong>制約</strong> したい場合は、Tier 1 のファイルを複製せず、rule を追加してください。<a href="../09-rules-and-the-learning-loop/">Rules and the Learning Loop</a> を参照してください。</p>
+<h3 id="agent_2">チームの文脈を注入するために agent ファイルを編集しない<a class="headerlink" href="#agent_2" title="Permanent link">&para;</a></h3>
+<p><code>.claude/agents/*.md</code> は投影されるペルソナとツールアクセスを定義し、packager が
+必須の委譲時 knowledge の事前確認を追加します。チームの knowledge を追加するために
+この生成ファイルを編集するのはよくある間違いで、変更はフレームワークのアップグレードで
+上書きされます。常に <code>aidlc/spaces/&lt;space&gt;/knowledge/&lt;agent&gt;/</code> を使ってください。</p>
+<h3 id="agent-slug">ディレクトリ名は agent の slug に合わせる<a class="headerlink" href="#agent-slug" title="Permanent link">&para;</a></h3>
+<p>space レベルの <code>aidlc/spaces/&lt;space&gt;/knowledge/</code> ディレクトリは初期状態で空です。標準が溜まるにつれて、<code>aidlc-shared/</code> と agent ごとのサブディレクトリを自分で作ります。ディレクトリ名は agent の slug と正確に一致させる必要があります（例: <code>architect/</code> ではなく <code>aidlc-architect-agent/</code>）。ローダーは agent 自身のディレクトリを名前でたどって何も見つけないため、打ち間違えた名前は黙って無視されます。</p>
+<hr />
+<h2 id="_8">次のステップ<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../09-rules-and-the-learning-loop/">Rules and the Learning Loop</a> — 厳密に追加のみの rule の連鎖と、フレームワークが workflow をまたいで新しい rule を学ぶ仕組み</li>
+<li><a href="../01-getting-started/">Getting Started</a> — workspace の骨組みと knowledge ディレクトリが現れる場所</li>
+<li><a href="../13-customization/">Customization</a> — カスタマイズの完全ガイド</li>
+<li><a href="../glossary/">Glossary</a> — 用語のリファレンス</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  ページトップへ戻る
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="フッター" >
+        
+          
+          <a href="../07-interaction-modes/" class="md-footer__link md-footer__link--prev" aria-label="前: 対話モード">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                前
+              </span>
+              <div class="md-ellipsis">
+                対話モード
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../09-rules-and-the-learning-loop/" class="md-footer__link md-footer__link--next" aria-label="次: rule と learning loop">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                次
+              </span>
+              <div class="md-ellipsis">
+                rule と learning loop
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["content.code.copy","content.footnote.tooltips","content.tabs.link","content.tooltips","navigation.footer","navigation.indexes","navigation.instant","navigation.sections","navigation.top","navigation.tracking","search.highlight","search.suggest","toc.follow"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"コピーしました","clipboard.copy":"クリップボードへコピー","clipboard.error":"Could not copy to clipboard","search.result.more.one":"このページ内にもう1件見つかりました","search.result.more.other":"このページ内にあと#件見つかりました","search.result.none":"何も見つかりませんでした","search.result.one":"1件見つかりました","search.result.other":"#件見つかりました","search.result.placeholder":"検索キーワードを入力してください","search.result.term.missing":"検索に含まれない","select.version":"バージョン切り替え"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.6e080b7b.min.js"></script>
+      
+      
+    
+  </body>
+</html>

@@ -1,0 +1,3317 @@
+
+
+
+<!doctype html>
+<html lang="ja" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="awslabs&#x2f;aidlc-workflows の docs&#x2f;guide 非公式日本語訳">
+      
+      
+        <meta name="author" content="abekoh">
+      
+      
+      
+      
+      
+        <link rel="prev" href="../12-cli-commands/">
+      
+      
+        <link rel="next" href="../14-artifacts-reference/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.6">
+    
+    
+      
+        <title>カスタマイズ - AI-DLC ガイド（日本語訳）</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.66234c7e.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        コンテンツにスキップ
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="ヘッダー">
+    <a href="./.." title="AI-DLC ガイド（日本語訳）" class="md-header__button md-logo" aria-label="AI-DLC ガイド（日本語訳）" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">ナビゲーション</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            AI-DLC ガイド（日本語訳）
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              カスタマイズ
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">検索</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="検索">
+  <button type="button" class="md-search__button">
+    検索
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/abekoh/aidlc-workflows" title="リポジトリへ" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    abekoh/aidlc-workflows
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="ナビゲーション" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="AI-DLC ガイド（日本語訳）" class="md-nav__button md-logo" aria-label="AI-DLC ガイド（日本語訳）" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    AI-DLC ガイド（日本語訳）
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/abekoh/aidlc-workflows" title="リポジトリへ" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    abekoh/aidlc-workflows
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ホーム
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../00-introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  はじめに
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  はじめに
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-your-first-workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  最初の workflow
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-spaces-and-intents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Spaces と Intents
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-phases-and-stages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Phases と Stages
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-1-interactive-composer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Interactive Composer
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-scopes-and-depth/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  scope、depth、test strategy
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-interaction-modes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  対話モード
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-knowledge/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  knowledge
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09-rules-and-the-learning-loop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  rule と learning loop
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10-state-and-audit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  state の追跡と監査証跡
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11-session-management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  セッション管理
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../12-cli-commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  CLI コマンド
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  カスタマイズ
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  カスタマイズ
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#settingslocaljson" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        設定の上書き（<code>settings.local.json</code>）
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#agent-efforttier" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Agent のモデルと effort（tier）
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        プロジェクトごとの既定 scope<a ></a>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scope_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        scope の設定
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="scope の設定">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#scope_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        scope を選ぶ
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        実行時の上書き
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#intent" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        intent の設定
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="intent の設定">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ceremony" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ceremony の切り替え<a ></a>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#plan-approval" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Plan approval
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#guard-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Guard Policy
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Guard Policy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#scope_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        scope ごとの既定値
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        設定する 3 つの場所
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        値が保存される場所<a ></a>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#change-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        この設定は以前 Change Control と呼ばれていた
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-fence" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5 つの fence<a ></a>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        誰が依頼したのか: 権限の連鎖
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#guard" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        guard が判断したときに表示されるもの<a ></a>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stage" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        stage のカスタマイズ
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="stage のカスタマイズ">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#depth" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        depth レベル
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#claude-code-codex" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ステータスライン（Claude Code と Codex）<a ></a>
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ステータスライン（Claude Code と Codex）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#on-off" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        on と off の切り替え
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        表示形式のカスタマイズ
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ツールの権限
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ツールの権限">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        権限の仕組み
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        権限を広げる
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        権限を絞る
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ai-dlc" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        AI-DLC の拡張
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#knowledge-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        knowledge と rule
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        次のステップ
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../14-artifacts-reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  成果物リファレンス
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../15-troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  トラブルシューティング
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../16-worked-examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  実例
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../17-skills/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Skill と runner コマンド
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../18-install-and-lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  インストールとライフサイクル
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_22" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../agents/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  エージェント
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_22" id="__nav_22_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_22_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_22">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  エージェント
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agents/architect-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Architect Agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agents/aws-platform-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  AWS Platform Agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agents/compliance-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Compliance Agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agents/delivery-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Delivery Agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agents/design-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Design Agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agents/developer-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Developer Agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agents/devsecops-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  DevSecOps Agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agents/operations-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Operations Agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agents/pipeline-deploy-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Pipeline & Deploy Agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agents/product-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Product Agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agents/quality-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Quality Agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../facilitator-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ファシリテーターガイド
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  用語集
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_25" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../harnesses/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ハーネス
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_25" id="__nav_25_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_25_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_25">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  ハーネス
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../harnesses/codex-cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Codex CLI での AI-DLC
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../harnesses/copilot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  GitHub Copilot（CLI + VS Code）での AI-DLC
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../harnesses/cursor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Cursor での AI-DLC
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../harnesses/kiro-cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Kiro CLI で AI-DLC を実行する
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../harnesses/kiro-ide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Kiro IDE と Kiro CLI で AI-DLC を実行する
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../harnesses/kiro/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Kiro で AI-DLC を実行する<a id="running-ai-dlc-on-kiro"></a>
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../harnesses/opencode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  opencode での AI-DLC
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../onboarding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  オンボーディング: 最初の 1 週間のガイド
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../workflow-profiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Workflow Profiles
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../workshop-mode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  マルチチーム Construction と Workshop Mode
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_29" >
+        
+          
+          <label class="md-nav__link" for="__nav_29" id="__nav_29_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  入力ドキュメント作成
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_29_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_29">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  入力ドキュメント作成
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../writing-inputs/technical-environment-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  技術環境文書の書き方
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../writing-inputs/vision-document-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  ビジョン文書の書き方
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#settingslocaljson" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        設定の上書き（<code>settings.local.json</code>）
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#agent-efforttier" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Agent のモデルと effort（tier）
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        プロジェクトごとの既定 scope<a ></a>
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scope_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        scope の設定
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="scope の設定">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#scope_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        scope を選ぶ
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        実行時の上書き
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#intent" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        intent の設定
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="intent の設定">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ceremony" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ceremony の切り替え<a ></a>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#plan-approval" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Plan approval
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#guard-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Guard Policy
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Guard Policy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#scope_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        scope ごとの既定値
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        設定する 3 つの場所
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        値が保存される場所<a ></a>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#change-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        この設定は以前 Change Control と呼ばれていた
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-fence" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5 つの fence<a ></a>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        誰が依頼したのか: 権限の連鎖
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#guard" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        guard が判断したときに表示されるもの<a ></a>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stage" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        stage のカスタマイズ
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="stage のカスタマイズ">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#depth" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        depth レベル
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#claude-code-codex" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ステータスライン（Claude Code と Codex）<a ></a>
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ステータスライン（Claude Code と Codex）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#on-off" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        on と off の切り替え
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        表示形式のカスタマイズ
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        ツールの権限
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ツールの権限">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        権限の仕組み
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        権限を広げる
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        権限を絞る
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ai-dlc" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        AI-DLC の拡張
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#knowledge-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        knowledge と rule
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        次のステップ
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+  
+
+
+<h1 id="_1">カスタマイズ<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
+<p>AI-DLC は、チームのニーズに合わせて調整できるように設計されています。この章では、設定の上書き、scope の設定、stage のカスタマイズ、ステータスライン、ツールの権限を扱います。</p>
+<blockquote>
+<p><strong>harness 固有の設定。</strong> harness に依存しないカスタマイズ（scope の
+設定、stage の depth、knowledge、rule）は、すべての harness に適用されます。
+この章の仕組みレベルの設定（<code>settings.json</code> / <code>settings.local.json</code>、
+statusline コマンド、<code>$CLAUDE_PROJECT_DIR</code>、ツール権限ブロック）は
+<strong>Claude Code 固有</strong>です。Kiro CLI は同等の設定を
+<code>.kiro/settings/cli.json</code> とその agent 設定で行い、Kiro IDE は agent の Markdown の
+<code>tools:</code> と <code>permissions.rules</code> を使います。Codex は <code>.codex/config.toml</code>
++ Starlark rules を使い、Cursor は <code>.cursor/hooks.json</code> + <code>.cursor/cli.json</code>
+（権限のみ）、opencode はプロジェクトルートの <code>opencode.json</code>、Copilot は
+<code>.github/hooks/aidlc.json</code>（hook の接続）+ <code>~/.copilot/config.json</code>
+（フォルダの trust）で設定します。各 harness の設定面は
+<a href="../harnesses/kiro/">Running on Kiro</a>、
+<a href="../harnesses/kiro/#kiro-cli-v2">Running on Kiro CLI (V2)</a>、
+<a href="../harnesses/codex-cli/">Running on Codex CLI</a>、
+<a href="../harnesses/cursor/">AI-DLC on Cursor</a>、
+<a href="../harnesses/opencode/">AI-DLC on opencode</a>、
+<a href="../harnesses/copilot/">AI-DLC on GitHub Copilot</a> を参照してください。</p>
+</blockquote>
+<hr />
+<h2 id="settingslocaljson">設定の上書き（<code>settings.local.json</code>）<a class="headerlink" href="#settingslocaljson" title="Permanent link">&para;</a></h2>
+<p>共有の <code>.claude/settings.json</code> はプロジェクトのもので、バージョン管理にコミットします。AI-DLC は自身の hook 登録とコマンドの allow エントリを更新し、あなたの hook、deny rule、独自の <code>statusLine</code>、環境変数、その他の設定は保持します。何を復元し、何を残したかはメモで説明されます。このファイルに <code>--force</code> は不要です。廃止された出荷時の allow エントリは自動では削除されません。チームに影響を与えずに自分のローカル環境で設定を上書きするには、個人用の上書きファイルを作成します（例えば AI-DLC のステータスラインを有効にしていて <code>.claude/settings.local.json</code> がすでにある場合は、上からコピーせず、そのファイルにキーを追加してください）。</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>cp<span class="w"> </span>.claude/settings.local.json.example<span class="w"> </span>.claude/settings.local.json
+</span></code></pre></div>
+<p>このファイルは <code>.gitignore</code> に含まれているため、個人的な変更がコミットされることはありません。次の用途に使います。</p>
+<ul>
+<li>モデル選択の上書き（例: 別の Opus や Sonnet のモデル ID に切り替える）</li>
+<li>ローカル環境向けの環境変数の設定</li>
+<li>セキュリティ要件に合わせたツール権限の調整</li>
+</ul>
+<hr />
+<h2 id="agent-efforttier">Agent のモデルと effort（tier）<a class="headerlink" href="#agent-efforttier" title="Permanent link">&para;</a></h2>
+<p>出荷される agent には <code>tier:</code>（<code>judgment</code> | <code>balanced</code> | <code>templated</code>）が記述されており、ビルドがそれを各 harness のネイティブなモデル / effort のキーに投影します。モデルポリシーを記録していない場合、judgment と templated の agent はセッションのモデルと effort を継承します。balanced の reviewer は、Claude Code では medium effort の Sonnet を使い、Codex と opencode ではセッションのモデルを継承して medium の推論設定を適用します。Kiro、Cursor、Copilot では、すべての tier がセッションのモデルと effort を継承します。投影の全体表は <a href="../../../docs/reference/05-agent-system/">Agent System</a> を参照してください。</p>
+<p>初回実行ウィザードの既定は <code>balanced</code> <strong>preset</strong> です。これは reviewer の
+<strong>tier</strong> とは別物で、3 つのグループすべてに medium effort を記録します。
+Kiro IDE、Cursor、Copilot では preset を記録しません。これらの agent は
+セッションのモデルと effort を保つためです（Kiro では、その agent に
+モデルか effort が設定されていない限り）。
+preset は <code>aidlc config models --preset balanced --project --yes</code> で選びます。</p>
+<table>
+<thead>
+<tr>
+<th>Preset</th>
+<th>判断</th>
+<th>レビュー</th>
+<th>書き起こし</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>thorough</code></td>
+<td>セッションの effort</td>
+<td><code>xhigh</code></td>
+<td>セッションの effort</td>
+</tr>
+<tr>
+<td><code>balanced</code></td>
+<td><code>medium</code></td>
+<td><code>medium</code></td>
+<td><code>medium</code></td>
+</tr>
+<tr>
+<td><code>minimal</code></td>
+<td><code>medium</code></td>
+<td><code>medium</code></td>
+<td><code>low</code></td>
+</tr>
+</tbody>
+</table>
+<p>preset が設定するのは effort だけで、モデル ID は設定しません。agent ごとの
+例外はグループの設定値を上書きし、グループの設定値は出荷時の tier の既定値を
+上書きします。Kiro IDE、Cursor、Copilot では、このグループ単位の effort 設定を
+表現できません。それでもポリシーを記録した場合は保持され、効かないキーとして
+書き込むのではなく、表現されていないものとして報告されます。Kiro CLI は各
+セッションを 1 つのモデルで実行するため、preset は対話セッション全体に
+1 つの effort を設定します（<code>minimal</code> は low、<code>balanced</code> は medium、
+<code>thorough</code> は extra-high）。これは個人の Kiro 設定にセッションのモデルと
+一緒に保存されます。
+<a href="../harnesses/kiro/#kiro-cli-v2-session-model-and-effort">Kiro CLI (V2) session model and effort</a>
+を参照してください。明示的なグループ設定値には、Kiro CLI 側の対応先は
+引き続きありません。プロファイル、上書き、アップグレードの手順は
+<a href="../18-install-and-lifecycle/#model-policy">Model Policy</a> を参照してください。</p>
+<p>1 つの agent の effort を変えるには、<code>aidlc config models --agent &lt;name&gt; --effort &lt;low|medium|high|xhigh|max&gt; --project --yes</code> を実行します。モデルを固定するには、<code>--effort</code> の代わりに <code>--model &lt;id&gt;</code>（インストール環境で有効なモデル ID）を使うか、両方を渡します。<code>--effort default</code>（または <code>--model default</code>）は、その agent のその設定だけを削除するので、preset かグループの値が再び適用されます。コマンドは、変更を元に戻す方法としてこれを表示します。<code>--project</code> の代わりに <code>--local</code> を使うと、変更は自分だけに留まります。config は変更を設定ファイルに記録し、そこからその agent のファイルを書き直します。config が書き込む <code>aidlc-*-agent</code> ファイルは手で編集しないでください。<code>aidlc config models --check</code> は手編集をドリフトとして報告し、次の <code>aidlc config</code> で記録された値に戻ります。Claude Code、Codex、opencode は、1 つの agent についてモデルと effort の両方を受け付けます（Codex は <code>max</code> を <code>xhigh</code> として、opencode は <code>xhigh</code> を <code>high</code> として実行します）。Kiro CLI (V2) はモデルを受け付け、effort はモデルと一緒の場合のみ受け付けます。Kiro IDE（および v3 engine の Kiro CLI）は、1 つの agent についてモデルと effort の両方を受け付け、その agent の <code>.kiro/agents/aidlc-&lt;name&gt;-agent.md</code> に書き込みます（<a href="../harnesses/kiro/#one-agent-on-its-own-model-and-effort">One agent on its own model and effort</a>）。preset やグループの effort は、そこでは何も変えません。Cursor と Copilot では、すべての agent がセッションのモデルと effort を保ち、適用できなかった内容はコマンドが伝えます。ソースから独自の配布物をビルドするときにすべての agent に上限をかけるには、<code>core/memory/org.md</code>/<code>project.md</code> の frontmatter に <code>tier_cap:</code> を設定するか、<code>AIDLC_TIER_CAP=&lt;tier&gt;</code> を付けて packager を実行します。どちらも <code>bun scripts/package.ts</code> のパック時の設定であり、実行時の設定ではありません。</p>
+<hr />
+<h2 id="scope">プロジェクトごとの既定 scope<a id="per-project-default-scope"></a><a class="headerlink" href="#scope" title="Permanent link">&para;</a></h2>
+<p>プロジェクトのすべての workflow を同じ scope で始めたい場合は、<code>.claude/settings.json</code> の <code>env</code> ブロックで <code>AWS_AIDLC_DEFAULT_SCOPE</code> を設定します（出荷されるファイルではすでに <code>classic</code> が設定されており、フレームワークにハードコードされたフォールバックと一致します。既定でライフサイクル全体を実行するには <code>feature</code> に設定してください）。</p>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="p">{</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="nt">"env"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="nt">"AWS_AIDLC_DEFAULT_SCOPE"</span><span class="p">:</span><span class="w"> </span><span class="s2">"feature"</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">  </span><span class="p">}</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="p">}</span>
+</span></code></pre></div>
+<p>出荷される <code>env</code> ブロックには、AI-DLC の scope の既定値だけが含まれます。
+provider とモデルの設定は、引き続き Claude Code とユーザーが管理します。</p>
+<p>この設定があると、暗黙の scope 解決は <code>feature</code> を使います。別の方法として、<code>aidlc config flags --default-scope feature --project --yes</code>（このチェックアウトだけなら <code>--local</code>）でプロジェクトの既定値を記録できます。実際の環境変数 <code>AWS_AIDLC_DEFAULT_SCOPE</code> は記録されたフラグより優先されるため、出荷される settings の env エントリは、あなたが変更か削除をするまで正となります。intent の <code>aidlc-state.md</code>（その record dir 配下）ができた後は、その scope が正であり、暗黙の既定値を変えても進行中の workflow は変わりません。</p>
+<p><strong>優先順位（高いものから）:</strong></p>
+<ol>
+<li>明示的な CLI フラグ: <code>/aidlc feature</code> や <code>/aidlc --scope bugfix</code> が優先されます。</li>
+<li>自由記述に対して agent が提案する plan: <code>/aidlc fix the login bug</code> はやはり <code>bugfix</code> が提案され、<code>/aidlc-init "fix the login bug"</code> も同様です。ユーザーは、既存の確認プロンプトで提案された plan を上書きできます。</li>
+<li>実際の環境変数 <code>AWS_AIDLC_DEFAULT_SCOPE</code>（<code>.claude/settings.json</code> が供給する値を含む）。</li>
+<li>記録された <code>aidlc config flags --default-scope</code> の値（ローカル設定は共有のプロジェクト設定を上書きします）。</li>
+<li><code>classic</code> - どれにも一致しない自由記述の解決と、<code>--scope</code> なしの直接の
+   <code>intent-create</code> 呼び出しで使われるフレームワークのフォールバックです。
+   説明があり <code>--scope</code> がない <code>/aidlc-init</code> は、代わりに <code>/aidlc</code> と同じ plan の提案を表示します。</li>
+</ol>
+<p><strong>有効な値:</strong> <code>enterprise</code>、<code>feature</code>、<code>mvp</code>、<code>poc</code>、<code>bugfix</code>、<code>refactor</code>、<code>infra</code>、<code>security-patch</code>、<code>classic</code>、<code>workshop</code>、<code>express</code>。無効な値は、呼び出し時に分かりやすいメッセージ付きのエラーになります。チームは、<code>.claude/scopes/aidlc-&lt;name&gt;.md</code> ファイルを置き、所属する stage の <code>scopes:</code> リストにタグを付けることで、追加の scope を定義できます。<a href="../../../docs/reference/11-contributing/#adding-a-scope">Contributing: Adding a Scope</a> を参照してください。<code>.claude/agents/</code> に追加の agent を定義することもできます。<a href="../../../docs/reference/11-contributing/#adding-an-agent">Contributing: Adding an Agent</a> を参照してください。</p>
+<p><strong>設定の確認:</strong> <code>/aidlc --doctor</code> を実行して、設定した既定 scope が有効であることを確認します（環境変数と記録された既定値は同じチェックを通ります）。出荷時の値では、詳細一覧に次が含まれます。</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>  ok    AWS_AIDLC_DEFAULT_SCOPE=classic (valid)
+</span></code></pre></div>
+<p>Claude Code の外のターミナルで実行した <code>aidlc doctor</code> は、<code>.claude/settings.json</code> の <code>env</code> ブロックを受け取りません。そのため、シェルで <code>AWS_AIDLC_DEFAULT_SCOPE</code> を設定しているか、<code>aidlc config flags --default-scope</code> で既定値を記録している場合にのみ、この行が表示されます。ある作業がどの scope で動いているかは、<code>/aidlc --status</code> の <code>Scope:</code> 行に表示されます。</p>
+<p>なぜ scope だけで、depth や test-strategy はないのでしょうか。各 scope は depth を宣言しており、test strategy は scope が上書きしない限りその depth を継承します。そのため、<code>classic</code> は Standard/Standard、<code>workshop</code> は Standard/Minimal、<code>express</code> は Minimal/Minimal で始まります。どちらかを上書きする必要がある場合は、CLI で <code>--depth</code> か <code>--test-strategy</code> を渡してください。</p>
+<p><strong>機密性のある値:</strong> <code>.claude/settings.json</code> はバージョン管理にコミットされます。シークレット、認証情報、個人的な上書きはここに書かないでください。機密性のあるものには <code>.claude/settings.local.json</code>（gitignore 対象）を使います。</p>
+<hr />
+<h2 id="scope_1">scope の設定<a class="headerlink" href="#scope_1" title="Permanent link">&para;</a></h2>
+<p>scope は、どの stage を、どの depth と test strategy で実行するかを制御します。AI-DLC には 11 の名前付き scope があります。全体表（各 scope の EXECUTE / 全 stage 数、既定の depth、test strategy、用途）は、<a href="../05-scopes-and-depth/#the-11-core-scopes">Scopes, Depth, and Test Strategy § The 11 Core Scopes</a> が唯一の情報源です。この節では、scope の<em>設定</em>と上書きを扱います。</p>
+<h3 id="scope_2">scope を選ぶ<a class="headerlink" href="#scope_2" title="Permanent link">&para;</a></h3>
+<p>明示的に指定するか、あなたの言葉から agent に提案させます。</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>/aidlc enterprise       # Explicit scope
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>/aidlc Build a payments API  # The agent proposes a plan, or offers to tailor one
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>/aidlc Fix the login bug     # The agent proposes "bugfix"; you confirm
+</span></code></pre></div>
+<h3 id="_2">実行時の上書き<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<p>workflow の途中でも、いつでも scope を上書きできます。</p>
+<ul>
+<li><strong>どの承認ゲートでも</strong>: 別の scope や depth を依頼する</li>
+<li><strong>ユーティリティコマンドで</strong>: <code>/aidlc --scope enterprise</code> はアクティブな scope を変更する</li>
+<li><strong>stage の追加</strong>: Ideation と Inception の承認ゲートでは、スキップされていた stage を workflow に戻せる</li>
+</ul>
+<hr />
+<h2 id="intent">intent の設定<a class="headerlink" href="#intent" title="Permanent link">&para;</a></h2>
+<p>intent の 9 つの設定は、順に <code>depth</code>、<code>test-strategy</code>、<code>review</code>、
+<code>guard-policy</code>、<code>sensors</code>、<code>learnings</code>、<code>summary-confirmation</code>、
+<code>plan-approval</code>、<code>collaborators</code> です。さらに 3 つのキー <code>guard.review-freeze</code>、
+<code>guard.state-transition</code>、<code>guard.reviewer-scope</code> は、1 つの作業について
+guard を 1 つ無効にしたり戻したりします。<code>guard.plan-approval</code> は
+<code>plan-approval</code> の別名です。CLI の各経路は、1 つのアトミックなセッター
+<code>config-change</code> を共有します。設定を付けて入力した <code>/aidlc</code> の行は、
+human-turn hook がそのまま記録するだけで何も適用しません。agent がその行に
+対してセッターを一度実行し、セッターが行内のすべての設定を 1 回の
+トランザクションで検証して適用します。
+更新を別々に連ねるのではなく、1 つのコマンドに設定をまとめてください。</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>/aidlc --depth standard --test-strategy minimal --review advisory --guard-policy relaxed --sensors off --learnings on --summary-confirmation off
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>/aidlc config set guard-policy strict --sensors on --learnings on
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>/aidlc --scope bugfix --review none --guard-policy relaxed --sensors off
+</span></code></pre></div>
+<p>ネイティブの同等コマンドは、<code>aidlc engine config set &lt;key&gt; &lt;value&gt;</code> の後に
+残りの <code>--key value</code> フラグを続けたものです。<code>config get &lt;key&gt;</code> は 13 キー
+すべてを受け付け、<code>config list</code>（任意で <code>--json</code>）は 13 キーすべてを返します。
+Guard Policy、切り替え可能な fence、ceremony については、実効値とその出所も
+含まれます（<code>guard.plan-approval</code> は <code>plan-approval</code> の別名で、読み取り結果は
+同じです）。</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>/aidlc config get guard-policy
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>/aidlc config get plan-approval
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>/aidlc config get summary-confirmation
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>/aidlc config list --json
+</span></code></pre></div>
+<p>入力した <code>config set</code>、<code>get</code>、<code>list</code> のリクエストは dispatch 中に実行され、
+ターンが終わる前にコマンドの実際の出力を返します。拒否された設定はエラーを
+返します。設定に成功しても workflow は進みません。入力した <code>/aidlc</code> の行で
+guard を下げる場合も同じセッターを通り、agent が行ごとに一度実行します。
+hook は何も適用しません。</p>
+<p>追加の読み取り専用の参照 <code>guard.human-presence</code> は、<code>on (default)</code> か <code>off (env AIDLC_SKIP_HUMAN_PRESENCE_GUARD)</code> を返します。これは作業ごとの設定ではなく、<code>config list</code> には含まれません。</p>
+<p><code>config-change</code> が受け付けるのは、これらの設定フラグと、<code>--intent</code>、<code>--space</code>、
+<code>--project-dir</code> のセレクタだけで、設定が少なくとも 1 つ必要です。例:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>bun<span class="w"> </span>.claude/tools/aidlc-utility.ts<span class="w"> </span>config-change<span class="w"> </span>--guard-policy<span class="w"> </span>relaxed<span class="w"> </span>--sensors<span class="w"> </span>off<span class="w"> </span>--intent<span class="w"> </span>login-fix<span class="w"> </span>--space<span class="w"> </span>platform<span class="w"> </span>--project-dir<span class="w"> </span>/work/shop
+</span></code></pre></div>
+<p>入力形式の <code>/aidlc config set guard-policy relaxed --intent &lt;name&gt; --space &lt;name&gt;</code>
+と <code>/aidlc --guard-policy relaxed --intent &lt;name&gt; --space &lt;name&gt; ...</code> は、
+agent のセッターが切り替えを適用する intent と space を指定します。
+フラグ形式の末尾の <code>...</code> は、任意のタスク説明を表します。
+存在しない intent 名は拒否されます。状態ファイルがない場合、行内のすべての
+設定（Guard Policy、plan approval、fence の切り替え、ceremony、collaborators、
+depth、test strategy、review）は、このチャットが次に開始する作業のために
+保持され、agent は 1 行でそう伝えます。作業がまだ何もない状態で Claude Code の
+チャットに <code>/aidlc --test-strategy minimal</code> と入力すると、次が返りました。</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>Test strategy will be minimal for the piece of work you start now (set by you).
+</span></code></pre></div>
+<p>セレクタは、アクティブなカーソルを切り替えずに、状態、memory のポリシー、
+audit の対象を同じ intent にします。指定されたすべての値は変更前に検証されます。
+無効な値や未知のフラグがあると、問題のフラグ名を示して更新全体が拒否されます。
+memory で strict が強制されているポリシーは、明示的な <code>relaxed</code> や <code>off</code> の
+Guard Policy 設定を、一緒に指定されたすべての設定と scope 変更ごと拒否します。
+明示的な strict と無関係な設定は引き続き許可されます。1 つのロックが、状態の
+読み取り、共有の適用処理、audit の一括書き込み、1 回の状態書き込みをまとめて
+保護します。audit が失敗した場合、状態は変更されません。<code>Last Updated</code> は、
+出所の変更を含め、保存内容が実際に変わった場合にのみ更新されます。保存済みと
+同じ選択を繰り返しても何も起きません。</p>
+<p>scope の変更は同じフラグを受け付け、同じ適用処理を使います。現在と同じ
+scope を指定した場合も、指定された設定は適用されます。scope が持つ Guard
+Policy は、新しい既定値がより厳しければそれに従います。新しい既定値が緩い
+場合は、あなたが scope の変更を依頼したときにのみ従い、そうでなければ現在の
+値が保たれ、出力が 1 行でそう伝えます。ceremony の行は、引き続き新しい scope の
+既定値に追従します。明示的な上書き（<code>set by you</code> または <code>set by a command</code>）と、
+行が存在しないレガシー状態は保持されます。実効ポリシーは引き続き memory が
+制御します。明示的なフラグは明示的な出所を記録し、<code>config-change</code> と同じ
+引き下げの要件に従います。review レベルが新しい scope 自身のレベルと等しい
+場合は、<code>Review Override</code> フィールドが空文字列にクリアされるので、stage の
+宣言とその scope の review の上限が適用されます。それ以外のレベルは、この作業に
+ついて上限を置き換えます。</p>
+<h3 id="ceremony">ceremony の切り替え<a id="ceremony-switches"></a><a class="headerlink" href="#ceremony" title="Permanent link">&para;</a></h3>
+<p>scope は、独立した 5 つの ceremony の既定値を持ちます。それぞれ <code>on</code> か <code>off</code> を
+受け付けます。現在、出荷されるすべての scope は、既定値に頼らず 5 つすべてを
+明示的に宣言しています。省略した scope ファイルは、引き続き <code>on</code> に
+フォールバックします。Classic は sensors、learnings、plan approval を <code>on</code>、
+summary confirmation を <code>off</code> に設定します。Bugfix は learnings と
+summary confirmation を <code>off</code> にし、sensors と plan approval は <code>on</code> のままです。
+Express は最初の 4 つを off にします。poc は plan approval も off にします。
+<code>collaborators</code> は「既定は on」の例外で、<code>enterprise</code> のみ on、他のすべての
+scope では off で出荷されます。そのため初回の実行は軽く、チームは意図して
+collaborators を再有効化します。</p>
+<table>
+<thead>
+<tr>
+<th>scope のキー</th>
+<th>intent ごとのフラグ</th>
+<th>グローバル kill switch</th>
+<th>off で外れるもの</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sensors</code></td>
+<td><code>/aidlc --sensors on\|off</code></td>
+<td><code>AIDLC_DISABLE_SENSORS=1</code></td>
+<td>sensor の実行と、その gate チェック</td>
+</tr>
+<tr>
+<td><code>learnings</code></td>
+<td><code>/aidlc --learnings on\|off</code></td>
+<td><code>AIDLC_DISABLE_LEARNINGS=1</code></td>
+<td>stage の learnings を読み書きする手順</td>
+</tr>
+<tr>
+<td><code>summary_confirmation</code></td>
+<td><code>/aidlc --summary-confirmation on\|off</code></td>
+<td><code>AIDLC_DISABLE_SUMMARY_CONFIRMATION=1</code></td>
+<td>出力前に別途行う summary-confirmation のチェックポイント</td>
+</tr>
+<tr>
+<td><code>plan_approval</code></td>
+<td><code>/aidlc --plan-approval on\|off</code></td>
+<td><code>AIDLC_DISABLE_PLAN_APPROVAL_GUARD=1</code></td>
+<td>各コード plan を構築前に承認するよう求める停止（<a href="#plan-approval">Plan approval</a>）</td>
+</tr>
+<tr>
+<td><code>collaborators</code></td>
+<td><code>/aidlc --collaborators on\|off</code></td>
+<td><code>AIDLC_DISABLE_COLLABORATORS=1</code></td>
+<td>stage の支援 agent: off ではすべての stage を lead のみで実行する（blind spoke、mob round、pipeline の支援リンクなし）。reviewer には影響しない</td>
+</tr>
+</tbody>
+</table>
+<p>優先順位は、グローバル kill switch（<code>1</code>）→ 有効な intent フィールド → scope の
+既定値 → <code>on</code> です。kill switch は <code>aidlc config flags --bypass &lt;NAME&gt;</code> でも
+記録できます。新しい intent は、<code>aidlc-state.md</code> の <code>Guard Policy</code> の後に
+<code>Sensors</code>、<code>Learnings</code>、<code>Summary Confirmation</code>、<code>Plan Approval</code>、
+<code>Collaborators</code> を保存し、それぞれに <code>on (from scope classic)</code> のような出所
+ラベルを付けます。この作業向けに組み立てた plan の場合、<code>--status</code> はその
+ラベルを <code>(from the approved plan)</code> と表示します。状態ファイルは scope を保持
+します。ラベルが <code>set by you</code> になるのは、あなたが依頼したことを記録が示す
+場合です。つまり、自分の行にフラグとして切り替えを入力した（並べて入力した
+設定も含む）、自分のターミナルでコマンドを実行した、または自分の言葉で依頼し、
+agent が依頼元のメッセージをセッターに指定した（<code>--message &lt;id&gt;</code>）場合です。
+engine は、そのメッセージがあなたのもので、このチャットからのもので、後の判断で
+使用済みになっていないことを確かめます。メッセージ全体が audit の行に記録
+されます。依頼していない返信（"looks good, carry on" など）の後に agent が
+独自に実行した設定も有効になりますが、<code>set by a command</code> と表示されます。
+依頼と一緒に入力した sensors、learnings、summary confirmation
+（<code>/aidlc --learnings on build the export</code>）や、作業が存在する前に入力したものも、
+その依頼で作られる作業で <code>set by you</code> と表示されます。新しい作業を開始する
+コマンドが持つ plan approval や Guard Policy も、そのチャットであなたが依頼して
+いれば同様です。engine は、コマンドではなくあなたの言葉をそのフラグの根拠に
+します。あなたのメッセージの裏付けなしに agent が独自に追加したフラグは、
+agent かスクリプトが実行するコマンドによるもので、<code>set by a command</code> と表示
+されます。進行中の作業への変更は、どちらの場合も <code>CEREMONY_SET</code> を記録します。
+新しい作業を開始するコマンドのフラグは、それを記録せずに新しい状態ファイルに
+保存されます。進行中の作業で summary confirmation や plan approval を off に
+するには、あなた自身のターンが必要です。agent が実行すると、入力するよう求める
+メッセージとともに拒否されます。hook にメッセージ本文を渡さない Kiro IDE の
+ビルドでは入力しても機能しないため、拒否メッセージは Kiro IDE の更新を求めます
+（<a href="../harnesses/kiro/#whats-different-on-kiro">Kiro guide</a>）。<code>/aidlc --status</code> は
+実効値と出所を表示します。
+scope を変更すると、scope 由来の設定は更新され、あなたの上書きは保たれます。
+フィールドがないか不正な場合は、実行を止めるのではなく scope にフォールバック
+します。設定や scope 変更で summary confirmation を on にすると、それ以降に
+実行される作業に適用されます。gate で待機中の stage や、すでに終わった Unit の
+作業に、持っていなかった summary を求めることはありません。</p>
+<p>composer は、この 5 つと scope の <code>review_cap</code> を compose の gate で提案し、
+承認前ならどれでも変更できます。plan approval だけは composer が自ら off に
+することはありません。gate で "skip plan approval for this work" と言えば、
+作業は plan approval が off の状態で、あなたが設定したものとして作られます。
+これらの値は、標準の plan でもカスタムでも、この作業にのみ適用されます。
+scope として保存した plan はそれらを frontmatter に保存するので、その scope の
+新しい intent はすべてその値で始まります。kill switch は引き続き優先されます。
+gate は、強制的に off にされる <code>on</code> の値に印を付けます。workflow の途中では、
+agent はどこで設定されているかを探さず、その switch は workflow の外で
+取り除く必要があると 1 行で伝えます。</p>
+<p>plan approval はその名が指す承認そのものですが、それ以外の切り替えは、
+承認ゲート、human-turn の権限、audit、チームの Unit 間の書き込み保護を
+取り除きません。Classic は walking-skeleton の ceremony を off にし、
+gate 付きフローの review を advisory に制限します。swarm が構築する Unit の
+review は、stage 自身の class を保ちます。</p>
+<p>分離された <code>--single</code> の試行は、メインの intent の ceremony の上書きではなく、
+選択した scope のポリシーを使います。その scope は合成された stage-start
+イベントに記録され、完了まで固定されます。別の scope での再開は拒否されます。
+scope の記録がないレガシーな分離実行の開始は、summary confirmation を保持し、
+この scope の比較を強制しません。</p>
+<h3 id="plan-approval">Plan approval<a class="headerlink" href="#plan-approval" title="Permanent link">&para;</a></h3>
+<p>code generation がコード plan から構築を始める前に、AI-DLC はその plan の
+承認を求めます。この作業で尋ねるかどうかは、<code>plan_approval</code> ceremony が
+決めます。</p>
+<ul>
+<li><strong>On</strong>（express と poc を除く出荷時のすべての scope）: 各 plan は要約とパスと
+  ともに表示され、<strong>Approve Plan</strong>、<strong>Request Changes</strong>、<strong>I'll
+  edit the files</strong> が示されます。あなたが答えるまで何も構築されません。</li>
+<li><strong>Off</strong>（express と poc）: plan が書かれると 1 行が表示され、構築が始まります。</li>
+</ul>
+<blockquote>
+<p>Plan written: aidlc/spaces/default/intents/260820-checkout/construction/code-generation/code-generation-plan.md. Plan approval (you approve each code plan before it is built) is off for this piece of work (from scope poc). Starting code generation now. You can ask me to go over the plan at any time.</p>
+</blockquote>
+<p>audit の記録には、構築された plan のフィンガープリントを持つ
+  <code>PLAN_APPROVAL_SKIPPED</code> の行が追加され、questions ファイルには
+  <code>[Answer]: Plan approval off</code> と書かれます。あなたが承認したという記録は
+  何も残りません。</p>
+<p><strong>先に plan を確認する。</strong> plan approval が off の場合、各 plan を示す行は、
+いつでも内容の確認を依頼できると伝え、構築が始まります。自分の言葉で依頼すると、
+その plan が承認のために表示され、構築は待機します。設定は off のままなので、
+次の plan は尋ねずに構築されます。依頼した時点でその plan の構築が始まって
+いた場合は、その構築が終わってから、構築されたものと並べて plan が表示され、
+あなたが答えるまで他は何も始まりません。承認すれば構築されたものが保たれます。
+依頼した変更はその Unit の承認ゲートで戻ってきて、そこで <strong>Request Changes</strong> を
+選ぶと、あなたの言葉を添えて差し戻されます。</p>
+<p><strong>off にできるのはあなただけです。</strong> 自分の言葉でそう言えば（"skip plan approval for
+this work"）、agent が off にします。または <code>/aidlc --plan-approval off</code> か
+<code>/aidlc config set plan-approval off</code> と入力すれば、agent がセッターを実行します。
+どちらの場合もこの作業に適用され、<code>CEREMONY_SET</code> の行を記録します。すでに
+あなたの回答を待っていた plan は、そこで構築されます。plan approval に触れた
+だけの質問や発言は、何も変えません。作業が存在する前、compose の gate や scope の
+確認の段階では、あなたの言葉はその依頼への回答になります。その依頼から作られる
+作業は、plan approval が off の状態で、あなたが設定したものとして始まります。
+作業を説明する前に言った場合は、次にする依頼への回答になります。ほかの作業が
+ここにあり、代わりにそれを引き継ぐ場合は、その作業に適用され、一度だけそう
+伝えられます。他の依頼から作られた作業は scope の値を保ちます。先に
+<code>/aidlc --plan-approval on</code> と入力すれば、その言葉は取り消されます。agent が
+独自に off にすることはなく、提案することもありません。直前の判断の後に
+あなたからの返信がない状態で実行すると、そのセッターは拒否されます。on に
+する操作（<code>/aidlc --plan-approval on</code>）は、agent を含めどこからでも実行でき、
+構築が始まっていないすべての plan に適用されます。そのため、plan approval が
+off の状態で書かれたばかりの plan は、構築が始まる前に承認のために表示されます。
+<code>guard.plan-approval</code> は同じ切り替えの別名です。
+<code>/aidlc config set guard.plan-approval off</code> は plan approval を off にし、
+<code>Guards Off</code> の行は書きません。</p>
+<p><strong>編集された plan。</strong> 承認後に編集された plan を再び尋ねるかどうかは、この設定
+ではなく Guard Policy が決めます。<code>strict</code> は再び尋ね、<code>relaxed</code> と <code>off</code> は
+1 行を表示して続行します（<a href="#guard-policy">Guard Policy</a> を参照）。</p>
+<p><strong>on に保つものと、どこでも off にするもの。</strong></p>
+<ul>
+<li>memory の <code>## Guard Policy</code> セクションに <code>Mode: strict</code> がある場合（<code>org.md</code>、
+  <code>team.md</code>、<code>project.md</code> のいずれか）、express と poc を含め、リポジトリの
+  全員に対して plan approval は on のままです。off にしようとすると、その
+  ファイル名を示す一文とともに拒否されます（新しい作業の依頼と一緒に入力した
+  場合は、作業は on で始まり、その一文が一度だけ伝えられます）。
+  <code>/aidlc --status</code> は
+  <code>Plan Approval: on (guard policy strict (from project.md))</code> と表示します。</li>
+<li>マシンの switch <code>AIDLC_DISABLE_PLAN_APPROVAL_GUARD=1</code> は、そのマシンの
+  すべての作業で plan approval を off にし、memory のロックより優先されます。
+  これが有効になるのは、harness がその設定付きで起動された場合
+  （session-start hook がそのセッションについて記録します）、
+  <code>aidlc config flags --bypass AIDLC_DISABLE_PLAN_APPROVAL_GUARD</code> で記録された
+  場合、またはプロジェクトに harness のセッションが記録されていない場合
+  （CI、素の CLI 実行）です。セッション内で自分自身のためにこれを設定する
+  コマンドは、未設定として扱われます。この方法で構築された各 plan は、
+  <code>Source</code> にその switch を示したうえで、スキップされたものとして記録されます。</li>
+</ul>
+<p><strong>scope の変更</strong>は、新しい scope の値に従います。feature から express に移ると
+plan approval は off になり、express から feature に移ると on になります。
+この作業について自分で設定した値は残り、memory のロックは引き続き優先されます。
+これは Guard Policy とは異なります。Guard Policy では、緩い scope の既定値に
+従うのは自分で scope の変更を依頼した場合だけで、そうでなければ厳しい値が
+残ります。</p>
+<p><strong>team mode。</strong> 各 Unit の plan は、その Unit の owner が自分のチェックアウトで
+承認します。plan approval が off の場合は、そこで尋ねずに構築され、チームの
+マージは承認の代わりにスキップの記録を受け付けます。</p>
+<p><strong>Kiro IDE。</strong> hook にメッセージ本文を渡さない Kiro IDE のビルドは、plan を
+レビューしたいという依頼を受け取れません。そのため、そこではすべての plan が
+引き続き承認のために表示され、Kiro IDE を更新すれば尋ねずに plan を構築できる
+ようになると 1 行で伝えます。</p>
+<p><code>/aidlc --status</code>、<code>/aidlc config get plan-approval</code>、<code>/aidlc config list</code> は、
+実効値とその出所を表示します。例:
+<code>Plan Approval: off (from scope poc)</code>。</p>
+<h3 id="guard-policy">Guard Policy<a class="headerlink" href="#guard-policy" title="Permanent link">&para;</a></h3>
+<p>Guard Policy は、<code>strict</code>、<code>relaxed</code>、<code>off</code> の 3 つの値を持つ 1 つの設定です。いま取り組んでいる作業について、フレームワークの guard がどこまで脇に退くかを決めます。対象は 2 つです。承認済みのものが後から変わっていたと分かった場合にどうするか、そして、誰も依頼していない作業に対して 5 つの fence がどれだけ強く抵抗するか、です。</p>
+<p><strong>承認済みの入力が変わった場合。</strong> レビュー済みの文書がレビュー後に編集された、または出力が現在の summary confirmation なしに保存された場合です。</p>
+<ul>
+<li><code>strict</code> は承認を再び開きます。何が変わったかを示す平易な一文とともに実行が停止し、もう一度尋ねます。あなたの確認が最新で、agent がその前に保存した文書が再保存されていないだけで、まだ何もレビューしていない場合は、agent が先に再保存し、それで解消しないときにだけ尋ねます。</li>
+<li><code>relaxed</code> と <code>off</code> は続行します。変更は audit の記録に <code>CHANGE_ACCEPTED</code> の行として一度記録され、1 行で知らされ、実行は続きます。何も削除されず、承認とその証拠はそのまま残ります。</li>
+</ul>
+<p>コード plan の承認後に他のコードが動いた場合（<code>git pull</code>、別の Unit の取り込み）は、下記の例外を 1 つ除き、どの値でも再び尋ねることはありません。plan の承認は、plan とそのテスト手順に対するものだからです。構築は続行され、どのファイルが動いたかが知らされ（例: <code>2 files changed since this plan was approved: src/api.ts, src/db.ts. Building auth now.</code>）、<code>CHANGE_ACCEPTED</code> の行がそれを記録します。取り込んだ AI-DLC の更新は、あなたの変更ではありません。そのファイル名が挙げられることはなく、動いたのがそれだけなら何も伝えず記録もせず、Unit の並列構築はそれらのコミットを求めずに始まります。Unit の並列構築では、Git が無視していて追跡していないファイル（<code>.env</code>）も同様です。動いたのがそうしたファイルと AI-DLC 自身のファイルだけだと AI-DLC が判断できる場合は、何も伝えません。</p>
+<p>例外は、<code>strict</code> での Unit の並列構築です。Code Generation の開始後にプロジェクトに加わった変更で、Unit 自身の取り込み、AI-DLC の更新、Git が無視して追跡していないファイルのいずれでもないもの（あなたの編集やコミット、<code>git pull</code>）があると、次の Unit の取り込みが止まります。<code>relaxed</code> と <code>off</code> では、変更を保ったまま Unit が取り込まれ、1 行でそう伝えられます。変更が plan の承認後に生じた場合、<code>strict</code> は Unit をセットアップする前に plan の再承認も求めます。再承認しても、取り込み時の停止は解除されません。先へ進むには、変更を元に戻して agent に続行を指示するか、この作業の Guard Policy を <code>relaxed</code> に設定します（<code>/aidlc --guard-policy relaxed</code>）。そうすると変更を保ったまま Unit が取り込まれます。チームが memory で <code>strict</code> をロックしている場合、この切り替えはファイル名を示す 1 行とともに拒否されるため、変更を元に戻すのが進む方法です。チームメイトのマシンや新しいクローンでは、AI-DLC が自身のプロジェクトのスナップショットを持っていないことがあります（Code Generation の開始前と各 Unit の取り込み時に取得し、取得したマシンに保持します）。その場合、他に何か変わったかを常に判断できるとは限りません。それが原因で Unit の取り込みや Code Generation の承認が止まることは、どの Guard Policy の値でもありません。そのチェックなしで続行した場合は、1 行で伝えます。また、そこで plan の再承認を求めることもありません。最後の Unit の取り込みが残したものをその取り込みのコミットから読み取り、それ以降にあなた自身のファイルが変わった場合にのみ尋ねます。何も判断できない場合（最初のバッチや、そのコミットがないクローン）は、並列でない構築と同じように構築します。</p>
+<p><strong>共有 plan の owner が入力を改定した場合。</strong> チームが提案した共有入力
+（contract summary、要件）の変更を lead が承認した場合、それはどの値でも古い
+承認とは見なされません。それを使った lead のプロジェクトの stage は
+<code>SHARED_INPUT_AMENDED</code> の行とともに最新として記録され、それを使って構築している
+各チームは、改定そのものから 1 行の通知を受け、それを使った stage をやり直すか
+どうか提案されます。これは <code>strict</code>、<code>relaxed</code>、<code>off</code> で共通です。誰も再承認を
+求められません。</p>
+<p><strong>fence の強さ。</strong> <code>strict</code> は 5 つの fence をすべて有効に保ちます。<code>relaxed</code> は plan の再承認と review freeze を下げます。<code>off</code> はその 2 つに加えて、state transition と reviewer read scope を下げます。human presence と、claim したチェックアウトの Unit 書き込み所有権を下げる値はありません。下げた fence も、何かを通すたびに audit の行を書きます。チームの blocking チェックを緩める値もありません。<code>blocking</code> に設定されたチェックは、<code>strict</code>、<code>relaxed</code>、<code>off</code> のいずれでも gate や Unit のチェックポイントを止め、作業を通せるのは、そこでの Override か、この作業のチェックを off にすることだけです。</p>
+<p><strong>承認後に plan 自体が変わった場合。</strong> 同じ Unit または stage の対象と試行であれば、plan、テスト手順、Testing Contract の編集は、<code>relaxed</code> と <code>off</code> では必須の再承認なしで続行します。<code>strict</code> では、その編集が承認を再び開き、編集された plan について改めて尋ねます。どちらの場合も、何が変わったかを伝える 1 行（"Your approved plan changed before the build: step 4 now says ... instead of ..." など）が表示され、agent は承認した plan に戻すかどうかを尋ねます。構築が始まった後は、同じ行が構築を進めると伝え、代わりに承認済みの plan を構築することを提案します。はいと答えるか、任意のチャットで自分の言葉で依頼すると（<code>/aidlc</code> の後でも）、あなたが与えた plan、テスト手順、承認が元に戻り、続く構築は承認済み plan のものになります。これを決めるのは Guard Policy だけです。<a href="#plan-approval">plan approval</a> の設定は、そもそも plan について尋ねるかどうかだけを決めます。同じ intent、対象、試行の中で、Testing Posture、scope、test strategy、プロジェクト種別が変わった後の更新にも同じルールが適用されます。必要に応じて contract と手順を更新し、fence が下がっている間は続行します。<code>strict</code> には例外が 1 つあります。構築のレビュー後に行った Testing Posture の変更（learnings のステップで残すことにしたテストの慣行など）は、その構築の承認を再び開かず、次の plan から適用されます。実効の fence 設定が判断し、<code>/aidlc --status</code> で確認できます。plan の再レビューは引き続き依頼できます。</p>
+<p>最初の Plan Approval（<a href="#plan-approval">plan approval</a> が on の間）とその他の gate は引き続き必須です。fence を下げても、編集後の内容が承認されたことにはなりません。元の回答と承認の証拠が、実際に承認した内容の記録として残ります。reviewer の判定は変更されず、証拠は削除されず、agent があなたの代わりに答えることもありません。</p>
+<p>AI-DLC は Plan Approval を自ら尋ねます。plan の要約とパスを <strong>Approve Plan</strong>、<strong>Request Changes</strong>、<strong>I'll edit the files</strong> とともに表示します。Code Generation の開始以降、または前の plan の承認以降に workspace のファイルがすでに変わっていた場合（plan より先走った agent や、あなた自身の編集）、要約の末尾にそれらを挙げる 1 行が付きます: "Already changed before you approved: src/app/page.tsx."。それ以降に承認された plan が挙げるファイルはその plan 自身の構築なので一覧に含めません。AI-DLC の更新が変えた AI-DLC 自身のファイルや、<code>git pull</code> の後に、ブランチが追跡するリモートブランチと完全に同じ内容のファイル（チームメイトのコミット、クローンしたままのチェックアウト、すでにそこへ push された構築の変更）も含めません。複数のリポジトリにまたがる作業では、要約自体の行がどれだけ長くても、要約の下にもう 1 行、plan がファイルを挙げているリポジトリ名が示されます（"Names files in api and web."）。パスは、リポジトリ名で始まる場合（<code>api/src/routes.ts</code>）にそのリポジトリのものと数えます。agent は、この作業で質問が表示されたどのチャットからでも、あなたが選んだ内容を、正確な言葉を添えて記録します。新しいチャットでは、最初に一度だけ質問を表示します。承認がコミットされて push されれば、同じ作業を引き継ぐチームメイトのクローンや 2 台目のノート PC は、再び尋ねずにその plan を構築し、回答は questions ファイルに残ります。そこで変更された plan や、Code Generation のやり直しは尋ねられます。"Approve, but add a test for the empty cart" は、承認と指示の組み合わせです。agent はそれを plan に追加し、承認はその時点の plan を対象にします。plan を編集するか、<code>code-generation-questions.md</code> に回答を書いて、agent に終わったと伝えることもできます。下げた plan-approval の fence が許す内容の変更に対して、再承認の停止は追加されません。</p>
+<p>既存の委譲された worker は、検証済みの親 intent の現在の plan-approval 設定に
+従います。下げても上げても次のチェックから適用されます。その設定を反映する
+ために worker を作り直す必要はありません。</p>
+<h4 id="scope_3">scope ごとの既定値<a class="headerlink" href="#scope_3" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>scope</th>
+<th>既定値</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>enterprise</td>
+<td>strict</td>
+</tr>
+<tr>
+<td>poc, express, classic, bugfix, feature, mvp, refactor, workshop, security-patch, infra</td>
+<td>off</td>
+</tr>
+</tbody>
+</table>
+<p><code>bugfix</code>、<code>classic</code>、<code>express</code>、<code>feature</code>、<code>infra</code>、<code>mvp</code>、<code>poc</code>、<code>refactor</code>、<code>security-patch</code>、<code>workshop</code> は <code>off</code> で出荷されます。<code>classic</code> は暗黙の既定 scope なので、scope を指定しない作業も <code>off</code> で始まります。<code>enterprise</code> では、<code>off</code> は自分から依頼するものです。composed plan は scope ファイルを書きません。matched の plan は、標準 scope の既定値か、あなたが依頼したより厳しい値を持ちます。custom の plan は、その gate で承認した値以下を既定値とする標準 scope の上で実行されます。scope として保存した plan は、その値を <code>guard_policy: &lt;value&gt;</code> として保存します。</p>
+<p>intent の作成時には、plan が実行される scope から Guard Policy を読み取ります。conductor は <code>strict</code> と <code>relaxed</code> については <code>--guard-policy</code> を渡し（緩い scope の既定値を引き上げます）、<code>off</code> については渡しません。compose の gate で matched の plan の Guard Policy を下げると、その値を持つ標準 scope 上の custom plan になります。上げた場合、plan は matched のままです。どちらの場合も、intent は作成時にその値を取ります。composer が進行中の intent の値を変えることはありません。</p>
+<h4 id="3">設定する 3 つの場所<a class="headerlink" href="#3" title="Permanent link">&para;</a></h4>
+<ol>
+<li><strong>scope ファイル。</strong> <code>scopes/aidlc-&lt;name&gt;.md</code> の <code>guard_policy: strict | relaxed | off</code> は、その scope の新しい intent すべての初期値です。出荷されるすべての scope がこれを宣言しています。何も宣言しない scope ファイルは、<code>enterprise</code> を除く出荷時のすべての scope と同じく off で始まるので、strict を望む plugin や composed scope は <code>guard_policy: strict</code> と記述します。</li>
+<li><strong>memory。</strong> <code>aidlc/spaces/&lt;space&gt;/memory/org.md</code>、<code>team.md</code>、<code>project.md</code> のいずれかに、<code>Mode: strict</code> の 1 行を持つ <code>## Guard Policy</code> セクションがあると、リポジトリの全員に strict が適用されます。これは scope の既定値や intent ごとの値より優先され、<a href="#plan-approval">plan approval</a> を on に保ちます。明示的な <code>--guard-policy relaxed</code>、<code>--guard-policy off</code>、<code>/aidlc config set guard.&lt;fence&gt; off</code>、plan approval を off にする操作は、memory ファイル名を示す一文とともに拒否され、そのコマンドの他の設定や scope 変更も一切適用されません。新しい作業の依頼と一緒に入力した場合は、緩い Guard Policy や plan approval の off は適用されず、作業は一緒に入力した他の設定とともに strict で始まり、その一文が一度だけ伝えられます。fence を <code>on</code> にすることは引き続き可能です。<code>Mode: relaxed</code> や <code>Mode: off</code> は、値が scope に由来するすべての作業にポリシーを設定します（status には <code>Guard Policy: off (from team.md)</code> のように表示されます）。宣言している層のうち最も狭いものが優先されます（<code>project.md</code>、次に <code>team.md</code>、次に <code>org.md</code>）。特定の作業に設定した値はそのまま保たれ、いずれかの層の <code>Mode: strict</code> は引き続きすべてに優先します。空のセクションは何も変えません。それ以外の値は、ファイル名と許可される 3 つの値を示す検証エラーになります。</li>
+<li><strong>intent。</strong> <code>/aidlc --guard-policy relaxed|off</code>、<code>/aidlc config set guard-policy relaxed|off</code>、または確認の言葉 <code>guard policy relaxed|off</code> を入力すると、agent は同じターンで、選択中の作業に対してセッターを実行し、audit の行を記録します（<code>/aidlc --status</code> は <code>Guard Policy: relaxed (set by you)</code> と表示します）。他の intent 設定を含む入力コマンドは、まずすべての値を検証し、同じロックの下ですべてを適用します。不正なコマンドや無効な併記があれば何も変わりません。入力による切り替えの後、conductor は <code>next</code> を実行し、stand-aside の行か、注入に対応する harness では <code>AIDLC Guard Policy: ...</code> の hook コンテキストを中継します。平易な言葉の依頼（"stop asking me to re-approve when files change"、"be strict about changes"）は conductor が実行します。依頼された値で <code>config-change --guard-policy &lt;strict|relaxed|off&gt;</code> を実行し（直前の判断以降にあなたの返信が記録されていれば引き下げます）、出力をそのまま表示して停止します。この Kiro IDE のビルドがプロンプト本文を渡さない場合、進行中の作業は引き下げられません。Kiro IDE を更新するか、既定値の緩い scope から新しい作業を始めてください。scope を変更すると、scope が持つポリシーは自動的に引き上げられることがあります。緩い scope の既定値は、あなたが scope の変更を依頼した場合に反映されます。それ以外の scope 変更では厳しい値が残り、1 行でそう伝えます。作成時に scope 自身の既定値を指定した場合は、scope の値として記録されます。廃止された <code>Change Control: relaxed|off</code> フィールドだけがある場合は、値を変えず、ポリシーの audit 行も書かずに自動で正規化されます。</li>
+</ol>
+<h4 id="_3">値が保存される場所<a id="where-the-value-lives"></a><a class="headerlink" href="#_3" title="Permanent link">&para;</a></h4>
+<p>解決された値は、作成時に intent の <code>aidlc-state.md</code> に <code>- **Guard Policy**: &lt;value&gt; (from scope &lt;name&gt;)</code> として書き込まれます。フラグ、入力した確認の言葉、conductor がセッター経由で実行する平易な言葉の依頼によって書き換えられ、読み取りは値だけを使います。状態ファイルは intent とともにコミットされるため、値はセッションをまたいで残り、チームメイトにも同じ値が見えます。実行中の intent の実効値を変える memory の編集は、次に管理対象のチェックが実行されるときに、memory ファイル名を示す <code>GUARD_POLICY_SET</code> の行として記録されます。このフィールドができる前に作られた intent は、あなたが設定するまで <code>strict (not set)</code> のままです。ただし memory ファイルが <code>relaxed</code> か <code>off</code> を宣言している場合は、それが適用されます。無効なフィールドは、3 つの値のいずれかを指定した <code>/aidlc --guard-policy</code> で修復するまで利用できません。次の intent は、再び scope の既定値から始まります。</p>
+<p>状態ファイルに <code>Guard Policy</code> と廃止された <code>Change Control</code> の両方があり、
+ポリシーの語が異なる場合（状態ファイルは git で運ばれるため、名称変更前の
+リリースを使うチームメイトが両方を残すことがあります）、次の <code>next</code> はどちらか
+一方を残して唯一の行として書き込みます。優先するのは、audit の記録で最後に
+設定されたと分かるもの、なければあなた自身が設定したもの、なければ scope の
+初期値、なければ厳しい方です。<code>Source: command</code> と、両方の行を示す <code>Settled</code>
+フィールドを持つ <code>GUARD_POLICY_SET</code> の行を記録し、何も尋ねません。あなた自身の
+最後の選択を残した場合は何も言いません。記録から判断できなかった場合は、
+どちらを残したかを一度だけ伝えます。例:</p>
+<blockquote>
+<p>This work had two settings for how closely AI-DLC checks changes, and they disagreed. The record does not say which was set last, so AI-DLC keeps the stricter one: it checks everything. You can change it any time.</p>
+</blockquote>
+<p>それまで status は <code>strict (from conflicting state lines)</code> と表示します。memory で
+strict を保持するチームは strict のままで、2 つの行はそのまま残ります。両方が
+一致していれば <code>Guard Policy</code> の行が使われます。ポリシーの行を書き込むと、
+廃止された行は削除され、設定は 1 つになります。</p>
+<h4 id="change-control">この設定は以前 Change Control と呼ばれていた<a class="headerlink" href="#change-control" title="Permanent link">&para;</a></h4>
+<p>旧表記はこのリリースではすべて引き続き使え、次のマイナーバージョンで削除されます。scope キー <code>change_control</code>、状態フィールド <code>Change Control</code>、memory の見出し <code>## Change Control</code>、フラグ <code>--change-control</code>、config キー <code>change-control</code> です。廃止されたフラグや config キーを入力すると、新しい表記を示す 1 行が表示されます。廃止された scope キーや memory の見出しは、何も言わずに読み取られます。旧名が再び書き込まれることはありません。ポリシーの行を書き込むと、廃止された <code>Change Control</code> の行は、唯一の行でも <code>Guard Policy</code> と並んでいても削除されます。audit イベント <code>CHANGE_CONTROL_SET</code> は古い台帳で引き続き読めます。新しい行は <code>GUARD_POLICY_SET</code> です。</p>
+<p>廃止された <code>Change Control: relaxed</code> か <code>Change Control: off</code> の行だけを持つ作業は、次のメッセージで名称が変更されます。AI-DLC は値を保ち、行を <code>Guard Policy</code> として書き込み、ポリシーの audit 行は書きません。その名称変更がまだ行われていない場合は、<code>/aidlc</code> を実行するたびに directive の <code>change_notices</code> に通知が含まれ、表示しても行は書き換えられません。例: <code>This work still has an old setting that lets AI-DLC skip some of its checks (it asks you to confirm less often). Do you want to keep that, or have AI-DLC check everything again? I'll ask again until you choose.</code>。<code>/aidlc config set guard-policy relaxed</code> か <code>guard policy relaxed</code> と入力すれば、agent のセッターがその値を保って行を <code>Guard Policy</code> に書き換えます。または strict を依頼すれば、conductor がセッター経由で fence を引き上げます。どちらの書き込みでも通知は止まります。廃止された strict の行だけの場合は通知されず、次に何らかの Guard Policy 設定が書き込まれるときに書き換えられます。</p>
+<h3 id="5-fence">5 つの fence<a id="the-five-fences"></a><a class="headerlink" href="#5-fence" title="Permanent link">&para;</a></h3>
+<p>fence は、何からも依頼されていない操作、つまり workflow がいま実行しているどのステップも求めていない操作を拒否する guard です。3 つの fence は、1 つの作業について off にしたり戻したりできます。plan approval の fence は代わりに <a href="#plan-approval">plan approval</a> の設定に従い、編集された plan を再び尋ねるかは Guard Policy が決めます。human presence は鍵の持ち主であり、作業ごとの切り替えはありません。</p>
+<table>
+<thead>
+<tr>
+<th>fence</th>
+<th>拒否するもの</th>
+<th>作業ごとの切り替え</th>
+<th>マシン全体の kill switch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Plan approval</td>
+<td>plan の承認前のコード。plan approval が off の場合は、尋ねずに構築することを engine が記録する前のコード</td>
+<td>なし: <code>guard.plan-approval</code> は <a href="#plan-approval">plan approval</a> 設定の別名</td>
+<td><code>AIDLC_DISABLE_PLAN_APPROVAL_GUARD=1</code>（plan approval を off にする）</td>
+</tr>
+<tr>
+<td>Review freeze</td>
+<td>review receipt の後の、レビュー済み内容への編集</td>
+<td><code>guard.review-freeze</code></td>
+<td><code>AIDLC_DISABLE_REVIEW_FREEZE_HOOK=1</code></td>
+</tr>
+<tr>
+<td>State transition</td>
+<td>workflow 自身のものに代わる、ライフサイクルコマンドの直接実行</td>
+<td><code>guard.state-transition</code></td>
+<td>なし</td>
+</tr>
+<tr>
+<td>Reviewer read scope</td>
+<td>派遣された reviewer による、兄弟 Unit の内容の読み取りや検索</td>
+<td><code>guard.reviewer-scope</code></td>
+<td><code>AIDLC_DISABLE_REVIEWER_SCOPE_HOOK=1</code></td>
+</tr>
+<tr>
+<td>Human presence</td>
+<td>実際の human turn の裏付けがない承認や回答</td>
+<td>なし: 鍵の持ち主に帯域内の切り替えはない</td>
+<td><code>AIDLC_SKIP_HUMAN_PRESENCE_GUARD=1</code></td>
+</tr>
+</tbody>
+</table>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>/aidlc config set guard.review-freeze off
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>/aidlc config set guard.review-freeze on
+</span></code></pre></div>
+<p>fence やポリシーの語を下げるのは、本人の判断です。自分の言葉で依頼すれば agent がセッターを実行します（"turn the guards off" のように guard 全体を off にする依頼は、Guard Policy を <code>off</code> に設定します）。または <code>/aidlc config set guard.&lt;fence&gt; off</code>、<code>/aidlc --guard-policy relaxed|off</code>、確認の言葉 <code>guard policy relaxed|off</code> を、値を 1 つ選んで入力します。agent のセッターは、入力された切り替えを、<code>--intent &lt;name&gt;</code> と <code>--space &lt;name&gt;</code> で選ばれた作業（これらのセレクタを省略した場合はチャットの workflow 選択）に適用し、状態と audit の行を書きます。注入に対応する harness では <code>AIDLC Guard Policy: ...</code> を hook コンテキストとして報告します。存在しない intent 名は拒否されます。作業ができる前に入力した Guard Policy の <code>relaxed</code> や <code>off</code> への切り替えは、このチャットが次に開始する作業のためのものです（<code>Guard Policy relaxed for the piece of work you start now (set by you).</code>）。依頼と同じメッセージで入力した場合は、その依頼に付いていきます（<code>Guard Policy relaxed for the work you are asking for (set by you).</code>）。新しい作業は作成時にそれを受け取り、代わりに開いている作業の続行を選んだ場合はそちらに適用されます。メッセージだけで開いている作業が変わることはありません。<code>/aidlc --guard.review-freeze off fix the parser</code> のような fence の切り替えも同じように働きます（<code>The review freeze check is off for the work you are asking for (set by you).</code>）。唯一の例外は、コード plan の質問が開いていて、plan ファイルを編集していない間です。このとき、言葉と一緒に入力した設定（<code>/aidlc --guard-policy off approve the plan</code>、または選択に添えた <code>strict</code>）はこの作業のためのもので、言葉はその質問への返信になります。引用符で囲んでいない <code>--</code> の後の言葉は、引き続き新しい作業の説明です。作業ができる前に入力した plan approval の <code>off</code>、fence の切り替え、その他すべての設定（ceremony、collaborators、depth、test strategy、review）も同じように、このチャットが次に開始する作業のために保持されます。無関係な返信は何も開きません。</p>
+<p>CLI のセッターは、直前の判断以降にあなたの返信が届いている場合にのみ引き下げを行い、切り替え権限のためのセッション参照は行いません。承認と同じメッセージで依頼した設定は、その承認に乗ります。"approve, and turn plan approval off" は、off にすることと承認を 1 ステップで行います。"Approve the plan, and run Construction on its own from here" も両方を行います。設定は、どの質問でも、どちらの順序でも有効です。agent はまず回答（承認、または summary、コード plan、Construction の質問への回答）を記録し、その返信を扱っている間に設定を記録できます。すでに承認などの判断を与えたあなたのメッセージは、別のメッセージを送った後、チェックが agent を止めた後、または次の質問が出た後には、設定を変える根拠にはなりません。そのため agent は、以前の "Approve" を使ってあなたのチェックを off にすることはできません。それだけのメッセージで依頼すれば、すぐに実行されます。承認してもらうコード plan が書かれた後は、plan approval が off になるのは、その質問が表示された後に送ったメッセージによる場合だけです。それより前に依頼していた場合、その plan は理由を示す 1 行とともに一度尋ねられ、もう一度そう言えば off になります。そのメッセージで agent 自身の質問に答えた回答があっても、依頼は有効なままです（agent が変更を提案したときに選んだ選択肢は、その変更の依頼になります）。メッセージの後に記録されたそれ以外の判断は依頼を使い切り、承認には常にそれ自身の返信が必要です。hook は Windows でも実行されるため、入力による切り替えは、プロンプトを転送するすべての harness で機能します。すでに off の fence や、すでに <code>set by you</code> と記録された同一のポリシーの語は、CLI の更新が no-op なので鍵を必要としません。</p>
+<p>guard の質問が "turn the check off for this piece of work" を提示した場合は、それを選べば十分です。agent が代わりに off にし、この作業について off であることと、いつでも on に戻せることを、切り替えが出力する行で一度伝えます。Codex では skill は <code>$aidlc</code> です。</p>
+<p>切り替えの入力と見なされるのは次のものです。<code>/aidlc</code>（または <code>$aidlc</code>、<code>aidlc</code>）で始まり、フラグを先頭に置いたメッセージ（<code>/aidlc --guard-policy relaxed</code>、<code>/aidlc --guard-policy off --guard.state-transition off</code>、<code>/aidlc --guard-policy relaxed build the auth service</code> など。説明はフラグの後に続き、読み取られません）。同じコマンド先頭の後の <code>config set guard-policy relaxed|off</code> または <code>config set guard.&lt;fence&gt; off</code>（任意で他の設定（<code>--depth minimal --sensors off</code>）と <code>--intent &lt;name&gt;</code> と <code>--space &lt;name&gt;</code> の組を続けられます）。または確認の言葉 <code>guard policy relaxed|off</code> 単独です。未知のフラグや無効な値があると、その名前を示して行全体が拒否されます。大文字小文字と末尾のピリオドは問いません。切り替えに触れた質問や発言は、切り替えではありません。<code>/aidlc why was config set guard.plan-approval off suggested?</code> は何も変えず、説明の後に置いたフラグも同様です。</p>
+<p>チャットからの直接の <code>intent create --guard-policy relaxed|off</code> は、値が選択した scope の既定値より低い場合に拒否されます（<code>off</code> の scope での <code>relaxed</code> は引き上げなので適用されます）。作業を作成し、低い値を依頼すれば agent がセッターを実行します。作業ができる前に、または新しい作業と一緒に入力した値は、依頼した作業に <code>set by you</code> として記録されます。直接の <code>scope change --guard-policy relaxed|off</code> は、<code>config-change</code> と同じ引き下げのルールに従います。緩い scope の既定値は、本人が scope の変更を依頼した場合に適用されます。それ以外の scope 変更では、実行中の workflow の厳しい値が保たれ、1 行でそう伝えます。<code>AIDLC_UNATTENDED=1</code> は、プロンプト時の適用を抑止し、CLI による引き下げを拒否します。memory の strict と unattended のチェックを通った後、CLI のセッターが本人のプロンプトなしで引き下げるのは、あなた自身のターミナルで入力した場合（あなた自身の行為）か、<code>fenceKeyBypassed</code> が fixture または harness 起動時の presence バイパスを認識した場合だけです。インラインの環境変数代入は該当しません。session-start hook は、<code>AIDLC_SKIP_HUMAN_PRESENCE_GUARD=1</code> で起動された有人の harness について、<code>presence-bypass-&lt;session&gt;</code> のスタンプを Plan Approval のランタイムディレクトリに保持します。</p>
+<p>モデルのツールは、hook を呼び出すことも、<code>aidlc/.aidlc-engine/sessions/</code>、任意の <code>.aidlc-plan-approval/</code> や <code>&lt;record&gt;/.aidlc-engine/gate-words/</code> ディレクトリに書き込むこともできません。これは <a href="../../../docs/reference/06-hooks-and-tools/#pretooluse-aidlc-state-transition-guardts">state-transition guard</a> によって強制されます。</p>
+<p>memory ファイルが Guard Policy の strict を保持している場合、<code>/aidlc config set guard.&lt;fence&gt; off</code> はそのファイル名を示す一文とともに拒否されます。リポジトリの全員に対して変えるには、そのファイルの <code>Mode: strict</code> の行を編集してください。fence を <code>on</code> にすることは引き続き可能です。</p>
+<p>memory が保持する strict は、以前に下げた fence も上書きします。保存された <code>Guards Off</code> のエントリは intent に残りますが、<code>/aidlc --status</code> はその fence を <code>Checks off:</code> の行から外します。エントリが再び有効になるのは、memory の行が strict を保持しなくなった後です。マシン全体の kill switch は引き続き優先されます。</p>
+<p>1 つを off にすると、<code>aidlc-state.md</code> に <code>- **Guards Off**: review-freeze (set by you)</code> が書かれ、<code>GUARD_DISABLED</code> の audit 行が 1 つ追加されます（行のラベルは 1 つです。行内のすべてのチェックがあなたによるものなら <code>set by you</code>、そうでないものが混ざれば <code>set by a command</code> です）。on に戻すと一覧から削除され、<code>GUARD_RESTORED</code> が書かれます。<code>on</code> を設定すると、ポリシーで下がった fence も引き上げられ、<code>- **Guards On**: review-freeze (set by you)</code> を記録して <code>GUARD_RESTORED</code> を書きます。これらの行に含まれるのは切り替え可能な fence だけです（plan approval が独自の設定になる前に書かれた <code>plan-approval</code> のエントリは引き続き読み取られます）。保存された human-presence のエントリは無視されます。<code>/aidlc --status</code> は、誰かが off にした各チェック（この作業についてあなたが、またはこのマシンの環境が）とその出所を示す <code>Checks off:</code> の行を出力します。plan approval の fence は、そこでは <code>plan re-approval</code>（承認後に編集された plan へのチェック）と表示されます。緩い Guard Policy が off にするチェックはそこには列挙されません。それらは、ポリシーの出所を示す <code>Guard Policy:</code> の行に含まれます。優先順位は、マシン全体の kill switch、次に作業ごとの off（memory が strict を保持していない場合）、次に作業ごとの on、次に Guard Policy の語、最後に既定の on です。Guard Policy の語を自分で設定すると、その方向のすべてのチェックに及びます（各変更は <code>GUARD_DISABLED</code> か <code>GUARD_RESTORED</code> として書かれます）。<code>off</code> はこの作業で on に保っていたチェックを解除して on のものが残らないようにし、<code>strict</code> は off にしたチェックを解除して off のものが残らないようにします。<code>relaxed</code> はどちらも解除しないので、チェックを勝手に on や off にすることはありません。memory が保持する strict は引き続き優先され、その後に切り替えた個別のチェックも適用されます。</p>
+<p>reviewer-scope の設定は、派遣された reviewer の読み取り / 検索の範囲を管理します。1 つのチーム Unit を所有するとスタンプされたチェックアウトは、それでも別の Unit の <code>construction/</code> サブツリーには書き込めません。この所有権の境界は、Guard Policy、作業ごとの fence 設定、<code>AIDLC_DISABLE_REVIEWER_SCOPE_HOOK</code> では切り替えられません。</p>
+<p>自分の言葉で依頼すれば agent が実行します。入力した切り替えも同じセッターで、agent が最初の <code>next</code> から実行します。切り替え可能な fence がメインセッションで拒否するときは、その切り替えの名前を示します。依頼されたメッセージを指定せずに fence を off にしようとしたセッターは、次のように表示します。</p>
+<blockquote>
+<p>Turning the review-freeze check off is the person's call. Run it with --message <id>, the message they asked in, when they ask for it.</p>
+</blockquote>
+<p>plan approval を off にしようとする CLI セッターは、次のように表示します。</p>
+<blockquote>
+<p>Turning plan approval off lets code generation start without the person approving the plan, so it is their call. Run it with --message <id>, the message they asked in, when they ask for it.</p>
+</blockquote>
+<p>依頼されたメッセージを指定せずにポリシーを <code>relaxed</code> に変えようとしたセッターは、次のように表示します。</p>
+<blockquote>
+<p>Setting Guard Policy relaxed lowers fences, which is the person's call. Run it with --message <id>, the message they asked in, when they ask for it.</p>
+</blockquote>
+<p>そのチャットにあなたのメッセージの記録がない状態で、scope の既定値より低い明示的な <code>relaxed</code> フラグ（<code>enterprise</code> の場合）を付けて作成しても、同じ表示になります。</p>
+<blockquote>
+<p>Setting Guard Policy relaxed lowers fences, which is the person's call. Run it with --message <id>, the message they asked in, when they ask for it.</p>
+</blockquote>
+<p>他の fence 名や <code>off</code> では、対応する名前や値が使われます。unattended の実行では、driver 向けの案内が追加されます。memory が保持する strict は、切り替えの適用やバイパスの確認より前に拒否し、代わりに編集すべき memory ファイル名を示します。human presence の拒否は切り替えの名前を示しません。本人の返信が記録されていないことと、すでに送られた返信がどうなったか（harness の hook のステップ、または <code>/aidlc --doctor</code>）を伝え、返信をもう一度求めることは決してありません。</p>
+<p>human presence は 5 つの中で最も厳格です。あなたの承認をあなたのものにする仕組みなので、Guard Policy も作業ごとの設定もこれを下げません。下げられるのは、マシン全体に設定するか <code>aidlc config flags --bypass</code> で記録した <code>AIDLC_SKIP_HUMAN_PRESENCE_GUARD=1</code> だけで、off の間は AI-DLC がそう伝えます。<code>AIDLC_UNATTENDED=1</code> はこれとは別に human-turn の発行を差し控えるもので、fence は下げません。</p>
+<h3 id="_4">誰が依頼したのか: 権限の連鎖<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<p>guard が目にするすべての操作は、何かを決める前に分類されます。記録された human turn でカバーされるのか、workflow 自身の指示でカバーされるのか、どちらでもないのか。この分類は誰が作業していたかを記録するもので、本人が入力した切り替えのために agent が実行するセッターとは別のものです。</p>
+<ul>
+<li><strong>あなたの許可。</strong> workflow が agent に最後にすべきことを伝えた後に、あなたが送ったメッセージです。workflow が次の指示を出すまで、そのターンの conductor と派遣された agent をこの分類にします。fence やポリシーの変更を許可するものではありません。</li>
+<li><strong>workflow の指示。</strong> engine が現在有効にしている stage です。誰が行うかにかかわらず、その指示が求める作業（その中でまだ保留中の承認を含む）をカバーします。ループが自身のステップを飛ばすことはカバーしません。fence が気づくのはまさにそれです。</li>
+<li><strong>どちらでもない。</strong> 指示の外にあり、あなたからもその後何もないものです。最も狭いカバーで、読み取れないシグナルはここにフォールバックします。</li>
+</ul>
+<p>問われるのは、誰が入力しているかではありません。developer agent は conductor の言葉で動き、conductor はあなたの言葉で動くので、権限は連鎖を下って流れます。conductor が agent を派遣すると、その時点で有効な権限が派遣にスタンプされ、agent はそれを継承します。agent が自分で許可を発行することはできず、読み取れないシグナルはカバー範囲を広げるのではなく狭めます。シグナルは、フレームワークがすでに保持しているものです。<code>.aidlc-engine/</code> 配下の turn マーカー（最後のプロンプトを workflow の最後に進んだコマンドと照らして記録）、active-directive マーカーのカウンタ、実行中の agent 台帳にある派遣スタンプです。</p>
+<p>この分類が fence を下げたり、本人の入力した切り替えの代わりになったりすることはありません。役割は証跡です。下げた fence が何かを通すたびに、audit の行に有効だった権限が記されるので、読む人はそのとき誰が作業していたかが分かります。<code>strict</code> で入力が変わった場合は、この分類にかかわらず、管理対象の境界で尋ねられます。</p>
+<h3 id="guard">guard が判断したときに表示されるもの<a id="what-you-see-when-a-guard-decides"></a><a class="headerlink" href="#guard" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>脇に退く。</strong> Guard Policy が <code>relaxed</code> か <code>strict</code> の場合、何が fence を下げたかを示す 1 行が出て、作業は続きます: <code>Continuing past the plan re-approval check because it is off for this piece of work (guard policy relaxed (set by you)). Recorded in the audit trail: dispatch of aidlc-developer-agent</code>。<code>off</code> では行は出ません。<code>GUARD_STOOD_ASIDE</code> の行が 1 つ、fence、有効な権限、許可の証明方法、実行者がメインセッションか派遣された agent かを記録します。「本当によいですか」と尋ねられることはありません。fence はすでに off です。</li>
+</ul>
+<p>Claude Code では、hook が JSON の <code>systemMessage</code> を 1 つ出力し、Claude Code はそれを hook のメッセージとしてあなたに表示します。モデルには見えず、<code>GUARD_STOOD_ASIDE</code> の行が記録になります。Codex、opencode、Kiro CLI では、hook の行がそのまま表示されます。Kiro IDE では表示されません。IDE が hook の出力を agent に渡すのはセッション開始時とプロンプト送信時だけなので、そこでの stand-aside は無言で、audit の行が唯一の記録です。拒否は異なります。hook がツール呼び出しをブロックした場合、agent には理由が見えます。行が書かれるのは intent にすでに audit の記録がある場合だけなので、台帳がまだない新規プロジェクトの Kiro IDE では、stand-aside は表示も行も残しません。下げた fence が何を通したかを知りたい場合は、表示を見たかに頼らず、intent の <code>audit/</code> シャードにある <code>GUARD_STOOD_ASIDE</code> の行を読んでください。
+- <strong>踏みとどまる。</strong> memory が Guard Policy の strict を保持していない場合、切り替え可能な fence のメインセッションでの拒否は、何が足りないかを伝え、通り抜ける方法を提案するよう agent に指示する一文を加えます。今これを行うつもりだったのなら、この作業の review-freeze のチェックを off にするかを agent が尋ね、そう答えれば off にして 1 行で伝えます。memory が strict を保持している場合、拒否は切り替えを提案せず、memory ファイル名を示します。human presence は代わりに、本人の返信が記録されていないと伝え、繰り返すよう求めず、切り替えを案内することもありません。
+  plan approval が切り替えの名前を示すことはありません。off にするのは、常にあなたの発案だけです。まだ承認していない plan や、<code>strict</code> で承認後に編集された plan は、<code>next</code> を実行することで尋ねられます。
+  派遣された agent には切り替えの一文は見えません。拒否はメインセッションへ誘導します。
+- <strong>尋ねる。</strong> <code>strict</code> では、承認後に変わった入力について、何が変わったかを示して一度尋ねます。</p>
+<hr />
+<h2 id="stage">stage のカスタマイズ<a class="headerlink" href="#stage" title="Permanent link">&para;</a></h2>
+<p>各 stage は、<code>.claude/aidlc-common/stages/[phase]/</code> にある自己完結した <code>.md</code> ファイルです。stage ファイルは次を指定します。</p>
+<ul>
+<li><strong>Metadata</strong> — stage 番号、phase、実行モード、lead / support agent</li>
+<li><strong>Inputs</strong> — 読み込む先行の成果物</li>
+<li><strong>Steps</strong> — 番号付きの実行手順</li>
+<li><strong>Outputs</strong> — 作成する成果物</li>
+<li><strong>Completion</strong> — 承認ゲートのパターン</li>
+</ul>
+<p>stage の振る舞いを変えるには、その stage ファイルを直接編集します。すべての stage は、共有パターン（承認ゲート、質問の形式、状態の追跡）について stage protocol を参照します。</p>
+<h3 id="depth">depth レベル<a class="headerlink" href="#depth" title="Permanent link">&para;</a></h3>
+<p>各 scope には、成果物の詳しさを制御する既定の depth があります。</p>
+<table>
+<thead>
+<tr>
+<th>depth</th>
+<th>説明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Minimal</strong></td>
+<td>簡潔な成果物、的を絞った分析、任意の内容なし</td>
+</tr>
+<tr>
+<td><strong>Standard</strong></td>
+<td>バランスの取れた詳しさ。主要な関心事と副次的な関心事を扱う</td>
+</tr>
+<tr>
+<td><strong>Comprehensive</strong></td>
+<td>完全な詳しさ、広範な分析、任意の内容をすべて含む</td>
+</tr>
+</tbody>
+</table>
+<p>どの承認ゲートでも、別のレベルを依頼して depth を上書きできます。</p>
+<hr />
+<h2 id="claude-code-codex">ステータスライン（Claude Code と Codex）<a id="status-line-claude-code-and-codex"></a><a class="headerlink" href="#claude-code-codex" title="Permanent link">&para;</a></h2>
+<p><strong>Claude Code</strong> と <strong>Codex CLI</strong> では、AI-DLC は作業の現在地をターミナル下部のステータスラインに表示できます。自分で設定したステータスラインに取って代わるため、使うかどうかはあなた次第です。初回セットアップで一度尋ねられ、いつでも切り替えられます。他の harness にはステータスラインがなく、<code>/aidlc --status</code> と各 gate の進捗行で workflow の位置を示します。</p>
+<p>Claude Code では、<code>mvp</code> の plan の実行例で次のように表示されます（罫線文字はプレーンテキストで表示。モデル、コンテキスト、コストは右側に続きます）。</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>[AIDLC] inventory-api - IDEATION [##--------] 1/4 &gt; Feasibility -- Architect Agent
+</span></code></pre></div>
+<p>順に、作業、現在の phase、phase の進捗（バーと比率。どちらも現在の phase が対象）、stage の表示名、lead agent を示します。Reverse Engineering が 10 以上のリポジトリを分析している間は、<code>&gt; Reverse Engineering 37/190</code> のように、stage 名の後に完了した数が表示されます。作業が選ばれる前は <code>[AIDLC] ready</code> と表示されます。右側には Claude Code のモデル、次にコンテキストウィンドウの使用率を示す <code>ctx:N%</code> が続きます。Claude の usage 台帳にデータがあると、入出力トークンと <code>$&lt;usd&gt;</code> が、アクティブな workflow と現在のトランスクリプト / セッションについてのみ続けて表示されます。以前の workflow やセッションは除外されます。<code>AIDLC_DISABLE_USAGE_TRACKING=1</code> を設定すると、使用量の追跡が完全に off になり、このセグメントは消えます。各セグメントは <a href="../02-your-first-workflow/">Your First Workflow</a> で説明しています。</p>
+<p><code>$&lt;usd&gt;</code> の値は<strong>公開されている定価</strong>から計算したローカルの見積もりで、請求額ではありません。Amazon Bedrock が記録された provider の場合（<code>CLAUDE_CODE_USE_BEDROCK=1</code>）、Bedrock の実際の請求額は inference profile、リージョン、サービス階層、個別交渉やサブスクリプションの価格に左右されるため、請求書と一致しないことがあります。長い workflow のトークン量の大半はキャッシュ読み取りで、割引されたキャッシュ読み取り料金で課金されるため、件数と見積もりは着実に増えていきます。これは水増しではなく実際の使用量です。新しい使用量を自分の料金で計算するには、<code>AIDLC_MODEL_RATES</code> で料金ファイルを指定します（<a href="../../../docs/reference/06-hooks-and-tools/#rate-table-and-overrides">Rate table and overrides</a> を参照）。すでに記録された合計は、計算時の料金のままです。発表、画面共有、録画の最中などに見積もりを表示したくない場合は、<code>AIDLC_DISABLE_USAGE_TRACKING=1</code> を設定してください（<a href="../15-troubleshooting/#statusline-shows-a-cost-segment-you-dont-want-or-usage-tracking-concerns">Troubleshooting</a> を参照）。</p>
+<h3 id="on-off">on と off の切り替え<a class="headerlink" href="#on-off" title="Permanent link">&para;</a></h3>
+<ul>
+<li>初回セットアップ（まだ AI-DLC がないプロジェクトでの <code>aidlc config</code>）で、AI-DLC は "Show AI-DLC's progress in your status line? It takes the place of your own while you work in this project." と尋ねます。すでに自分のステータスラインがある場合の推奨回答は "No, keep mine"、ない場合は "Yes" です。</li>
+<li>後からいつでも、チャットで <code>/aidlc --statusline on</code> か <code>/aidlc --statusline off</code>（Codex では <code>$aidlc --statusline on|off</code>）、またはターミナルで <code>aidlc config --statusline on|off</code> を実行できます。何も尋ねず、何が変わったかと戻し方を 1 行で出力します。例:</li>
+</ul>
+<p><div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>$ aidlc config --statusline on
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>AI-DLC's status line shows in this project; /aidlc --statusline off turns it off.
+</span></code></pre></div>
+- 何も尋ねないセットアップ（<code>--yes</code>、CI、スクリプト、copy channel、チームメイトのクローンの最初のチャット）は、ステータスラインを追加しません。
+- このリリースより前から AI-DLC のステータスラインを表示していたプロジェクトは、尋ねずにそのまま維持します。自分のステータスラインを覆っている場合は、次の refresh（またはチームメイトのクローンでの最初のチャット）で一度だけ "AI-DLC's status line replaces yours here; /aidlc --statusline off gives yours back." と伝えます。</p>
+<p><strong>Claude Code: あなた自身の設定。</strong> 選択は、git が無視するあなた自身の <code>.claude/settings.local.json</code> に保存されます。そのため各チームメイトが自分で選べ、共有の <code>.claude/settings.json</code> は何も変わりません。回答は <code>aidlc.settings.local.json</code>（これも無視対象）に保持されるので、セットアップが再び尋ねることはありません。AI-DLC は推奨回答を決めるためだけにあなたの <code>~/.claude/settings.json</code>（または <code>$CLAUDE_CONFIG_DIR/settings.json</code>）を読み、書き込むことはありません。チームが共有の <code>.claude/settings.json</code> に設定したステータスラインは、そのまま残ります。組織の管理された Claude Code 設定がステータスラインを指定している場合は、何を選んでもそちらが表示されます。</p>
+<p>AI-DLC の値は次のとおりです。</p>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="nt">"statusLine"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">  </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"command"</span><span class="p">,</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">  </span><span class="nt">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"bun \"--config=$CLAUDE_PROJECT_DIR/.claude/tools/aidlc-bunfig.toml\" --no-env-file \"$CLAUDE_PROJECT_DIR/.claude/tools/aidlc.ts\" engine statusline"</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="p">}</span>
+</span></code></pre></div>
+<p>（ネイティブインストールでは <code>aidlc engine statusline</code>）。これは <code>.claude/tools/data/harness.json</code> に含まれて出荷され、on にしたときにのみ <code>.claude/settings.local.json</code> に反映されます。</p>
+<p><strong>Codex CLI: プロジェクトの設定。</strong> Codex にはプロジェクト内の個人用設定ファイルがないため、Codex では選択はプロジェクトのものになります。<code>on</code> は、共有の <code>.codex/config.toml</code> の <code>[tui]</code> テーブルに AI-DLC の <code>status_line</code> の行を書き込み、プロジェクトで作業する全員に適用します。<code>off</code> はその 1 行を取り除きます。ファイルの他の内容は変わりません。あなたの <code>~/.codex/config.toml</code> は推奨回答を決めるためだけに読まれ、書き込まれることはありません。代わりに、各自が Codex の <code>/statusline</code> で自分の Codex ステータスラインにタスク進捗を追加することもできます（AI-DLC が最新に保つのは <code>task-progress</code> 項目です）。AI-DLC が書き込む行は次のとおりです。</p>
+<div class="language-toml highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">[tui]</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="n">status_line</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"model-with-reasoning"</span><span class="p">,</span><span class="w"> </span><span class="s2">"git-branch"</span><span class="p">,</span><span class="w"> </span><span class="s2">"task-progress"</span><span class="p">,</span><span class="w"> </span><span class="s2">"context-used"</span><span class="p">]</span>
+</span></code></pre></div>
+<h3 id="_5">表示形式のカスタマイズ<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<p><code>.claude/hooks/aidlc-statusline.ts</code> を直接編集します。ネイティブインストールでも、ステータスラインはプロジェクト側のコピーを実行します。出力形式は、ファイル末尾付近の <code>main()</code> 関数で定義されています。この hook は <code>aidlc-state.md</code> から phase、stage、agent を読み取り、stage の slug を表示名に対応付け、同じ phase 内のチェックボックスの解析結果から Unicode の進捗バーと <code>n/m</code> の比率の両方を作ります。</p>
+<p>このファイルは AI-DLC のものなので、プロジェクトで次に <code>aidlc config</code> を実行すると、置き換えずにあなたの編集のところで停止します。</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>$ aidlc config --harness claude --yes
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>error: 1 config conflict(s): .claude/hooks/aidlc-statusline.ts (locally modified or unowned)
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>fix: to keep your version, move .claude/hooks/aidlc-statusline.ts somewhere else and run the same command again; to take the shipped version over it, run it again with --force.
+</span></code></pre></div>
+<p><code>--force</code> で出荷版を取り込む前に、自分の版のコピーを保管してください。</p>
+<hr />
+<h2 id="_6">ツールの権限<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<p><code>.claude/settings.json</code> の <code>permissions.allow</code> リストは Claude Code のツールを事前承認し、呼び出しごとの権限プロンプトなしで workflow が実行できるようにします。ネイティブインストールでセットアップしたプロジェクトでは、次のように始まります（全 46 エントリ）。</p>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="nt">"permissions"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">  </span><span class="nt">"allow"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="w">    </span><span class="s2">"Edit(/**)"</span><span class="p">,</span>
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="w">    </span><span class="s2">"Task"</span><span class="p">,</span>
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="w">    </span><span class="s2">"WebSearch"</span><span class="p">,</span>
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="w">    </span><span class="s2">"Bash(aidlc engine *)"</span><span class="p">,</span>
+</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a><span class="w">    </span><span class="s2">"Bash(aidlc doctor)"</span><span class="p">,</span>
+</span><span id="__span-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a><span class="w">    </span><span class="s2">"Bash(aidlc doctor --verbose)"</span><span class="p">,</span>
+</span><span id="__span-14-9"><a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a><span class="w">    </span><span class="s2">"Bash(aidlc version)"</span><span class="p">,</span>
+</span><span id="__span-14-10"><a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a><span class="w">    </span><span class="s2">"Bash(aidlc --doctor)"</span><span class="p">,</span>
+</span><span id="__span-14-11"><a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a><span class="w">    </span><span class="s2">"..."</span>
+</span><span id="__span-14-12"><a id="__codelineno-14-12" name="__codelineno-14-12" href="#__codelineno-14-12"></a><span class="w">  </span><span class="p">]</span>
+</span><span id="__span-14-13"><a id="__codelineno-14-13" name="__codelineno-14-13" href="#__codelineno-14-13"></a><span class="p">}</span>
+</span></code></pre></div>
+<p>Claude Code 2.1.296 は、フォルダを信頼するかを最初に尋ねるときにそれらを示します（省略あり。罫線文字はプレーンテキストで表示）。</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a> Accessing workspace:
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a> /home/you/inventory-api
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a> ...
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a> ! This folder pre-approves 46 tool permissions in .claude/settings.json:
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>   WebSearch, Edit(/**), Bash(aidlc engine *), Bash(aidlc doctor), Bash(aidlc doctor --verbose),
+</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a> Bash(aidlc version), Bash(aidlc --doctor), Bash(aidlc --doctor --verbose), and 38 more
+</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a> These will apply without asking. Only proceed if you trust this configuration.
+</span><span id="__span-15-8"><a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a> Security guide
+</span><span id="__span-15-9"><a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a> &gt; No, exit
+</span><span id="__span-15-10"><a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a>   Yes, I trust this folder
+</span></code></pre></div>
+<p><code>Edit(/**)</code> は、プロジェクト内のどこでもファイルを作成、変更できることを対象にします。プロジェクト設定では、Claude Code は先頭の <code>/</code> をプロジェクトルートに固定します。プロジェクト外への書き込みは、Claude Code の既定どおり確認されます。プロジェクト内の読み取りと検索にエントリは不要です。copy channel が事前承認するのは AI-DLC 自身の workflow コマンドだけで、AI-DLC が実行する形のとおりに列挙されます。engine コマンド、<code>doctor</code>、<code>version</code>、<code>--doctor</code>、<code>status</code>、チームボード（<code>team-board</code>）、読み取り専用の <code>config &lt;section&gt; --show --json</code> と <code>--help</code> の形式、および <code>aidlc-*.ts</code> ツールです。ネイティブインストールのリストでは、代わりに <code>aidlc</code> コマンドを指定します。<code>Bash(aidlc engine *)</code> が engine コマンドと、AI-DLC が <code>aidlc engine</code> コマンドとして実行するツールを対象にし、他のコマンドにはそれぞれのエントリがあります。その中にはチームボードの <code>Bash(aidlc team-board)</code> と <code>Bash(aidlc team-board *)</code> も含まれます。<code>config</code> の変更、マシンの AI-DLC インストールを変えるコマンド（<code>use</code>、<code>update</code>、<code>rollback</code>、<code>uninstall</code>、<code>system</code>）、それらの背後のツールスクリプトはどのエントリにも一致しないため、Claude Code 自身のプロンプトで承認します。素の <code>Bash</code> はありません。Claude Code は複合コマンドの各サブコマンドを個別に照合し、既知の安全な環境変数の固定された一覧だけを取り除くため、engine コマンドが事前承認のままになるのは、そのまま実行した場合だけです。<code>cd ... &amp;&amp;</code> の前置き、<code>$CLAUDE_PROJECT_DIR</code> の絶対パス、<code>VAR=1</code> の前置き、<code>jq</code> へのパイプ、<code>$(...)</code> による取り込みは、すべて確認が出ます。プロジェクト自身のビルドやテストのコマンドはリストの外にあり、一度確認されます。"Yes, and don't ask again" と答えると、それらのルールが <code>.claude/settings.local.json</code> に保存されます。</p>
+<h3 id="_7">権限の仕組み<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>事前承認であり、上限ではない</strong>: <code>settings.json</code> の allow リストは、尋ねずに実行されるものを決めます。リストにないツールやコマンドも、Claude Code のプロンプトを承認すれば実行されます</li>
+<li><strong>Claude Code の agent はセッションの全ツールセットを継承する</strong>（既定）。<code>disallowedTools: Task</code> は、この harness で入れ子の subagent の起動を防ぎます</li>
+<li><strong>agent ごとの任意の絞り込み</strong>: frontmatter に <code>tools:</code> の許可リストを追加すると agent を絞り込めます。省略するとすべてを継承します。<code>tools:</code> を列挙すると、完全修飾の <code>mcp__&lt;server&gt;__&lt;tool&gt;</code> ID も列挙しない限り、継承した MCP ツールは外れます</li>
+</ul>
+<h3 id="_8">権限を広げる<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
+<p>追加の機能が必要なカスタム stage を作る場合にのみ、allow リストにツールを追加してください。</p>
+<h3 id="_9">権限を絞る<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
+<p>allow リストからツールを削除すると、使うたびに手動の承認が必要になります。<code>Task</code> を削除すると、派遣される 4 つの stage（2.1 Reverse Engineering の pipeline、2.2 Practices Discovery の subagent、2.4 User Stories の mob、3.5 Code Generation の subagent）が、委譲のたびに権限を確認するようになる点に注意してください。workspace の検出（0.2）は <code>aidlc-utility intent-create</code> の中で決定論的に実行され、<code>Task</code> は使いません。</p>
+<hr />
+<h2 id="ai-dlc">AI-DLC の拡張<a class="headerlink" href="#ai-dlc" title="Permanent link">&para;</a></h2>
+<p>上記の設定、scope、depth、stage の編集は、実行する workflow の日常的な調整をカバーします。フレームワーク自体をチームに合わせて作り替えたい場合（stage の追加、agent の追加、scope の定義、常設の rule の教え込み、決定論的なチェックの接続、ドメイン knowledge の追加）は、別の仕事であり、専用のガイドがあります。<strong><a href="../../../docs/harness-engineering/00-overview/">Harness Engineer Guide</a></strong> です。</p>
+<p>境界線は、データかコードかです。そのガイドで扱うものはすべて、フレームワークが読み取る YAML frontmatter 付きの Markdown ファイルか JSON 設定で、TypeScript の編集は不要です。拡張ごとの参照先は次のとおりです。</p>
+<table>
+<thead>
+<tr>
+<th>やりたいこと</th>
+<th>読み始める場所</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>stage の内容を編集する、または新しい stage を追加する</td>
+<td><a href="../../../docs/harness-engineering/01-anatomy-of-a-stage/">Anatomy of a Stage</a>、<a href="../../../docs/harness-engineering/02-adding-a-stage/">Adding a Stage</a></td>
+</tr>
+<tr>
+<td>agent を追加、変更する</td>
+<td><a href="../../../docs/harness-engineering/03-adding-an-agent/">Adding an Agent</a></td>
+</tr>
+<tr>
+<td>scope を定義、調整する</td>
+<td><a href="../../../docs/harness-engineering/04-scopes/">Scopes</a></td>
+</tr>
+<tr>
+<td>常設の rule を教える、または学習ループを運用する</td>
+<td><a href="../../../docs/harness-engineering/05-rules-and-the-loop/">Rules and the Learning Loop</a></td>
+</tr>
+<tr>
+<td>決定論的なチェック（sensor）を stage に接続する</td>
+<td><a href="../../../docs/harness-engineering/06-sensors/">Sensors</a></td>
+</tr>
+<tr>
+<td>チームのドメイン knowledge を追加する</td>
+<td><a href="../../../docs/harness-engineering/07-team-knowledge/">Team Knowledge</a></td>
+</tr>
+</tbody>
+</table>
+<p>変更対象がフレームワークの<em>コード</em>（orchestrator、hook、CLI ツール、コンパイルパイプライン）の場合は、<a href="../../../docs/reference/00-overview/">Developer Reference</a> を参照してください。</p>
+<hr />
+<h2 id="knowledge-rule">knowledge と rule<a class="headerlink" href="#knowledge-rule" title="Permanent link">&para;</a></h2>
+<p>2 層の knowledge システムと、rule / 学習ループの仕組みの詳細は、次を参照してください。</p>
+<ul>
+<li><a href="../08-knowledge/">Knowledge</a> — チームの knowledge ディレクトリと方法論の参照ファイル</li>
+<li><a href="../09-rules-and-the-learning-loop/">Rules and the Learning Loop</a> — 振る舞いの rule と自己学習の流れ</li>
+</ul>
+<hr />
+<h2 id="_10">次のステップ<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../05-scopes-and-depth/">Scopes, Depth, and Test Strategy</a> — scope と stage の対応の全体</li>
+<li><a href="../06-agents/">Agents</a> — agent の権限と機能</li>
+<li><a href="../15-troubleshooting/">Troubleshooting</a> — ステータスラインの問題、hook の設定</li>
+<li><a href="../glossary/">Glossary</a> — scope、depth、guardrail、knowledge の定義</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  ページトップへ戻る
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="フッター" >
+        
+          
+          <a href="../12-cli-commands/" class="md-footer__link md-footer__link--prev" aria-label="前: CLI コマンド">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                前
+              </span>
+              <div class="md-ellipsis">
+                CLI コマンド
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../14-artifacts-reference/" class="md-footer__link md-footer__link--next" aria-label="次: 成果物リファレンス">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                次
+              </span>
+              <div class="md-ellipsis">
+                成果物リファレンス
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["content.code.copy","content.footnote.tooltips","content.tabs.link","content.tooltips","navigation.footer","navigation.indexes","navigation.instant","navigation.sections","navigation.top","navigation.tracking","search.highlight","search.suggest","toc.follow"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"コピーしました","clipboard.copy":"クリップボードへコピー","clipboard.error":"Could not copy to clipboard","search.result.more.one":"このページ内にもう1件見つかりました","search.result.more.other":"このページ内にあと#件見つかりました","search.result.none":"何も見つかりませんでした","search.result.one":"1件見つかりました","search.result.other":"#件見つかりました","search.result.placeholder":"検索キーワードを入力してください","search.result.term.missing":"検索に含まれない","select.version":"バージョン切り替え"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.6e080b7b.min.js"></script>
+      
+      
+    
+  </body>
+</html>
